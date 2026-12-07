@@ -840,6 +840,41 @@ export const localMedia = {
     "width": 1200,
     "zoomUrl": "./assets/photos/gloriosa-zoom.webp"
   },
+  "haiiroshimeji": {
+    "author": "Archenzo",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Clitocybe_Nebularis.JPG",
+    "height": 1704,
+    "kind": "実物の参考写真（海外）",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Clitocybe_Nebularis.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_Nebularis.JPG",
+    "status": "licensed-reference",
+    "subject": "ハイイロシメジ（Clitocybe nebularis、イタリア産）",
+    "url": "./assets/photos/haiiroshimeji-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 47210,
+        "height": 480,
+        "path": "./assets/photos/haiiroshimeji-card.webp",
+        "sha256": "3df110392be617353c7bcfd0adfb458dcf44623c08427a5196961720d689ed16",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 204534,
+        "height": 960,
+        "path": "./assets/photos/haiiroshimeji-zoom.webp",
+        "sha256": "2a40afc9460e32e628bda8cbe6098dc41a0f461df3f367c3d2db3f8c79545add",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2272,
+    "zoomUrl": "./assets/photos/haiiroshimeji-zoom.webp"
+  },
   "hanashinobu": {
     "author": "sunoochi",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -909,6 +944,41 @@ export const localMedia = {
     "verification": "local-webp",
     "width": 4800,
     "zoomUrl": "./assets/photos/hashiridokoro-zoom.webp"
+  },
+  "himeajirogasa": {
+    "author": "Syrio",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Galerina_marginata_01.jpg",
+    "height": 3672,
+    "kind": "実物の参考写真（海外）",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Galerina_marginata_01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_01.jpg",
+    "status": "licensed-reference",
+    "subject": "ヒメアジロガサ（Galerina marginata、イタリア産）",
+    "url": "./assets/photos/himeajirogasa-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 109298,
+        "height": 480,
+        "path": "./assets/photos/himeajirogasa-card.webp",
+        "sha256": "5bd9d5b93acb7516b6c34da1e6a8faa1325cf3fae6f02af54accc3a163d37d24",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 415676,
+        "height": 960,
+        "path": "./assets/photos/himeajirogasa-zoom.webp",
+        "sha256": "bddaa2fd7fd45858a4c4b02be328305241163c4dca64a192f7ee1b44ef7acca7",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 4896,
+    "zoomUrl": "./assets/photos/himeajirogasa-zoom.webp"
   },
   "hornet": {
     "author": "Gary Alpert at en.wikipedia",

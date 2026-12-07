@@ -1,6 +1,6 @@
 # ローカル写真の出典・ライセンス台帳
 
-WebP登録 61項目 / 122ファイル / 21,921,424 bytes。
+WebP登録 63項目 / 126ファイル / 22,698,142 bytes。
 
 写真は各作品のライセンスに従います。AI生成画像ではありません。
 
@@ -30,8 +30,10 @@ WebP登録 61項目 / 122ファイル / 21,921,424 bytes。
 |fly-agaric|ベニテングタケ|[420 Photography](https://commons.wikimedia.org/wiki/File:Amanita_Muscaria_mushroom.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |foxglove|ジギタリスのなかま（Digitalis purpurea）|[Bartosz Cuber](https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_-_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |gloriosa|Gloriosa superba|[Dr.Subhransu](https://commons.wikimedia.org/wiki/File:Gloriosa_superba_plant.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|haiiroshimeji|ハイイロシメジ（Clitocybe nebularis、イタリア産）|[Archenzo](https://commons.wikimedia.org/wiki/File:Clitocybe_Nebularis.JPG)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |hanashinobu|ハナシノブ 'Aso'（栽培株）|[sunoochi](https://commons.wikimedia.org/wiki/File:Polemonium_kiushianum_%27Aso%27_Kitam.%2C_Acta_Phytotax._Geobot._10%283%29_179_%281941%29._%2851219208373%29.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
 |hashiridokoro|ハシリドコロ（Scopolia japonica）|[Alpsdake](https://commons.wikimedia.org/wiki/File:Scopolia_japonica.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|himeajirogasa|ヒメアジロガサ（Galerina marginata、イタリア産）|[Syrio](https://commons.wikimedia.org/wiki/File:Galerina_marginata_01.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |hornet|オオスズメバチ（頭部）|[Gary Alpert at en.wikipedia](https://commons.wikimedia.org/wiki/File:Vespa_mandarinia.jpg)|[CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)|WebP変換・表示用縮小・メタデータ除去|
 |hydrangea|アジサイのなかま|[Vinayaraj](https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |iriomote-cat|イリオモテヤマネコ|[Momotarou2012](https://commons.wikimedia.org/wiki/File:Iriomote_cat_Stuffed_specimen.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
