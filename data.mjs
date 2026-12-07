@@ -607,5 +607,534 @@ export const species = [
       "kind": null
     },
     "assessmentSource": "https://www.env.go.jp/nature/kisho/5th-rl-2026-book/04-5threddatabook-reptiles_amphibians.pdf"
+  },
+  {
+    "id": "itasenpara",
+    "name": "イタセンパラ",
+    "scientific": "Acheilognathus longipinnis",
+    "group": "魚類",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "中部",
+      "近畿"
+    ],
+    "habitats": [
+      "河川・湖沼"
+    ],
+    "easy": "貝に卵を産むタナゴ。繁殖期にはオスの腹が赤紫色を帯びる。",
+    "description": "河川の流れが緩やかな場所を利用し、二枚貝の中で卵が育つ。",
+    "threat": "河川環境の改変など",
+    "protection": "水辺と二枚貝の生息環境の保全",
+    "size": "全長 最大15cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/itasenpara.html",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "prefectureCodes": [],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "suigen-bitterling",
+    "name": "スイゲンゼニタナゴ",
+    "scientific": "Rhodeus atremius suigensis",
+    "group": "魚類",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "亜種",
+    "regions": [
+      "中国"
+    ],
+    "habitats": [
+      "河川・湖沼"
+    ],
+    "easy": "日本のタナゴのなかでも小さな魚。",
+    "description": "淡水の二枚貝に卵を産み、流れの緩やかな水辺を利用する。",
+    "threat": "河川・水路の改変、外来魚、違法捕獲",
+    "protection": "水辺の保全、繁殖研究、違法捕獲の防止",
+    "size": "全長 約5cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/suigenzenitanago.html",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "prefectureCodes": [],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hakata-loach",
+    "name": "ハカタスジシマドジョウ",
+    "scientific": "Cobitis striata hakataensis",
+    "group": "魚類",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "亜種",
+    "regions": [
+      "九州"
+    ],
+    "habitats": [
+      "河川・湖沼",
+      "湿地"
+    ],
+    "easy": "淡い体色に暗い斑紋のある小さなドジョウ。",
+    "description": "福岡県の河川に分布する。砂泥底の水辺の環境に依存する。",
+    "threat": "河川環境の改変、水質汚濁、採集",
+    "protection": "生息環境の保全と飼育下繁殖の研究",
+    "size": "成熟体長 オス5〜6cm／メス6〜8cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/post_146.html",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "40"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "bonin-greenfinch",
+    "name": "オガサワラカワラヒワ",
+    "scientific": "Chloris sinica kittlitzi",
+    "group": "鳥類",
+    "rank": "CR",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "種子を食べる小笠原の鳥。",
+    "description": "低木林や草地で採食する。ここでは環境省の亜種としての評価を用いる。",
+    "threat": "外来動物による捕食、植生の変化、食物不足",
+    "protection": "外来種対策、在来植物の回復",
+    "size": "全長 13cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawarakawarahiwa.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "miyako-grass-lizard",
+    "name": "ミヤコカナヘビ",
+    "scientific": "Takydromus toyamai",
+    "group": "爬虫類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "細長い緑色の体と長い尾が特徴。",
+    "description": "昆虫やクモなどを食べる。成体の全長の大部分を尾が占める。",
+    "threat": "開発、外来動物による捕食、乱獲",
+    "protection": "環境保全、飼育下繁殖、外来種対策",
+    "size": "全長 オス29cm／メス27cmに達する",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakokanahebi.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "47"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "bonin-spreadwing",
+    "name": "オガサワラアオイトトンボ",
+    "scientific": "Indolestes boninensis",
+    "group": "昆虫",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "金属のような緑色の細い体をもつトンボ。",
+    "description": "森林と水辺がつながった環境に依存する。",
+    "threat": "生息環境の変化、外来種",
+    "protection": "水辺の保全と生息状況の調査",
+    "size": "体長 約4cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaraaoitotonbo.html",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "bonin-jewel-damselfly",
+    "name": "ハナダカトンボ",
+    "scientific": "Rhinocypha ogasawarensis",
+    "group": "昆虫",
+    "rank": "EN",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "河川・湖沼",
+      "森林"
+    ],
+    "easy": "小笠原にだけ暮らす小さなトンボ。",
+    "description": "流れる水のある環境に依存し、枯れた植物に産卵する。",
+    "threat": "外来動物の捕食、渇水や台風による水辺の変化",
+    "protection": "水域の環境改善と調査",
+    "size": "体長 約3cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/hanadakatonbo.html",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "tsushima-blue",
+    "name": "ツシマウラボシシジミ",
+    "scientific": "Pithecops fulgens tsushimanus",
+    "group": "昆虫",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "亜種",
+    "regions": [
+      "九州"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "翅の裏に黒い斑点が目立つ小型のチョウ。",
+    "description": "幼虫はマメ科の植物を食べる。日本固有の亜種として扱う。",
+    "threat": "シカの食害による食草の減少、林床の変化",
+    "protection": "環境保全と飼育繁殖",
+    "size": "小型",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/post_108.html",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "42"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "kitadake-flower",
+    "name": "キタダケソウ",
+    "scientific": "Callianthemum hondoense",
+    "group": "植物",
+    "rank": "VU",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "中部"
+    ],
+    "habitats": [
+      "高山",
+      "草地・低木林"
+    ],
+    "easy": "高山の草地で小さな花を咲かせる多年草。",
+    "description": "日本の高山に固有の植物。厳しい高山環境に適応している。",
+    "threat": "盗掘や踏み込み",
+    "protection": "生育環境の保全と監視",
+    "size": "高さ 約10cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/kitadakeso.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "19"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hanashinobu",
+    "name": "ハナシノブ",
+    "scientific": "Polemonium kiushianum",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "九州"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "青紫色の花をつける九州の多年草。",
+    "description": "山地の草原で生育し、葉には多数の小葉がある。",
+    "threat": "草原管理の変化、盗掘",
+    "protection": "草原の維持管理と生育環境保全",
+    "size": "高さ 70〜100cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/hanashinobu.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "43",
+      "45"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "bonin-azalea",
+    "name": "ムニンツツジ",
+    "scientific": "Rhododendron boninense",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "白い花をつける常緑のツツジ。",
+    "description": "枝や葉柄には毛があり、小笠原にだけ自生する。",
+    "threat": "干ばつ、台風、食害、過去の採取",
+    "protection": "植物園での系統保存と増殖",
+    "size": "高さ 2〜3m",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/munintsutsuji.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hoshi-orchid",
+    "name": "ホシツルラン",
+    "scientific": "Calanthe hoshii",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "大きな葉に縦じわがあるラン。",
+    "description": "常緑樹林で育つ多年草で、小笠原に固有。",
+    "threat": "採取、外来動物の食害、生育環境の崩壊",
+    "protection": "植物園での増殖、食害対策",
+    "size": "葉の長さ 20〜50cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/hoshitsururan.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "bonin-malachis",
+    "name": "シマホザキラン",
+    "scientific": "Crepidium boninense",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "淡緑色の小さな花をつけるラン。",
+    "description": "多年草。環境省第5次レッドリストの学名を使用する。",
+    "threat": "外来動物の食害、日照環境の変化、自然災害",
+    "protection": "系統保存と生育環境の保全",
+    "size": "高さ 15〜25cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/shimahozakiran.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "bonin-pepper",
+    "name": "タイヨウフウトウカズラ",
+    "scientific": "Piper postelsianum",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "大きな葉をつけるコショウ科の植物。",
+    "description": "まっすぐに育つ多年草で、日本固有種。",
+    "threat": "外来動物の食害、台風による地盤の崩壊",
+    "protection": "植物園での系統保存と増殖",
+    "size": "高さ 1.5〜2m",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/taiyoufutokazura.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "bonin-pittosporum",
+    "name": "コバトベラ",
+    "scientific": "Pittosporum parvifolium",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "小さな葉が枝先に集まる常緑の低木。",
+    "description": "雄花と雌花は別の株につく。日本固有種。",
+    "threat": "ネズミの食害、台風による環境の崩壊",
+    "protection": "人工授粉と系統保存、食害対策",
+    "size": "高さ 0.5〜1.5m",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/kobatobera.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "bonin-beautyberry",
+    "name": "ウラジロコムラサキ",
+    "scientific": "Callicarpa parvifolia",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "葉の裏が銀白色に見える常緑の低木。",
+    "description": "葉の裏面に細かい毛が多い。小笠原に固有。",
+    "threat": "野生化したヤギによる食害、遺伝的多様性の低さ",
+    "protection": "食害対策、系統保存",
+    "size": "高さ 1〜2m",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/urajirokomurasaki.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "bonin-crepidiastrum",
+    "name": "コヘラナレン",
+    "scientific": "Crepidiastrum grandicollum",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "小笠原に固有のキク科の植物。",
+    "description": "草本と低木の中間的な姿をもつ常緑植物。",
+    "threat": "ヤギ・ネズミによる食害、自然災害",
+    "protection": "食害対策、人工授粉と増殖",
+    "size": null,
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/koheranaren.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "prefectureCodes": [
+      "13"
+    ],
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
   }
 ];

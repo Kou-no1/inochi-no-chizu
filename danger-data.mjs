@@ -682,6 +682,1159 @@ export const dangerEntries = [
     "media": {
       "status": "pending"
     }
+  },
+  {
+    "id": "kakishimeji",
+    "name": "カキシメジ",
+    "reading": "かきしめじ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "森林で見られるキノコ。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・カキシメジ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "kusa-urabeni",
+    "name": "クサウラベニタケ",
+    "reading": "くさうらべにたけ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "食用のキノコと取り違えるおそれがある。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・クサウラベニタケ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "shiro-tamago",
+    "name": "シロタマゴテングタケ",
+    "reading": "しろたまごてんぐたけ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "白っぽい姿をしたテングタケのなかま。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・シロタマゴテングタケ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "sugihiratake",
+    "name": "スギヒラタケ",
+    "reading": "すぎひらたけ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "白っぽいキノコ。木材などに生える。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・スギヒラタケ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "tamago-modoki",
+    "name": "タマゴタケモドキ",
+    "reading": "たまごたけもどき",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "テングタケのなかま。外見だけでは安全か判定できない。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・タマゴタケモドキ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "tengutake",
+    "name": "テングタケ",
+    "reading": "てんぐたけ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "傘に模様が見られることがあるキノコ。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・テングタケ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "dokusasako",
+    "name": "ドクササコ",
+    "reading": "どくささこ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "野生のキノコ。姿だけで食用か判断しない。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ドクササコ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "dokutsurutake",
+    "name": "ドクツルタケ",
+    "reading": "どくつるたけ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "白い姿が見られるテングタケのなかま。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ドクツルタケ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "dokuyamadori",
+    "name": "ドクヤマドリ",
+    "reading": "どくやまどり",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "イグチのなかまのキノコ。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ドクヤマドリ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "nigakuritake",
+    "name": "ニガクリダケ",
+    "reading": "にがくりだけ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "木などに生える小型のキノコ。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ニガクリダケ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "nisekurohatsu",
+    "name": "ニセクロハツ",
+    "reading": "にせくろはつ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "ベニタケのなかま。似た種類がある。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ニセクロハツ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "niseshourou",
+    "name": "ニセショウロ",
+    "reading": "にせしょうろ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "丸みのある姿をしたキノコ。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ニセショウロ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "nezumishimeji",
+    "name": "ネズミシメジ",
+    "reading": "ねずみしめじ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "灰色がかった姿が見られるキノコ。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ネズミシメジ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "haiiroshimeji",
+    "name": "ハイイロシメジ",
+    "reading": "はいいろしめじ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "灰色の傘をもつことがあるキノコ。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ハイイロシメジ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "hikageshibiretake",
+    "name": "ヒカゲシビレタケ",
+    "reading": "ひかげしびれたけ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "小型のキノコ。知らないものを口にしない。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ヒカゲシビレタケ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "himeajirogasa",
+    "name": "ヒメアジロガサ",
+    "reading": "ひめあじろがさ",
+    "kind": "fungus",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "小さな傘をもつキノコ。",
+    "risk": "厚生労働省の自然毒資料に掲載されている有毒キノコ。誤食による中毒のおそれがある。",
+    "action": "野生のキノコは、知らないものを触ったり採ったり食べたりしない。写真や見た目だけで食用か決めない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（キノコ・ヒメアジロガサ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "carolina-jasmine",
+    "name": "カロライナジャスミン",
+    "reading": "かろらいなじゃすみん",
+    "kind": "plant",
+    "places": [
+      "学校・公園",
+      "庭・畑"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "黄色い花をつけるつる性の観賞植物。ジャスミンという名前でも食用ではない。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・カロライナジャスミン）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "gloriosa",
+    "name": "グロリオサ",
+    "reading": "ぐろりおさ",
+    "kind": "plant",
+    "places": [
+      "学校・公園",
+      "庭・畑"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "反り返った花びらが特徴的な園芸植物。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・グロリオサ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "licensed-reference",
+      "file": "Gloriosa_superba_plant.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gloriosa_superba_plant.jpg",
+      "author": "Dr.Subhransu",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Gloriosa_superba_plant.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Gloriosa_superba_plant.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/26/Gloriosa_superba_plant.jpg",
+      "width": 1200,
+      "height": 1600,
+      "subject": "Gloriosa superba",
+      "kind": "実物の参考写真（海外）",
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page",
+      "visualChecked": true
+    }
+  },
+  {
+    "id": "kuwazuimo",
+    "name": "クワズイモ",
+    "reading": "くわずいも",
+    "kind": "plant",
+    "places": [
+      "庭・畑",
+      "学校・公園"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "大きな葉をもつサトイモのなかま。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・クワズイモ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "rhododendron",
+    "name": "シャクナゲのなかま",
+    "reading": "しゃくなげ",
+    "kind": "plant",
+    "places": [
+      "庭・畑",
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "花が集まって咲くツツジのなかま。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・シャクナゲのなかま）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "snowflake",
+    "name": "スノーフレーク",
+    "reading": "すのーふれーく",
+    "kind": "plant",
+    "places": [
+      "庭・畑",
+      "学校・公園"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "白い鐘のような花をつける園芸植物。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・スノーフレーク）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "tamasudare",
+    "name": "タマスダレ",
+    "reading": "たますだれ",
+    "kind": "plant",
+    "places": [
+      "庭・畑",
+      "学校・公園"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "白い花を咲かせる園芸植物。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・タマスダレ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "brugmansia",
+    "name": "キダチチョウセンアサガオのなかま",
+    "reading": "きだちちょうせんあさがお",
+    "kind": "plant",
+    "places": [
+      "庭・畑",
+      "学校・公園"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "大きなラッパ形の花が下を向くことが多い観賞植物。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・キダチチョウセンアサガオのなかま）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "arisaema",
+    "name": "テンナンショウのなかま",
+    "reading": "てんなんしょう",
+    "kind": "plant",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "花を包む葉のような部分が特徴的なサトイモのなかま。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・テンナンショウのなかま）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "poison-hemlock",
+    "name": "ドクニンジン",
+    "reading": "どくにんじん",
+    "kind": "plant",
+    "places": [
+      "草むら・水辺"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "小さな白い花が集まって咲くセリのなかま。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・ドクニンジン）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "hashiridokoro",
+    "name": "ハシリドコロ",
+    "reading": "はしりどころ",
+    "kind": "plant",
+    "places": [
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "山地で育つナス科の植物。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・ハシリドコロ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "himezazenso",
+    "name": "ヒメザゼンソウ",
+    "reading": "ひめざぜんそう",
+    "kind": "plant",
+    "places": [
+      "草むら・水辺",
+      "山・森"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "湿った環境で育つサトイモのなかま。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・ヒメザゼンソウ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "pokeweed",
+    "name": "ヨウシュヤマゴボウ",
+    "reading": "ようしゅやまごぼう",
+    "kind": "plant",
+    "places": [
+      "学校・公園",
+      "草むら・水辺"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "房状につく実が見られる植物。",
+    "risk": "厚生労働省の自然毒資料に掲載されている植物。誤食による中毒のおそれがある。",
+    "action": "観賞用の植物や野草を勝手に口に入れない。植物の名前や写真だけで食べられるか判断しない。",
+    "after": "口にした疑いがある場合は症状を待たず大人に知らせ、医療機関・中毒110番に相談する。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/",
+      "label": "厚生労働省：自然毒のリスクプロファイル（高等植物・ヨウシュヤマゴボウ）",
+      "checked": "2026-12-07",
+      "scope": "一覧による危険性確認。形態は専門家確認前の簡易解説"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "crown-of-thorns",
+    "name": "オニヒトデ",
+    "reading": "おにひとで",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "刺される"
+    ],
+    "traits": "たくさんの腕ととげがあるヒトデ。",
+    "risk": "とげに触れるとけがや症状につながる。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005068/1005069.html",
+      "label": "沖縄県：気をつけよう！！海のキケン生物",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "striped-catfish",
+    "name": "ゴンズイ",
+    "reading": "ごんずい",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "刺される"
+    ],
+    "traits": "ナマズのなかまの海水魚。",
+    "risk": "とげに刺されると痛みなどが起こる。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005068/1005069.html",
+      "label": "沖縄県：気をつけよう！！海のキケン生物",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "dwarf-stonefish",
+    "name": "ヒメオニオコゼ",
+    "reading": "ひめおにおこぜ",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "刺される"
+    ],
+    "traits": "海底に暮らし、砂などに紛れる魚。",
+    "risk": "とげに刺される危険がある。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://amp.okinawa/marine-dangerous-species/",
+      "label": "マリンレジャー振興協会：沖縄の海の危険生物図鑑",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "lionfish",
+    "name": "ハナミノカサゴ",
+    "reading": "はなみのかさご",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "刺される"
+    ],
+    "traits": "大きなひれが目立つ魚。",
+    "risk": "ひれのとげに刺される危険がある。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://amp.okinawa/marine-dangerous-species/",
+      "label": "マリンレジャー振興協会：沖縄の海の危険生物図鑑",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "scorpionfish",
+    "name": "オニカサゴのなかま",
+    "reading": "おにかさご",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "刺される"
+    ],
+    "traits": "岩場などで暮らすカサゴのなかま。",
+    "risk": "とげに刺されるとけがをすることがある。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://amp.okinawa/marine-dangerous-species/",
+      "label": "マリンレジャー振興協会：沖縄の海の危険生物図鑑",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "fire-anemone",
+    "name": "ハナブサイソギンチャク",
+    "reading": "はなぶさいそぎんちゃく",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "触れる"
+    ],
+    "traits": "触手をもつ海の生き物。",
+    "risk": "接触によって刺される危険がある。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://amp.okinawa/marine-dangerous-species/",
+      "label": "マリンレジャー振興協会：沖縄の海の危険生物図鑑",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "sea-snake",
+    "name": "ウミヘビのなかま",
+    "reading": "うみへび",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "かまれる・おそわれる"
+    ],
+    "traits": "海で暮らすヘビのなかま。",
+    "risk": "かまれると重い症状につながることがある。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005068/1005069.html",
+      "label": "沖縄県：気をつけよう！！海のキケン生物",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "fireworm",
+    "name": "ウミケムシのなかま",
+    "reading": "うみけむし",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "触れる"
+    ],
+    "traits": "体の側面に毛のような構造がある海の生き物。",
+    "risk": "触れると痛みなどが起こることがある。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://amp.okinawa/marine-dangerous-species/",
+      "label": "マリンレジャー振興協会：沖縄の海の危険生物図鑑",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "cone-snail",
+    "name": "アンボイナ",
+    "reading": "あんぼいな",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "刺される"
+    ],
+    "traits": "殻をもつ海の巻貝。",
+    "risk": "生きた貝に触れると刺される危険がある。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005068/1005069.html",
+      "label": "沖縄県：気をつけよう！！海のキケン生物",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "portuguese-man-o-war",
+    "name": "カツオノエボシ",
+    "reading": "かつおのえぼし",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "触れる"
+    ],
+    "traits": "青紫色の浮き袋が見られる海の生き物。",
+    "risk": "触手に触れると刺される。海岸に打ち上がったものにも触れない。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005068/1005069.html",
+      "label": "沖縄県：気をつけよう！！海のキケン生物",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "licensed-reference",
+      "file": "Physalia_physalis.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Physalia_physalis.jpg",
+      "author": "ThomasLöber",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Physalia_physalis.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Physalia_physalis.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Physalia_physalis.jpg",
+      "width": 1600,
+      "height": 1200,
+      "subject": "カツオノエボシの参考",
+      "kind": "実物の参考写真（漂着個体）",
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page",
+      "visualChecked": true
+    }
+  },
+  {
+    "id": "long-spined-urchin",
+    "name": "ガンガゼのなかま",
+    "reading": "がんがぜ",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "刺される"
+    ],
+    "traits": "長いとげをもつウニのなかま。",
+    "risk": "とげが刺さるとけがをする。",
+    "action": "素手でつかんだり、触ったりしない。海では保護者や監視員の指示を守る。",
+    "after": "安全に水から出て、すぐ大人・監視員に知らせる。症状がある場合は医療機関に相談する。緊急時は119番。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005068/1005069.html",
+      "label": "沖縄県：気をつけよう！！海のキケン生物",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "redback-spider",
+    "name": "セアカゴケグモ",
+    "reading": "せあかごけぐも",
+    "kind": "animal",
+    "places": [
+      "学校・公園",
+      "庭・畑"
+    ],
+    "hazards": [
+      "かまれる・おそわれる"
+    ],
+    "traits": "成熟したメスには黒い体と赤い模様が見られる。",
+    "risk": "むやみに触れるとかまれることがある。症状が重くなる場合もある。",
+    "action": "素手で触らず、大人や施設管理者に知らせる。",
+    "after": "かまれたら大人に知らせ、速やかに医療機関へ相談する。",
+    "source": {
+      "url": "https://www.env.go.jp/nature/intro/2outline/attention/gokegumo.html",
+      "label": "環境省：セアカゴケグモ・ハイイロゴケグモ",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "licensed-reference",
+      "file": "Latrodectus_hasselti.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Latrodectus_hasselti.jpg",
+      "author": "Toby Hudson",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Latrodectus_hasselti.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Latrodectus_hasselti.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/05/Latrodectus_hasselti.jpg",
+      "width": 3052,
+      "height": 1815,
+      "subject": "セアカゴケグモ（メス）",
+      "kind": "実物の参考写真（海外）",
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page",
+      "visualChecked": true
+    }
+  },
+  {
+    "id": "brown-widow",
+    "name": "ハイイロゴケグモ",
+    "reading": "はいいろごけぐも",
+    "kind": "animal",
+    "places": [
+      "学校・公園",
+      "庭・畑"
+    ],
+    "hazards": [
+      "かまれる・おそわれる"
+    ],
+    "traits": "体色や模様には幅がある。",
+    "risk": "むやみに触れるとかまれることがある。症状が重くなる場合もある。",
+    "action": "素手で触らず、大人や施設管理者に知らせる。",
+    "after": "かまれたら大人に知らせ、速やかに医療機関へ相談する。",
+    "source": {
+      "url": "https://www.env.go.jp/nature/intro/2outline/attention/gokegumo.html",
+      "label": "環境省：セアカゴケグモ・ハイイロゴケグモ",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "wild-boar",
+    "name": "イノシシ",
+    "reading": "いのしし",
+    "kind": "animal",
+    "places": [
+      "山・森",
+      "学校・公園"
+    ],
+    "hazards": [
+      "かまれる・おそわれる"
+    ],
+    "traits": "鼻先が長く、地面を掘って食べ物を探す哺乳類。",
+    "risk": "刺激すると人に向かってくることがあり、大きなけがにつながる。",
+    "action": "近づかず、刺激せず、静かに離れて安全な場所で大人に知らせる。",
+    "after": "けがをしたら大人に知らせ、医療機関へ。緊急時は119番。",
+    "source": {
+      "url": "https://www.pref.osaka.lg.jp/o120140/doubutu/yaseidoubutu/inoshishi.html",
+      "label": "大阪府：イノシシに出会ったら",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "licensed-reference",
+      "file": "Sus_scrofa_leucomystax.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Sus_scrofa_leucomystax.jpg",
+      "author": "urasimaru",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Sus_scrofa_leucomystax.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Sus_scrofa_leucomystax.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Sus_scrofa_leucomystax.jpg",
+      "width": 1608,
+      "height": 1048,
+      "subject": "ニホンイノシシ",
+      "kind": "飼育個体の参考写真",
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page",
+      "visualChecked": true
+    }
+  },
+  {
+    "id": "japanese-macaque",
+    "name": "ニホンザル",
+    "reading": "にほんざる",
+    "kind": "animal",
+    "places": [
+      "山・森",
+      "学校・公園"
+    ],
+    "hazards": [
+      "かまれる・おそわれる"
+    ],
+    "traits": "群れで暮らすことのある日本のサル。",
+    "risk": "近づいたり刺激したりすると、けがにつながることがある。",
+    "action": "近づかない、目を合わせない、食べ物を見せない・与えない。大人に知らせる。",
+    "after": "けがをしたら大人に知らせて医療機関へ。緊急時は119番。",
+    "source": {
+      "url": "https://www.pref.osaka.lg.jp/o120160/chubunm/chubu_nm/24koukinosisi.html",
+      "label": "大阪府：野生動物の出没にご注意ください",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "licensed-reference",
+      "file": "Macaca_fuscata_Japanese_macaque.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Macaca_fuscata_Japanese_macaque.jpg",
+      "author": "Nasique solidaire",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Macaca_fuscata_Japanese_macaque.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Macaca_fuscata_Japanese_macaque.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Macaca_fuscata_Japanese_macaque.jpg",
+      "width": 2664,
+      "height": 4000,
+      "subject": "ニホンザル",
+      "kind": "実物の参考写真",
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page",
+      "visualChecked": true
+    }
   }
 ];
 export const safetyMissions = [
@@ -794,5 +1947,38 @@ export const safetyMissions = [
     ],
     "correct": 1,
     "why": "症状がなくても早めの相談が必要です。自分で無理に吐かせず、大人に知らせましょう。"
+  },
+  {
+    "id": "wild-boar",
+    "scene": "山の近くでイノシシを見つけた。どうする？",
+    "choices": [
+      "近づいて写真を撮る",
+      "刺激せず静かに安全な場所へ離れる",
+      "棒で追い払う"
+    ],
+    "correct": 1,
+    "why": "興奮させないように、距離をとり静かに離れよう。"
+  },
+  {
+    "id": "portuguese-man-o-war",
+    "scene": "砂浜に青い風船のような生き物が打ち上がっていた。どうする？",
+    "choices": [
+      "触れずに大人や監視員に知らせる",
+      "手でつまむ",
+      "砂に埋める"
+    ],
+    "correct": 0,
+    "why": "打ち上がった海の生き物でも刺されることがあります。触らず大人に知らせよう。"
+  },
+  {
+    "id": "redback-spider",
+    "scene": "公園で見慣れないクモを見つけた。どうする？",
+    "choices": [
+      "素手でつかむ",
+      "近くから観察するために手を伸ばす",
+      "触らず大人に知らせる"
+    ],
+    "correct": 2,
+    "why": "見た目だけで安全性は判断できません。素手で触らないことが大切です。"
   }
 ];

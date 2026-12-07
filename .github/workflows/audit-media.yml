@@ -1,0 +1,25 @@
+name: Audit reference images
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'data.mjs'
+      - 'danger-data.mjs'
+      - 'tools/audit-media.mjs'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/audit-media.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media-audit
+          path: media-audit/report.json
