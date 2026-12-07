@@ -8,7 +8,7 @@
       "name": "アユモドキ",
       "scientific": "Parabotia curtus",
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ayumodoki.html",
-      "stage": "source-review",
+      "stage": "photo-candidate",
       "mediaType": "ai-illustration",
       "release": "blocked",
       "checks": [
@@ -18,7 +18,14 @@
         "正確な生息地点を含まない",
         "独立した確認者による形態の確認",
         "同一IDに利用可能な写真がないことを確認"
-      ]
+      ],
+      "photoCandidate": {
+        "file": "Leptobotia_curta_Miyajima.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Leptobotia_curta_Miyajima.jpg",
+        "author": "Totti",
+        "license": "CC BY-SA 4.0",
+        "state": "await-import"
+      }
     },
     {
       "id": "bonin-tiger-beetle",

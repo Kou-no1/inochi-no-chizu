@@ -1,0 +1,31 @@
+import {chromium} from "playwright";
+import assert from "node:assert/strict";
+const root=process.env.ATLAS_URL||"http://127.0.0.1:8000/";
+const browser=await chromium.launch({headless:true});
+try{
+const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:"allow"});
+const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
+await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator('nav [data-page="gallery"]').click();
+await page.locator("#gallery-results .gallery-card").first().waitFor();
+assert.ok(await page.locator(".gallery-card").count()>=52);
+await page.locator('[data-ggroup="endemic"]').click();await page.locator("#gallery-search").fill("やんばるくいな");
+assert.equal(await page.locator(".gallery-card").count(),1);
+await page.locator('[data-gfav="okinawa-rail"]').click();assert.equal(await page.locator('[data-gfav="okinawa-rail"]').getAttribute("aria-pressed"),"true");
+await page.locator('[data-page="gallery/show/okinawa-rail"]').click();await page.locator(".gallery-stage").waitFor();
+await page.waitForFunction(()=>{const img=document.querySelector(".gallery-stage img");return img?.complete&&img.naturalWidth>0;});
+await page.locator(".gallery-stage [data-media-zoom]").click();await page.locator("#media-viewer[open]").waitFor();
+await page.locator("#media-viewer [data-scale='2']").click();assert.equal(await page.locator("#media-viewer [data-scale='2']").getAttribute("aria-pressed"),"true");await page.keyboard.press("Escape");
+await page.locator('.gallery-back [data-page="gallery/quiz"]').click();await page.locator(".gallery-quiz").waitFor();
+await page.locator("[data-ghint]").click();assert.equal(await page.locator("[data-ghint]").getAttribute("aria-expanded"),"true");
+await page.locator("[data-ganswer='1']").click();await page.locator("[data-gretry]").click();await page.locator("[data-ganswer='0']").click();assert.match(await page.locator(".gallery-feedback").innerText(),/正解/);
+await page.locator("[data-gnext]").click();await page.locator("[data-ganswer]").first().waitFor();
+const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-gallery-v1")));
+assert.deepEqual(saved.favorites,["okinawa-rail"]);assert.deepEqual(saved.completed,["rail-beak"]);
+await page.setViewportSize({width:390,height:844});await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator(".gallery-card").first().waitFor();await page.locator("[data-gfavorites]").click();assert.equal(await page.locator(".gallery-card").count(),1);
+assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"mobile page horizontal overflow");
+await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:60000});
+await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+await page.waitForFunction(()=>{const img=document.querySelector(".gallery-card img");return img?.complete&&img.naturalWidth>0;});
+assert.equal(errors.length,0,errors.join("\n"));await context.close();
+console.log("PASS: desktop/mobile gallery, search, favorites, high-resolution dialog, quiz retry, persistent records, offline thumbnail.");
+}finally{await browser.close();}

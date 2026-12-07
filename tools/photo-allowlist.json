@@ -607,6 +607,79 @@
       "kind": "代表種の参考写真",
       "subject": "キダチチョウセンアサガオ属（Brugmansia suaveolens）",
       "source": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_1.jpg"
+    },
+    {
+      "id": "ayu-modoki",
+      "file": "Leptobotia_curta_Miyajima.jpg",
+      "author": "Totti",
+      "authorMatch": "Totti",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "アユモドキ（Parabotia curtus、旧学名 Leptobotia curta）",
+      "source": "https://commons.wikimedia.org/wiki/File:Leptobotia_curta_Miyajima.jpg"
+    },
+    {
+      "id": "hashiridokoro",
+      "file": "Scopolia_japonica.jpg",
+      "author": "Alpsdake",
+      "authorMatch": "Alpsdake",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "ハシリドコロ（Scopolia japonica）",
+      "source": "https://commons.wikimedia.org/wiki/File:Scopolia_japonica.jpg"
+    },
+    {
+      "id": "tamasudare",
+      "file": "Zephyranthes_candida_2024.jpg",
+      "author": "Eichi-Hatou (Qian2007)",
+      "authorMatch": "Qian2007",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "タマスダレ（Zephyranthes candida）",
+      "source": "https://commons.wikimedia.org/wiki/File:Zephyranthes_candida_2024.jpg"
+    },
+    {
+      "id": "arisaema",
+      "file": "Arisaema_japonicum_1.jpg",
+      "author": "Qwert1234",
+      "authorMatch": "Qwert1234",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "代表種の参考写真",
+      "subject": "テンナンショウ属の参考（マムシグサとして掲載された Arisaema japonicum）",
+      "source": "https://commons.wikimedia.org/wiki/File:Arisaema_japonicum_1.jpg"
+    },
+    {
+      "id": "sugihiratake",
+      "file": "Pleurocybella_porrigens020359.jpg",
+      "author": "東電脳公司",
+      "authorMatch": "東電脳公司",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "スギヒラタケ（Pleurocybella porrigens）",
+      "source": "https://commons.wikimedia.org/wiki/File:Pleurocybella_porrigens020359.jpg"
+    },
+    {
+      "id": "tengutake",
+      "file": "Amanita_pantherina_060820wa.jpg",
+      "author": "Strobilomyces",
+      "authorMatch": "Strobilomyces",
+      "licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 2.5"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "テングタケの参考（Amanita pantherina、フランス産個体）",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_pantherina_060820wa.jpg"
     }
   ]
 }
