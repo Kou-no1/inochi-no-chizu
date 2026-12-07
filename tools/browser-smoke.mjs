@@ -5,7 +5,11 @@ const browser=await chromium.launch({headless:true});
 try{
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:"allow"});
 const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
-await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator('nav [data-page="gallery"]').click();
+await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();
+assert.equal(await page.locator(".museum-mosaic figure").count(),3);assert.equal(await page.locator(".museum-stages .museum-stage").count(),6);assert.equal(await page.locator(".museum-room").count(),6);
+await page.locator(".museum-hero [data-jump-map]").click();assert.ok(await page.locator("#museum-map").isVisible());
+await page.screenshot({path:"museum-desktop.png",animations:"disabled"});
+await page.locator('nav [data-page="gallery"]').click();
 await page.locator("#gallery-results .gallery-card").first().waitFor();
 assert.ok(await page.locator(".gallery-card").count()>=52);
 await page.locator('[data-ggroup="endemic"]').click();await page.locator("#gallery-search").fill("やんばるくいな");
@@ -33,17 +37,23 @@ await page.emulateMedia({media:"print"});assert.equal(await page.locator(".study
 await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/region/kanto"]').waitFor();
 await page.locator('[data-page="explore/region/kanto"]').click();await page.locator("[data-exp-answer]").first().waitFor();
 await page.locator('[data-exp-answer]:not([data-exp-answer="miyako-bitterling"])').first().click();await page.locator("[data-exp-retry]").click();
-await page.locator('[data-exp-answer="miyako-bitterling"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/発見図鑑に登録/);
+await page.locator('[data-exp-answer="miyako-bitterling"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/発見図鑑に登録/);await page.locator(".fresh-card .collect-new").waitFor();
 assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-no-chizu-v1")).discovered.includes("miyako-bitterling")));
 await page.locator("[data-exp-next]").click();await page.locator("[data-exp-restart]").waitFor();await page.locator('.exp-overview [data-page="explore/collection"]').click();await page.locator(".exp-badges").waitFor();assert.ok((await page.locator(".exp-badge.earned").count())>=2);
 await page.locator('.expedition-header [data-page="explore/mission"]').click();await page.locator('[data-exp-challenge-answer="0"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/正解/);
 await page.locator('.expedition-header [data-page="explore/silhouette"]').click();await page.locator(".exp-silhouette svg").waitFor();await page.locator('[data-exp-challenge-answer="0"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/正解/);
 const exp=await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-expedition-v1")));assert.deepEqual(exp.missions,["rail-forest"]);assert.deepEqual(exp.silhouettes,["mammal"]);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"expedition mobile page horizontal overflow");
+await page.locator('.expedition-header [data-page="explore/cards"]').click();await page.locator(".museum-collect-card").first().waitFor();assert.equal(await page.locator(".museum-collect-card").count(),36);
+await page.locator('[data-collect-filter="status"][data-value="owned"]').click();assert.equal(await page.locator(".museum-collect-card").count(),1);assert.match(await page.locator(".museum-collect-card").innerText(),/ミヤコタナゴ/);
+await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/habitat/freshwater"]').first().click();await page.locator("[data-exp-answer]").first().waitFor();assert.match(await page.locator(".expedition-header h1").innerText(),/河川・湖沼/);
+await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/habitat/sea"]').first().click();await page.locator(".sea-stage-banner").waitFor();assert.match(await page.locator(".sea-stage-banner").innerText(),/発見率には加算しません/);
+await page.locator('nav [data-page="map"]').click();await page.locator(".museum-hero").waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"museum mobile page horizontal overflow");
+await page.screenshot({path:"museum-mobile.png",animations:"disabled"});
 await page.locator('nav [data-page="gallery"]').click();await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:60000});
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>{const img=document.querySelector(".gallery-card img");return img?.complete&&img.naturalWidth>0;});
 assert.equal(errors.length,0,errors.join("\n"));await context.close();
-console.log("PASS: desktop/mobile gallery, study, expedition discovery and retry, collection, conservation and silhouette, persistent records, offline thumbnail.");
+console.log("PASS: museum desktop/mobile layout, habitat stages, discovery cards, gallery, study, expedition, persistent records, offline thumbnail.");
 }finally{await browser.close();}

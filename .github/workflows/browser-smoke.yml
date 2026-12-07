@@ -5,6 +5,8 @@ on:
     paths:
       - 'app.mjs'
       - 'gallery*.mjs'
+      - 'museum*.mjs'
+      - 'expedition*.mjs'
       - 'study*.mjs'
       - 'ecosystem-data.mjs'
       - 'body-diagrams.mjs'
@@ -34,3 +36,12 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           node tools/browser-smoke.mjs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: museum-browser-screenshots
+          path: |
+            museum-desktop.png
+            museum-mobile.png
+          if-no-files-found: ignore

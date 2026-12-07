@@ -740,6 +740,31 @@
       "kind": "実物の参考写真（海外）",
       "subject": "ヒメアジロガサ（Galerina marginata、イタリア産）",
       "source": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_01.jpg"
+    },
+    {
+      "id": "box-jelly",
+      "file": "Chironex_yamaguchii.jpg",
+      "author": "OpenCage",
+      "authorMatch": "OpenCage",
+      "licenses": [
+        "CC BY-SA 2.5"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "ハブクラゲ（Chironex yamaguchii）",
+      "source": "https://commons.wikimedia.org/wiki/File:Chironex_yamaguchii.jpg",
+      "priorChanges": "元作品のファイル履歴にトリミング・画像調整の記載あり"
+    },
+    {
+      "id": "sea-snake",
+      "file": "Laticauda_semifasciata_Kagoshima.jpg",
+      "author": "Totti",
+      "authorMatch": "Totti",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "ウミヘビのなかま：エラブウミヘビ（Laticauda semifasciata）",
+      "source": "https://commons.wikimedia.org/wiki/File:Laticauda_semifasciata_Kagoshima.jpg"
     }
   ]
 }
