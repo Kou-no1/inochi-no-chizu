@@ -1,15 +1,18 @@
 # ローカル写真の出典・ライセンス台帳
 
-WebP登録 31項目 / 62ファイル / 10,436,292 bytes。
+WebP登録 36項目 / 72ファイル / 12,071,902 bytes。
 
 写真は各作品のライセンスに従います。AI生成画像ではありません。
 
 |ID|被写体|作者・出典|ライセンス|加工|
 |---|---|---|---|---|
+|abe-salamander|アベサンショウウオ|[Ministry of the Environment, Japan](https://commons.wikimedia.org/wiki/File:Abe%27s_salamander%2C_Hynobius_abei.jpg)|[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |amami-rabbit|アマミノクロウサギ|[Totti](https://commons.wikimedia.org/wiki/File:Pentalagus_furnessi_Amami.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |bear|ツキノワグマ|[japanbearandforestsociety](https://commons.wikimedia.org/wiki/File:Ursusthibetanus.JPG)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |blue-octopus|ヒョウモンダコ属の参考|[David Breneman](https://commons.wikimedia.org/wiki/File:Blue-ringed-octopus.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|bonin-azalea|ムニンツツジ|[Daderot](https://commons.wikimedia.org/wiki/File:Rhododendron_boninense_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo%2C_Japan_-_DSC05900.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |bonin-flying-fox|オガサワラオオコウモリ|[Momotarou2012](https://commons.wikimedia.org/wiki/File:Bonin_flying_fox_Stuffed_specimen.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|bonin-melastome|ムニンノボタン|[Daderot](https://commons.wikimedia.org/wiki/File:Melastoma_tetramerum_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo%2C_Japan_-_DSC05904.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |colchicum|イヌサフラン|[Meneerke bloem](https://commons.wikimedia.org/wiki/File:Colchicum_autumnale_flower.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |datura|チョウセンアサガオ属の参考（Datura stramonium）|[Tomascastelazo](https://commons.wikimedia.org/wiki/File:Datura_stramonium.jpg)|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|WebP変換・表示用縮小・メタデータ除去|
 |fly-agaric|ベニテングタケ|[420 Photography](https://commons.wikimedia.org/wiki/File:Amanita_Muscaria_mushroom.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -28,6 +31,7 @@ WebP登録 31項目 / 62ファイル / 10,436,292 bytes。
 |miyako-bitterling|ミヤコタナゴ|[Totti](https://commons.wikimedia.org/wiki/File:Tanakia_tanago_KamoSea.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |narcissus|Narcissus tazetta（スイセンのなかま）|[Bar Harel](https://commons.wikimedia.org/wiki/File:Narcissus_tazetta_in_hakfar_hayarok.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |okinawa-rail|ヤンバルクイナ|[Daiju Azuma](https://commons.wikimedia.org/wiki/File:Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|okinawa-woodpecker|ノグチゲラ|[Daderot](https://commons.wikimedia.org/wiki/File:Sapheopipo_noguchii_-_National_Museum_of_Nature_and_Science%2C_Tokyo_-_DSC06804.JPG)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |oleander|キョウチクトウ|[Júlio Reis](https://commons.wikimedia.org/wiki/File:Nerium_oleander_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |portuguese-man-o-war|カツオノエボシ属の参考（Physalia physalis）|[ThomasLöber](https://commons.wikimedia.org/wiki/File:Physalia_physalis.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |redback-spider|セアカゴケグモ（メス）|[Toby Hudson](https://commons.wikimedia.org/wiki/File:Latrodectus_hasselti.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -37,3 +41,4 @@ WebP登録 31項目 / 62ファイル / 10,436,292 bytes。
 |water-hemlock|ドクゼリ|[Krzysztof Ziarnek, Kenraiz](https://commons.wikimedia.org/wiki/File:Cicuta_virosa_kz01.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |wild-boar|ニホンイノシシ|[urasimaru](https://commons.wikimedia.org/wiki/File:Sus_scrofa_leucomystax.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
 |yamakagashi|ヤマカガシ（頭部）|[Yasunori Koide (Tarabagani)](https://commons.wikimedia.org/wiki/File:Rhabdophis_tigrinus_DSCN2682.JPG)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|yasha-beetle|ヤシャゲンゴロウ|[Alpsdake](https://commons.wikimedia.org/wiki/File:Acilius_kishii.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
