@@ -23,6 +23,14 @@ const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-gall
 assert.deepEqual(saved.favorites,["okinawa-rail"]);assert.deepEqual(saved.completed,["rail-beak"]);
 await page.setViewportSize({width:390,height:844});await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator(".gallery-card").first().waitFor();await page.locator("[data-gfavorites]").click();assert.equal(await page.locator(".gallery-card").count(),1);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"mobile page horizontal overflow");
+await page.locator('nav [data-page="study"]').click();await page.locator(".eco-lesson").first().waitFor();assert.equal(await page.locator(".eco-lesson").count(),7);
+await page.locator('[data-page="study/body"]').click();await page.locator(".body-diagram").waitFor();await page.locator('[data-body-diagram="fish"]').click();await page.locator('[data-body-part="gill"]').click();assert.match(await page.locator(".body-lab .eco-challenge").innerText(),/酸素/);
+await page.locator('[data-page="study/sheet"]').click();await page.locator("#worksheet-preview").waitFor();
+await page.locator("#study-search").fill("みやこたなご");await page.locator('[data-study-id="miyako-bitterling"]').click();assert.match(await page.locator("#worksheet-preview").innerText(),/ミヤコタナゴ/);
+await page.locator('[data-template="compare"]').click();assert.equal(await page.locator(".sheet-comparison>section").count(),2);
+await page.locator('[data-template="ecosystem"]').click();await page.locator('[data-study-lesson="mussel-fish"]').click();assert.match(await page.locator("#worksheet-preview").innerText(),/二枚貝/);
+await page.emulateMedia({media:"print"});assert.equal(await page.locator(".study-settings").isVisible(),false);assert.equal(await page.locator("#worksheet-preview").isVisible(),true);await page.emulateMedia({media:"screen"});
+await page.locator('nav [data-page="gallery"]').click();await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:60000});
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>{const img=document.querySelector(".gallery-card img");return img?.complete&&img.naturalWidth>0;});

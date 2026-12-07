@@ -166,5 +166,125 @@ export const observationQuestions = [
     "correct": 2,
     "explanation": "スイセンのなかまは、食用の植物との取り違えによる中毒に注意が必要です。写真だけで食用かどうか判断しません。勝手に採らず、食べないで大人に相談しましょう。",
     "hint": "花や葉を観察することと、食べられるか判断することは別です。"
+  },
+  {
+    "id": "ayu-waterway",
+    "entryId": "ayu-modoki",
+    "type": "暮らし",
+    "prompt": "アユモドキの暮らしを支える水のつながりは？",
+    "choices": [
+      "海と砂浜",
+      "川と水路・水田",
+      "氷と雪"
+    ],
+    "correct": 1,
+    "explanation": "川とつながる水路や水田も利用する魚です。水辺のつながりを保つことが大切です。",
+    "hint": "川だけでなく、その周りの水のある場所も考えよう。",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ayumodoki.html"
+  },
+  {
+    "id": "cat-food",
+    "entryId": "iriomote-cat",
+    "type": "暮らし",
+    "prompt": "イリオモテヤマネコは何を食べる？",
+    "choices": [
+      "カエルや昆虫などさまざまな小動物",
+      "石だけ",
+      "木の葉だけ"
+    ],
+    "correct": 0,
+    "explanation": "小型哺乳類、鳥、カエル、昆虫など多様な動物を食べます。",
+    "hint": "湿地や森で出会う小動物を考えてみよう。",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/iriomoteyamaneko.html"
+  },
+  {
+    "id": "bat-food",
+    "entryId": "bonin-flying-fox",
+    "type": "暮らし",
+    "prompt": "オガサワラオオコウモリの主な食べ物は？",
+    "choices": [
+      "海藻",
+      "魚だけ",
+      "果実や花のみつ、葉"
+    ],
+    "correct": 2,
+    "explanation": "主に植物の果実や花蜜、葉を食べます。",
+    "hint": "森林にある植物のどの部分を利用するのかな。",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaraokomori.html"
+  },
+  {
+    "id": "rail-protection",
+    "entryId": "okinawa-rail",
+    "type": "暮らし",
+    "prompt": "ヤンバルクイナを守るために必要なことは？",
+    "choices": [
+      "森の保全と外来生物対策",
+      "森をすべてなくす",
+      "野生個体を家に持ち帰る"
+    ],
+    "correct": 0,
+    "explanation": "森林の保全や外来生物対策、交通事故防止などが大切です。",
+    "hint": "すみかや外来生物の影響を考えてみよう。",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/yambarukuina.html"
+  },
+  {
+    "id": "rabbit-home",
+    "entryId": "amami-rabbit",
+    "type": "暮らし",
+    "prompt": "アマミノクロウサギが利用する環境は？",
+    "choices": [
+      "サンゴ礁",
+      "古い森林やその周辺",
+      "高いビルの屋上"
+    ],
+    "correct": 1,
+    "explanation": "高齢級林やその周辺の餌の多い場所を利用します。",
+    "hint": "大きな木のある森を想像してみよう。",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/amaminokurousagi.html"
+  },
+  {
+    "id": "ptarmigan-food",
+    "entryId": "japanese-ptarmigan",
+    "type": "暮らし",
+    "prompt": "高山で暮らすライチョウの主な食べ物は？",
+    "choices": [
+      "海の魚",
+      "木材",
+      "高山植物の芽や種子"
+    ],
+    "correct": 2,
+    "explanation": "主に高山植物の芽や種子などを食べます。",
+    "hint": "雪の多い山の植物に注目しよう。",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/raicho.html"
+  },
+  {
+    "id": "tree-food",
+    "entryId": "okinawa-woodpecker",
+    "type": "暮らし",
+    "prompt": "ノグチゲラは森林で何を食べる？",
+    "choices": [
+      "節足動物や果実",
+      "砂だけ",
+      "海の貝だけ"
+    ],
+    "correct": 0,
+    "explanation": "樹上や地上で昆虫などの節足動物や果実を食べます。",
+    "hint": "木の周りにいる小さな生き物にも注目しよう。",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/noguchigera.html"
+  },
+  {
+    "id": "cat-safety",
+    "entryId": "cone-snail",
+    "type": "安全",
+    "prompt": "海で生きた巻貝を見つけたら？",
+    "choices": [
+      "手で捕まえる",
+      "触らず大人に知らせる",
+      "安全か試してみる"
+    ],
+    "correct": 1,
+    "explanation": "生きた貝には触らず、距離をとって大人に知らせよう。貝殻の写真だけで安全かどうかは分かりません。",
+    "hint": "観察と捕まえることは別だよ。",
+    "source": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005068/1005069.html"
   }
 ];

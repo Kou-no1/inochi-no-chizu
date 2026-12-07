@@ -680,6 +680,42 @@
       "kind": "実物の参考写真（海外）",
       "subject": "テングタケの参考（Amanita pantherina、フランス産個体）",
       "source": "https://commons.wikimedia.org/wiki/File:Amanita_pantherina_060820wa.jpg"
+    },
+    {
+      "id": "poison-hemlock",
+      "file": "Conium_maculatum-1.jpg",
+      "author": "Danny S.",
+      "authorMatch": "Danny S.",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "ドクニンジン（Conium maculatum）",
+      "source": "https://commons.wikimedia.org/wiki/File:Conium_maculatum-1.jpg"
+    },
+    {
+      "id": "dokutsurutake",
+      "file": "Amanita_virosa_G1.jpg",
+      "author": "Jerzy Opioła",
+      "authorMatch": "Jerzy Opioła",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真（海外・分類群の参考）",
+      "subject": "ドクツルタケの参考（Amanita virosa、ポーランド産）",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_virosa_G1.jpg"
+    },
+    {
+      "id": "crown-of-thorns",
+      "file": "Acanthaster_planci.jpg",
+      "author": "Chloé Girard",
+      "authorMatch": "Chloé Girard",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "代表種の参考写真（海外）",
+      "subject": "オニヒトデ属の参考（Acanthaster planciとして掲載）",
+      "source": "https://commons.wikimedia.org/wiki/File:Acanthaster_planci.jpg"
     }
   ]
 }

@@ -5,6 +5,9 @@ on:
     paths:
       - 'app.mjs'
       - 'gallery*.mjs'
+      - 'study*.mjs'
+      - 'ecosystem-data.mjs'
+      - 'body-diagrams.mjs'
       - 'observation-data.mjs'
       - 'media.mjs'
       - 'sw.js'
