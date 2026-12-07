@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "updated": "2026-12-07",
+  "policy": "写真優先。AI画は研究用下絵から始め、資料照合と独立した形態確認を終えるまで公開しない。危険生物の識別用AI画は対象外。",
+  "items": [
+    {
+      "id": "ayu-modoki",
+      "name": "アユモドキ",
+      "scientific": "Parabotia curtus",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ayumodoki.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-tiger-beetle",
+      "name": "オガサワラハンミョウ",
+      "scientific": "Cicindela bonina",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawarahanmyo.html",
+      "stage": "draft-ready",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ],
+      "facts": [
+        "成虫の体長10〜15mm",
+        "背面は暗緑色",
+        "体下面と脚は金緑色の光沢",
+        "甲虫として脚6本、触角2本"
+      ],
+      "sources": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawarahanmyo.html",
+        "https://tigerbeetle.world.coocan.jp/bonina.htm"
+      ],
+      "photoSearch": "2026-12-07: exact scientific name on Commons, CC BY / Creative Commons searches; no reusable species photo verified. Further search is permitted.",
+      "prompt": "日本固有のオガサワラハンミョウ（Cicindela bonina）成虫一匹の精密な自然史博物画。背面は暗い金属緑色、脚と体下面は金緑光沢。細長いハンミョウ型の体、頭部の複眼、触角2本、3対6本の脚。背面斜め上から全身を見せ、触角と脚を切らない。白に近い温かい無地背景、科学的な観察画、超精細、写実的な質感、横4:3、文字・枠・ラベル・生息地背景なし。確認できない斑紋や色彩は断定しない。生成画は資料照合用の下絵であり、実物写真や同定資料として扱わない。"
+    },
+    {
+      "id": "bonin-dragonfly",
+      "name": "オガサワラトンボ",
+      "scientific": "Hemicordulia ogasawarensis",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaratonbo.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "asahi-orchid",
+      "name": "アサヒエビネ",
+      "scientific": "Calanthe hattorii",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/asahiebine.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-pigeon",
+      "name": "アカガシラカラスバト",
+      "scientific": "Columba janthina nitens",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "amami-thrush",
+      "name": "オオトラツグミ",
+      "scientific": "Zoothera dauma major",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/otoratsugumi.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "yambaru-long-arm-beetle",
+      "name": "ヤンバルテナガコガネ",
+      "scientific": "Cheirotonus jambar",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/yambarutenagakogane.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "amami-ishikawa-frog",
+      "name": "アマミイシカワガエル",
+      "scientific": "Odorrana splendida",
+      "source": "https://www.env.go.jp/nature/isan/worldheritage/amami/area/a11.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "okinawa-ishikawa-frog",
+      "name": "オキナワイシカワガエル",
+      "scientific": "Odorrana ishikawae",
+      "source": "https://www.env.go.jp/nature/nationalparks/list/yambaru/spot/",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "suigen-bitterling",
+      "name": "スイゲンゼニタナゴ",
+      "scientific": "Rhodeus atremius suigensis",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/suigenzenitanago.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "hakata-loach",
+      "name": "ハカタスジシマドジョウ",
+      "scientific": "Cobitis striata hakataensis",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/post_146.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-greenfinch",
+      "name": "オガサワラカワラヒワ",
+      "scientific": "Chloris sinica kittlitzi",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawarakawarahiwa.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "miyako-grass-lizard",
+      "name": "ミヤコカナヘビ",
+      "scientific": "Takydromus toyamai",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakokanahebi.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-spreadwing",
+      "name": "オガサワラアオイトトンボ",
+      "scientific": "Indolestes boninensis",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaraaoitotonbo.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-jewel-damselfly",
+      "name": "ハナダカトンボ",
+      "scientific": "Rhinocypha ogasawarensis",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/hanadakatonbo.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "tsushima-blue",
+      "name": "ツシマウラボシシジミ",
+      "scientific": "Pithecops fulgens tsushimanus",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/post_108.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "kitadake-flower",
+      "name": "キタダケソウ",
+      "scientific": "Callianthemum hondoense",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/kitadakeso.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "hoshi-orchid",
+      "name": "ホシツルラン",
+      "scientific": "Calanthe hoshii",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/hoshitsururan.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-malachis",
+      "name": "シマホザキラン",
+      "scientific": "Crepidium boninense",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/shimahozakiran.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-pepper",
+      "name": "タイヨウフウトウカズラ",
+      "scientific": "Piper postelsianum",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/taiyoufutokazura.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-pittosporum",
+      "name": "コバトベラ",
+      "scientific": "Pittosporum parvifolium",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/kobatobera.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-beautyberry",
+      "name": "ウラジロコムラサキ",
+      "scientific": "Callicarpa parvifolia",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/urajirokomurasaki.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    },
+    {
+      "id": "bonin-crepidiastrum",
+      "name": "コヘラナレン",
+      "scientific": "Crepidiastrum grandicollum",
+      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/koheranaren.html",
+      "stage": "source-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした体色・形態・数・比率",
+        "写真ではないことの明示",
+        "正確な生息地点を含まない",
+        "独立した確認者による形態の確認",
+        "同一IDに利用可能な写真がないことを確認"
+      ]
+    }
+  ]
+}

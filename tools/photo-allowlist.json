@@ -355,6 +355,66 @@
       "kind": "代表種の参考写真（海外）",
       "subject": "ヒョウモンダコ属の参考",
       "priorChanges": ""
+    },
+    {
+      "id": "abe-salamander",
+      "file": "Abe's_salamander,_Hynobius_abei.jpg",
+      "author": "Ministry of the Environment, Japan",
+      "authorMatch": "Ministry of the Environment, Japan",
+      "licenses": [
+        "CC BY 4.0"
+      ],
+      "kind": "実物の参考写真（低解像度）",
+      "subject": "アベサンショウウオ",
+      "source": "https://commons.wikimedia.org/wiki/File:Abe%27s_salamander,_Hynobius_abei.jpg"
+    },
+    {
+      "id": "okinawa-woodpecker",
+      "file": "Sapheopipo_noguchii_-_National_Museum_of_Nature_and_Science,_Tokyo_-_DSC06804.JPG",
+      "author": "Daderot",
+      "authorMatch": "Daderot",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "博物館標本の参考写真",
+      "subject": "ノグチゲラ",
+      "source": "https://commons.wikimedia.org/wiki/File:Sapheopipo_noguchii_-_National_Museum_of_Nature_and_Science,_Tokyo_-_DSC06804.JPG"
+    },
+    {
+      "id": "bonin-melastome",
+      "file": "Melastoma_tetramerum_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo,_Japan_-_DSC05904.jpg",
+      "author": "Daderot",
+      "authorMatch": "Daderot",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "栽培株の参考写真",
+      "subject": "ムニンノボタン",
+      "source": "https://commons.wikimedia.org/wiki/File:Melastoma_tetramerum_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo,_Japan_-_DSC05904.jpg"
+    },
+    {
+      "id": "bonin-azalea",
+      "file": "Rhododendron_boninense_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo,_Japan_-_DSC05900.jpg",
+      "author": "Daderot",
+      "authorMatch": "Daderot",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "栽培株の参考写真",
+      "subject": "ムニンツツジ",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhododendron_boninense_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo,_Japan_-_DSC05900.jpg"
+    },
+    {
+      "id": "yasha-beetle",
+      "file": "Acilius_kishii.jpg",
+      "author": "Alpsdake",
+      "authorMatch": "Alpsdake",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "ヤシャゲンゴロウ",
+      "source": "https://commons.wikimedia.org/wiki/File:Acilius_kishii.jpg"
     }
   ]
 }
