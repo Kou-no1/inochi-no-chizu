@@ -595,6 +595,41 @@ export const localMedia = {
     "width": 4344,
     "zoomUrl": "./assets/photos/cone-snail-zoom.webp"
   },
+  "crown-of-thorns": {
+    "author": "Chloé Girard",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Acanthaster_planci.jpg",
+    "height": 1628,
+    "kind": "代表種の参考写真（海外）",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Acanthaster_planci.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Acanthaster_planci.jpg",
+    "status": "licensed-reference",
+    "subject": "オニヒトデ属の参考（Acanthaster planciとして掲載）",
+    "url": "./assets/photos/crown-of-thorns-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 94908,
+        "height": 427,
+        "path": "./assets/photos/crown-of-thorns-card.webp",
+        "sha256": "8a6a0a36aa48d85bace4324c1f03f738b4c603179e449ec4f8503fd39efc39d5",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 346356,
+        "height": 853,
+        "path": "./assets/photos/crown-of-thorns-zoom.webp",
+        "sha256": "dc95bee15ea1187b040b6480227e973baa061eb909e61942d6b543e091241742",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2442,
+    "zoomUrl": "./assets/photos/crown-of-thorns-zoom.webp"
+  },
   "datura": {
     "author": "Tomascastelazo",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -629,6 +664,41 @@ export const localMedia = {
     "verification": "local-webp",
     "width": 2240,
     "zoomUrl": "./assets/photos/datura-zoom.webp"
+  },
+  "dokutsurutake": {
+    "author": "Jerzy Opioła",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Amanita_virosa_G1.jpg",
+    "height": 1919,
+    "kind": "実物の参考写真（海外・分類群の参考）",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Amanita_virosa_G1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Amanita_virosa_G1.jpg",
+    "status": "licensed-reference",
+    "subject": "ドクツルタケの参考（Amanita virosa、ポーランド産）",
+    "url": "./assets/photos/dokutsurutake-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 42264,
+        "height": 481,
+        "path": "./assets/photos/dokutsurutake-card.webp",
+        "sha256": "7e0b4c614447353f066b65f5051149bdc83ac0b444db3cdd2dc889b541a91be0",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 227540,
+        "height": 961,
+        "path": "./assets/photos/dokutsurutake-zoom.webp",
+        "sha256": "fb07c91b16dc271c7c830098eae7fb72dc58d92d53cebf691e9a28b0fce1b033",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2557,
+    "zoomUrl": "./assets/photos/dokutsurutake-zoom.webp"
   },
   "fire-coral-fungus": {
     "author": "Kouchan",
@@ -1504,6 +1574,41 @@ export const localMedia = {
     "verification": "local-webp",
     "width": 1984,
     "zoomUrl": "./assets/photos/oleander-zoom.webp"
+  },
+  "poison-hemlock": {
+    "author": "Danny S.",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Conium_maculatum-1.jpg",
+    "height": 3872,
+    "kind": "実物の参考写真（海外）",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Conium_maculatum-1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Conium_maculatum-1.jpg",
+    "status": "licensed-reference",
+    "subject": "ドクニンジン（Conium maculatum）",
+    "url": "./assets/photos/poison-hemlock-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 27002,
+        "height": 640,
+        "path": "./assets/photos/poison-hemlock-card.webp",
+        "sha256": "1b4fdcff338081cee39010a4c6ac7243a672ab2d9632ad9b8b49b99c16e29c02",
+        "width": 428
+      },
+      "zoom": {
+        "bytes": 81124,
+        "height": 1280,
+        "path": "./assets/photos/poison-hemlock-zoom.webp",
+        "sha256": "459bdeccb1b8f1082151a510b1ae97e91b85268df80acc60069778aa4248f525",
+        "width": 857
+      }
+    },
+    "verification": "local-webp",
+    "width": 2592,
+    "zoomUrl": "./assets/photos/poison-hemlock-zoom.webp"
   },
   "pokeweed": {
     "author": "John Tann from Sydney, Australia",

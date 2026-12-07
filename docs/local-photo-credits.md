@@ -1,6 +1,6 @@
 # ローカル写真の出典・ライセンス台帳
 
-WebP登録 58項目 / 116ファイル / 21,102,230 bytes。
+WebP登録 61項目 / 122ファイル / 21,921,424 bytes。
 
 写真は各作品のライセンスに従います。AI生成画像ではありません。
 
@@ -23,7 +23,9 @@ WebP登録 58項目 / 116ファイル / 21,102,230 bytes。
 |carolina-jasmine|カロライナジャスミン（Gelsemium sempervirens）|[Jim Evans](https://commons.wikimedia.org/wiki/File:Carolina_jessamine_shrub_--_Gelsemium_sempervirens.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |colchicum|イヌサフラン|[Meneerke bloem](https://commons.wikimedia.org/wiki/File:Colchicum_autumnale_flower.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |cone-snail|アンボイナの貝殻（Conus geographus）|[Didier Descouens](https://commons.wikimedia.org/wiki/File:Cone_g%C3%A9ographique.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|crown-of-thorns|オニヒトデ属の参考（Acanthaster planciとして掲載）|[Chloé Girard](https://commons.wikimedia.org/wiki/File:Acanthaster_planci.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |datura|チョウセンアサガオ属の参考（Datura stramonium）|[Tomascastelazo](https://commons.wikimedia.org/wiki/File:Datura_stramonium.jpg)|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|WebP変換・表示用縮小・メタデータ除去|
+|dokutsurutake|ドクツルタケの参考（Amanita virosa、ポーランド産）|[Jerzy Opioła](https://commons.wikimedia.org/wiki/File:Amanita_virosa_G1.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |fire-coral-fungus|カエンタケ（Trichoderma cornu-damae）|[Kouchan](https://commons.wikimedia.org/wiki/File:Podostroma_cornu-damae.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |fly-agaric|ベニテングタケ|[420 Photography](https://commons.wikimedia.org/wiki/File:Amanita_Muscaria_mushroom.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |foxglove|ジギタリスのなかま（Digitalis purpurea）|[Bartosz Cuber](https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_-_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -49,6 +51,7 @@ WebP登録 58項目 / 116ファイル / 21,102,230 bytes。
 |okinawa-rail|ヤンバルクイナ|[Daiju Azuma](https://commons.wikimedia.org/wiki/File:Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |okinawa-woodpecker|ノグチゲラ|[Daderot](https://commons.wikimedia.org/wiki/File:Sapheopipo_noguchii_-_National_Museum_of_Nature_and_Science%2C_Tokyo_-_DSC06804.JPG)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |oleander|キョウチクトウ|[Júlio Reis](https://commons.wikimedia.org/wiki/File:Nerium_oleander_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|poison-hemlock|ドクニンジン（Conium maculatum）|[Danny S.](https://commons.wikimedia.org/wiki/File:Conium_maculatum-1.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |pokeweed|ヨウシュヤマゴボウ（Phytolacca americana）の花・若い果実|[John Tann from Sydney, Australia](https://commons.wikimedia.org/wiki/File:Phytolacca_americana_flowers_and_fruit_%2815609607683%29.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
 |portuguese-man-o-war|カツオノエボシ属の参考（Physalia physalis）|[ThomasLöber](https://commons.wikimedia.org/wiki/File:Physalia_physalis.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |redback-spider|セアカゴケグモ（メス）|[Toby Hudson](https://commons.wikimedia.org/wiki/File:Latrodectus_hasselti.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
