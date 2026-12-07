@@ -105,7 +105,7 @@ export const dangerEntries = [
       "subject": "ヤマカガシ（頭部）",
       "file": "Rhabdophis_tigrinus_DSCN2682.JPG",
       "source": "https://commons.wikimedia.org/wiki/File:Rhabdophis_tigrinus_DSCN2682.JPG",
-      "author": "Tarabagani",
+      "author": "Yasunori Koide (Tarabagani)",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
       "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Rhabdophis_tigrinus_DSCN2682.JPG/960px-Rhabdophis_tigrinus_DSCN2682.JPG",

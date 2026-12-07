@@ -35,3 +35,5 @@ Phase 4: 保護ミッション、学習プリント、学校・家庭利用、50
 
 ## v0.6.0
 22件の既存写真と新規9件の候補を許可リストに登録。Commons APIで作者・許諾を照合し、実バイトをPillowでデコード、640/1280px上限のWebPに変換・EXIF等除去、SHA-256記録。合格画像のみローカル参照を優先しPWAキャッシュに含める。結果は assets/photo-index.json・docs/local-photo-credits.md・photo-import-report.json を参照。取得失敗は未採用とし、既存記録IDを維持。専門家による形態確認・実機検証・GPT-Images精密画は未完了。制作キュー: docs/illustration-queue.md。
+
+画像の初回変換結果：30項目・60 WebP、10,154,272 bytes。コードと実ファイルを含む24テスト成功。ヤマカガシの作者表記を訂正し、既存の検証済み作品を再利用する差分インポートに変更。

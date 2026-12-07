@@ -109,11 +109,18 @@ def main():
     rows=MANIFEST["photos"]
     ids=[r["id"] for r in rows]
     if len(ids)!=len(set(ids)) or any(not re.fullmatch(r"[a-z0-9-]+",i) for i in ids): raise ValueError("invalid approved ids")
-    info=metadata(rows)
     previous=json.loads((ROOT/"assets/photo-index.json").read_text(encoding="utf-8"))
-    result=dict(previous)
+    def reusable(row):
+        m=previous.get(row["id"],{})
+        return (m.get("file")==row["file"] and m.get("author")==row["author"] and
+                m.get("license") in row["licenses"] and m.get("kind")==row["kind"] and
+                m.get("subject")==row["subject"] and m.get("verification")=="local-webp" and
+                set(m.get("variants",{}))=={"card","zoom"})
+    todo=[r for r in rows if not reusable(r)]
+    info=metadata(todo)
+    result={r["id"]:previous[r["id"]] for r in rows if reusable(r)}
     failures={}
-    for row in rows:
+    for row in todo:
         try:
             result[row["id"]]=import_photo(row,info.get(row["id"]))
             print(row["id"]+": converted",flush=True)
