@@ -1,6 +1,6 @@
 # ローカル写真の出典・ライセンス台帳
 
-WebP登録 68項目 / 136ファイル / 23,981,668 bytes。
+WebP登録 69項目 / 138ファイル / 24,513,622 bytes。
 
 写真は各作品のライセンスに従います。AI生成画像ではありません。
 
@@ -41,6 +41,7 @@ WebP登録 68項目 / 136ファイル / 23,981,668 bytes。
 |iriomote-cat|イリオモテヤマネコ|[Momotarou2012](https://commons.wikimedia.org/wiki/File:Iriomote_cat_Stuffed_specimen.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |itasenpara|イタセンパラ|[KENPEI](https://commons.wikimedia.org/wiki/File:Acheilognathus_longipinnis1.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去。元画像はTogabiによる色調整あり|
 |japanese-macaque|ニホンザル|[Nasique solidaire](https://commons.wikimedia.org/wiki/File:Macaca_fuscata_Japanese_macaque.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
+|japanese-pond-turtle|ニホンイシガメ（Mauremys japonica）|[Totti](https://commons.wikimedia.org/wiki/File:Mauremys_japonica_Lake_Biwa_Museum_1.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |japanese-ptarmigan|ライチョウ（夏羽）|[Alpsdake](https://commons.wikimedia.org/wiki/File:Lagopus_muta_japonica_male_Otensho.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |kuwazuimo|クワズイモ（Alocasia odora）の葉|[Forest & Kim Starr](https://commons.wikimedia.org/wiki/File:Starr_080117-1770_Alocasia_odora.jpg)|[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |lily-of-valley|ドイツスズランを含むスズラン属の参考（Convallaria majalis）|[Pasqdnik](https://commons.wikimedia.org/wiki/File:Convallaria_majalis.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|

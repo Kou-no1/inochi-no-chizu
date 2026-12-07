@@ -1224,6 +1224,41 @@
     "width": 2664,
     "zoomUrl": "./assets/photos/japanese-macaque-zoom.webp"
   },
+  "japanese-pond-turtle": {
+    "author": "Totti",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Mauremys_japonica_Lake_Biwa_Museum_1.jpg",
+    "height": 2016,
+    "kind": "飼育展示個体の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/Mauremys_japonica_Lake_Biwa_Museum_1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mauremys_japonica_Lake_Biwa_Museum_1.jpg",
+    "status": "licensed-reference",
+    "subject": "ニホンイシガメ（Mauremys japonica）",
+    "url": "./assets/photos/japanese-pond-turtle-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 110564,
+        "height": 440,
+        "path": "./assets/photos/japanese-pond-turtle-card.webp",
+        "sha256": "324e78c436824c2c7b4197dd7f51addf4dd722594126e469218948ea2e4a05db",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 421390,
+        "height": 880,
+        "path": "./assets/photos/japanese-pond-turtle-zoom.webp",
+        "sha256": "47d3ae73b124e1af27eeb8078d500445eaa786bd575a4eae70848c32f6e6c164",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2931,
+    "zoomUrl": "./assets/photos/japanese-pond-turtle-zoom.webp"
+  },
   "japanese-ptarmigan": {
     "author": "Alpsdake",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
