@@ -1,0 +1,24 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";import vm from "node:vm";
+import {species} from "../data.mjs";import {dangerEntries} from "../danger-data.mjs";import {photoPlan,mb} from "../offline.mjs";
+const all=[...species,...dangerEntries],source=readFileSync(new URL("../sw.js",import.meta.url),"utf8"),paths=JSON.parse(source.match(/const PHOTO_SHELL=(\[[^\n]*?\]);/)[1]);
+test("offline plan partitions by exhibit, uses actual variant byte counts and no duplicates",()=>{const a=photoPlan(all),e=photoPlan(all,"endemic"),d=photoPlan(all,"danger");assert.equal(a.count,e.count+d.count);assert.equal(a.cardBytes,e.cardBytes+d.cardBytes);assert.equal(a.zoomBytes,e.zoomBytes+d.zoomBytes);assert.equal(a.cards.length,a.count);assert.equal(a.zooms.length,a.count);assert.equal(new Set(a.zooms).size,a.count);assert.equal(photoPlan([...all,...all]).count,a.count);assert.equal(photoPlan(all,"bad").count,0);assert.ok(a.cardBytes<12*1024*1024);assert.ok(a.zoomBytes<64*1024*1024);assert.equal(mb(1000000),"1.0 MB");});
+test("service worker precaches only card images; zoom fetches, explicit save, invalid path rejection, and clear",async()=>{
+ const scope="https://example.test/atlas/",normalize=x=>new URL(typeof x==="string"?x:x.url,scope).href,stores=new Map(),handlers={};let fetches=0,network=true;
+ const response=()=>({ok:true,type:"basic",headers:{get:()=>"image/webp"},clone:response});
+ const cacheAPI={async open(n){if(!stores.has(n))stores.set(n,new Map());const m=stores.get(n);return {async addAll(ps){for(const p of ps)m.set(normalize(p),response());},async match(p){return m.get(normalize(p));},async put(p,r){m.set(normalize(p),r);}};},async keys(){return [...stores.keys()];},async delete(n){return stores.delete(n);}};
+ const self={registration:{scope},addEventListener(k,f){handlers[k]=f;},skipWaiting:async()=>{},clients:{claim:async()=>{}}};
+ vm.runInNewContext(source,{self,caches:cacheAPI,URL,Response:{error:()=>({ok:false})},fetch:async()=>{fetches++;if(!network)throw Error("offline");return response();}});
+ const lifecycle=async k=>{let task;handlers[k]({waitUntil(p){task=p;}});await task;};
+ await lifecycle("install");await lifecycle("activate");
+ const message=async(type,ps)=>{let task;const out=[];handlers.message({data:{type,paths:ps},ports:[{postMessage:m=>out.push(m)}],waitUntil(p){task=p;}});await task;return JSON.parse(JSON.stringify(out));};
+ const before=(await message("PHOTO_STATUS"))[0];assert.equal(before.cards.length,paths.length/2);assert.equal(before.zooms.length,0);
+ const zoom=paths.find(p=>p.endsWith("-zoom.webp")),card=paths.find(p=>p.endsWith("-card.webp"));
+ const get=async p=>{let task;handlers.fetch({request:{url:normalize(p),method:"GET"},respondWith(p){task=p;}});return task?await task:null;};
+ assert.ok((await get(zoom)).ok);assert.equal(fetches,1);network=false;assert.ok((await get(zoom)).ok);assert.ok((await get(card)).ok);assert.equal(fetches,1);
+ const more=paths.filter(p=>p.endsWith("-zoom.webp")&&p!==zoom).slice(0,2);
+ let r=await message("PHOTO_SAVE",more);assert.equal(r.at(-1).failed.length,more.length);network=true;r=await message("PHOTO_SAVE",more);assert.equal(r.at(-1).failed.length,0);assert.equal(r.at(-1).zooms.length,1+more.length);
+ assert.equal((await message("PHOTO_SAVE",["https://evil.example/img.webp"]))[0].type,"error");
+ r=await message("PHOTO_CLEAR");assert.equal(r[0].zooms.length,0);assert.equal(r[0].cards.length,paths.length/2);
+ assert.equal(await get("https://evil.example/img.webp"),null);
+});

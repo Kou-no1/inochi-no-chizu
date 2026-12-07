@@ -535,6 +535,78 @@
       "kind": "実物の参考写真（海外）",
       "subject": "カロライナジャスミン（Gelsemium sempervirens）",
       "source": "https://commons.wikimedia.org/wiki/File:Carolina_jessamine_shrub_--_Gelsemium_sempervirens.jpg"
+    },
+    {
+      "id": "aconite",
+      "file": "Aconitum_japonicum2.jpg",
+      "author": "KENPEI",
+      "authorMatch": "KENPEI",
+      "licenses": [
+        "CC BY 3.0"
+      ],
+      "kind": "栽培株の参考写真",
+      "subject": "トリカブト属の参考（オクトリカブト）",
+      "source": "https://commons.wikimedia.org/wiki/File:Aconitum_japonicum2.jpg"
+    },
+    {
+      "id": "kuwazuimo",
+      "file": "Starr_080117-1770_Alocasia_odora.jpg",
+      "author": "Forest & Kim Starr",
+      "authorMatch": "Forest & Kim Starr",
+      "licenses": [
+        "CC BY 3.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "クワズイモ（Alocasia odora）の葉",
+      "source": "https://commons.wikimedia.org/wiki/File:Starr_080117-1770_Alocasia_odora.jpg"
+    },
+    {
+      "id": "snowflake",
+      "file": "Leucojum_aestivum_flowers.jpg",
+      "author": "Meneerke bloem",
+      "authorMatch": "Meneerke bloem",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "スノーフレーク（Leucojum aestivum）",
+      "source": "https://commons.wikimedia.org/wiki/File:Leucojum_aestivum_flowers.jpg"
+    },
+    {
+      "id": "pokeweed",
+      "file": "Phytolacca_americana_flowers_and_fruit_(15609607683).jpg",
+      "author": "John Tann from Sydney, Australia",
+      "authorMatch": "John Tann",
+      "licenses": [
+        "CC BY 2.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "ヨウシュヤマゴボウ（Phytolacca americana）の花・若い果実",
+      "source": "https://commons.wikimedia.org/wiki/File:Phytolacca_americana_flowers_and_fruit_(15609607683).jpg"
+    },
+    {
+      "id": "brown-widow",
+      "file": "Latrodectus_geometricus.jpg",
+      "author": "LFrImagery",
+      "authorMatch": "LFrImagery",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "ハイイロゴケグモ（Latrodectus geometricus）",
+      "source": "https://commons.wikimedia.org/wiki/File:Latrodectus_geometricus.jpg"
+    },
+    {
+      "id": "brugmansia",
+      "file": "Brugmansia_suaveolens_1.jpg",
+      "author": "Saga70",
+      "authorMatch": "Saga70",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "代表種の参考写真",
+      "subject": "キダチチョウセンアサガオ属（Brugmansia suaveolens）",
+      "source": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_1.jpg"
     }
   ]
 }

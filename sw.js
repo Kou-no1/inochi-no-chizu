@@ -1,3 +1,51 @@
-const CACHE="inochi-no-chizu-shell-v7-1-8214c4b7fe8f";
+const CACHE="inochi-no-chizu-shell-v8-ui";
 const PHOTO_SHELL=["./assets/photos/okinawa-rail-card.webp","./assets/photos/okinawa-rail-zoom.webp","./assets/photos/amami-rabbit-card.webp","./assets/photos/amami-rabbit-zoom.webp","./assets/photos/bonin-flying-fox-card.webp","./assets/photos/bonin-flying-fox-zoom.webp","./assets/photos/miyako-bitterling-card.webp","./assets/photos/miyako-bitterling-zoom.webp","./assets/photos/iriomote-cat-card.webp","./assets/photos/iriomote-cat-zoom.webp","./assets/photos/japanese-ptarmigan-card.webp","./assets/photos/japanese-ptarmigan-zoom.webp","./assets/photos/bear-card.webp","./assets/photos/bear-zoom.webp","./assets/photos/mamushi-card.webp","./assets/photos/mamushi-zoom.webp","./assets/photos/yamakagashi-card.webp","./assets/photos/yamakagashi-zoom.webp","./assets/photos/hornet-card.webp","./assets/photos/hornet-zoom.webp","./assets/photos/stonefish-card.webp","./assets/photos/stonefish-zoom.webp","./assets/photos/narcissus-card.webp","./assets/photos/narcissus-zoom.webp","./assets/photos/colchicum-card.webp","./assets/photos/colchicum-zoom.webp","./assets/photos/water-hemlock-card.webp","./assets/photos/water-hemlock-zoom.webp","./assets/photos/hydrangea-card.webp","./assets/photos/hydrangea-zoom.webp","./assets/photos/fly-agaric-card.webp","./assets/photos/fly-agaric-zoom.webp","./assets/photos/lily-of-valley-card.webp","./assets/photos/lily-of-valley-zoom.webp","./assets/photos/gloriosa-card.webp","./assets/photos/gloriosa-zoom.webp","./assets/photos/portuguese-man-o-war-card.webp","./assets/photos/portuguese-man-o-war-zoom.webp","./assets/photos/redback-spider-card.webp","./assets/photos/redback-spider-zoom.webp","./assets/photos/wild-boar-card.webp","./assets/photos/wild-boar-zoom.webp","./assets/photos/japanese-macaque-card.webp","./assets/photos/japanese-macaque-zoom.webp","./assets/photos/itasenpara-card.webp","./assets/photos/itasenpara-zoom.webp","./assets/photos/hanashinobu-card.webp","./assets/photos/hanashinobu-zoom.webp","./assets/photos/foxglove-card.webp","./assets/photos/foxglove-zoom.webp","./assets/photos/oleander-card.webp","./assets/photos/oleander-zoom.webp","./assets/photos/lionfish-card.webp","./assets/photos/lionfish-zoom.webp","./assets/photos/datura-card.webp","./assets/photos/datura-zoom.webp","./assets/photos/veratrum-card.webp","./assets/photos/veratrum-zoom.webp","./assets/photos/tick-card.webp","./assets/photos/tick-zoom.webp","./assets/photos/blue-octopus-card.webp","./assets/photos/blue-octopus-zoom.webp","./assets/photos/abe-salamander-card.webp","./assets/photos/abe-salamander-zoom.webp","./assets/photos/okinawa-woodpecker-card.webp","./assets/photos/okinawa-woodpecker-zoom.webp","./assets/photos/bonin-melastome-card.webp","./assets/photos/bonin-melastome-zoom.webp","./assets/photos/bonin-azalea-card.webp","./assets/photos/bonin-azalea-zoom.webp","./assets/photos/yasha-beetle-card.webp","./assets/photos/yasha-beetle-zoom.webp","./assets/photos/bonin-pigeon-card.webp","./assets/photos/bonin-pigeon-zoom.webp","./assets/photos/amami-ishikawa-frog-card.webp","./assets/photos/amami-ishikawa-frog-zoom.webp","./assets/photos/okinawa-ishikawa-frog-card.webp","./assets/photos/okinawa-ishikawa-frog-zoom.webp","./assets/photos/fire-coral-fungus-card.webp","./assets/photos/fire-coral-fungus-zoom.webp","./assets/photos/moonlight-mushroom-card.webp","./assets/photos/moonlight-mushroom-zoom.webp","./assets/photos/nigakuritake-card.webp","./assets/photos/nigakuritake-zoom.webp","./assets/photos/striped-catfish-card.webp","./assets/photos/striped-catfish-zoom.webp","./assets/photos/long-spined-urchin-card.webp","./assets/photos/long-spined-urchin-zoom.webp","./assets/photos/cone-snail-card.webp","./assets/photos/cone-snail-zoom.webp","./assets/photos/carolina-jasmine-card.webp","./assets/photos/carolina-jasmine-zoom.webp"];
-const SHELL=["./","./index.html","./style.css","./app.mjs","./data.mjs","./model.mjs","./map.mjs","./prefecture-data.mjs","./prefecture-model.mjs","./prefecture-ui.mjs","./danger.mjs","./danger-data.mjs","./danger-model.mjs","./media.mjs","./local-media.mjs","./compare.mjs","./compare-model.mjs","./measurements.mjs","./manifest.webmanifest","./icon.svg",...PHOTO_SHELL];self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting();});self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("inochi-no-chizu-shell-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==self.location.origin||!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;if(PHOTO_SHELL.some(p=>new URL(p,self.registration.scope).href===u.href)){e.respondWith(caches.match(e.request).then(c=>c||fetch(e.request)));return;}e.respondWith(fetch(e.request).then(r=>{if(r.ok&&r.type==="basic"){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return r;}).catch(async()=>await caches.match(e.request)||(e.request.mode==="navigate"?await caches.match("./index.html"):Response.error())));});
+const CARD_PATHS=PHOTO_SHELL.filter(p=>p.endsWith("-card.webp"));
+const ZOOM_PATHS=PHOTO_SHELL.filter(p=>p.endsWith("-zoom.webp"));
+const ZOOM_CACHE=CACHE+"-zoom";
+const SHELL=["./","./index.html","./style.css","./app.mjs","./data.mjs","./model.mjs","./map.mjs","./prefecture-data.mjs","./prefecture-model.mjs","./prefecture-ui.mjs","./danger.mjs","./danger-data.mjs","./danger-model.mjs","./media.mjs","./local-media.mjs","./compare.mjs","./compare-model.mjs","./measurements.mjs","./manifest.webmanifest","./icon.svg","./offline.mjs",...CARD_PATHS];
+const absolute=p=>new URL(p,self.registration.scope).href;
+const zoomSet=new Set(ZOOM_PATHS.map(absolute));
+const cardSet=new Set(CARD_PATHS.map(absolute));
+let saving=false;
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("inochi-no-chizu-shell-")&&k!==CACHE&&k!==ZOOM_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+async function zoomResponse(url){
+ const cache=await caches.open(ZOOM_CACHE);
+ const cached=await cache.match(url);if(cached)return cached;
+ const response=await fetch(url);
+ if(response.ok&&response.headers.get("content-type")?.toLowerCase().includes("image/webp")){
+   try{await cache.put(url,response.clone());}catch{}
+ }
+ return response;
+}
+async function photoStatus(){
+ const shell=await caches.open(CACHE),zoom=await caches.open(ZOOM_CACHE);
+ const cards=(await Promise.all(CARD_PATHS.map(async p=>await shell.match(absolute(p))?p:null))).filter(Boolean);
+ const zooms=(await Promise.all(ZOOM_PATHS.map(async p=>await zoom.match(absolute(p))?p:null))).filter(Boolean);
+ return {cards,zooms,busy:saving};
+}
+self.addEventListener("message",e=>{
+ const msg=e.data||{},port=e.ports?.[0];if(!port||!["PHOTO_STATUS","PHOTO_SAVE","PHOTO_CLEAR"].includes(msg.type))return;
+ e.waitUntil((async()=>{
+  const send=x=>port.postMessage(x);
+  if(msg.type==="PHOTO_STATUS"){send({type:"done",...await photoStatus()});return;}
+  if(saving){send({type:"error",error:"別の画像保存が実行中です。"});return;}
+  if(msg.type==="PHOTO_CLEAR"){await caches.delete(ZOOM_CACHE);send({type:"done",...await photoStatus()});return;}
+  if(!Array.isArray(msg.paths)||msg.paths.length>ZOOM_PATHS.length){send({type:"error",error:"保存対象が不正です。"});return;}
+  const paths=[...new Set(msg.paths)];
+  if(!paths.every(p=>typeof p==="string"&&ZOOM_PATHS.includes(p))){send({type:"error",error:"登録されていない画像です。"});return;}
+  saving=true;let completed=0;const failed=[];
+  try{
+    for(const p of paths){try{const url=absolute(p),response=await zoomResponse(url);if(!response.ok||!(await (await caches.open(ZOOM_CACHE)).match(url)))throw Error("not cached");}catch{failed.push(p);}completed++;send({type:"progress",completed,total:paths.length,failed:failed.length});}
+  }finally{saving=false;}
+  send({type:"done",...await photoStatus(),failed});
+ })().catch(()=>port.postMessage({type:"error",error:"端末保存を確認できませんでした。"})));
+});
+self.addEventListener("fetch",e=>{
+ const u=new URL(e.request.url),scope=new URL(self.registration.scope);
+ if(e.request.method!=="GET"||u.origin!==scope.origin||!u.pathname.startsWith(scope.pathname))return;
+ if(zoomSet.has(u.href)){e.respondWith(zoomResponse(u.href).catch(()=>Response.error()));return;}
+ if(cardSet.has(u.href)){e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(u.href);if(hit)return hit;const r=await fetch(e.request);if(r.ok)try{await c.put(u.href,r.clone());}catch{}return r;}).catch(()=>Response.error()));return;}
+ e.respondWith(fetch(e.request).then(r=>{if(r.ok&&r.type==="basic"){const copy=r.clone();caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});}return r;}).catch(async()=>{const c=await caches.open(CACHE);return await c.match(e.request)||(e.request.mode==="navigate"?await c.match(absolute("./index.html")):Response.error());}));
+});
