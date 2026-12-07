@@ -3041,5 +3041,1138 @@ export const species = [
       "status": "pending",
       "kind": null
     }
+  },
+  {
+    "id": "aki-salamander",
+    "name": "アキサンショウウオ",
+    "scientific": "Hynobius akiensis",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "中国"
+    ],
+    "prefectureCodes": [
+      "32",
+      "34"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "草地・低木林"
+    ],
+    "easy": "中国地方の水辺と陸地を必要とする小型のサンショウウオ。2019年に記載された。",
+    "description": "水がたまる場所と、その周囲の林や草地を利用する。分類研究が進み、従来この種に含まれていた個体群の一部は別種となった。",
+    "threat": "宅地開発などで水辺が失われ、個体群が分断されている。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/707.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/707.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yamato-salamander",
+    "name": "ヤマトサンショウウオ",
+    "scientific": "Hynobius vandenburghi",
+    "group": "両生類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "中部",
+      "近畿"
+    ],
+    "habitats": [
+      "森林",
+      "湿地"
+    ],
+    "easy": "東海から近畿に固有のサンショウウオ。流れの少ない水で卵が育つ。",
+    "description": "2019年にカスミサンショウウオから区別された。繁殖する水辺と上陸後の生活環境の両方が必要である。",
+    "threat": "開発、乾燥化、外来生物による捕食。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/748.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/748.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "nanyo-salamander",
+    "name": "ナンヨサンショウウオ",
+    "scientific": "Hynobius oni",
+    "group": "両生類",
+    "rank": "CR",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "四国"
+    ],
+    "prefectureCodes": [
+      "38",
+      "39"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "四国の山の渓流に暮らすサンショウウオ。2022年に新種として記載された。",
+    "description": "幼生は水中、変態後は陸上の小動物を食べる。近縁のイシヅチサンショウウオと区別される。",
+    "threat": "森林伐採や豪雨などによる渓流環境の変化。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "全長 約12.4〜16.1cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/701.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/701.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yamaguchi-salamander",
+    "name": "ヤマグチサンショウウオ",
+    "scientific": "Hynobius bakan",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "中国",
+      "九州"
+    ],
+    "prefectureCodes": [
+      "35"
+    ],
+    "habitats": [
+      "森林",
+      "湿地"
+    ],
+    "easy": "中国地方西部と九州北部の一部に分布するサンショウウオ。",
+    "description": "水の流れが少ない環境で繁殖する。種内の形や遺伝的な違いも研究されている。",
+    "threat": "開発による生息地の縮小と分断。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/708.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/708.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "izumo-salamander",
+    "name": "イズモサンショウウオ",
+    "scientific": "Hynobius kunibiki",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "中国"
+    ],
+    "prefectureCodes": [
+      "32"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "草地・低木林"
+    ],
+    "easy": "尾の上下に黄色い線が見られるサンショウウオ。",
+    "description": "中国地方に固有の種。混交林やその周辺の草地を利用し、水たまりなどで繁殖する。",
+    "threat": "土地の整備や耕作放棄などによる繁殖環境の減少。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "全長 約9.2〜12.4cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/713.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/713.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "abu-salamander",
+    "name": "アブサンショウウオ",
+    "scientific": "Hynobius abuensis",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "中国"
+    ],
+    "prefectureCodes": [
+      "32",
+      "35"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "草地・低木林"
+    ],
+    "easy": "中国地方に分布する、2019年に記載されたサンショウウオ。",
+    "description": "止水環境と隣接する陸上環境が必要な小型の両生類。",
+    "threat": "市街地化などによる生息地の消失・分断。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/706.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/706.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hiroshima-salamander",
+    "name": "ヒロシマサンショウウオ",
+    "scientific": "Hynobius sumidai",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "中国"
+    ],
+    "prefectureCodes": [
+      "34"
+    ],
+    "habitats": [
+      "湿地"
+    ],
+    "easy": "中国地方の水田や湿地の周辺に暮らすサンショウウオ。2022年に記載された。",
+    "description": "アキサンショウウオとされていた個体群から分けられた種。水の流れが少ない場所で繁殖する。",
+    "threat": "開発や圃場整備による環境の劣化。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/719.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/719.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "geiyo-salamander",
+    "name": "ゲイヨサンショウウオ",
+    "scientific": "Hynobius geiyoensis",
+    "group": "両生類",
+    "rank": "CR",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "中国",
+      "四国"
+    ],
+    "prefectureCodes": [
+      "34",
+      "38"
+    ],
+    "habitats": [
+      "湿地"
+    ],
+    "easy": "中国・四国地方の限られた範囲に分布する小型のサンショウウオ。",
+    "description": "2022年に別種として記載された。水がたまる環境で産卵する。",
+    "threat": "湿地の減少、乾燥化、農薬の影響が懸念される。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/699.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/699.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "kasumi-salamander",
+    "name": "カスミサンショウウオ",
+    "scientific": "Hynobius nebulosus",
+    "group": "両生類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "九州"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "草地・低木林"
+    ],
+    "easy": "九州北西部に暮らすサンショウウオ。尾に黄色い線が見られる。",
+    "description": "浅い止水域と周辺の二次林などを利用する。近縁種との分類の見直しが行われている。",
+    "threat": "開発、水田の管理変化、繁殖用水場の消失。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "全長 約6〜13.5cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/742.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/742.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "izu-thrush",
+    "name": "アカコッコ",
+    "scientific": "Turdus celaenops",
+    "group": "鳥類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "関東",
+      "九州"
+    ],
+    "prefectureCodes": [
+      "13",
+      "46"
+    ],
+    "habitats": [
+      "森林",
+      "草地・低木林"
+    ],
+    "easy": "胸からお腹が赤褐色の、日本固有のツグミ。",
+    "description": "伊豆諸島・トカラ列島に暮らす。林床でミミズや昆虫を探すほか、木の実も食べる。",
+    "threat": "森林の分断や移入された捕食動物などの影響。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "全長 約23cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/834.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/834.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "daito-scops-owl",
+    "name": "ダイトウコノハズク",
+    "scientific": "Otus elegans interpositus",
+    "group": "鳥類",
+    "rank": "CR",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "沖縄に固有の、島のフクロウのなかま。",
+    "description": "樹林を利用して暮らすコノハズクの固有亜種。専門機関では巣をつくれる環境を確保する保全が検討されている。",
+    "threat": "樹林地の減少や台風、外来植物による植生の変化。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/792.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/792.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "owston-tit",
+    "name": "オーストンヤマガラ",
+    "scientific": "Sittiparus varius owstoni",
+    "group": "鳥類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "関東"
+    ],
+    "prefectureCodes": [
+      "13"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "伊豆諸島のヤマガラのなかま。茶色みが強く、基亜種より大きい。",
+    "description": "樹洞のある成熟した森を利用する。冬の食料となる木の実の減少も懸念される。",
+    "threat": "森林の縮小・分断、外来昆虫の影響による木の実の減少。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/827.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/827.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hahajima-white-eye",
+    "name": "ハハジマメグロ",
+    "scientific": "Apalopteron familiare hahasima",
+    "group": "鳥類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "小笠原"
+    ],
+    "prefectureCodes": [
+      "13"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "小笠原に暮らす、メジロのなかまの固有亜種。",
+    "description": "高い木のある湿った森林を主な環境として利用する。島ごとの個体群は孤立していると考えられる。",
+    "threat": "自然分布域が狭く、小さな個体群の消失が懸念される。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/879.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/879.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "senkaku-skink",
+    "name": "センカクトカゲ",
+    "scientific": "Plestiodon takarai",
+    "group": "爬虫類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "幼い時期に縦のしま模様がある、島のトカゲ。",
+    "description": "草地や低木林、岩場を利用する。成長とともに体色が褐色系に変化する。",
+    "threat": "限られた分布域、野生化したヤギなどによる植生の変化。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "全長 約14.5〜17.2cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/943.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/943.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yonaguni-tree-lizard",
+    "name": "ヨナグニキノボリトカゲ",
+    "scientific": "Diploderma polygonatum donan",
+    "group": "爬虫類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "沖縄の島に固有のキノボリトカゲのなかま。",
+    "description": "成体はオスとメスで体色の傾向が異なり、常緑広葉樹の林を利用する。",
+    "threat": "森林伐採、外来の捕食動物や採集の影響。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "全長 約19.8〜23.2cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/960.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/960.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "sakishima-grass-lizard",
+    "name": "サキシマカナヘビ",
+    "scientific": "Takydromus dorsalis",
+    "group": "爬虫類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林",
+      "草地・低木林",
+      "湿地"
+    ],
+    "easy": "鮮やかな緑色と長い尾をもつカナヘビ。",
+    "description": "成体は樹木の枝葉、幼体は草や低木をよく利用する。昼間に活動する。",
+    "threat": "低地の森林の減少や外来動物による捕食。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "全長 約25〜32cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/963.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/963.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yaku-gecko",
+    "name": "ヤクヤモリ",
+    "scientific": "Gekko yakuensis",
+    "group": "爬虫類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "九州"
+    ],
+    "prefectureCodes": [
+      "46",
+      "42"
+    ],
+    "habitats": [
+      "森林",
+      "海・海岸"
+    ],
+    "easy": "灰褐色や緑褐色の体に点状の模様を持つヤモリ。",
+    "description": "九州南部などの沿岸の森林や岩場を利用し、小さな無脊椎動物を食べる。",
+    "threat": "環境改変にともなう近縁種との競争・交雑。",
+    "protection": "生息環境の保全と継続調査が大切。野生個体を捕まえたり移動させたりしない。",
+    "size": "頭胴長 最大約7.3cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/957.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/957.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "honda-oak",
+    "name": "ハナガガシ",
+    "scientific": "Quercus hondae",
+    "group": "植物",
+    "rank": "VU",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "四国",
+      "九州"
+    ],
+    "prefectureCodes": [
+      "39",
+      "43",
+      "44",
+      "45",
+      "46"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "細長く先のとがった葉を持つ、常緑のカシ。",
+    "description": "温暖な地域の自然林で育ち、ドングリのなかまの実をつける。",
+    "threat": "国の定量評価で絶滅リスクが増大している。個別の要因は追加資料の確認が必要。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "葉の長さ 約5〜13cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1489.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1489.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "iwa-zabelia",
+    "name": "イワツクバネウツギ",
+    "scientific": "Zabelia integrifolia",
+    "group": "植物",
+    "rank": "VU",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "中部",
+      "近畿",
+      "中国",
+      "四国",
+      "九州"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "山地の岩のある環境に育つ、白っぽい花の低木。",
+    "description": "石灰岩などの環境で育つ落葉低木。枝先に淡紅色を帯びる白い花がつく。",
+    "threat": "国の定量評価で絶滅リスクが増大している。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約2m以下",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1789.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1789.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yatsugatake-buttercup",
+    "name": "ヤツガタケキンポウゲ",
+    "scientific": "Ranunculus yatsugatakensis",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "中部"
+    ],
+    "habitats": [
+      "高山"
+    ],
+    "easy": "高山に育つ、小さな黄色い花のキンポウゲ。",
+    "description": "苔のある岩の上などに育つ多年草。黄色い花を一つつける。",
+    "threat": "開花株の推定数が極めて少ない。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約13〜20cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/344.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/344.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yakushima-gentian",
+    "name": "ヤクシマリンドウ",
+    "scientific": "Gentiana yakushimensis",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "九州"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [
+      "高山"
+    ],
+    "easy": "厚みのある葉と青紫の花をつけるリンドウ。",
+    "description": "山地の高所の岩のある環境に育つ。茎の先に花をつける多年草。",
+    "threat": "園芸目的の採取による減少。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約5〜20cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/977.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/977.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "aso-spurge",
+    "name": "アソタイゲキ",
+    "scientific": "Euphorbia pekinensis subsp. asoensis",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "亜種",
+    "regions": [
+      "九州"
+    ],
+    "habitats": [
+      "草地・低木林"
+    ],
+    "easy": "九州の草原に育つトウダイグサのなかま。",
+    "description": "太い地下茎から茎を伸ばす多年草。茎や葉の形に特徴がある。触れたり食べたりせず観察する。",
+    "threat": "国の定量評価で絶滅の危険性が高い。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約30〜90cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/884.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/884.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "coastal-violet",
+    "name": "イソスミレ",
+    "scientific": "Viola grayi",
+    "group": "植物",
+    "rank": "VU",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "北海道",
+      "東北",
+      "中部",
+      "近畿",
+      "中国"
+    ],
+    "prefectureCodes": [
+      "01",
+      "02"
+    ],
+    "habitats": [
+      "海・海岸",
+      "森林"
+    ],
+    "easy": "海岸の砂地などに育つ、紫色の花のスミレ。",
+    "description": "厚いハート形の葉をもち、砂浜や周辺の林の環境に生育する。",
+    "threat": "国の定量評価で絶滅リスクが増大している。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約5〜10cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1505.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1505.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "tsukushi-angelica",
+    "name": "ツクシトウキ",
+    "scientific": "Angelica pseudoshikokiana",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "九州"
+    ],
+    "habitats": [],
+    "easy": "九州の山地に育つ、緑色の花のセリ科植物。",
+    "description": "山地の岩のある環境に生育する多年草。既存のすみか区分では細分類を確認できていない。",
+    "threat": "国の定量評価で絶滅の危険性が極めて高い。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/568.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/568.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "inu-angelica",
+    "name": "イヌトウキ",
+    "scientific": "Angelica shikokiana",
+    "group": "植物",
+    "rank": "VU",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "近畿",
+      "四国",
+      "九州"
+    ],
+    "habitats": [
+      "河川・湖沼"
+    ],
+    "easy": "白い小さな花が集まって咲くセリ科の多年草。",
+    "description": "山地の斜面や川原の岩石地に育つ。葉が細かく分かれる。野生の植物は採取・試食しない。",
+    "threat": "国の定量評価で絶滅リスクが増大している。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約40〜80cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1794.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1794.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "nanbu-grass",
+    "name": "ナンブソモソモ",
+    "scientific": "Dupontiopsis hayachinensis",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "北海道",
+      "東北"
+    ],
+    "prefectureCodes": [
+      "01",
+      "03"
+    ],
+    "habitats": [
+      "高山"
+    ],
+    "easy": "北海道と東北の高山に育つイネ科の植物。",
+    "description": "岩の多い高山環境に育つ多年草。花の集まりは柔らかな小穂を持つ。",
+    "threat": "国の定量評価で絶滅の危険性が高い。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/801.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/801.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "ezo-alpine-hawksbeard",
+    "name": "エゾタカネニガナ",
+    "scientific": "Crepis gymnopus",
+    "group": "植物",
+    "rank": "VU",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "北海道"
+    ],
+    "prefectureCodes": [
+      "01"
+    ],
+    "habitats": [],
+    "easy": "北海道の岩石環境で育つキク科の多年草。",
+    "description": "さじ形に近い根元の葉と、上を向いて咲く頭花を持つ。蛇紋岩地に生育する。",
+    "threat": "推定開花株数が少ないと評価されている。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約20〜45cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1746.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1746.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "tsukumo-pasque-flower",
+    "name": "ツクモグサ",
+    "scientific": "Pulsatilla nipponica",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "北海道",
+      "中部"
+    ],
+    "prefectureCodes": [
+      "01"
+    ],
+    "habitats": [
+      "高山",
+      "草地・低木林"
+    ],
+    "easy": "白い毛に包まれたように見える、淡い黄色の高山植物。",
+    "description": "高山や亜高山の草地に生育する多年草。花をつつむ萼の外側に長い毛がある。",
+    "threat": "国の定量評価で絶滅の危険性が高い。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約6〜15cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/821.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/821.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yatsugatake-draba",
+    "name": "ヤツガタケナズナ",
+    "scientific": "Draba oiana",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "中部"
+    ],
+    "habitats": [
+      "高山"
+    ],
+    "easy": "小さな白い花をまとめて咲かせる高山植物。",
+    "description": "茎や葉に細かい星形の毛が見られる。高山の岩石地に育つ。",
+    "threat": "国の定量評価で絶滅の危険性が高い。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約8〜14cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/915.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/915.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "wild-crabapple",
+    "name": "ノカイドウ",
+    "scientific": "Malus spontanea",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "九州"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "淡い桃色を帯びた白い花と、小さな赤い実をつける木。",
+    "description": "谷川に沿う林の環境に育つ落葉の樹木。リンゴのなかま。",
+    "threat": "国の定量評価で絶滅の危険性が高い。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約10mまで",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/862.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/862.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "tosa-beautyberry",
+    "name": "トサムラサキ",
+    "scientific": "Callicarpa shikokiana",
+    "group": "植物",
+    "rank": "VU",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "近畿",
+      "中国",
+      "四国",
+      "九州"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "淡い紅紫色や白色の花、紫の小さな実をつける低木。",
+    "description": "山地の林縁などで育つ落葉低木。葉の縁に粗いぎざぎざがある。",
+    "threat": "国の定量評価で絶滅リスクが増大している。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "葉の長さ 約4〜12cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1680.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1680.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "dwarf-parasenecio",
+    "name": "ヒメコウモリソウ",
+    "scientific": "Parasenecio shikokianus",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "近畿",
+      "四国"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "角ばった葉とジグザグに伸びる茎を持つキク科植物。",
+    "description": "落葉する樹木が多い森林の中で育つ多年草。",
+    "threat": "国の定量評価で絶滅の危険性が高い。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "高さ 約25〜35cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1064.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1064.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "ishizuchi-arisaema",
+    "name": "イシヅチテンナンショウ",
+    "scientific": "Arisaema ishizuchiense",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "四国"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "五つに分かれた葉と、花を包む大きな苞を持つ植物。",
+    "description": "四国の山地の森林に育つ。サトイモ科で、花序が葉より先に開く。触れたり食べたりしないで観察する。",
+    "threat": "個体数の減少をもとに絶滅リスクが極めて高いと評価されている。",
+    "protection": "自然環境の保全と継続調査が大切。野生の株を採取せず、決められた道や観察ルールを守る。",
+    "size": "花柄の長さ 約7〜17cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/154.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/154.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v16",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
   }
 ];

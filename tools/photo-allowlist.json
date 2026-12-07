@@ -801,6 +801,18 @@
       "kind": "実物の参考写真",
       "subject": "イシガキダイ（Oplegnathus punctatus）",
       "source": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E5%9E%A3%E9%AF%9B_oplegnathus_punctatus.jpg"
+    },
+    {
+      "id": "japanese-pond-turtle",
+      "file": "Mauremys_japonica_Lake_Biwa_Museum_1.jpg",
+      "author": "Totti",
+      "authorMatch": "Totti",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育展示個体の参考写真",
+      "subject": "ニホンイシガメ（Mauremys japonica）",
+      "source": "https://commons.wikimedia.org/wiki/File:Mauremys_japonica_Lake_Biwa_Museum_1.jpg"
     }
   ]
 }
