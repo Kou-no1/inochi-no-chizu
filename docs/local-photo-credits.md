@@ -1,6 +1,6 @@
 # ローカル写真の出典・ライセンス台帳
 
-WebP登録 63項目 / 126ファイル / 22,698,142 bytes。
+WebP登録 65項目 / 130ファイル / 23,228,264 bytes。
 
 写真は各作品のライセンスに従います。AI生成画像ではありません。
 
@@ -18,6 +18,7 @@ WebP登録 63項目 / 126ファイル / 22,698,142 bytes。
 |bonin-flying-fox|オガサワラオオコウモリ|[Momotarou2012](https://commons.wikimedia.org/wiki/File:Bonin_flying_fox_Stuffed_specimen.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |bonin-melastome|ムニンノボタン|[Daderot](https://commons.wikimedia.org/wiki/File:Melastoma_tetramerum_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo%2C_Japan_-_DSC05904.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |bonin-pigeon|アカガシラカラスバト|[Totti](https://commons.wikimedia.org/wiki/File:Columba_janthina_nitens_inokashira_1.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|box-jelly|ハブクラゲ（Chironex yamaguchii）|[OpenCage](https://commons.wikimedia.org/wiki/File:Chironex_yamaguchii.jpg)|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|WebP変換・表示用縮小・メタデータ除去。元作品のファイル履歴にトリミング・画像調整の記載あり|
 |brown-widow|ハイイロゴケグモ（Latrodectus geometricus）|[LFrImagery](https://commons.wikimedia.org/wiki/File:Latrodectus_geometricus.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |brugmansia|キダチチョウセンアサガオ属（Brugmansia suaveolens）|[Saga70](https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_1.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |carolina-jasmine|カロライナジャスミン（Gelsemium sempervirens）|[Jim Evans](https://commons.wikimedia.org/wiki/File:Carolina_jessamine_shrub_--_Gelsemium_sempervirens.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -57,6 +58,7 @@ WebP登録 63項目 / 126ファイル / 22,698,142 bytes。
 |pokeweed|ヨウシュヤマゴボウ（Phytolacca americana）の花・若い果実|[John Tann from Sydney, Australia](https://commons.wikimedia.org/wiki/File:Phytolacca_americana_flowers_and_fruit_%2815609607683%29.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
 |portuguese-man-o-war|カツオノエボシ属の参考（Physalia physalis）|[ThomasLöber](https://commons.wikimedia.org/wiki/File:Physalia_physalis.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |redback-spider|セアカゴケグモ（メス）|[Toby Hudson](https://commons.wikimedia.org/wiki/File:Latrodectus_hasselti.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|sea-snake|ウミヘビのなかま：エラブウミヘビ（Laticauda semifasciata）|[Totti](https://commons.wikimedia.org/wiki/File:Laticauda_semifasciata_Kagoshima.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |snowflake|スノーフレーク（Leucojum aestivum）|[Meneerke bloem](https://commons.wikimedia.org/wiki/File:Leucojum_aestivum_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |stonefish|オニダルマオコゼ|[Liné1](https://commons.wikimedia.org/wiki/File:Synanceia_verrucosa_by_Line1.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |striped-catfish|ゴンズイ（Plotosus lineatus）|[Hectonichus](https://commons.wikimedia.org/wiki/File:Plotosidae_-_Plotosus_lineatus.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
