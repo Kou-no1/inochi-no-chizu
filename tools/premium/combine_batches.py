@@ -4,20 +4,7 @@ import argparse
 import json
 import shutil
 from pathlib import Path
-from build import inspect, read_catalog, sha
-
-def read_plan(path):
-    text=Path(path).read_text(encoding="utf-8").strip()
-    prefix="export const premiumVolume = "
-    if not text.startswith(prefix) or not text.endswith(";"):
-        raise ValueError("unexpected premium plan format")
-    plan=json.loads(text[len(prefix):-1])
-    if plan.get("id")!="vol01" or len(plan.get("items",[]))!=20:
-        raise ValueError("unexpected premium volume plan")
-    ids=[row["id"] for row in plan["items"]]
-    if len(set(ids))!=20:
-        raise ValueError("duplicate editorial plan ID")
-    return ids
+from build import inspect, read_catalog, read_plan, sha
 
 def combine(manifests,out,catalog_path=None,plan_path=None):
     repo=Path(__file__).resolve().parents[2]

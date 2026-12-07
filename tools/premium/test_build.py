@@ -77,6 +77,33 @@ class BuilderTest(unittest.TestCase):
         self.assertEqual(b.doc('atlas',[r],True)[1],3)
         self.assertEqual(b.doc('poster',[r],True)[1],1)
         self.assertEqual(b.doc('cards',[r],True)[1],1)
+    def test_study_poster_preserves_native_pixels_and_blocks_low_ppi(self):
+        self.row['posterLayout']='study'
+        with self.assertRaisesRegex(ValueError,'study poster requires'): b.inspect(self.manifest,self.root)
+        self.row['observations']=[{'title':'目','text':'資料で確認する。','box':[100,100,650,450]}]
+        r=b.inspect(self.manifest,self.root)[0]
+        self.assertEqual(r['posterLayout'],'study')
+        self.assertGreater(r['placements']['poster'][2],300)
+        self.assertGreater(r['posterObservationPpis'][0],300)
+        self.assertEqual(len(r['blockers']),2)
+        h,pages=b.doc('poster',[r],True)
+        self.assertEqual(pages,1)
+        self.assertIn('A3 / STUDY POSTER',h)
+        self.assertIn('最大126mm',h)
+        self.row['observations'][0]['box']=[100,100,100,100]
+        self.assertIn('A3観察ポスターの部分図解像度不足',b.inspect(self.manifest,self.root)[0]['blockers'])
+        self.row['posterLayout']='unsupported'
+        with self.assertRaisesRegex(ValueError,'invalid poster layout'): b.inspect(self.manifest,self.root)
+    def test_release_must_match_exact_editorial_plan(self):
+        rows=[{**self.row,'id':'item-'+str(i)} for i in range(20)]
+        manifest={'items':rows}
+        with self.assertRaisesRegex(ValueError,'exact Vol.01 editorial plan'):
+            b.inspect(manifest,self.root,True,[])
+        plan=[r['id'] for r in rows][::-1]
+        with self.assertRaisesRegex(ValueError,'exact Vol.01 editorial plan'):
+            b.inspect(manifest,self.root,True,[],plan)
+        real=b.read_plan(Path(__file__).resolve().parents[2]/"premium-data.mjs")
+        self.assertEqual(len(real),20)
     def test_separate_card_copy(self):
         self.row['cardDescription']='短いカード専用解説。'
         r=b.inspect(self.manifest,self.root)[0]
@@ -104,5 +131,14 @@ class BuilderTest(unittest.TestCase):
         self.assertEqual(r["checks"][0]["observationLayout"],"full-page")
         self.assertEqual(r["checks"][0]["observationCount"],4)
         self.assertEqual(len(r["checks"][0]["observationPpis"]),4)
+        self.assertEqual(r["checks"][0]["posterLayout"],"large")
+        self.row["posterLayout"]="study"
+        path.write_text(json.dumps(self.manifest,ensure_ascii=False),encoding="utf-8")
+        result=b.build(path,self.root/"study-result",catalog_path=Path(__file__).resolve().parents[2]/"data.mjs")
+        poster=next(f for f in result["files"] if f["file"]=="poster.pdf")
+        self.assertEqual(poster["pages"],1)
+        self.assertGreaterEqual(poster["minEffectivePpi"],300)
+        self.assertEqual(result["checks"][0]["posterLayout"],"study")
+        self.assertEqual(len(result["checks"][0]["posterObservationPpis"]),4)
         with self.assertRaises(ValueError):b.build(path,out)
 if __name__=="__main__":unittest.main()
