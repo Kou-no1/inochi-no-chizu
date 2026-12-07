@@ -77,6 +77,33 @@ class BuilderTest(unittest.TestCase):
         self.assertEqual(b.doc('atlas',[r],True)[1],3)
         self.assertEqual(b.doc('poster',[r],True)[1],1)
         self.assertEqual(b.doc('cards',[r],True)[1],1)
+    def test_observation_poster_keeps_native_pixels_and_default_layout(self):
+        self.row['observations']=[
+            {'title':'顔','text':'資料で確認する。','box':[0,0,660,440]},
+            {'title':'体','text':'資料で確認する。','box':[800,400,660,440]}]
+        normal=b.inspect(self.manifest,self.root)[0]
+        self.assertEqual(normal['posterLayout'],'large-art')
+        self.assertLess(normal['placements']['poster'][2],300)
+        self.manifest['posterLayout']='observation'
+        r=b.inspect(self.manifest,self.root)[0]
+        self.assertEqual(r['posterLayout'],'observation')
+        self.assertGreaterEqual(r['placements']['poster'][2],300)
+        self.assertTrue(all(p>=300 for p in r['posterObservationPpis']))
+        self.assertEqual(r['width'],1536)
+        self.assertEqual(r['height'],1024)
+        self.assertEqual(len(r['blockers']),2)
+        html,pages=b.doc('poster',[r],True)
+        self.assertEqual(pages,1)
+        self.assertIn('A3 / OBSERVATION POSTER',html)
+        self.assertIn('A3用紙全体を大きな一枚絵にしたものではありません',html)
+        self.assertEqual(html.count('class="obs-page-card"'),2)
+        self.row['observations'][0]['box']=[0,0,500,330]
+        r=b.inspect(self.manifest,self.root)[0]
+        self.assertIn('A3観察部分図の解像度不足',r['blockers'])
+        self.row['observations'].pop()
+        self.assertTrue(any('2点以上' in x for x in b.inspect(self.manifest,self.root)[0]['blockers']))
+        self.manifest['posterLayout']='unknown'
+        with self.assertRaisesRegex(ValueError,'invalid poster layout'):b.inspect(self.manifest,self.root)
     def test_separate_card_copy(self):
         self.row['cardDescription']='短いカード専用解説。'
         r=b.inspect(self.manifest,self.root)[0]
@@ -94,6 +121,7 @@ class BuilderTest(unittest.TestCase):
         entry=next(e for e in actual if e["id"]=="coastal-violet")
         self.row.update(id=entry["id"],name=entry["name"],scientific=entry["scientific"],year=entry["year"],rank=entry["rank"]+"｜絶滅危惧Ⅱ類",source=entry["source"])
         self.row['observations']=[{'title':'部分図'+str(i+1),'text':'試験用の部分図。','box':[i*100,0,900,600]} for i in range(4)]
+        self.manifest['posterLayout']='observation'
         path.write_text(json.dumps(self.manifest,ensure_ascii=False),encoding="utf-8")
         r=b.build(path,out,catalog_path=Path(__file__).resolve().parents[2]/"data.mjs")
         self.assertEqual(r["mode"],"draft-not-for-sale")
@@ -104,5 +132,10 @@ class BuilderTest(unittest.TestCase):
         self.assertEqual(r["checks"][0]["observationLayout"],"full-page")
         self.assertEqual(r["checks"][0]["observationCount"],4)
         self.assertEqual(len(r["checks"][0]["observationPpis"]),4)
+        self.assertEqual(r["checks"][0]["posterLayout"],"observation")
+        self.assertEqual(len(r["checks"][0]["posterObservationPpis"]),4)
+        poster=next(f for f in r["files"] if f["file"]=="poster.pdf")
+        self.assertGreaterEqual(poster["minEffectivePpi"],300)
+        self.assertGreaterEqual(b.pdf_min_ppi(out/"poster.pdf"),300)
         with self.assertRaises(ValueError):b.build(path,out)
 if __name__=="__main__":unittest.main()
