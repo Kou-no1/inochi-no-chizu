@@ -1,5 +1,5 @@
 # いのちの地図 — 日本固有の絶滅危惧種大図鑑
-まなびたねの自然史・地理・環境教育プロジェクト。v0.5.0（100項目・都道府県地図）。
+まなびたねの自然史・地理・環境教育プロジェクト。v0.6.0（写真ローカル化・オフライン観察）。
 
 ## 起動
 静的ES Modulesで構成（依存ライブラリなし、ビルド不要）。Node.js 22推奨。ローカルでは `python -m http.server 8000` で起動し http://localhost:8000 を開く。直接file://で開くとES ModulesやPWAが動かない場合がある。テストは `node --test`。
@@ -32,3 +32,6 @@ Phase 4: 保護ミッション、学習プリント、学校・家庭利用、50
 
 ### 画像監査の改良
 初回監査は22件中12件のバイト取得に成功、10件はCommonsのHTTP 429で中断。一括メタデータ照会、Retry-Afterを尊重した再試行、原画像URL照合を導入。監査結果はActionsのartifactに保存される。画像を自動で掲載・変更しない。
+
+## v0.6.0
+22件の既存写真と新規9件の候補を許可リストに登録。Commons APIで作者・許諾を照合し、実バイトをPillowでデコード、640/1280px上限のWebPに変換・EXIF等除去、SHA-256記録。合格画像のみローカル参照を優先しPWAキャッシュに含める。結果は assets/photo-index.json・docs/local-photo-credits.md・photo-import-report.json を参照。取得失敗は未採用とし、既存記録IDを維持。専門家による形態確認・実機検証・GPT-Images精密画は未完了。制作キュー: docs/illustration-queue.md。

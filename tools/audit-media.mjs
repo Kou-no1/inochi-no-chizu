@@ -41,7 +41,7 @@ for(const e of items){const m=e.media,row={id:e.id,name:e.name,source:m.source,r
  if(bytes.length===0||bytes.length>30*1024*1024)throw Error("Unexpected byte length");
  if(!(/^image\/(jpeg|png|webp)/i.test(result.headers.get("content-type")||"")))throw Error("Not a supported image");
  const jpeg=bytes[0]===255&&bytes[1]===216&&bytes[2]===255,png=bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),webp=bytes.subarray(0,4).toString()==="RIFF"&&bytes.subarray(8,12).toString()==="WEBP";if(!jpeg&&!png&&!webp)throw Error("Image magic bytes do not match");
- row.bytes=bytes.length;row.sha256=createHash("sha256").update(bytes).digest("hex");row.status="bytes-fetched-review-required";row.registeredOriginalMatches=m.originalUrl===info.url;
+ row.bytes=bytes.length;row.sha256=createHash("sha256").update(bytes).digest("hex");row.status="bytes-fetched-review-required";row.registeredOriginalMatches=new URL(m.originalUrl).pathname===new URL(info.url).pathname;
  console.log(e.id+": "+row.status+" / original URL "+(row.registeredOriginalMatches?"matches":"MISMATCH "+info.url)+" / "+row.apiLicense);
  }catch(err){row.error=String(err.message);console.log(e.id+": failed / "+row.error);}
  report.push(row);await sleep(1100);

@@ -13,4 +13,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check app.mjs && node --check danger.mjs && node --check media.mjs && node --check compare.mjs && node --check compare-model.mjs && node --check prefecture-ui.mjs && node --check prefecture-model.mjs && node --check tools/audit-media.mjs && node --check sw.js && node --test
+      - run: node --check app.mjs && node --check danger.mjs && node --check media.mjs && node --check compare.mjs && node --check compare-model.mjs && node --check prefecture-ui.mjs && node --check prefecture-model.mjs && node --check tools/audit-media.mjs && node --check local-media.mjs && node --check sw.js && node --test

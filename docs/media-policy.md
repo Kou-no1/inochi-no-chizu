@@ -104,3 +104,6 @@
 |危険|ハイイロゴケグモ|未制作|利用条件を確認した写真を優先。未確認なら非掲載。|
 |危険|イノシシ|飼育個体の参考写真・ニホンイノシシ|[urasimaru](https://commons.wikimedia.org/wiki/File:Sus_scrofa_leucomystax.jpg) / [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|
 |危険|ニホンザル|実物の参考写真・ニホンザル|[Nasique solidaire](https://commons.wikimedia.org/wiki/File:Macaca_fuscata_Japanese_macaque.jpg) / [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|
+
+## v0.6.0 画像監査の訂正・ローカル化
+前回の再監査で22/22件の画像取得を確認。Commons APIの追跡用パラメータによるURL不一致を修正。クマ CC BY-SA 3.0、スズメバチ CC BY 2.5、オニダルマオコゼ CC BY-SA 3.0（選択可能な許諾）に表記を統一。元写真の撮影者・個別ライセンスを保持。採用候補は tools/photo-allowlist.json で管理、変換に合格した画像の台帳は docs/local-photo-credits.md。写真の精密な同定の専門家レビューは未完了。

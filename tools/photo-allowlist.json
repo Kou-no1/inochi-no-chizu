@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-07",
+  "note": "個別の出典ページで確認した既存登録情報及び追加候補。APIの作者と許諾ライセンスが一致し、実バイトをデコードできたものだけWebP化する。生物の同定は専門家確認前。",
+  "photos": [
+    {
+      "id": "okinawa-rail",
+      "file": "Okinawa_Rail_in_NEO_PARK_OKINAWA,_Japan.jpg",
+      "author": "Daiju Azuma",
+      "authorMatch": "Daiju Azuma",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育個体の写真",
+      "subject": "ヤンバルクイナ"
+    },
+    {
+      "id": "amami-rabbit",
+      "file": "Pentalagus_furnessi_Amami.jpg",
+      "author": "Totti",
+      "authorMatch": "Totti",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "剥製標本の写真",
+      "subject": "アマミノクロウサギ"
+    },
+    {
+      "id": "bonin-flying-fox",
+      "file": "Bonin_flying_fox_Stuffed_specimen.jpg",
+      "author": "Momotarou2012",
+      "authorMatch": "Momotarou2012",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "剥製標本の写真",
+      "subject": "オガサワラオオコウモリ"
+    },
+    {
+      "id": "miyako-bitterling",
+      "file": "Tanakia_tanago_KamoSea.jpg",
+      "author": "Totti",
+      "authorMatch": "Totti",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育個体の写真",
+      "subject": "ミヤコタナゴ"
+    },
+    {
+      "id": "iriomote-cat",
+      "file": "Iriomote_cat_Stuffed_specimen.jpg",
+      "author": "Momotarou2012",
+      "authorMatch": "Momotarou2012",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "剥製標本の写真",
+      "subject": "イリオモテヤマネコ"
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "file": "Lagopus_muta_japonica_male_Otensho.jpg",
+      "author": "Alpsdake",
+      "authorMatch": "Alpsdake",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "野生個体の参考写真",
+      "subject": "ライチョウ（夏羽）"
+    },
+    {
+      "id": "bear",
+      "file": "Ursusthibetanus.JPG",
+      "author": "japanbearandforestsociety",
+      "authorMatch": "japanbearandforestsociety",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "代表種の参考写真",
+      "subject": "ツキノワグマ"
+    },
+    {
+      "id": "mamushi",
+      "file": "Gloydius_blomhoffii.jpg",
+      "author": "ThreeStar",
+      "authorMatch": "ThreeStar",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "ニホンマムシ"
+    },
+    {
+      "id": "yamakagashi",
+      "file": "Rhabdophis_tigrinus_DSCN2682.JPG",
+      "author": "Tarabagani",
+      "authorMatch": "Tarabagani",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "ヤマカガシ（頭部）"
+    },
+    {
+      "id": "hornet",
+      "file": "Vespa_mandarinia.jpg",
+      "author": "Gary Alpert at en.wikipedia",
+      "authorMatch": "Gary Alpert",
+      "licenses": [
+        "CC BY 2.5"
+      ],
+      "kind": "代表種の参考写真",
+      "subject": "オオスズメバチ（頭部）"
+    },
+    {
+      "id": "stonefish",
+      "file": "Synanceia_verrucosa_by_Line1.jpg",
+      "author": "Liné1",
+      "authorMatch": "Liné1",
+      "licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 2.5"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "オニダルマオコゼ"
+    },
+    {
+      "id": "narcissus",
+      "file": "Narcissus_tazetta_in_hakfar_hayarok.jpg",
+      "author": "Bar Harel",
+      "authorMatch": "Bar Harel",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "代表種の参考写真",
+      "subject": "Narcissus tazetta（スイセンのなかま）"
+    },
+    {
+      "id": "colchicum",
+      "file": "Colchicum_autumnale_flower.jpg",
+      "author": "Meneerke bloem",
+      "authorMatch": "Meneerke bloem",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "イヌサフラン"
+    },
+    {
+      "id": "water-hemlock",
+      "file": "Cicuta_virosa_kz01.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "authorMatch": "Krzysztof Ziarnek",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "ドクゼリ"
+    },
+    {
+      "id": "hydrangea",
+      "file": "Hydrangea_macrophylla.jpg",
+      "author": "Vinayaraj",
+      "authorMatch": "Vinayaraj",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "代表種の参考写真",
+      "subject": "アジサイのなかま"
+    },
+    {
+      "id": "fly-agaric",
+      "file": "Amanita_Muscaria_mushroom.jpg",
+      "author": "420 Photography",
+      "authorMatch": "420 Photography",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "ベニテングタケ"
+    },
+    {
+      "id": "lily-of-valley",
+      "file": "Convallaria_majalis.jpg",
+      "author": "Pasqdnik",
+      "authorMatch": "Pasqdnik",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "代表種の参考写真（海外）",
+      "subject": "ドイツスズランを含むスズラン属の参考（Convallaria majalis）"
+    },
+    {
+      "id": "gloriosa",
+      "file": "Gloriosa_superba_plant.jpg",
+      "author": "Dr.Subhransu",
+      "authorMatch": "Dr.Subhransu",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "Gloriosa superba"
+    },
+    {
+      "id": "portuguese-man-o-war",
+      "file": "Physalia_physalis.jpg",
+      "author": "ThomasLöber",
+      "authorMatch": "ThomasLöber",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真（漂着個体）",
+      "subject": "カツオノエボシ属の参考（Physalia physalis）"
+    },
+    {
+      "id": "redback-spider",
+      "file": "Latrodectus_hasselti.jpg",
+      "author": "Toby Hudson",
+      "authorMatch": "Toby Hudson",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "セアカゴケグモ（メス）"
+    },
+    {
+      "id": "wild-boar",
+      "file": "Sus_scrofa_leucomystax.jpg",
+      "author": "urasimaru",
+      "authorMatch": "urasimaru",
+      "licenses": [
+        "CC BY 2.0"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "ニホンイノシシ"
+    },
+    {
+      "id": "japanese-macaque",
+      "file": "Macaca_fuscata_Japanese_macaque.jpg",
+      "author": "Nasique solidaire",
+      "authorMatch": "Nasique solidaire",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "ニホンザル"
+    },
+    {
+      "id": "itasenpara",
+      "file": "Acheilognathus_longipinnis1.jpg",
+      "author": "KENPEI",
+      "authorMatch": "KENPEI",
+      "licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 2.5"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "イタセンパラ",
+      "priorChanges": "元画像はTogabiによる色調整あり"
+    },
+    {
+      "id": "hanashinobu",
+      "file": "Polemonium_kiushianum_'Aso'_Kitam.,_Acta_Phytotax._Geobot._10(3)_179_(1941)._(51219208373).jpg",
+      "author": "sunoochi",
+      "authorMatch": "sunoochi",
+      "licenses": [
+        "CC BY 2.0"
+      ],
+      "kind": "栽培株の参考写真",
+      "subject": "ハナシノブ 'Aso'（栽培株）",
+      "priorChanges": ""
+    },
+    {
+      "id": "foxglove",
+      "file": "Digitalis_purpurea_-_flowers.jpg",
+      "author": "Bartosz Cuber",
+      "authorMatch": "Bartosz Cuber",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "ジギタリスのなかま（Digitalis purpurea）",
+      "priorChanges": ""
+    },
+    {
+      "id": "oleander",
+      "file": "Nerium_oleander_flowers.jpg",
+      "author": "Júlio Reis",
+      "authorMatch": "Júlio Reis",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "栽培株の参考写真（海外）",
+      "subject": "キョウチクトウ",
+      "priorChanges": ""
+    },
+    {
+      "id": "lionfish",
+      "file": "Pterois_volitans.jpg",
+      "author": "Pharaoh Hound",
+      "authorMatch": "Pharaoh Hound",
+      "licenses": [
+        "CC BY-SA 2.5"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "ハナミノカサゴ（Pterois volitans）",
+      "priorChanges": ""
+    },
+    {
+      "id": "datura",
+      "file": "Datura_stramonium.jpg",
+      "author": "Tomascastelazo",
+      "authorMatch": "Tomascastelazo",
+      "licenses": [
+        "CC BY-SA 2.5"
+      ],
+      "kind": "代表種の参考写真（海外）",
+      "subject": "チョウセンアサガオ属の参考（Datura stramonium）",
+      "priorChanges": ""
+    },
+    {
+      "id": "veratrum",
+      "file": "Veratrum_Album.jpg",
+      "author": "Daniel78",
+      "authorMatch": "Daniel78",
+      "licenses": [
+        "CC BY-SA 2.5"
+      ],
+      "kind": "代表種の参考写真（海外）",
+      "subject": "バイケイソウ属の参考（Veratrum album の葉）",
+      "priorChanges": ""
+    },
+    {
+      "id": "tick",
+      "file": "Haemaphysalis_longicornis_2.jpg",
+      "author": "Commonsource",
+      "authorMatch": "Commonsource",
+      "licenses": [
+        "CC BY 3.0"
+      ],
+      "kind": "代表種の参考写真",
+      "subject": "フタトゲチマダニ（吸血後のメス・腹側）",
+      "priorChanges": ""
+    },
+    {
+      "id": "blue-octopus",
+      "file": "Blue-ringed-octopus.jpg",
+      "author": "David Breneman",
+      "authorMatch": "David Breneman",
+      "licenses": [
+        "CC BY-SA 3.0",
+        "CC BY-SA 2.5"
+      ],
+      "kind": "代表種の参考写真（海外）",
+      "subject": "ヒョウモンダコ属の参考",
+      "priorChanges": ""
+    }
+  ]
+}

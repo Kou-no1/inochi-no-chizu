@@ -1,0 +1,53 @@
+name: Import approved WebP photographs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/photo-allowlist.json'
+      - 'tools/import-photos.py'
+      - '.github/workflows/import-photos.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: approved-photo-import-main
+  cancel-in-progress: false
+jobs:
+  import:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'Pillow==12.0.0'
+      - run: python tools/import-photos.py
+      - run: node --check media.mjs && node --check sw.js && node --test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: approved-webp-photos
+          path: |
+            assets/photos/
+            assets/photo-index.json
+            local-media.mjs
+            docs/local-photo-credits.md
+            photo-import-report.json
+      - name: Commit validated derivatives to main
+        shell: bash
+        run: |
+          git add assets/photos assets/photo-index.json local-media.mjs docs/local-photo-credits.md photo-import-report.json sw.js
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Add validated local WebP photographs and offline cache"
+          git push origin HEAD:main
