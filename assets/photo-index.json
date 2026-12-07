@@ -139,6 +139,76 @@
     "width": 4032,
     "zoomUrl": "./assets/photos/amami-rabbit-zoom.webp"
   },
+  "arisaema": {
+    "author": "Qwert1234",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Arisaema_japonicum_1.jpg",
+    "height": 3538,
+    "kind": "代表種の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Arisaema_japonicum_1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Arisaema_japonicum_1.jpg",
+    "status": "licensed-reference",
+    "subject": "テンナンショウ属の参考（マムシグサとして掲載された Arisaema japonicum）",
+    "url": "./assets/photos/arisaema-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 101182,
+        "height": 480,
+        "path": "./assets/photos/arisaema-card.webp",
+        "sha256": "55287e43aaf5ebed1fe7df037d6cf58c9ecd7ad1216e1af03ec8ffe374ba692b",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 399408,
+        "height": 960,
+        "path": "./assets/photos/arisaema-zoom.webp",
+        "sha256": "b7886f633ba138ec34f12af97a825a4d44d8463dea0c4be3607633835da2ad03",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 4718,
+    "zoomUrl": "./assets/photos/arisaema-zoom.webp"
+  },
+  "ayu-modoki": {
+    "author": "Totti",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Leptobotia_curta_Miyajima.jpg",
+    "height": 1983,
+    "kind": "飼育個体の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Leptobotia_curta_Miyajima.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Leptobotia_curta_Miyajima.jpg",
+    "status": "licensed-reference",
+    "subject": "アユモドキ（Parabotia curtus、旧学名 Leptobotia curta）",
+    "url": "./assets/photos/ayu-modoki-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 64940,
+        "height": 357,
+        "path": "./assets/photos/ayu-modoki-card.webp",
+        "sha256": "63c2c735cc4e73bea60aca3ebb144998dd0e398244678345f92834ff515830b3",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 233708,
+        "height": 713,
+        "path": "./assets/photos/ayu-modoki-zoom.webp",
+        "sha256": "8360f58619832267d9828be2a83246575c186207316e7eed76c717d8aef375bf",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 3561,
+    "zoomUrl": "./assets/photos/ayu-modoki-zoom.webp"
+  },
   "bear": {
     "author": "japanbearandforestsociety",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -733,6 +803,41 @@
     "verification": "local-webp",
     "width": 7886,
     "zoomUrl": "./assets/photos/hanashinobu-zoom.webp"
+  },
+  "hashiridokoro": {
+    "author": "Alpsdake",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Scopolia_japonica.jpg",
+    "height": 3456,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Scopolia_japonica.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Scopolia_japonica.jpg",
+    "status": "licensed-reference",
+    "subject": "ハシリドコロ（Scopolia japonica）",
+    "url": "./assets/photos/hashiridokoro-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 46808,
+        "height": 461,
+        "path": "./assets/photos/hashiridokoro-card.webp",
+        "sha256": "9b2c672a00e968c6710bca7d04b6360be9aaec679afe4eb49720e49af090675d",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 148718,
+        "height": 922,
+        "path": "./assets/photos/hashiridokoro-zoom.webp",
+        "sha256": "048b9359a96c0352a63eecdb99ee6da9831e6bffec9a4f9b92a2cd8d65b68fd6",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 4800,
+    "zoomUrl": "./assets/photos/hashiridokoro-zoom.webp"
   },
   "hornet": {
     "author": "Gary Alpert at en.wikipedia",
@@ -1608,6 +1713,111 @@
     "verification": "local-webp",
     "width": 1072,
     "zoomUrl": "./assets/photos/striped-catfish-zoom.webp"
+  },
+  "sugihiratake": {
+    "author": "東電脳公司",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Pleurocybella_porrigens020359.jpg",
+    "height": 960,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Pleurocybella_porrigens020359.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pleurocybella_porrigens020359.jpg",
+    "status": "licensed-reference",
+    "subject": "スギヒラタケ（Pleurocybella porrigens）",
+    "url": "./assets/photos/sugihiratake-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 90128,
+        "height": 480,
+        "path": "./assets/photos/sugihiratake-card.webp",
+        "sha256": "4e924e06a3ea2384781fcbcbe6aee69ad302aa1803dcdafb8f7027bcd41fecfc",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 316290,
+        "height": 960,
+        "path": "./assets/photos/sugihiratake-zoom.webp",
+        "sha256": "684a1e6e13119dd2293e78a254edc4914b555506b534977c5eb43bb4227f5b83",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 1280,
+    "zoomUrl": "./assets/photos/sugihiratake-zoom.webp"
+  },
+  "tamasudare": {
+    "author": "Eichi-Hatou (Qian2007)",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Zephyranthes_candida_2024.jpg",
+    "height": 2448,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Zephyranthes_candida_2024.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zephyranthes_candida_2024.jpg",
+    "status": "licensed-reference",
+    "subject": "タマスダレ（Zephyranthes candida）",
+    "url": "./assets/photos/tamasudare-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 155466,
+        "height": 480,
+        "path": "./assets/photos/tamasudare-card.webp",
+        "sha256": "a44bf179248a36aff426107161af1b71d05f85dfd3f4e891427100140d927d29",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 626344,
+        "height": 960,
+        "path": "./assets/photos/tamasudare-zoom.webp",
+        "sha256": "a66e9cb86ecaf71ac58080450dc054806848d62fbd40bb6742281aefa5795d8b",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 3264,
+    "zoomUrl": "./assets/photos/tamasudare-zoom.webp"
+  },
+  "tengutake": {
+    "author": "Strobilomyces",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Amanita_pantherina_060820wa.jpg",
+    "height": 1152,
+    "kind": "実物の参考写真（海外）",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/88/Amanita_pantherina_060820wa.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Amanita_pantherina_060820wa.jpg",
+    "status": "licensed-reference",
+    "subject": "テングタケの参考（Amanita pantherina、フランス産個体）",
+    "url": "./assets/photos/tengutake-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 104858,
+        "height": 427,
+        "path": "./assets/photos/tengutake-card.webp",
+        "sha256": "ffa267083a9e350e46e9614d7355301dc548a14abf29045a7880fc0b541fab3d",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 344280,
+        "height": 853,
+        "path": "./assets/photos/tengutake-zoom.webp",
+        "sha256": "38df5c6acfed4eeb8b9503aad5c07f7b2cd06bb299f482a4ef4e2eddb0d77c4f",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 1728,
+    "zoomUrl": "./assets/photos/tengutake-zoom.webp"
   },
   "tick": {
     "author": "Commonsource",

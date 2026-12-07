@@ -1,6 +1,6 @@
 # ローカル写真の出典・ライセンス台帳
 
-WebP登録 52項目 / 104ファイル / 18,470,100 bytes。
+WebP登録 58項目 / 116ファイル / 21,102,230 bytes。
 
 写真は各作品のライセンスに従います。AI生成画像ではありません。
 
@@ -10,6 +10,8 @@ WebP登録 52項目 / 104ファイル / 18,470,100 bytes。
 |aconite|トリカブト属の参考（オクトリカブト）|[KENPEI](https://commons.wikimedia.org/wiki/File:Aconitum_japonicum2.jpg)|[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |amami-ishikawa-frog|アマミイシカワガエル（Odorrana splendida）|[Mmsmr](https://commons.wikimedia.org/wiki/File:%E3%82%A2%E3%83%9E%E3%83%9F%E3%82%A4%E3%82%B7%E3%82%AB%E3%83%AF%E3%82%AC%E3%82%A8%E3%83%AB.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |amami-rabbit|アマミノクロウサギ|[Totti](https://commons.wikimedia.org/wiki/File:Pentalagus_furnessi_Amami.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
+|arisaema|テンナンショウ属の参考（マムシグサとして掲載された Arisaema japonicum）|[Qwert1234](https://commons.wikimedia.org/wiki/File:Arisaema_japonicum_1.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|ayu-modoki|アユモドキ（Parabotia curtus、旧学名 Leptobotia curta）|[Totti](https://commons.wikimedia.org/wiki/File:Leptobotia_curta_Miyajima.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |bear|ツキノワグマ|[japanbearandforestsociety](https://commons.wikimedia.org/wiki/File:Ursusthibetanus.JPG)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |blue-octopus|ヒョウモンダコ属の参考|[David Breneman](https://commons.wikimedia.org/wiki/File:Blue-ringed-octopus.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |bonin-azalea|ムニンツツジ|[Daderot](https://commons.wikimedia.org/wiki/File:Rhododendron_boninense_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo%2C_Japan_-_DSC05900.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -27,6 +29,7 @@ WebP登録 52項目 / 104ファイル / 18,470,100 bytes。
 |foxglove|ジギタリスのなかま（Digitalis purpurea）|[Bartosz Cuber](https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_-_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |gloriosa|Gloriosa superba|[Dr.Subhransu](https://commons.wikimedia.org/wiki/File:Gloriosa_superba_plant.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |hanashinobu|ハナシノブ 'Aso'（栽培株）|[sunoochi](https://commons.wikimedia.org/wiki/File:Polemonium_kiushianum_%27Aso%27_Kitam.%2C_Acta_Phytotax._Geobot._10%283%29_179_%281941%29._%2851219208373%29.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
+|hashiridokoro|ハシリドコロ（Scopolia japonica）|[Alpsdake](https://commons.wikimedia.org/wiki/File:Scopolia_japonica.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |hornet|オオスズメバチ（頭部）|[Gary Alpert at en.wikipedia](https://commons.wikimedia.org/wiki/File:Vespa_mandarinia.jpg)|[CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)|WebP変換・表示用縮小・メタデータ除去|
 |hydrangea|アジサイのなかま|[Vinayaraj](https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |iriomote-cat|イリオモテヤマネコ|[Momotarou2012](https://commons.wikimedia.org/wiki/File:Iriomote_cat_Stuffed_specimen.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -52,6 +55,9 @@ WebP登録 52項目 / 104ファイル / 18,470,100 bytes。
 |snowflake|スノーフレーク（Leucojum aestivum）|[Meneerke bloem](https://commons.wikimedia.org/wiki/File:Leucojum_aestivum_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |stonefish|オニダルマオコゼ|[Liné1](https://commons.wikimedia.org/wiki/File:Synanceia_verrucosa_by_Line1.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |striped-catfish|ゴンズイ（Plotosus lineatus）|[Hectonichus](https://commons.wikimedia.org/wiki/File:Plotosidae_-_Plotosus_lineatus.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|sugihiratake|スギヒラタケ（Pleurocybella porrigens）|[東電脳公司](https://commons.wikimedia.org/wiki/File:Pleurocybella_porrigens020359.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|tamasudare|タマスダレ（Zephyranthes candida）|[Eichi-Hatou (Qian2007)](https://commons.wikimedia.org/wiki/File:Zephyranthes_candida_2024.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|tengutake|テングタケの参考（Amanita pantherina、フランス産個体）|[Strobilomyces](https://commons.wikimedia.org/wiki/File:Amanita_pantherina_060820wa.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |tick|フタトゲチマダニ（吸血後のメス・腹側）|[Commonsource](https://commons.wikimedia.org/wiki/File:Haemaphysalis_longicornis_2.jpg)|[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |veratrum|バイケイソウ属の参考（Veratrum album の葉）|[Daniel78](https://commons.wikimedia.org/wiki/File:Veratrum_Album.jpg)|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|WebP変換・表示用縮小・メタデータ除去|
 |water-hemlock|ドクゼリ|[Krzysztof Ziarnek, Kenraiz](https://commons.wikimedia.org/wiki/File:Cicuta_virosa_kz01.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
