@@ -35,17 +35,17 @@ await page.locator("#study-search").fill("みやこたなご");await page.locato
 await page.locator('[data-template="compare"]').click();assert.equal(await page.locator(".sheet-comparison>section").count(),2);
 await page.locator('[data-template="ecosystem"]').click();await page.locator('[data-study-lesson="mussel-fish"]').click();assert.match(await page.locator("#worksheet-preview").innerText(),/二枚貝/);
 await page.emulateMedia({media:"print"});assert.equal(await page.locator(".study-settings").isVisible(),false);assert.equal(await page.locator("#worksheet-preview").isVisible(),true);await page.emulateMedia({media:"screen"});
-await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/region/kanto"]').waitFor();
+await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/region/kanto"]').waitFor();for(const area of ["hokkaido","tohoku","shikoku"]){assert.equal(await page.locator('[data-page="explore/region/'+area+'"]').count(),1);}
 await page.locator('[data-page="explore/region/kanto"]').click();await page.locator("[data-exp-answer]").first().waitFor();
 await page.locator('[data-exp-answer]:not([data-exp-answer="miyako-bitterling"])').first().click();await page.locator("[data-exp-retry]").click();
 await page.locator('[data-exp-answer="miyako-bitterling"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/発見図鑑に登録/);await page.locator(".fresh-card .collect-new").waitFor();
 assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-no-chizu-v1")).discovered.includes("miyako-bitterling")));
-await page.locator("[data-exp-next]").click();await page.locator("[data-exp-restart]").waitFor();await page.locator('.exp-overview [data-page="explore/collection"]').click();await page.locator(".exp-badges").waitFor();assert.ok((await page.locator(".exp-badge.earned").count())>=2);
+await page.locator("[data-exp-next]").click();await page.locator("[data-exp-answer]").first().waitFor();await page.locator('.expedition-header [data-page="explore/collection"]').click();await page.locator(".exp-badges").waitFor();assert.ok((await page.locator(".exp-badge.earned").count())>=1);
 await page.locator('.expedition-header [data-page="explore/mission"]').click();await page.locator('[data-exp-challenge-answer="0"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/正解/);
 await page.locator('.expedition-header [data-page="explore/silhouette"]').click();await page.locator(".exp-silhouette svg").waitFor();await page.locator('[data-exp-challenge-answer="0"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/正解/);
 const exp=await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-expedition-v1")));assert.deepEqual(exp.missions,["rail-forest"]);assert.deepEqual(exp.silhouettes,["mammal"]);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"expedition mobile page horizontal overflow");
-await page.locator('.expedition-header [data-page="explore/cards"]').click();await page.locator(".museum-collect-card").first().waitFor();assert.equal(await page.locator(".museum-collect-card").count(),36);
+await page.locator('.expedition-header [data-page="explore/cards"]').click();await page.locator(".museum-collect-card").first().waitFor();assert.equal(await page.locator(".museum-collect-card").count(),53);
 await page.locator('[data-collect-filter="status"][data-value="owned"]').click();assert.equal(await page.locator(".museum-collect-card").count(),1);assert.match(await page.locator(".museum-collect-card").innerText(),/ミヤコタナゴ/);
 await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/habitat/freshwater"]').first().click();await page.locator("[data-exp-answer]").first().waitFor();assert.match(await page.locator(".expedition-header h1").innerText(),/河川・湖沼/);
 await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/habitat/sea"]').first().click();await page.locator(".sea-stage-banner").waitFor();assert.match(await page.locator(".sea-stage-banner").innerText(),/発見率には加算しません/);

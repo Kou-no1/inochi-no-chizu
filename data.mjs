@@ -1136,5 +1136,639 @@ export const species = [
       "status": "pending",
       "kind": null
     }
+  },
+  {
+    "id": "yubari-lagotis",
+    "name": "ユウバリソウ",
+    "scientific": "Lagotis takedana",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "北海道"
+    ],
+    "prefectureCodes": [
+      "01"
+    ],
+    "habitats": [
+      "高山"
+    ],
+    "easy": "つやのある葉と、小さな白い花をもつ北海道の高山植物。",
+    "description": "肉厚の葉をもつ多年草。花茎に白い花がまとまってつく。",
+    "threat": "自然分布が限られ、開花株数が少ないと評価されている。個別の減少要因は資料に記載がない。",
+    "protection": "生育環境を傷つけず、採取しない。生育状況を継続して調べることが重要。",
+    "size": "花茎の高さ 10〜20cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/998.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/998.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "ezo-stone-loach",
+    "name": "エゾホトケドジョウ",
+    "scientific": "Lefua nikkonis",
+    "assessmentScientific": "Lefua costata nikkonis",
+    "group": "魚類",
+    "rank": "EN",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "北海道"
+    ],
+    "prefectureCodes": [
+      "01"
+    ],
+    "habitats": [
+      "湿地",
+      "河川・湖沼"
+    ],
+    "easy": "小さな暗い点模様がある、北海道の淡水魚。",
+    "description": "口の周りにひげがあり、流れのゆるい湿地の水辺で小動物を食べる。青森県の記録は移入として扱い、自然分布に含めない。",
+    "threat": "湿地や水辺の環境変化への注意が必要。",
+    "protection": "湿地と水辺を保全し、魚の放流や移動は専門家の判断に従う。",
+    "size": "全長 約7cm（資料による）",
+    "source": "https://www.nies.go.jp/biodiversity/invasive/DB/detail/50760.html",
+    "sourceLabel": "国立環境研究所：自然分布・生態",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=14",
+    "evidence": [
+      {
+        "label": "国立科学博物館：固有性・形態",
+        "url": "https://www.kahaku.go.jp/research/db/zoology/uodas_freshdb/area/cobitididae/026.html"
+      }
+    ],
+    "taxonomyNote": "国立科学博物館・国立環境研究所の種としての学名を用い、2020年評価時の亜種表記を併記する。",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "miyabe-char",
+    "name": "ミヤベイワナ",
+    "scientific": "Salvelinus malma miyabei",
+    "group": "魚類",
+    "rank": "VU",
+    "year": 2020,
+    "taxon": "亜種",
+    "regions": [
+      "北海道"
+    ],
+    "prefectureCodes": [
+      "01"
+    ],
+    "habitats": [
+      "河川・湖沼"
+    ],
+    "easy": "赤い斑点をもつ、北海道の湖に固有のイワナのなかま。",
+    "description": "湖を利用して独自の特徴をもつようになった。プランクトンを食べることに適したえらの構造をもつ。",
+    "threat": "自然分布が限られ、湖と流入河川の環境や資源量の変化の影響を受けやすい。",
+    "protection": "湖と河川の環境を保全し、地域の保護・資源管理の取り組みを尊重する。",
+    "size": "成熟体長 25〜30cm（文化遺産資料）",
+    "source": "https://online.bunka.go.jp/heritages/detail/164732",
+    "sourceLabel": "文化庁・文化遺産オンライン：特徴・保全",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=15",
+    "evidence": [
+      {
+        "label": "林野庁：固有性",
+        "url": "https://www.rinya.maff.go.jp/j/kokuyu_rinya/kokumin_mori/katuyo/reku/rekumori/shikaribetsu.html"
+      }
+    ],
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hayachine-edelweiss",
+    "name": "ハヤチネウスユキソウ",
+    "scientific": "Leontopodium hayachinense",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "東北"
+    ],
+    "prefectureCodes": [
+      "03"
+    ],
+    "habitats": [
+      "高山"
+    ],
+    "easy": "白っぽい星の形に見える苞葉をもつ、東北の高山植物。",
+    "description": "岩礫のある高山で育つ多年草。小さな花の集まりを星状の苞葉が囲む。",
+    "threat": "分布範囲が非常に限られ、定量的な絶滅リスク評価でENとされる。具体的な減少要因は資料に記載がない。",
+    "protection": "登山道などの利用ルールを守り、採取や踏み込みを避ける。生育状況を調べ続ける。",
+    "size": "高さ 15〜30cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1059.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1059.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "zeni-bitterling",
+    "name": "ゼニタナゴ",
+    "scientific": "Acheilognathus typus",
+    "group": "魚類",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "東北",
+      "関東",
+      "中部"
+    ],
+    "habitats": [
+      "河川・湖沼",
+      "湿地"
+    ],
+    "easy": "細かなうろこが金属のように光る、本州のタナゴ。",
+    "description": "浅い湖や池、水草のある水辺を利用する。二枚貝の中で卵が育つ。表示地域は自然分布の概略で、現存を保証しない。",
+    "threat": "水辺の環境変化、外来魚の侵入、二枚貝の減少。",
+    "protection": "魚と貝が暮らせる水環境を守り、外来魚の影響を減らす。",
+    "size": "全長 8〜10cm程度",
+    "source": "https://www.knsk-osaka.jp/zukan/zukan_database/tansui/2750b34e3c47c34/1450b715bb4f632.html",
+    "sourceLabel": "大阪府立環境農林水産総合研究所：淡水魚図鑑",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=12",
+    "evidence": [
+      {
+        "label": "環境省：指定候補種の概要",
+        "url": "https://www.env.go.jp/content/000270289.pdf#page=3"
+      }
+    ],
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "shinai-topmouth-gudgeon",
+    "name": "シナイモツゴ",
+    "scientific": "Pseudorasbora pumila",
+    "group": "魚類",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "東北",
+      "中部"
+    ],
+    "habitats": [
+      "河川・湖沼",
+      "湿地"
+    ],
+    "easy": "頭がやや大きく、ずんぐりした体つきの淡水魚。",
+    "description": "水草のある池や沼で暮らす日本固有種。関東の自然個体群は消失したとされるため、現在の探検地域には含めない。",
+    "threat": "池沼環境の変化、近縁種モツゴや外来魚の影響。",
+    "protection": "自然度の高い池沼の保全と、魚の人為的な移動を防ぐこと。",
+    "size": "全長 最大約8cm",
+    "source": "https://www.knsk-osaka.jp/zukan/zukan_database/tansui/2750b34e3c47c34/2650b6fded3f428.html",
+    "sourceLabel": "大阪府立環境農林水産総合研究所：淡水魚図鑑",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=12",
+    "evidence": [
+      {
+        "label": "環境省：指定候補種の概要",
+        "url": "https://www.env.go.jp/content/000270289.pdf#page=4"
+      }
+    ],
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "northern-medaka",
+    "name": "キタノメダカ",
+    "scientific": "Oryzias sakaizumii",
+    "group": "魚類",
+    "rank": "VU",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "東北",
+      "中部",
+      "近畿"
+    ],
+    "habitats": [
+      "河川・湖沼",
+      "湿地"
+    ],
+    "easy": "北日本を中心に暮らす、小さなメダカ。",
+    "description": "水草の多い川、池や田んぼなどに生息する。ミナミメダカと区別される日本固有種。",
+    "threat": "河川改修などによる水辺の縮小・分断。",
+    "protection": "水草のある水辺を保全し、飼育メダカを野外に放さない。",
+    "size": "全長 約4cm",
+    "source": "https://www.thr.mlit.go.jp/aomori/medaka/ikimono/041214_ikimono/pdf/medaka.pdf",
+    "sourceLabel": "国土交通省：生き物資料",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=15",
+    "evidence": [
+      {
+        "label": "環境省：生息環境保全等調査",
+        "url": "https://www.env.go.jp/content/000187000.pdf#page=20"
+      }
+    ],
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "shikoku-clawed-salamander",
+    "name": "シコクハコネサンショウウオ",
+    "scientific": "Onychodactylus kinneburi",
+    "group": "両生類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "四国",
+      "中国"
+    ],
+    "prefectureCodes": [
+      "33",
+      "34",
+      "35",
+      "36",
+      "38",
+      "39"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "細長い尾と背中の黄色系の模様が特徴のサンショウウオ。",
+    "description": "四国と中国地方の冷涼で湿った森林、水辺の環境を必要とする。",
+    "threat": "森林の伐採や河川改修、環境の分断、外来魚による捕食。",
+    "protection": "湿った自然林と渓流の環境を一体として保全する。",
+    "size": "全長 12〜18cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/749.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/749.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "ishizuchi-salamander",
+    "name": "イシヅチサンショウウオ",
+    "scientific": "Hynobius hirosei",
+    "group": "両生類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "四国"
+    ],
+    "prefectureCodes": [
+      "36",
+      "37",
+      "38",
+      "39"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "石板のような色の背中をもつ、四国の山地のサンショウウオ。",
+    "description": "森林と渓流に暮らす。成長段階によって色や斑点の見え方が異なる。",
+    "threat": "森林伐採、道路・河川工事、自然災害やシカによる植生の変化。",
+    "protection": "森林と安定した水環境を保全し、採取を避ける。",
+    "size": "全長 12〜20.5cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/740.html",
+    "previousRank": "NT（2020年）",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/740.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "iyo-salamander",
+    "name": "イヨシマサンショウウオ",
+    "scientific": "Hynobius kuishiensis",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "四国"
+    ],
+    "prefectureCodes": [
+      "36",
+      "38",
+      "39"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "褐色系の体に明るい斑点がある、四国固有の両生類。",
+    "description": "森林の水辺に依存する。近縁種と形が似ていることがあり、2019年に別種として記載された。",
+    "threat": "森林の改変、自然災害、シカの食害による林床の乾燥。",
+    "protection": "森林と水環境の保全、捕獲・採取を避けること。",
+    "size": "全長 8.7〜11.9cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/712.html",
+    "previousRank": "VU（2020年）",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/712.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "tsurugi-salamander",
+    "name": "ツルギサンショウウオ",
+    "scientific": "Hynobius tsurugiensis",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "四国"
+    ],
+    "prefectureCodes": [
+      "36",
+      "39"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "褐色の背中に淡い模様をもつ、四国東部のサンショウウオ。",
+    "description": "山地の森林と水のある環境に暮らす。2019年に別種として記載された。",
+    "threat": "森林の改変、豪雨、植生の変化による乾燥化、違法採集。",
+    "protection": "森林と水環境のつながりを守り、採取を防ぐ。",
+    "size": "成体の全長 8.9〜12.4cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/724.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/724.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "shikoku-anemone",
+    "name": "シコクイチゲ",
+    "scientific": "Anemone sikokiana",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "四国"
+    ],
+    "habitats": [
+      "高山"
+    ],
+    "easy": "白い花をいくつもつける、四国の岩場の植物。",
+    "description": "岩礫地などで生育する多年草。環境省の評価における分類を採用する。海外近縁種と同種とみなす見解もある。",
+    "threat": "採取、植生変化、シカの食害、撮影等の踏み込み。",
+    "protection": "植物を採取せず、環境を傷めないこと。生育状況の継続調査。",
+    "size": "高さ 25〜65cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/817.html",
+    "evidence": [
+      {
+        "label": "環境省：固有性と分類上の留意点",
+        "url": "https://www.env.go.jp/content/000270289.pdf#page=10"
+      }
+    ],
+    "taxonomyNote": "環境省の日本固有種としての扱いに従う。海外の近縁種と同種とする見解がある。",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/817.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hinai-loach",
+    "name": "ヒナイシドジョウ",
+    "scientific": "Cobitis shikokuensis",
+    "group": "魚類",
+    "rank": "EN",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "四国"
+    ],
+    "prefectureCodes": [
+      "38",
+      "39"
+    ],
+    "habitats": [
+      "河川・湖沼"
+    ],
+    "easy": "体の側面に暗い斑紋をもつ、四国固有の小さな魚。",
+    "description": "流れのある川の礫の環境に依存する。イシドジョウと区別される種。",
+    "threat": "水質や河床環境の悪化、観賞目的の乱獲。",
+    "protection": "川の水質と河床の環境を守り、捕獲を防ぐ。",
+    "size": "通常6cm未満（高知県資料）",
+    "source": "https://www.pref.kochi.lg.jp/doc/siteisyu/file_contents/file_201972291852_1.pdf",
+    "sourceLabel": "高知県：指定希少野生動植物資料",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=14",
+    "evidence": [
+      {
+        "label": "愛媛県：特定希少野生動植物",
+        "url": "https://www.pref.ehime.jp/page/6404.html"
+      }
+    ],
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "giant-salamander",
+    "name": "オオサンショウウオ",
+    "scientific": "Andrias japonicus",
+    "group": "両生類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "中部",
+      "近畿",
+      "中国",
+      "四国",
+      "九州"
+    ],
+    "habitats": [
+      "河川・湖沼"
+    ],
+    "easy": "大きく平たい頭をもつ、日本固有の大型の両生類。",
+    "description": "生活の大部分を川で過ごし、魚やカニなどを食べる。外来の近縁種や交雑個体とは写真だけでは区別できない。",
+    "threat": "河川環境の改変、移動の分断、外来近縁種との交雑。",
+    "protection": "河川環境の保全と専門家による外来種・交雑対策。捕獲しない。",
+    "size": "全長 60〜70cm程度が多い（最大150cm以上）",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/751.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/751.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "tokyo-salamander",
+    "name": "トウキョウサンショウウオ",
+    "scientific": "Hynobius tokyoensis",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "関東"
+    ],
+    "prefectureCodes": [
+      "09",
+      "11",
+      "12",
+      "13",
+      "14"
+    ],
+    "habitats": [
+      "森林",
+      "湿地"
+    ],
+    "easy": "関東の丘陵地の森や水辺を利用する小型のサンショウウオ。",
+    "description": "褐色から黒色まで体色に幅がある。森林と繁殖に必要な水辺の両方に依存する。",
+    "threat": "開発や水辺の減少、環境の分断などによる個体群の減少。",
+    "protection": "丘陵地の森林と湿地を保全し、捕獲しない。",
+    "size": "全長 約8〜13cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/722.html",
+    "previousRank": "VU（2020年）",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/722.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "nagoya-pond-frog",
+    "name": "ナゴヤダルマガエル",
+    "scientific": "Pelophylax porosus brevipodus",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "中部",
+      "近畿",
+      "中国"
+    ],
+    "habitats": [
+      "湿地",
+      "河川・湖沼"
+    ],
+    "easy": "比較的短い後ろ脚と丸い黒い模様をもつ、水田のカエル。",
+    "description": "低湿地や水田に強く依存する。四国の個体群は近年絶滅したと評価されているため、現在の探検地域には含めない。",
+    "threat": "水田の減少や営農形態の変化、低湿地の分断。",
+    "protection": "水田と周辺の水路などの環境保全。野外個体の持ち帰りや移動をしない。",
+    "size": "体長 オス約5.6cm／メス約6.3cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/733.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/733.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hakuba-salamander",
+    "name": "ハクバサンショウウオ",
+    "scientific": "Hynobius hidamontanus",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "中部"
+    ],
+    "prefectureCodes": [
+      "15",
+      "16",
+      "20",
+      "21"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "河川・湖沼"
+    ],
+    "easy": "紫がかった褐色の体に銀白色の細かな点がある、小型の両生類。",
+    "description": "中部の森林と湿原などを利用する日本固有種。",
+    "threat": "湿地の乾燥化、開発、水質の悪化、違法採集。",
+    "protection": "湿地と森林の保全、水環境の維持、採取防止。",
+    "size": "オスの全長 約7.5〜10.5cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/709.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/709.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
   }
 ];
