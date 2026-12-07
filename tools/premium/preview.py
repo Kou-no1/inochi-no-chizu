@@ -60,7 +60,8 @@ function place(stage,img,point){
 function render(point=[0.5,0.5]){
   const {p,stage,img}=current();
   const w=Number(img.dataset.width),h=Number(img.dataset.height);
-  const fit=Math.max(1,Math.min(stage.clientWidth/w,stage.clientHeight/h,1)*w);
+  // Keep the fit baseline stable when zooming introduces scrollbars.
+  const fit=Math.max(1,Math.min((stage.offsetWidth-2*stage.clientLeft)/w,(stage.offsetHeight-2*stage.clientTop)/h,1)*w);
   img.style.width=(fit*zoom)+'px';
   p.querySelectorAll('[data-zoom]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.zoom)===zoom)));
   p.querySelector('.zoom-status').textContent=zoom+'倍（全体表示基準）';

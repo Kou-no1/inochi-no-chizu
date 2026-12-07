@@ -81,7 +81,7 @@ class PreviewTest(unittest.TestCase):
                     stage.focus()
                     stage.press("Home")
                     self.assertAlmostEqual(image.evaluate("e=>e.getBoundingClientRect().width"),fit_width,delta=1)
-                    panel.get_by_role("button",name="部分図 試験用").click()
+                    panel.locator("[data-crop]").click()
                     self.assertGreater(image.evaluate("e=>e.getBoundingClientRect().width"),fit_width)
                     page.locator("[data-specimen='1']").click()
                     self.assertEqual(page.locator(".specimen:visible h2").inner_text(),self.rows[1]["name"])
