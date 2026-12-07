@@ -10,6 +10,8 @@ LIMIT=48_000_000 # margin below note's documented 50 MB/file limit
 DPI=300
 VOLUME="日本の美しい希少生物20選"
 FORMATS={"atlas":(210,297,126,84),"poster":(297,420,255,170),"cards":(210,297,78,52)}
+OBSERVATION_BOXES={"inline":(43,29),"full-page":(64,44)}
+OBSERVATION_FEATURES={"feather","fur","eye","scale","beak","foot","shell","skin","flower","leaf","stem","wing","antenna","other"}
 
 def esc(v): return html.escape(str(v or ""),quote=True)
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -53,15 +55,27 @@ def inspect(manifest, root, release=False, catalog=None):
         placements={k:fit(w,h,a,b) for k,(_,_,a,b) in FORMATS.items()}
         if 'cardDescription' in r and (not isinstance(r['cardDescription'],str) or not 1<=len(r['cardDescription'])<=80): raise ValueError('card description exceeds layout budget')
         observations=r.get('observations',[])
-        if not isinstance(observations,list) or len(observations)>2: raise ValueError('at most two observation crops')
+        if not isinstance(observations,list) or len(observations)>4: raise ValueError('at most four observation crops')
+        layout=r.get('observationLayout','full-page' if len(observations)>2 else 'inline')
+        if not isinstance(layout,str) or layout not in OBSERVATION_BOXES: raise ValueError('invalid observation layout')
+        if layout=='inline' and len(observations)>2: raise ValueError('inline supports at most two observation crops')
+        if layout=='full-page' and not observations: raise ValueError('full-page requires observation crops')
         crop_ppis=[]
+        seen_boxes=set()
+        seen_titles=set()
         for ob in observations:
             if not isinstance(ob,dict) or not isinstance(ob.get('title'),str) or not 1<=len(ob['title'])<=20 or not isinstance(ob.get('text'),str) or not 1<=len(ob['text'])<=65: raise ValueError('invalid observation text')
             box=ob.get('box')
             if not isinstance(box,list) or len(box)!=4 or any(type(n)!=int for n in box): raise ValueError('invalid crop coordinates')
             x,y,cw,ch=box
             if min(x,y)<0 or min(cw,ch)<=0 or x+cw>w or y+ch>h: raise ValueError('observation crop outside native master')
-            crop_ppis.append(fit(cw,ch,43,29)[2])
+            if not ob['title'].strip() or not ob['text'].strip(): raise ValueError('empty observation text')
+            title=ob['title'].strip()
+            if tuple(box) in seen_boxes or title in seen_titles: raise ValueError('duplicate observation crop or title')
+            seen_boxes.add(tuple(box))
+            seen_titles.add(title)
+            if 'feature' in ob and (not isinstance(ob['feature'],str) or ob['feature'] not in OBSERVATION_FEATURES): raise ValueError('invalid observation feature')
+            crop_ppis.append(fit(cw,ch,*OBSERVATION_BOXES[layout])[2])
         blockers=[]
         if any(ppi<DPI for ppi in crop_ppis): blockers.append('観察部分図の解像度不足')
         if not approval(r,'scienceReview') or r.get('scienceReview',{}).get('independent') is not True: blockers.append('形態・分類の独立確認')
@@ -69,29 +83,49 @@ def inspect(manifest, root, release=False, catalog=None):
         for k,(_,_,dpi) in placements.items():
             if dpi<DPI: blockers.append(f'{k} 解像度不足 ({math.floor(dpi)} ppi)')
         if release and blockers: raise ValueError(f"{r['id']}: "+' / '.join(blockers))
-        checked.append({**r,'path':p,'width':w,'height':h,'placements':placements,'observationPpis':crop_ppis,'blockers':blockers})
+        checked.append({**r,'path':p,'width':w,'height':h,'placements':placements,'observationPpis':crop_ppis,'observationLayout':layout,'blockers':blockers})
     if release and not approval(manifest,'publicationReview'): raise ValueError('publication approval not recorded')
     return checked
 
 CSS='''*{box-sizing:border-box}html,body{margin:0;background:#fff;font-family:"Noto Sans CJK JP","BIZ UDPGothic",Meiryo,sans-serif;color:#213b3a}body{font-size:10pt;line-height:1.62}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:"Noto Serif CJK JP",serif;font-weight:700;line-height:1.25}a{color:#355d53;text-decoration:none;overflow-wrap:anywhere}.page{position:relative;break-after:page;overflow:hidden;background:#fbf8ef}.page:last-child{break-after:auto}.inner{padding:15mm 17mm}.topline{display:flex;justify-content:space-between;gap:8mm;align-items:center;border-bottom:.35mm solid #b29a66;padding-bottom:3mm;font-size:9pt;letter-spacing:.08em;color:#35584f}.edition{font-weight:700;color:#836735;font-size:8pt;letter-spacing:.14em}.draft{background:#f7e7d8;color:#783f23;font-weight:700;padding:1.5mm 3mm;border:.25mm solid #c4a187;border-radius:1.5mm;letter-spacing:0;font-size:8pt}.name{font-size:31pt;letter-spacing:.045em}.latin{font:italic 12pt Georgia,serif;color:#49675e}.plate{margin:5mm auto 2mm;display:flex;align-items:center;justify-content:center}.plate img{display:block;object-fit:contain}.label{font-size:7.5pt;color:#655e4f;line-height:1.5}.factrow{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:5mm 0}.factrow>div{border-top:.35mm solid #b29a66;padding:3mm 0 1mm}.factrow small{display:block;font-size:8pt;color:#6c735f}.factrow strong{font-size:12pt;color:#21483c}.details{display:grid;gap:3mm}.details h3{font-size:10pt;color:#806232;font-weight:700}.details p{font-size:10pt}.fine{font-size:7.3pt;color:#5b675e;line-height:1.5;overflow-wrap:anywhere}.bottom{position:absolute;bottom:9mm;left:17mm;right:17mm;border-top:.25mm solid #b9ae94;padding-top:2mm;display:flex;justify-content:space-between;gap:4mm;font-size:8pt;color:#617369}.cover{background:#193a39;color:#fff8e5}.cover .inner{padding:18mm 16mm}.cover .topline{color:#dfd3b0;border-color:#c1a673}.cover h1{font-size:34pt;letter-spacing:.04em;margin:10mm 0 2mm}.cover .premium{font:17pt Georgia,serif;letter-spacing:.25em;color:#e3c58b}.cover .subtitle{font-size:14pt;margin-top:6mm;color:#f0e2c2}.cover .cover-art{border:1mm double #d6bc86;padding:3mm;background:#fff9e8;border-radius:2mm;margin:7mm auto 4mm;width:max-content}.cover .bottom{color:#e2d6b6;border-color:#9f9d79}.cover-note{font-size:9pt;line-height:1.7;color:#e1d6bf}.poster .inner{padding:17mm 20mm}.poster .name{font-size:45pt;text-align:center;margin:12mm 0 2mm}.poster .latin{text-align:center;font-size:17pt}.poster .plate{margin:10mm auto 3mm}.poster .poster-copy{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:10mm;font-size:14pt}.poster .poster-copy h3{color:#806232;font-size:12pt;margin-bottom:2mm}.poster .poster-fine{margin-top:9mm}.poster .bottom{left:20mm;right:20mm}.cards{background:white}.cards .inner{padding:8mm 10mm}.cards .topline{margin-bottom:5mm}.cardgrid{display:grid;grid-template-columns:repeat(2,90mm);grid-auto-rows:125mm;gap:3mm 5mm}.cutcard{border:.35mm dashed #8c967e;padding:4mm;display:flex;flex-direction:column;min-height:0;background:#fbf8ef;overflow:hidden}.cardhead{background:#264b43;color:#ffedc8;margin:-4mm -4mm 3mm;padding:2mm 4mm;display:flex;justify-content:space-between;font-size:8pt;letter-spacing:.1em}.cutcard h2{font-size:15pt;margin-top:2mm}.cutcard .latin{font-size:8pt}.cutcard .plate{margin:2mm auto}.cutcard .label{font-size:6.5pt}.cutcard .cardfacts{margin:2mm 0;font-size:9pt;line-height:1.45}.cutcard .fine{margin-top:auto;font-size:6.3pt}.cardback{border:.35mm dashed #8c967e;background:#faf7ee;padding:6mm;font-size:10pt}.cardback h2{font-size:15pt;margin:2mm 0 4mm}.line{border-bottom:.25mm solid #b1b8ab;height:9mm}.smallprint{font-size:7pt;margin-top:4mm;color:#53665b}.obs-panel{border:.25mm solid #d6cbb0;background:#f3efe4;border-radius:2mm;padding:2.5mm}.obs-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin:2mm 0}.obs-card{display:flex;align-items:center;gap:2mm;min-width:0}.obs-card img{display:block;object-fit:contain;border:.2mm solid #d6cbb0}.obs-card strong{display:block;font-size:9pt;color:#21483c}.obs-card p{font-size:8.2pt;line-height:1.4}.obs-panel>.label{font-size:6.8pt}'''
+CSS+='''.obs-plate .name{font-size:26pt;margin-top:5mm}.obs-intro{margin:3mm 0 5mm;font-size:10pt}.obs-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}.obs-page-card{border:.3mm solid #c7b991;background:#fffdf5;border-radius:2mm;padding:3mm;min-height:72mm;display:flex;flex-direction:column;gap:1.5mm;min-width:0}.obs-page-card figure{height:44mm;display:flex;align-items:center;justify-content:center;background:#f3efe4}.obs-page-card img{display:block;object-fit:contain}.obs-page-card strong{font-size:11pt;color:#21483c}.obs-page-card p{font-size:9pt;line-height:1.5;overflow-wrap:anywhere}.obs-page-card .label{font-size:7pt;color:#655e4f}.obs-page-foot{margin-top:5mm;border-top:.25mm solid #d6cbb0;padding-top:3mm}.obs-page-foot p{margin-bottom:2mm}'''
 def label(r,fmt,draft):
     return f'GPT Imagesによる生成画 / 実物写真ではありません / {r["width"]}×{r["height"]} px / 配置時 約{math.floor(r["placements"][fmt][2])} ppi'+(' / 形態確認前・販売不可' if draft else '')
 def pic(r,fmt):
     w,h,_=r['placements'][fmt]
     data=base64.b64encode(r['path'].read_bytes()).decode()
     return f'<img alt="{esc(r["name"])}の生成画" src="data:image/png;base64,{data}" style="width:{w:.3f}mm;height:{h:.3f}mm">'
-def observation_panel(r):
-    obs=r.get('observations',[])
-    if not obs: return '<div style="border:.25mm solid #d6cbb0;background:#f3efe4;border-radius:2mm;padding:3mm"><h3>観察のヒント</h3><p>形・色・模様のうち、気になった特徴を資料で確かめてみよう。どんな環境に暮らすのかも考えてみよう。</p></div>'
+def observation_cards(r,layout):
+    """Crop only the original private master; never invent a detail or resample."""
     import io
     cards=[]
     with Image.open(r['path']) as im:
-        for ob in obs:
-            x,y,cw,ch=ob['box']; w,h,ppi=fit(cw,ch,43,29)
+        for i,ob in enumerate(r.get('observations',[]),1):
+            x,y,cw,ch=ob['box']; w,h,ppi=fit(cw,ch,*OBSERVATION_BOXES[layout])
             buf=io.BytesIO(); im.crop((x,y,x+cw,y+ch)).save(buf,format='PNG')
             data=base64.b64encode(buf.getvalue()).decode()
-            cards.append(f'<div class="obs-card"><img src="data:image/png;base64,{data}" alt="{esc(ob["title"])}の原画部分図" style="width:{w:.3f}mm;height:{h:.3f}mm"><div><strong>{esc(ob["title"])}</strong><p>{esc(ob["text"])}</p></div></div>')
-    return '<div class="obs-panel"><h3>観察のポイント</h3><div class="obs-grid">'+''.join(cards)+'</div><p class="label">原画の一部を切り出した部分図。別画像の生成や画素の拡大は行っていません。</p></div>'
+            img=f'<img src="data:image/png;base64,{data}" alt="{esc(ob["title"])}の原画部分図" style="width:{w:.3f}mm;height:{h:.3f}mm">'
+            if layout=='full-page':
+                cards.append(f'<article class="obs-page-card"><figure>{img}</figure><strong>{i:02d}｜{esc(ob["title"])}</strong><p>{esc(ob["text"])}</p><p class="label">{cw}×{ch} px / 配置時 約{math.floor(ppi)} ppi</p></article>')
+            else:
+                cards.append(f'<div class="obs-card">{img}<div><strong>{esc(ob["title"])}</strong><p>{esc(ob["text"])}</p></div></div>')
+    return ''.join(cards)
+
+def observation_panel(r):
+    if not r.get('observations'):
+        return '<div style="border:.25mm solid #d6cbb0;background:#f3efe4;border-radius:2mm;padding:3mm"><h3>観察のヒント</h3><p>形・色・模様のうち、気になった特徴を資料で確かめてみよう。どんな環境に暮らすのかも考えてみよう。</p></div>'
+    if r['observationLayout']=='full-page':
+        return '<div class="obs-panel"><h3>精密観察ページへ</h3><p>次のページで、原画の部分図と観察のポイントを比べよう。</p></div>'
+    return '<div class="obs-panel"><h3>観察のポイント</h3><div class="obs-grid">'+observation_cards(r,'inline')+'</div><p class="label">原画の一部を切り出した部分図。別画像の生成や画素の拡大は行っていません。</p></div>'
+
+def observation_plate(r,draft,number):
+    return (header(draft,f'DETAIL PLATE {number:02d}')+
+        '<h1 class="name">精密観察｜'+esc(r['name'])+'</h1><p class="latin">'+esc(r['scientific'])+'</p>'+
+        '<p class="obs-intro">形・色・模様をじっくり見て、生き物の特徴を資料と照らし合わせよう。</p>'+
+        '<div class="obs-page-grid">'+observation_cards(r,'full-page')+'</div>'+
+        '<div class="obs-page-foot"><p class="fine">GPT Imagesによる生成画の部分図です。実物写真ではありません。原画から切り出したネイティブ画素を使用し、別画像の生成・画素の拡大は行っていません。'+('形態確認前・販売不可。' if draft else '')+'</p>'+
+        source(r)+'<p class="fine">絵だけで野生の生き物を同定したり、採取・捕獲したりしないでください。</p></div>'+
+        footer(f'{number:02d} / DETAIL',draft))
 
 def header(draft,tag='PREMIUM / VOL.01'):
     return '<div class="topline"><span>まなびたね｜いのちの地図</span><span class="edition">'+esc(tag)+'</span>'+('<span class="draft">制作試作・販売不可</span>' if draft else '')+'</div>'
@@ -108,6 +142,8 @@ def doc(fmt,rows,draft):
         for i,r in enumerate(rows,1):
             body=header(draft,f'PLATE {i:02d}')+'<div style="margin-top:5mm"><h1 class="name">'+esc(r['name'])+'</h1><p class="latin">'+esc(r['scientific'])+'</p>'+('<p class="label">旧学名：'+esc(r['previousScientific'])+'</p>' if r.get('previousScientific') else '')+'</div><figure class="plate">'+pic(r,fmt)+'</figure><p class="label" style="text-align:center">'+esc(label(r,fmt,draft))+'</p><div class="factrow"><div><small>絶滅危惧の評価</small><strong>'+esc(r['rank'])+'</strong></div><div><small>すみか</small><strong>'+esc(r['habitat'])+'</strong></div></div><div class="details"><div><h3>どんな生き物？</h3><p>'+esc(r['description'])+'</p></div><div><h3>いのちを守るために</h3><p>'+esc(r['protection'])+'</p></div>'+observation_panel(r)+source(r)+'<p class="fine">野生の生き物は採取・捕獲しません。絵から種の同定や安全性の判断をしないでください。</p></div>'+footer(f'{i:02d}',draft)
             pages.append(page(body))
+            if r['observationLayout']=='full-page':
+                pages.append(page(observation_plate(r,draft,i),'obs-plate'))
     elif fmt=='poster':
         for i,r in enumerate(rows,1):
             body=header(draft,'NATURAL HISTORY POSTER')+'<h1 class="name">'+esc(r['name'])+'</h1><p class="latin">'+esc(r['scientific'])+'</p><figure class="plate">'+pic(r,fmt)+'</figure><p class="label" style="text-align:center">'+esc(label(r,fmt,draft))+'</p><div class="poster-copy"><div><h3>生き物の特徴</h3><p>'+esc(r['description'])+'</p></div><div><h3>すみかと評価</h3><p>'+esc(r['habitat'])+'<br>'+esc(r['rank'])+'（'+esc(r['year'])+'年）</p></div></div><div class="poster-fine">'+source(r)+'<p class="fine">'+esc(r['protection'])+'</p></div>'+footer(f'A3 / {i:02d}',draft)
@@ -192,7 +228,7 @@ def build(manifest_path,out,release=False,browser_path=None,catalog_path=None):
                         if release and actual<299.9: raise ValueError('actual embedded image resolution below 300 ppi')
                         results.append({'file':part.name,'pages':n,'bytes':part.stat().st_size,'sha256':sha(part),'minEffectivePpi':math.floor(actual)})
             finally: browser.close()
-        report={'mode':'release' if release else 'draft-not-for-sale','items':len(rows),'files':results,'checks':[{'id':r['id'],'nativePixels':[r['width'],r['height']],'placements':{k:{'widthMm':round(a,2),'heightMm':round(b,2),'ppi':math.floor(d)} for k,(a,b,d) in r['placements'].items()},'observationPpis':[math.floor(d) for d in r['observationPpis']],'blockers':r['blockers']} for r in rows]}
+        report={'mode':'release' if release else 'draft-not-for-sale','items':len(rows),'files':results,'checks':[{'id':r['id'],'nativePixels':[r['width'],r['height']],'placements':{k:{'widthMm':round(a,2),'heightMm':round(b,2),'ppi':math.floor(d)} for k,(a,b,d) in r['placements'].items()},'observationPpis':[math.floor(d) for d in r['observationPpis']],'observationLayout':r['observationLayout'],'observationCount':len(r.get('observations',[])),'blockers':r['blockers']} for r in rows]}
         (temp/'quality-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         for file in temp.iterdir(): shutil.copy2(file,out/file.name)
     return report
