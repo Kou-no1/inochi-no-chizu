@@ -1,7 +1,7 @@
 import {prefectureByCode,prefectureMatch} from "./prefecture-model.mjs";
 import {conservationMissions,silhouetteQuestions} from "./expedition-data.mjs";
 export const regionSpecs=[["hokkaido","北海道"],["tohoku","東北"],["kanto","関東"],["chubu","中部"],["kinki","近畿"],["chugoku","中国"],["shikoku","四国"],["kyushu","九州"],["amami","奄美"],["okinawa","沖縄"],["ogasawara","小笠原"]];
-export const groupSpecs=[["mammal","哺乳類"],["bird","鳥類"],["reptile","爬虫類"],["amphibian","両生類"],["fish","魚類"],["insect","昆虫"],["plant","植物"],["other","その他動物"],["fungus","菌類"]];
+export const groupSpecs=[["mammal","哺乳類"],["bird","鳥類"],["reptile","爬虫類"],["amphibian","両生類"],["fish","魚類"],["insect","昆虫"],["mollusk","貝類"],["plant","植物"],["other","その他動物"],["fungus","菌類"]];
 export const habitatSpecs=[["forest","森林"],["wetland","湿地"],["freshwater","河川・湖沼"],["alpine","高山"],["meadow","草地・低木林"],["sea","海・海岸"]];
 export function expeditionScope(mode,seed){
  if(mode==="habitat"){const h=habitatSpecs.find(x=>x[0]===seed);return h?{type:"habitat",id:h[0],name:h[1]}:null;}

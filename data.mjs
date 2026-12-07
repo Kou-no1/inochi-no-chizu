@@ -86,7 +86,7 @@ export const species = [
     "name": "オガサワラオオコウモリ",
     "scientific": "Pteropus pselaphon",
     "group": "哺乳類",
-    "rank": "CR",
+    "rank": "EN",
     "year": 2020,
     "taxon": "種",
     "regions": [
@@ -120,7 +120,8 @@ export const species = [
       "changes": "表示用縮小のみ",
       "checked": "2026-12-07",
       "verification": "source-page"
-    }
+    },
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=1"
   },
   {
     "id": "miyako-bitterling",
@@ -1766,6 +1767,817 @@ export const species = [
     "assessment": "環境省 第5次レッドリスト",
     "distributionPrecision": "region",
     "sourceChecked": "2026-12-07",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "ryukyu-leaf-turtle",
+    "name": "リュウキュウヤマガメ",
+    "scientific": "Geoemyda japonica",
+    "group": "爬虫類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "沖縄の森の地面で生活する小型のカメ。",
+    "description": "森林の地表を主な生活場所とする陸生のカメ。",
+    "threat": "森林の改変、交通事故、外来動物、捕獲",
+    "protection": "森林の保全、道路での事故防止、捕獲の防止",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/938.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/938.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "japanese-pond-turtle",
+    "name": "ニホンイシガメ",
+    "scientific": "Mauremys japonica",
+    "group": "爬虫類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "関東",
+      "中部",
+      "近畿",
+      "中国",
+      "四国",
+      "九州"
+    ],
+    "habitats": [
+      "河川・湖沼",
+      "湿地"
+    ],
+    "easy": "水辺と陸を行き来する、日本固有のカメ。",
+    "description": "褐色系の甲羅を持つ。川や池などの水辺を利用し、さまざまな餌を食べる。",
+    "threat": "河川環境の改変、外来種との競合や交雑、捕獲",
+    "protection": "水辺と周辺の陸地を一体として保全し、外来種の放流を防ぐ",
+    "size": "背甲長 オス約13cm・メス約20cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/952.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/952.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    },
+    "previousRank": "NT（2020年）"
+  },
+  {
+    "id": "iheya-gecko",
+    "name": "イヘヤトカゲモドキ",
+    "scientific": "Goniurosaurus toyamai",
+    "group": "爬虫類",
+    "rank": "CR",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "体に明るい帯模様がある、沖縄のトカゲモドキ。",
+    "description": "森林で生活するトカゲモドキのなかま。",
+    "threat": "生息環境の変化、捕獲などが懸念される",
+    "protection": "森林の保全、捕獲の防止、生息状況の調査",
+    "size": "頭胴長 7.5〜8.5cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/933.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/933.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "kikuzato-stream-snake",
+    "name": "キクザトサワヘビ",
+    "scientific": "Opisthotropis kikuzatoi",
+    "group": "爬虫類",
+    "rank": "CR",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "森の水辺で生活するめずらしいヘビ。",
+    "description": "暗い体に黄色や橙色の斑点がある。淡水環境を利用し、甲殻類などを食べる。",
+    "threat": "水環境の変化、分断、外来動物による影響",
+    "protection": "森林と水辺の保全、水質維持、外来種対策",
+    "size": "頭胴長 約45〜55cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/936.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/936.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "kuroiwa-gecko",
+    "name": "クロイワトカゲモドキ",
+    "scientific": "Goniurosaurus kuroiwae",
+    "group": "爬虫類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "沖縄の森に暮らすトカゲモドキ。",
+    "description": "暗赤色の目を持ち、背に明るい線が見られる個体が多い。",
+    "threat": "森林環境の改変や分断、捕獲",
+    "protection": "森林保全、捕獲防止",
+    "size": "頭胴長 7.5〜9.5cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/940.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/940.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "madara-gecko",
+    "name": "マダラトカゲモドキ",
+    "scientific": "Goniurosaurus orientalis",
+    "group": "爬虫類",
+    "rank": "CR",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "沖縄の森林にすむトカゲモドキの一種。",
+    "description": "自然分布が限られた日本固有種。",
+    "threat": "道路などの開発、捕獲、外来動物の影響",
+    "protection": "生息環境の保全、捕獲の防止",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/932.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/932.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yaeyama-pond-turtle",
+    "name": "ヤエヤマイシガメ",
+    "scientific": "Mauremys mutica kami",
+    "group": "爬虫類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "湿地",
+      "河川・湖沼"
+    ],
+    "easy": "池や水田などを利用するカメ。",
+    "description": "イシガメのなかまで、比較的平たい甲羅を持つ。",
+    "threat": "水辺の減少、捕獲、外来個体との交雑",
+    "protection": "水辺環境の保全、人による移動や放流の防止",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/939.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/939.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "kerama-gecko",
+    "name": "ケラマトカゲモドキ",
+    "scientific": "Goniurosaurus sengokui",
+    "group": "爬虫類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "沖縄の森に暮らす、小型のトカゲモドキ。",
+    "description": "体の帯模様や斑点には個体による違いがある。",
+    "threat": "森林環境の減少や改変、捕獲",
+    "protection": "森林保全、生息状況の調査、捕獲の防止",
+    "size": "頭胴長 最大オス8.8cm・メス9.2cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/941.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/941.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yaeyama-box-turtle",
+    "name": "ヤエヤマセマルハコガメ",
+    "scientific": "Cuora flavomarginata evelynae",
+    "group": "爬虫類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林",
+      "湿地"
+    ],
+    "easy": "甲羅を箱のように閉じられるカメ。",
+    "description": "丸みのある背甲と、閉じることのできる腹甲を持つ。",
+    "threat": "森林の改変、道路、外来動物、捕獲",
+    "protection": "森林保全、道路での事故防止、捕獲の防止",
+    "size": "甲長 約11〜17cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/951.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/951.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "kume-gecko",
+    "name": "クメトカゲモドキ",
+    "scientific": "Goniurosaurus yamashinae",
+    "group": "爬虫類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "沖縄に固有のトカゲモドキ。",
+    "description": "黄色から褐色系の虹彩が特徴の一つ。",
+    "threat": "開発や捕獲などによる影響",
+    "protection": "森林環境の保全、捕獲の防止",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/942.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/942.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "obi-gecko",
+    "name": "オビトカゲモドキ",
+    "scientific": "Goniurosaurus splendens",
+    "group": "爬虫類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "奄美"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "奄美の森にすむトカゲモドキ。",
+    "description": "小さな無脊椎動物などを食べて生活する。",
+    "threat": "農地や道路などの開発、捕獲",
+    "protection": "森林の保全と捕獲防止",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/954.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/954.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "miyako-keelback",
+    "name": "ミヤコヒバァ",
+    "scientific": "Hebius concelarus",
+    "group": "爬虫類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "草地・低木林"
+    ],
+    "easy": "沖縄の森林や水辺で生活するヘビ。",
+    "description": "地表だけでなく、植物なども利用する日本固有種。",
+    "threat": "開発、生息地の分断、外来種の影響",
+    "protection": "生息環境の保全と外来種対策",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/948.html",
+    "sourceLabel": "環境省：第5次レッドデータブック（いきものログ）",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/948.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "amami-spiny-rat",
+    "name": "アマミトゲネズミ",
+    "scientific": "Tokudaia osimensis",
+    "group": "哺乳類",
+    "rank": "EN",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "奄美"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "とげのような毛を持つ奄美のネズミ。",
+    "description": "硬く平たい毛が特徴の日本固有のネズミ。",
+    "threat": "森林の改変、外来動物による捕食",
+    "protection": "森林保全と外来種対策",
+    "size": "頭胴長 約8.9〜16cm",
+    "source": "https://kyushu.env.go.jp/okinawa/awcc/animal.html",
+    "sourceLabel": "環境省：種別・保全情報",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=1",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "tokunoshima-spiny-rat",
+    "name": "トクノシマトゲネズミ",
+    "scientific": "Tokudaia tokunoshimensis",
+    "group": "哺乳類",
+    "rank": "EN",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "奄美"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "奄美の森林に暮らすトゲネズミのなかま。",
+    "description": "とげ状の毛を持つ日本固有種。",
+    "threat": "生息環境の改変、外来動物による捕食",
+    "protection": "森林保全、外来種対策、生息状況の調査",
+    "size": "資料確認中",
+    "source": "https://kyushu.env.go.jp/okinawa/awcc/animal.html",
+    "sourceLabel": "環境省：種別・保全情報",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=1",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "okinawa-spiny-rat",
+    "name": "オキナワトゲネズミ",
+    "scientific": "Tokudaia muenninki",
+    "group": "哺乳類",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "沖縄の森に暮らすトゲネズミ。",
+    "description": "種子や昆虫などを食べる日本固有のネズミ。",
+    "threat": "森林環境の変化、外来動物の影響",
+    "protection": "森林保全、外来種対策、保全のための調査",
+    "size": "頭胴長 約11.2〜17.5cm",
+    "source": "https://www.env.go.jp/content/900525190.pdf",
+    "sourceLabel": "環境省：種別・保全情報",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=1",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "long-haired-rat",
+    "name": "ケナガネズミ",
+    "scientific": "Diplothrix legata",
+    "group": "哺乳類",
+    "rank": "EN",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "奄美",
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "46",
+      "47"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "長い毛を持つ大型のネズミ。",
+    "description": "夜間に活動し、樹上も利用する。長く粗い毛が特徴。",
+    "threat": "森林の改変、外来動物による捕食",
+    "protection": "森林保全、外来種対策、交通事故の防止",
+    "size": "頭胴長 約22〜33cm",
+    "source": "https://www.env.go.jp/nature/isan/worldheritage/amami/area/a09.html",
+    "sourceLabel": "環境省：種別・保全情報",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=1",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "orii-shrew",
+    "name": "オリイジネズミ",
+    "scientific": "Crocidura orii",
+    "group": "哺乳類",
+    "rank": "EN",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "奄美"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [],
+    "easy": "奄美の固有種で、トガリネズミのなかま。",
+    "description": "資料となる標本が少なく、暮らしには未解明の点が多い。",
+    "threat": "個体数や減少要因の詳細は確認資料から特定できない",
+    "protection": "生息状況の継続調査と生息環境の保全",
+    "size": "資料確認中",
+    "source": "https://kyushu.env.go.jp/okinawa/awcc/animal.html",
+    "sourceLabel": "環境省：種別・保全情報",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=1",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "ryukyu-whirligig",
+    "name": "リュウキュウヒメミズスマシ",
+    "scientific": "Gyrinus ryukyuensis",
+    "group": "昆虫",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "46",
+      "47"
+    ],
+    "habitats": [
+      "湿地",
+      "河川・湖沼"
+    ],
+    "easy": "水面を泳ぐ小さな甲虫。",
+    "description": "黒っぽい楕円形の体を持つ。鹿児島県と沖縄県に分布するが、鹿児島県内の地域区分は未照合。",
+    "threat": "湿地や水辺の減少、水質悪化、農薬などの影響",
+    "protection": "水辺環境の保全と水質維持",
+    "size": "体長 約4〜5mm",
+    "source": "https://www.env.go.jp/press/files/jp/113140.pdf#page=12",
+    "sourceLabel": "環境省：種の概要資料",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=18",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "sharp-diving-beetle",
+    "name": "シャープゲンゴロウモドキ",
+    "scientific": "Dytiscus sharpi",
+    "group": "昆虫",
+    "rank": "CR",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "関東",
+      "中部"
+    ],
+    "habitats": [
+      "湿地",
+      "河川・湖沼"
+    ],
+    "easy": "本州の水辺に暮らす大型のゲンゴロウ。",
+    "description": "暗い色の楕円形の体を持つ水生甲虫。掲載地域は現存情報を確認できた広域区分に限り、過去の分布をすべて示したものではない。",
+    "threat": "湿地や水辺の減少、外来種の影響、捕獲",
+    "protection": "水辺の保全、外来種対策と捕獲防止",
+    "size": "体長 約2.8〜3.3cm",
+    "source": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0013.html",
+    "sourceLabel": "京都府：レッドデータブック",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=18",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "chichijima-snail",
+    "name": "チチジマカタマイマイ",
+    "scientific": "Mandarina chichijimana",
+    "group": "貝類",
+    "rank": "I",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "丸い殻を持つカタツムリ。",
+    "description": "殻の模様も特徴の一つで、森林の地表などを利用する。",
+    "threat": "外来の捕食動物、生息環境や植生の変化",
+    "protection": "森林保全、外来種対策、専門家による飼育・繁殖など",
+    "size": "殻径 約2.4cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/maimai20.html",
+    "sourceLabel": "環境省：カタマイマイ類の保護増殖事業",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=41",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "ana-snail",
+    "name": "アナカタマイマイ",
+    "scientific": "Mandarina hirasei",
+    "group": "貝類",
+    "rank": "I",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "平たい殻を持つカタツムリ。",
+    "description": "森林内で生活し、比較的平たい殻が特徴。",
+    "threat": "外来の捕食動物、生息環境や植生の変化",
+    "protection": "森林保全、外来種対策、専門家による飼育・繁殖など",
+    "size": "殻径 約2.1cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/maimai20.html",
+    "sourceLabel": "環境省：カタマイマイ類の保護増殖事業",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=41",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hishi-snail",
+    "name": "ヒシカタマイマイ",
+    "scientific": "Mandarina exoptata",
+    "group": "貝類",
+    "rank": "I",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "殻に角ばった部分があるカタツムリ。",
+    "description": "湿り気のある森林環境を利用する陸産貝類。",
+    "threat": "外来の捕食動物、生息環境や植生の変化",
+    "protection": "森林保全、外来種対策、専門家による飼育・繁殖など",
+    "size": "殻径 約2.3cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/maimai20.html",
+    "sourceLabel": "環境省：カタマイマイ類の保護増殖事業",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=41",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hime-snail",
+    "name": "ヒメカタマイマイ",
+    "scientific": "Mandarina hahajimana",
+    "group": "貝類",
+    "rank": "I",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "小さな殻を持つカタツムリ。",
+    "description": "殻の模様には違いがあり、森林の植物も利用する。",
+    "threat": "外来の捕食動物、生息環境や植生の変化",
+    "protection": "森林保全、外来種対策、専門家による飼育・繁殖など",
+    "size": "殻径 約1.6cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/maimai20.html",
+    "sourceLabel": "環境省：カタマイマイ類の保護増殖事業",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=41",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "kata-snail",
+    "name": "カタマイマイ",
+    "scientific": "Mandarina mandarina",
+    "group": "貝類",
+    "rank": "I",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "小笠原"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "小笠原の森林に暮らすカタツムリ。",
+    "description": "殻に暗い帯模様が見られる陸産貝類。",
+    "threat": "外来の捕食動物、生息環境や植生の変化",
+    "protection": "森林保全、外来種対策、専門家による飼育・繁殖など",
+    "size": "殻径 約2.8cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/maimai20.html",
+    "sourceLabel": "環境省：カタマイマイ類の保護増殖事業",
+    "assessmentSource": "https://www.env.go.jp/press/files/jp/114457.pdf#page=41",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v14",
     "media": {
       "status": "pending",
       "kind": null
