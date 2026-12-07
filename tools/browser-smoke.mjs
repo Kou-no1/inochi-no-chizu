@@ -7,8 +7,9 @@ const context=await browser.newContext({viewport:{width:1280,height:900},service
 const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
 await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();
 assert.equal(await page.locator(".museum-mosaic figure").count(),3);assert.equal(await page.locator(".museum-stages .museum-stage").count(),6);assert.equal(await page.locator(".museum-room").count(),6);
-await page.locator(".museum-hero [data-jump-map]").click();assert.ok(await page.locator("#museum-map").isVisible());
+await page.waitForFunction(()=>[...document.querySelectorAll(".museum-mosaic img")].every(img=>img.complete&&img.naturalWidth>0));
 await page.screenshot({path:"museum-desktop.png",animations:"disabled"});
+await page.locator(".museum-hero [data-jump-map]").click();assert.ok(await page.locator("#museum-map").isVisible());
 await page.locator('nav [data-page="gallery"]').click();
 await page.locator("#gallery-results .gallery-card").first().waitFor();
 assert.ok(await page.locator(".gallery-card").count()>=52);
@@ -49,7 +50,7 @@ await page.locator('[data-collect-filter="status"][data-value="owned"]').click()
 await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/habitat/freshwater"]').first().click();await page.locator("[data-exp-answer]").first().waitFor();assert.match(await page.locator(".expedition-header h1").innerText(),/河川・湖沼/);
 await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/habitat/sea"]').first().click();await page.locator(".sea-stage-banner").waitFor();assert.match(await page.locator(".sea-stage-banner").innerText(),/発見率には加算しません/);
 await page.locator('nav [data-page="map"]').click();await page.locator(".museum-hero").waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"museum mobile page horizontal overflow");
-await page.screenshot({path:"museum-mobile.png",animations:"disabled"});
+await page.waitForFunction(()=>[...document.querySelectorAll(".museum-mosaic img")].every(img=>img.complete&&img.naturalWidth>0));await page.screenshot({path:"museum-mobile.png",animations:"disabled"});
 await page.locator('nav [data-page="gallery"]').click();await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:60000});
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
