@@ -37,7 +37,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/iriomoteyamaneko.html",
       "rank": "CR",
       "year": 2020,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "japanese-ptarmigan",

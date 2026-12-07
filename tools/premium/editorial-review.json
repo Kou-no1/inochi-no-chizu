@@ -54,24 +54,36 @@
         446
       ],
       "status": "draft-created"
-    }
-  ],
-  "next": [
+    },
     {
       "id": "iriomote-cat",
-      "status": "brief-ready",
+      "sha256": "b657994d77e3be6d27f4b2c934d44b0c5d0090ff7a25bf988be075213c5cfa1d",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2851817,
       "source": [
         "https://www.env.go.jp/nature/kisho/hogozoushoku/iriomoteyamaneko.html",
         "https://www.rinya.maff.go.jp/kyusyu/keikaku/hogorin/kisyousyu/iriomoteyamaneko.html"
       ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
       "features": [
         "暗褐色の控えめな斑紋",
         "先が丸い短い耳・耳の後ろの白斑",
         "額と目の周りの白い模様",
         "先端まで太く見える尾"
       ],
-      "instruction": "成獣一頭の全身。象牙色背景、文字・枠・別種・地図なし。資料の比率を確認する。"
-    },
+      "observationPpis": [
+        385,
+        429
+      ],
+      "status": "draft-created",
+      "productionNote": "独立した全身のGPT Images原画候補。耳の後ろの白斑の位置、体型、尾、模様は独立審査で要確認。A3の255mm配置は約153ppi。原画は私的制作セットに保持。"
+    }
+  ],
+  "next": [
     {
       "id": "amami-rabbit",
       "status": "brief-ready",
@@ -103,5 +115,6 @@
       "instruction": "成鳥の冬羽を1個体で試作。冬羽の性別を記録し、別の季節の模様を混ぜない。象牙色背景、文字なし。"
     }
   ],
-  "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。"
+  "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
+  "phase22Rejected": "UI・文字入りの生成3件は、独立した原画ではなく、未確認・誤った評価や数値が含まれるため不採用。アマミノクロウサギとライチョウの採用原画は未制作。"
 }
