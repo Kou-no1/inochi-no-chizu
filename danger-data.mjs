@@ -1835,6 +1835,346 @@ export const dangerEntries = [
       "verification": "source-page",
       "visualChecked": true
     }
+  },
+  {
+    "id": "puffer-family",
+    "name": "フグのなかま",
+    "reading": "ふぐ",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "フグ科の魚には危険な自然毒を持つ種類がいる。",
+    "risk": "種類や個体による差があり、自己判断での調理・摂食は重大な中毒につながる。",
+    "action": "釣った魚や見慣れない魚を子どもだけで調理・試食しない。写真では安全性を判定できない。",
+    "after": "食べて体調が悪くなったら、すぐ大人に知らせて医療機関へ相談する。呼吸困難や意識の異常などは119番。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/animal_det_01.html",
+      "label": "厚生労働省：自然毒のリスクプロファイル",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15",
+    "riskContext": "摂食時の注意。触れる危険や、魚種全体が常に有毒であることを示さない。"
+  },
+  {
+    "id": "two-spot-red-snapper",
+    "name": "バラフエダイ",
+    "reading": "ばらふえだい",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "フエダイのなかまの海水魚。",
+    "risk": "個体によってシガテラ中毒の原因となる。外見や通常の加熱だけで安全性を判断できない。",
+    "action": "釣った魚や見慣れない魚を子どもだけで調理・試食しない。写真では安全性を判定できない。",
+    "after": "食べて体調が悪くなったら、すぐ大人に知らせて医療機関へ相談する。呼吸困難や意識の異常などは119番。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/animal_det_02.html",
+      "label": "厚生労働省：自然毒のリスクプロファイル",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15",
+    "riskContext": "摂食時の注意。触れる危険や、魚種全体が常に有毒であることを示さない。"
+  },
+  {
+    "id": "lyretail-grouper",
+    "name": "バラハタ",
+    "reading": "ばらはた",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "ハタのなかまの海水魚。",
+    "risk": "シガテラ中毒の原因となる場合がある。食用可否を見た目で判断しない。",
+    "action": "釣った魚や見慣れない魚を子どもだけで調理・試食しない。写真では安全性を判定できない。",
+    "after": "食べて体調が悪くなったら、すぐ大人に知らせて医療機関へ相談する。呼吸困難や意識の異常などは119番。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/animal_det_02.html",
+      "label": "厚生労働省：自然毒のリスクプロファイル",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15",
+    "riskContext": "摂食時の注意。触れる危険や、魚種全体が常に有毒であることを示さない。"
+  },
+  {
+    "id": "spotted-knifejaw",
+    "name": "イシガキダイ",
+    "reading": "いしがきだい",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "体に斑点が見られる魚。",
+    "risk": "シガテラ中毒が報告されている。すべての個体が有毒という意味ではない。",
+    "action": "釣った魚や見慣れない魚を子どもだけで調理・試食しない。写真では安全性を判定できない。",
+    "after": "食べて体調が悪くなったら、すぐ大人に知らせて医療機関へ相談する。呼吸困難や意識の異常などは119番。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/animal_det_02.html",
+      "label": "厚生労働省：自然毒のリスクプロファイル",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15",
+    "riskContext": "摂食時の注意。触れる危険や、魚種全体が常に有毒であることを示さない。"
+  },
+  {
+    "id": "blue-parrotfish",
+    "name": "アオブダイ",
+    "reading": "あおぶだい",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "ブダイのなかまの海水魚。",
+    "risk": "自然毒による重い食中毒を起こす場合がある。",
+    "action": "釣った魚や見慣れない魚を子どもだけで調理・試食しない。写真では安全性を判定できない。",
+    "after": "食べて体調が悪くなったら、すぐ大人に知らせて医療機関へ相談する。呼吸困難や意識の異常などは119番。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/animal_det_03.html",
+      "label": "厚生労働省：自然毒のリスクプロファイル",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15",
+    "riskContext": "摂食時の注意。触れる危険や、魚種全体が常に有毒であることを示さない。"
+  },
+  {
+    "id": "boxfish",
+    "name": "ハコフグ",
+    "reading": "はこふぐ",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "箱のような形の海水魚。",
+    "risk": "自然毒による食中毒が報告されている。自己判断で食べない。",
+    "action": "釣った魚や見慣れない魚を子どもだけで調理・試食しない。写真では安全性を判定できない。",
+    "after": "食べて体調が悪くなったら、すぐ大人に知らせて医療機関へ相談する。呼吸困難や意識の異常などは119番。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/animal_det_03.html",
+      "label": "厚生労働省：自然毒のリスクプロファイル",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15",
+    "riskContext": "摂食時の注意。触れる危険や、魚種全体が常に有毒であることを示さない。"
+  },
+  {
+    "id": "oilfish",
+    "name": "バラムツ",
+    "reading": "ばらむつ",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "海にすむクロタチカマスのなかま。",
+    "risk": "消化しにくい脂質により下痢などを起こす。日本では食用としての販売が禁止されている。",
+    "action": "釣った魚や見慣れない魚を子どもだけで調理・試食しない。写真では安全性を判定できない。",
+    "after": "食べて体調が悪くなったら、すぐ大人に知らせて医療機関へ相談する。呼吸困難や意識の異常などは119番。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/animal_08.html",
+      "label": "厚生労働省：自然毒のリスクプロファイル",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15",
+    "riskContext": "摂食時の注意。触れる危険や、魚種全体が常に有毒であることを示さない。"
+  },
+  {
+    "id": "escolar",
+    "name": "アブラソコムツ",
+    "reading": "あぶらそこむつ",
+    "kind": "animal",
+    "places": [
+      "海・磯"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "海にすむクロタチカマスのなかま。",
+    "risk": "消化しにくい脂質により下痢などを起こす。日本では食用としての販売が禁止されている。",
+    "action": "釣った魚や見慣れない魚を子どもだけで調理・試食しない。写真では安全性を判定できない。",
+    "after": "食べて体調が悪くなったら、すぐ大人に知らせて医療機関へ相談する。呼吸困難や意識の異常などは119番。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/poison/animal_08.html",
+      "label": "厚生労働省：自然毒のリスクプロファイル",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15",
+    "riskContext": "摂食時の注意。触れる危険や、魚種全体が常に有毒であることを示さない。"
+  },
+  {
+    "id": "habu",
+    "name": "ハブ",
+    "reading": "はぶ",
+    "kind": "animal",
+    "places": [
+      "山・森",
+      "草むら・水辺",
+      "庭・畑"
+    ],
+    "hazards": [
+      "かまれる・おそわれる"
+    ],
+    "traits": "琉球列島に自然分布する毒ヘビ。",
+    "risk": "かまれると重い症状やけがにつながるおそれがある。",
+    "action": "近づいたり触ったり追い払おうとしたりせず、静かに離れて大人に知らせる。",
+    "after": "かまれたら安全な場所で大人に知らせ、119番などで速やかに医療機関につなぐ。自己流の処置をしない。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005049/1005054.html",
+      "label": "沖縄県：ヘビの特徴・ハブ咬症予防",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15"
+  },
+  {
+    "id": "hime-habu",
+    "name": "ヒメハブ",
+    "reading": "ひめはぶ",
+    "kind": "animal",
+    "places": [
+      "山・森",
+      "草むら・水辺"
+    ],
+    "hazards": [
+      "かまれる・おそわれる"
+    ],
+    "traits": "水辺も利用する、カエルなどを食べる毒ヘビ。",
+    "risk": "かまれると重い症状やけがにつながるおそれがある。",
+    "action": "近づいたり触ったり追い払おうとしたりせず、静かに離れて大人に知らせる。",
+    "after": "かまれたら安全な場所で大人に知らせ、119番などで速やかに医療機関につなぐ。自己流の処置をしない。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005049/1005054.html",
+      "label": "沖縄県：ヘビの特徴・ハブ咬症予防",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15"
+  },
+  {
+    "id": "sakishima-habu",
+    "name": "サキシマハブ",
+    "reading": "さきしまはぶ",
+    "kind": "animal",
+    "places": [
+      "山・森",
+      "草むら・水辺"
+    ],
+    "hazards": [
+      "かまれる・おそわれる"
+    ],
+    "traits": "八重山に自然分布する毒ヘビ。沖縄本島には移入された個体群がいる。",
+    "risk": "かまれると重い症状やけがにつながるおそれがある。",
+    "action": "近づいたり触ったり追い払おうとしたりせず、静かに離れて大人に知らせる。",
+    "after": "かまれたら安全な場所で大人に知らせ、119番などで速やかに医療機関につなぐ。自己流の処置をしない。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005049/1005054.html",
+      "label": "沖縄県：ヘビの特徴・ハブ咬症予防",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15"
+  },
+  {
+    "id": "taiwan-habu",
+    "name": "タイワンハブ",
+    "reading": "たいわんはぶ",
+    "kind": "animal",
+    "places": [
+      "山・森",
+      "草むら・水辺"
+    ],
+    "hazards": [
+      "かまれる・おそわれる"
+    ],
+    "traits": "沖縄県内に定着した外来の毒ヘビ。",
+    "risk": "かまれると重い症状やけがにつながるおそれがある。",
+    "action": "近づいたり触ったり追い払おうとしたりせず、静かに離れて大人に知らせる。",
+    "after": "かまれたら安全な場所で大人に知らせ、119番などで速やかに医療機関につなぐ。自己流の処置をしない。",
+    "source": {
+      "url": "https://www.pref.okinawa.jp/kurashikankyo/petgaiju/1018721/1005049/1005054.html",
+      "label": "沖縄県：ヘビの特徴・ハブ咬症予防",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15"
+  },
+  {
+    "id": "potato-food-safety",
+    "name": "ジャガイモ（食中毒に注意）",
+    "reading": "じゃがいも",
+    "kind": "plant",
+    "places": [
+      "庭・畑",
+      "学校・公園"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "ふだんの食卓でも親しまれる作物。学校でも栽培されることがある。",
+    "risk": "緑色になったり芽が出たりしたものなどでは自然毒による食中毒が起こる場合がある。通常の適切に調理された食品まで危険という意味ではない。",
+    "action": "学校や家庭で育てたものは、大人が食品安全の資料を確認して扱う。子どもだけで試食しない。",
+    "after": "食べて体調が悪くなったら、すぐ大人に知らせて医療機関へ相談する。呼吸困難や意識の異常などは119番。無理に吐かせない。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082069.html",
+      "label": "厚生労働省：ジャガイモの自然毒",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    },
+    "expansionBatch": "v15",
+    "riskContext": "食品安全。一般に食べられている作物だが、状態や扱いによって食中毒の危険がある。"
   }
 ];
 export const safetyMissions = [
@@ -1980,5 +2320,38 @@ export const safetyMissions = [
     ],
     "correct": 2,
     "why": "見た目だけで安全性は判断できません。素手で触らないことが大切です。"
+  },
+  {
+    "id": "puffer-family",
+    "scene": "釣りで見慣れない魚が釣れた。食べられるかどうする？",
+    "choices": [
+      "写真で似た魚を見つけて試食する",
+      "自分では調理せず、大人に知らせる",
+      "少しなら安全だと考えて食べる"
+    ],
+    "correct": 1,
+    "why": "外見だけで魚の食用可否は判断できません。知らない魚を自己判断で調理したり食べたりしないようにしよう。"
+  },
+  {
+    "id": "habu",
+    "scene": "草の近くでヘビを見つけた。どうする？",
+    "choices": [
+      "棒で追い払う",
+      "近づいて種類を確かめる",
+      "静かに離れ、大人に知らせる"
+    ],
+    "correct": 2,
+    "why": "ヘビの種類を見分けようとして近づかないことが大切です。"
+  },
+  {
+    "id": "potato-food-safety",
+    "scene": "学校で育てたジャガイモを収穫した。食べる前に何をする？",
+    "choices": [
+      "先生など大人が食品安全の資料を確認する",
+      "子どもだけで試食して確かめる",
+      "色や芽の状態を気にせず食べる"
+    ],
+    "correct": 0,
+    "why": "栽培したジャガイモは状態によって食中毒のおそれがあるので、大人が安全に扱います。"
   }
 ];

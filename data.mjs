@@ -2582,5 +2582,464 @@ export const species = [
       "status": "pending",
       "kind": null
     }
+  },
+  {
+    "id": "otton-frog",
+    "name": "オットンガエル",
+    "scientific": "Babina subaspera",
+    "group": "両生類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "奄美"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "河川・湖沼"
+    ],
+    "easy": "奄美の森と水辺にすむ大きなカエル。",
+    "description": "湿った森林や水辺を利用し、小さな動物を食べる。",
+    "threat": "森林伐採や道路建設などで生息環境が変化する。",
+    "protection": "森林と水辺を保全し、野外個体を捕まえない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/753.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/753.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "holst-frog",
+    "name": "ホルストガエル",
+    "scientific": "Babina holsti",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼",
+      "湿地"
+    ],
+    "easy": "沖縄の森と水辺にすむカエル。",
+    "description": "昆虫や貝などの小動物を食べ、森林と水のある環境を利用する。",
+    "threat": "森林の減少や外来動物による捕食が懸念される。",
+    "protection": "森林と水辺の保全、外来種対策。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/729.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/729.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "hanasaki-frog",
+    "name": "ハナサキガエル",
+    "scientific": "Odorrana narina",
+    "group": "両生類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "沖縄の清らかな川と森にすむカエル。",
+    "description": "流れのある水辺と森林を利用する。",
+    "threat": "水辺の改変が繁殖や幼生の成長に影響する。",
+    "protection": "川と周囲の森林の環境を守る。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/756.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/756.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "okinawa-spiny-newt",
+    "name": "オキナワイボイモリ",
+    "scientific": "Echinotriton andersoni",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "草地・低木林"
+    ],
+    "easy": "沖縄の陸地と水辺に暮らすイモリ。",
+    "description": "陸上で産卵し、幼生は水中で育つ。2022年に奄美の近縁種と分類が分かれた。",
+    "threat": "開発や道路による生息環境の分断と交通事故。",
+    "protection": "水辺と陸地のつながりを守り、捕獲しない。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/728.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/728.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "amami-spiny-newt",
+    "name": "アマミイボイモリ",
+    "scientific": "Echinotriton raffaellii",
+    "group": "両生類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "奄美"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "草地・低木林"
+    ],
+    "easy": "奄美に固有のイボイモリのなかま。",
+    "description": "陸上と水辺を利用する。2022年に沖縄の近縁種から分けられた。",
+    "threat": "森林伐採、道路建設、交通事故など。",
+    "protection": "森林や湿地の保全と交通事故防止。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/752.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/752.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "okinawa-sword-tail-newt",
+    "name": "オキナワシリケンイモリ",
+    "scientific": "Cynops ensicauda popei",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "河川・湖沼",
+      "草地・低木林"
+    ],
+    "easy": "黒っぽい背と鮮やかな腹を持つイモリ。",
+    "description": "池や湿地、森林などを利用する。背の模様は個体によって異なる。",
+    "threat": "開発による分断、捕獲、交通事故。",
+    "protection": "水辺と森林の保全、野外個体を捕獲しない。",
+    "size": "全長 約10.6〜17.9cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/727.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/727.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "crested-serpent-eagle",
+    "name": "カンムリワシ",
+    "scientific": "Spilornis cheela perplexus",
+    "group": "鳥類",
+    "rank": "CR",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "沖縄"
+    ],
+    "prefectureCodes": [
+      "47"
+    ],
+    "habitats": [
+      "森林",
+      "湿地",
+      "草地・低木林"
+    ],
+    "easy": "八重山の森や草地を利用するワシ。",
+    "description": "森に隣り合う草地や湿地などで餌を探す猛禽類。",
+    "threat": "交通事故や湿地・草地の減少。",
+    "protection": "採餌環境の保全と道路での事故防止。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/791.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/791.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "owston-woodpecker",
+    "name": "オーストンオオアカゲラ",
+    "scientific": "Dendrocopos leucotos owstoni",
+    "group": "鳥類",
+    "rank": "VU",
+    "year": 2026,
+    "taxon": "亜種",
+    "regions": [
+      "奄美"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "奄美の古い森に暮らすキツツキ。",
+    "description": "大きな木や枯れ木が多い森林で餌を探し、子育てをする。",
+    "threat": "良好な森林環境の減少が懸念される。",
+    "protection": "大きな木や枯れ木のある森林を保全する。",
+    "size": "資料確認中",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/a/875.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/875.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yakushima-sciaphila",
+    "name": "ヤクシマソウ",
+    "scientific": "Sciaphila yakushimensis",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "九州"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "黒紫色の小さな植物。菌類との関係を利用して育つ。",
+    "description": "常緑広葉樹林の植物で、小さな花をつける。菌類に栄養を依存する。",
+    "threat": "開花株数が極めて少ないと評価されている。",
+    "protection": "森林の環境と菌類との関係を保つ。採取しない。",
+    "size": "高さ 約3〜9cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/189.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/189.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yakushima-lady-fern",
+    "name": "ヤクシマタニイヌワラビ",
+    "scientific": "Athyrium yakusimense",
+    "group": "植物",
+    "rank": "CR",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "九州"
+    ],
+    "prefectureCodes": [
+      "46"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "林床に育つ、細かく分かれた緑の葉のシダ。",
+    "description": "地上に生育する常緑のシダ植物。",
+    "threat": "成熟個体数が極めて少なく、減少も推定される。詳しい要因は資料では不明。",
+    "protection": "林床の環境を守り、生育状況の継続調査を行う。",
+    "size": "葉身 約20〜26cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/80.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/80.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "yakushima-brake-fern",
+    "name": "ヤクシマハチジョウシダ",
+    "scientific": "Pteris yakuinsularis",
+    "group": "植物",
+    "rank": "VU",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "近畿",
+      "九州"
+    ],
+    "prefectureCodes": [
+      "24",
+      "46"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "淡い緑色の葉を広げるシダ植物。",
+    "description": "山の森林に育つ常緑のシダ。葉が細かく分かれている。",
+    "threat": "土地の造成や管理放棄などが指摘される。",
+    "protection": "森林の環境を保全し、採取を避ける。",
+    "size": "葉身 約34〜47cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1129.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1129.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "oni-konasubi",
+    "name": "オニコナスビ",
+    "scientific": "Lysimachia tashiroi",
+    "group": "植物",
+    "rank": "EN",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "九州"
+    ],
+    "prefectureCodes": [
+      "40",
+      "43",
+      "44",
+      "45"
+    ],
+    "habitats": [],
+    "easy": "黄色い小さな花を咲かせる九州の植物。",
+    "description": "山地に育つ多年草。葉のつけ根に黄色い花をつける。",
+    "threat": "開花株数が少ないと評価されている。",
+    "protection": "生育環境を守り、採取を避ける。",
+    "size": "花の直径 約1.5cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/947.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/947.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "sorachi-primrose",
+    "name": "ソラチコザクラ",
+    "scientific": "Primula sorachiana",
+    "group": "植物",
+    "rank": "VU",
+    "year": 2025,
+    "taxon": "種",
+    "regions": [
+      "北海道"
+    ],
+    "prefectureCodes": [
+      "01"
+    ],
+    "habitats": [
+      "河川・湖沼"
+    ],
+    "easy": "赤紫の小さな花をつける北海道固有の植物。",
+    "description": "川沿いの岩のある環境に育つ多年草。",
+    "threat": "開花株数が少ないと評価されている。",
+    "protection": "水辺の環境を守り、採取や踏み込みを避ける。",
+    "size": "花茎 約3〜4cm",
+    "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1593.html",
+    "sourceLabel": "環境省：第5次レッドデータブック",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/c/1593.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "sourceChecked": "2026-12-07",
+    "expansionBatch": "v15",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
   }
 ];
