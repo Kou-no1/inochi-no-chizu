@@ -1,12 +1,13 @@
 # ローカル写真の出典・ライセンス台帳
 
-WebP登録 46項目 / 92ファイル / 16,923,806 bytes。
+WebP登録 52項目 / 104ファイル / 18,470,100 bytes。
 
 写真は各作品のライセンスに従います。AI生成画像ではありません。
 
 |ID|被写体|作者・出典|ライセンス|加工|
 |---|---|---|---|---|
 |abe-salamander|アベサンショウウオ|[Ministry of the Environment, Japan](https://commons.wikimedia.org/wiki/File:Abe%27s_salamander%2C_Hynobius_abei.jpg)|[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|aconite|トリカブト属の参考（オクトリカブト）|[KENPEI](https://commons.wikimedia.org/wiki/File:Aconitum_japonicum2.jpg)|[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |amami-ishikawa-frog|アマミイシカワガエル（Odorrana splendida）|[Mmsmr](https://commons.wikimedia.org/wiki/File:%E3%82%A2%E3%83%9E%E3%83%9F%E3%82%A4%E3%82%B7%E3%82%AB%E3%83%AF%E3%82%AC%E3%82%A8%E3%83%AB.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |amami-rabbit|アマミノクロウサギ|[Totti](https://commons.wikimedia.org/wiki/File:Pentalagus_furnessi_Amami.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |bear|ツキノワグマ|[japanbearandforestsociety](https://commons.wikimedia.org/wiki/File:Ursusthibetanus.JPG)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -15,6 +16,8 @@ WebP登録 46項目 / 92ファイル / 16,923,806 bytes。
 |bonin-flying-fox|オガサワラオオコウモリ|[Momotarou2012](https://commons.wikimedia.org/wiki/File:Bonin_flying_fox_Stuffed_specimen.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |bonin-melastome|ムニンノボタン|[Daderot](https://commons.wikimedia.org/wiki/File:Melastoma_tetramerum_-_Shinjuku_Gyo-en_Greenhouse_-_Tokyo%2C_Japan_-_DSC05904.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |bonin-pigeon|アカガシラカラスバト|[Totti](https://commons.wikimedia.org/wiki/File:Columba_janthina_nitens_inokashira_1.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|brown-widow|ハイイロゴケグモ（Latrodectus geometricus）|[LFrImagery](https://commons.wikimedia.org/wiki/File:Latrodectus_geometricus.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|brugmansia|キダチチョウセンアサガオ属（Brugmansia suaveolens）|[Saga70](https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_1.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |carolina-jasmine|カロライナジャスミン（Gelsemium sempervirens）|[Jim Evans](https://commons.wikimedia.org/wiki/File:Carolina_jessamine_shrub_--_Gelsemium_sempervirens.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |colchicum|イヌサフラン|[Meneerke bloem](https://commons.wikimedia.org/wiki/File:Colchicum_autumnale_flower.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |cone-snail|アンボイナの貝殻（Conus geographus）|[Didier Descouens](https://commons.wikimedia.org/wiki/File:Cone_g%C3%A9ographique.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -30,6 +33,7 @@ WebP登録 46項目 / 92ファイル / 16,923,806 bytes。
 |itasenpara|イタセンパラ|[KENPEI](https://commons.wikimedia.org/wiki/File:Acheilognathus_longipinnis1.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去。元画像はTogabiによる色調整あり|
 |japanese-macaque|ニホンザル|[Nasique solidaire](https://commons.wikimedia.org/wiki/File:Macaca_fuscata_Japanese_macaque.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |japanese-ptarmigan|ライチョウ（夏羽）|[Alpsdake](https://commons.wikimedia.org/wiki/File:Lagopus_muta_japonica_male_Otensho.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|kuwazuimo|クワズイモ（Alocasia odora）の葉|[Forest & Kim Starr](https://commons.wikimedia.org/wiki/File:Starr_080117-1770_Alocasia_odora.jpg)|[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |lily-of-valley|ドイツスズランを含むスズラン属の参考（Convallaria majalis）|[Pasqdnik](https://commons.wikimedia.org/wiki/File:Convallaria_majalis.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |lionfish|ハナミノカサゴ（Pterois volitans）|[Pharaoh Hound](https://commons.wikimedia.org/wiki/File:Pterois_volitans.jpg)|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|WebP変換・表示用縮小・メタデータ除去|
 |long-spined-urchin|ガンガゼ（Diadema setosum）|[MartinThoma](https://commons.wikimedia.org/wiki/File:Diadema-setosum.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -42,8 +46,10 @@ WebP登録 46項目 / 92ファイル / 16,923,806 bytes。
 |okinawa-rail|ヤンバルクイナ|[Daiju Azuma](https://commons.wikimedia.org/wiki/File:Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |okinawa-woodpecker|ノグチゲラ|[Daderot](https://commons.wikimedia.org/wiki/File:Sapheopipo_noguchii_-_National_Museum_of_Nature_and_Science%2C_Tokyo_-_DSC06804.JPG)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |oleander|キョウチクトウ|[Júlio Reis](https://commons.wikimedia.org/wiki/File:Nerium_oleander_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|pokeweed|ヨウシュヤマゴボウ（Phytolacca americana）の花・若い果実|[John Tann from Sydney, Australia](https://commons.wikimedia.org/wiki/File:Phytolacca_americana_flowers_and_fruit_%2815609607683%29.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
 |portuguese-man-o-war|カツオノエボシ属の参考（Physalia physalis）|[ThomasLöber](https://commons.wikimedia.org/wiki/File:Physalia_physalis.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |redback-spider|セアカゴケグモ（メス）|[Toby Hudson](https://commons.wikimedia.org/wiki/File:Latrodectus_hasselti.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|snowflake|スノーフレーク（Leucojum aestivum）|[Meneerke bloem](https://commons.wikimedia.org/wiki/File:Leucojum_aestivum_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |stonefish|オニダルマオコゼ|[Liné1](https://commons.wikimedia.org/wiki/File:Synanceia_verrucosa_by_Line1.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |striped-catfish|ゴンズイ（Plotosus lineatus）|[Hectonichus](https://commons.wikimedia.org/wiki/File:Plotosidae_-_Plotosus_lineatus.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |tick|フタトゲチマダニ（吸血後のメス・腹側）|[Commonsource](https://commons.wikimedia.org/wiki/File:Haemaphysalis_longicornis_2.jpg)|[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)|WebP変換・表示用縮小・メタデータ除去|

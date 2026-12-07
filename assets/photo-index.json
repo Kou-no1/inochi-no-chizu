@@ -34,6 +34,41 @@
     "width": 288,
     "zoomUrl": "./assets/photos/abe-salamander-zoom.webp"
   },
+  "aconite": {
+    "author": "KENPEI",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Aconitum_japonicum2.jpg",
+    "height": 3264,
+    "kind": "栽培株の参考写真",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Aconitum_japonicum2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Aconitum_japonicum2.jpg",
+    "status": "licensed-reference",
+    "subject": "トリカブト属の参考（オクトリカブト）",
+    "url": "./assets/photos/aconite-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 43144,
+        "height": 640,
+        "path": "./assets/photos/aconite-card.webp",
+        "sha256": "c3e57cf888e0e9c13cf6c24aec60f2628310b3536586446aaf646c56d70cf885",
+        "width": 480
+      },
+      "zoom": {
+        "bytes": 219654,
+        "height": 1280,
+        "path": "./assets/photos/aconite-zoom.webp",
+        "sha256": "502d3262e7ec2035c47040d0e0c650842cab3eb8292a32149db2c9036822247f",
+        "width": 960
+      }
+    },
+    "verification": "local-webp",
+    "width": 2448,
+    "zoomUrl": "./assets/photos/aconite-zoom.webp"
+  },
   "amami-ishikawa-frog": {
     "author": "Mmsmr",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -313,6 +348,76 @@
     "verification": "local-webp",
     "width": 1423,
     "zoomUrl": "./assets/photos/bonin-pigeon-zoom.webp"
+  },
+  "brown-widow": {
+    "author": "LFrImagery",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Latrodectus_geometricus.jpg",
+    "height": 1019,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/62/Latrodectus_geometricus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Latrodectus_geometricus.jpg",
+    "status": "licensed-reference",
+    "subject": "ハイイロゴケグモ（Latrodectus geometricus）",
+    "url": "./assets/photos/brown-widow-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 53850,
+        "height": 408,
+        "path": "./assets/photos/brown-widow-card.webp",
+        "sha256": "51195ad56d12b547f0e2e7ad5b5f9bac9df5774cf1b06952aad937100a8c3acd",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 240664,
+        "height": 815,
+        "path": "./assets/photos/brown-widow-zoom.webp",
+        "sha256": "1feba260c6e9d747bd55fbe7017fd2360c470b9a7fd5dbbe3e048c9446244627",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 1600,
+    "zoomUrl": "./assets/photos/brown-widow-zoom.webp"
+  },
+  "brugmansia": {
+    "author": "Saga70",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Brugmansia_suaveolens_1.jpg",
+    "height": 1237,
+    "kind": "代表種の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Brugmansia_suaveolens_1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Brugmansia_suaveolens_1.jpg",
+    "status": "licensed-reference",
+    "subject": "キダチチョウセンアサガオ属（Brugmansia suaveolens）",
+    "url": "./assets/photos/brugmansia-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 96656,
+        "height": 619,
+        "path": "./assets/photos/brugmansia-card.webp",
+        "sha256": "30c9b08b8f64b3a9f5aa63e897aae39ead7163f7fc0aff94204c1ea26800100a",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 300066,
+        "height": 1237,
+        "path": "./assets/photos/brugmansia-zoom.webp",
+        "sha256": "082239fab874a47b18a884c63352e243702744cf5bb5e8fc10cac69bbfaf97cb",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 1280,
+    "zoomUrl": "./assets/photos/brugmansia-zoom.webp"
   },
   "carolina-jasmine": {
     "author": "Jim Evans",
@@ -839,6 +944,41 @@
     "width": 1440,
     "zoomUrl": "./assets/photos/japanese-ptarmigan-zoom.webp"
   },
+  "kuwazuimo": {
+    "author": "Forest & Kim Starr",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Starr_080117-1770_Alocasia_odora.jpg",
+    "height": 2816,
+    "kind": "実物の参考写真（海外）",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Starr_080117-1770_Alocasia_odora.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Starr_080117-1770_Alocasia_odora.jpg",
+    "status": "licensed-reference",
+    "subject": "クワズイモ（Alocasia odora）の葉",
+    "url": "./assets/photos/kuwazuimo-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 42324,
+        "height": 640,
+        "path": "./assets/photos/kuwazuimo-card.webp",
+        "sha256": "5165387850af52c1416cc8341dcde3d3d1f95cb5a49fe2220a020b8a7bd3eff6",
+        "width": 480
+      },
+      "zoom": {
+        "bytes": 203342,
+        "height": 1280,
+        "path": "./assets/photos/kuwazuimo-zoom.webp",
+        "sha256": "8c021d64041c682e4dc25ee6272d72f1cf95da71f6359776349f609241ab16db",
+        "width": 960
+      }
+    },
+    "verification": "local-webp",
+    "width": 2112,
+    "zoomUrl": "./assets/photos/kuwazuimo-zoom.webp"
+  },
   "lily-of-valley": {
     "author": "Pasqdnik",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -1259,6 +1399,41 @@
     "width": 1984,
     "zoomUrl": "./assets/photos/oleander-zoom.webp"
   },
+  "pokeweed": {
+    "author": "John Tann from Sydney, Australia",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Phytolacca_americana_flowers_and_fruit_(15609607683).jpg",
+    "height": 2232,
+    "kind": "実物の参考写真（海外）",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Phytolacca_americana_flowers_and_fruit_%2815609607683%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Phytolacca_americana_flowers_and_fruit_%2815609607683%29.jpg",
+    "status": "licensed-reference",
+    "subject": "ヨウシュヤマゴボウ（Phytolacca americana）の花・若い果実",
+    "url": "./assets/photos/pokeweed-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 44276,
+        "height": 360,
+        "path": "./assets/photos/pokeweed-card.webp",
+        "sha256": "6b313d199457c7ec1d7017d14010afccbaf182cbc230134702f85c1ece765827",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 162006,
+        "height": 720,
+        "path": "./assets/photos/pokeweed-zoom.webp",
+        "sha256": "c1a64ec4fd976b1e0c9de4da99dbacd0bd8dcb540932490e1b464e7ef0aa921a",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 3968,
+    "zoomUrl": "./assets/photos/pokeweed-zoom.webp"
+  },
   "portuguese-man-o-war": {
     "author": "ThomasLöber",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -1328,6 +1503,41 @@
     "verification": "local-webp",
     "width": 3052,
     "zoomUrl": "./assets/photos/redback-spider-zoom.webp"
+  },
+  "snowflake": {
+    "author": "Meneerke bloem",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Leucojum_aestivum_flowers.jpg",
+    "height": 1536,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Leucojum_aestivum_flowers.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Leucojum_aestivum_flowers.jpg",
+    "status": "licensed-reference",
+    "subject": "スノーフレーク（Leucojum aestivum）",
+    "url": "./assets/photos/snowflake-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 26708,
+        "height": 480,
+        "path": "./assets/photos/snowflake-card.webp",
+        "sha256": "28c550a8e75a19b7e2659c857333eae5b7010c7651ca2e743239733d7b8472bd",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 113604,
+        "height": 960,
+        "path": "./assets/photos/snowflake-zoom.webp",
+        "sha256": "e84d745bb7e8f96720d242d5df9c2659994ecdb81677075f3f141bd47ea27db0",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2048,
+    "zoomUrl": "./assets/photos/snowflake-zoom.webp"
   },
   "stonefish": {
     "author": "Liné1",
