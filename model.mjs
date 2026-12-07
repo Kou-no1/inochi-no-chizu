@@ -5,7 +5,7 @@ export const habitats = ["森林","湿地","河川・湖沼","高山","草地・
 export const ranks = {CR:"絶滅危惧ⅠA類",EN:"絶滅危惧ⅠB類",VU:"絶滅危惧Ⅱ類",NT:"準絶滅危惧",DD:"情報不足",EX:"絶滅",EW:"野生絶滅"};
 export const rankMeaning = {CR:"野生で絶滅する危険が極めて高い",EN:"野生で絶滅する危険が高い",VU:"絶滅の危険が増大している",NT:"将来、絶滅危惧種になる可能性がある",DD:"評価に必要な情報が不足している",EX:"絶滅したと考えられる",EW:"自然分布域の野生では存続していない"};
 export const isThreatened = s => ["CR","EN","VU"].includes(s.rank);
-export const initialFilters = () => ({region:"",prefecture:"",group:"",rank:"",habitat:"",scope:"threatened",query:""});
+export const initialFilters = () => ({region:"",prefecture:"",group:"",rank:"",habitat:"",scope:"threatened",query:"",media:""});
 const normalize = s => String(s||"").normalize("NFKC").toLocaleLowerCase("ja").replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).trim();
 export function filterSpecies(data,f={}) {
  const q=normalize(f.query);

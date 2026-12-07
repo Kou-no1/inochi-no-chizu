@@ -415,6 +415,126 @@
       "kind": "実物の参考写真",
       "subject": "ヤシャゲンゴロウ",
       "source": "https://commons.wikimedia.org/wiki/File:Acilius_kishii.jpg"
+    },
+    {
+      "id": "bonin-pigeon",
+      "file": "Columba_janthina_nitens_inokashira_1.jpg",
+      "author": "Totti",
+      "authorMatch": "Totti",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "アカガシラカラスバト",
+      "source": "https://commons.wikimedia.org/wiki/File:Columba_janthina_nitens_inokashira_1.jpg"
+    },
+    {
+      "id": "amami-ishikawa-frog",
+      "file": "アマミイシカワガエル.jpg",
+      "author": "Mmsmr",
+      "authorMatch": "Mmsmr",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "アマミイシカワガエル（Odorrana splendida）",
+      "source": "https://commons.wikimedia.org/wiki/File:%E3%82%A2%E3%83%9E%E3%83%9F%E3%82%A4%E3%82%B7%E3%82%AB%E3%83%AF%E3%82%AC%E3%82%A8%E3%83%AB.jpg"
+    },
+    {
+      "id": "okinawa-ishikawa-frog",
+      "file": "Odorrana_ishikawae_589480781.jpg",
+      "author": "B. P. White",
+      "authorMatch": "B. P. White",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "オキナワイシカワガエル（Odorrana ishikawae）",
+      "source": "https://commons.wikimedia.org/wiki/File:Odorrana_ishikawae_589480781.jpg"
+    },
+    {
+      "id": "fire-coral-fungus",
+      "file": "Podostroma_cornu-damae.jpg",
+      "author": "Kouchan",
+      "authorMatch": "Kouchan",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "カエンタケ（Trichoderma cornu-damae）",
+      "source": "https://commons.wikimedia.org/wiki/File:Podostroma_cornu-damae.jpg"
+    },
+    {
+      "id": "moonlight-mushroom",
+      "file": "Lampteromyces_japonicus_1999_1022.jpg",
+      "author": "Japonica",
+      "authorMatch": "Japonica",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "ツキヨタケ（Omphalotus japonicus）",
+      "source": "https://commons.wikimedia.org/wiki/File:Lampteromyces_japonicus_1999_1022.jpg"
+    },
+    {
+      "id": "nigakuritake",
+      "file": "Hypholoma_fasciculare_10.2026_010.jpg",
+      "author": "DidierFy",
+      "authorMatch": "DidierFy",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "ニガクリタケ（Hypholoma fasciculare）",
+      "source": "https://commons.wikimedia.org/wiki/File:Hypholoma_fasciculare_10.2026_010.jpg"
+    },
+    {
+      "id": "striped-catfish",
+      "file": "Plotosidae_-_Plotosus_lineatus.jpg",
+      "author": "Hectonichus",
+      "authorMatch": "Hectonichus",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "ゴンズイ（Plotosus lineatus）",
+      "source": "https://commons.wikimedia.org/wiki/File:Plotosidae_-_Plotosus_lineatus.jpg"
+    },
+    {
+      "id": "long-spined-urchin",
+      "file": "Diadema-setosum.jpg",
+      "author": "MartinThoma",
+      "authorMatch": "MartinThoma",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "飼育個体の参考写真（海外）",
+      "subject": "ガンガゼ（Diadema setosum）",
+      "source": "https://commons.wikimedia.org/wiki/File:Diadema-setosum.jpg"
+    },
+    {
+      "id": "cone-snail",
+      "file": "Cone_géographique.jpg",
+      "author": "Didier Descouens",
+      "authorMatch": "Didier Descouens",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "貝殻標本の参考写真",
+      "subject": "アンボイナの貝殻（Conus geographus）",
+      "source": "https://commons.wikimedia.org/wiki/File:Cone_g%C3%A9ographique.jpg"
+    },
+    {
+      "id": "carolina-jasmine",
+      "file": "Carolina_jessamine_shrub_--_Gelsemium_sempervirens.jpg",
+      "author": "Jim Evans",
+      "authorMatch": "Jim Evans",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "カロライナジャスミン（Gelsemium sempervirens）",
+      "source": "https://commons.wikimedia.org/wiki/File:Carolina_jessamine_shrub_--_Gelsemium_sempervirens.jpg"
     }
   ]
 }

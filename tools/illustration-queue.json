@@ -25,7 +25,7 @@
       "name": "オガサワラハンミョウ",
       "scientific": "Cicindela bonina",
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawarahanmyo.html",
-      "stage": "draft-ready",
+      "stage": "revision-required",
       "mediaType": "ai-illustration",
       "release": "blocked",
       "checks": [
@@ -40,14 +40,30 @@
         "成虫の体長10〜15mm",
         "背面は暗緑色",
         "体下面と脚は金緑色の光沢",
-        "甲虫として脚6本、触角2本"
+        "甲虫として脚6本、触角2本",
+        "実物参考写真では暗い上翅に淡色の曲線状斑紋が見られる。形・配置には資料照合が必要"
       ],
       "sources": [
         "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawarahanmyo.html",
         "https://tigerbeetle.world.coocan.jp/bonina.htm"
       ],
       "photoSearch": "2026-12-07: exact scientific name on Commons, CC BY / Creative Commons searches; no reusable species photo verified. Further search is permitted.",
-      "prompt": "日本固有のオガサワラハンミョウ（Cicindela bonina）成虫一匹の精密な自然史博物画。背面は暗い金属緑色、脚と体下面は金緑光沢。細長いハンミョウ型の体、頭部の複眼、触角2本、3対6本の脚。背面斜め上から全身を見せ、触角と脚を切らない。白に近い温かい無地背景、科学的な観察画、超精細、写実的な質感、横4:3、文字・枠・ラベル・生息地背景なし。確認できない斑紋や色彩は断定しない。生成画は資料照合用の下絵であり、実物写真や同定資料として扱わない。"
+      "prompt": "日本固有のオガサワラハンミョウ（Cicindela bonina）成虫一匹の精密な自然史博物画。背面は暗い金属緑色、脚と体下面は金緑光沢。細長いハンミョウ型の体、頭部の複眼、触角2本、3対6本の脚。背面斜め上から全身を見せ、触角と脚を切らない。白に近い温かい無地背景、科学的な観察画、超精細、写実的な質感、横4:3、文字・枠・ラベル・生息地背景なし。確認できない斑紋や色彩は断定しない。生成画は資料照合用の下絵であり、実物写真や同定資料として扱わない。 改訂時は実物資料で確認した上翅の淡色の曲線状斑紋と細長い体の比率を重視し、過度に鮮やかな緑や装飾的な色を避ける。斑紋の左右形状は資料照合を行う。",
+      "draftReview": {
+        "reviewed": "2026-12-07",
+        "generator": "GPT-Images",
+        "draftWidth": 1536,
+        "draftHeight": 1024,
+        "sha256": "fee2b08339535df783ee4328eb6e0c1ef812ff744fba3198ea0730df14486c66",
+        "bytes": 2281186,
+        "status": "rejected-as-species-plate",
+        "summary": "生成画は暗緑色・金属光沢の一般的なハンミョウ像としては成立するが、実物資料の上翅の淡い曲線状の斑紋が欠落。脚の付け根・比率の種固有性も確認できない。種の精密画として採用不可。画像本体はチャット側の制作下絵でリポジトリ未登録。",
+        "references": [
+          "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawarahanmyo.html",
+          "https://nayutayamamoto.wixsite.com/tiger-beetles/cylindera-bonina"
+        ],
+        "reviewType": "資料・生成画の比較（専門家の確認ではない）"
+      }
     },
     {
       "id": "bonin-dragonfly",
@@ -88,7 +104,7 @@
       "name": "アカガシラカラスバト",
       "scientific": "Columba janthina nitens",
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html",
-      "stage": "source-review",
+      "stage": "photo-candidate",
       "mediaType": "ai-illustration",
       "release": "blocked",
       "checks": [
@@ -98,7 +114,14 @@
         "正確な生息地点を含まない",
         "独立した確認者による形態の確認",
         "同一IDに利用可能な写真がないことを確認"
-      ]
+      ],
+      "photoCandidate": {
+        "file": "Columba_janthina_nitens_inokashira_1.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Columba_janthina_nitens_inokashira_1.jpg",
+        "author": "Totti",
+        "license": "CC BY-SA 4.0",
+        "state": "await-import"
+      }
     },
     {
       "id": "amami-thrush",
@@ -139,7 +162,7 @@
       "name": "アマミイシカワガエル",
       "scientific": "Odorrana splendida",
       "source": "https://www.env.go.jp/nature/isan/worldheritage/amami/area/a11.html",
-      "stage": "source-review",
+      "stage": "photo-candidate",
       "mediaType": "ai-illustration",
       "release": "blocked",
       "checks": [
@@ -149,14 +172,21 @@
         "正確な生息地点を含まない",
         "独立した確認者による形態の確認",
         "同一IDに利用可能な写真がないことを確認"
-      ]
+      ],
+      "photoCandidate": {
+        "file": "アマミイシカワガエル.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:%E3%82%A2%E3%83%9E%E3%83%9F%E3%82%A4%E3%82%B7%E3%82%AB%E3%83%AF%E3%82%AC%E3%82%A8%E3%83%AB.jpg",
+        "author": "Mmsmr",
+        "license": "CC0 1.0",
+        "state": "await-import"
+      }
     },
     {
       "id": "okinawa-ishikawa-frog",
       "name": "オキナワイシカワガエル",
       "scientific": "Odorrana ishikawae",
       "source": "https://www.env.go.jp/nature/nationalparks/list/yambaru/spot/",
-      "stage": "source-review",
+      "stage": "photo-candidate",
       "mediaType": "ai-illustration",
       "release": "blocked",
       "checks": [
@@ -166,7 +196,14 @@
         "正確な生息地点を含まない",
         "独立した確認者による形態の確認",
         "同一IDに利用可能な写真がないことを確認"
-      ]
+      ],
+      "photoCandidate": {
+        "file": "Odorrana_ishikawae_589480781.jpg",
+        "source": "https://commons.wikimedia.org/wiki/File:Odorrana_ishikawae_589480781.jpg",
+        "author": "B. P. White",
+        "license": "CC BY-SA 4.0",
+        "state": "await-import"
+      }
     },
     {
       "id": "suigen-bitterling",

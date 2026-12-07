@@ -4,6 +4,9 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const link=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+'</a>';
 export const hasPhoto=e=>{const m=resolvedMedia(e);return m.status==="licensed-reference"&&Boolean(m.url&&m.source&&m.author&&m.licenseUrl);};
 export const hasLocalPhoto=e=>Boolean(resolvedMedia(e).local);
+export function filterByMedia(entries,mode=""){const present=entries.filter(hasPhoto),missing=entries.filter(e=>!hasPhoto(e));return mode==="photo"?present:mode==="missing"?missing:[...present,...missing];}
+export function mediaCounts(entries){const photo=entries.filter(hasPhoto).length;return {total:entries.length,photo,missing:entries.length-photo,local:entries.filter(hasLocalPhoto).length};}
+export function mediaBadge(e){return '<span class="tag">'+(hasPhoto(e)?"写真あり":"画像準備中")+'</span>';}
 const placeholder='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 37Q32 7 49 37M19 43Q32 21 45 43M32 13V51" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="32" cy="32" r="4" fill="currentColor"/></svg>';
 export function renderPhoto(e,{eager=false,placeholderIcon=placeholder}={}){
  const m=resolvedMedia(e),ok=hasPhoto(e);return '<div class="photo '+(ok?"":"missing")+'"><div class="placeholder">'+placeholderIcon+'<span>'+(ok?"写真を読み込めません":"写真・精細画を準備中")+'</span></div>'+(ok?'<img src="'+esc(m.url)+'" alt="'+esc(m.subject||e.name)+"（"+esc(m.kind)+'）" loading="'+(eager?"eager":"lazy")+'" decoding="async" referrerpolicy="no-referrer">':'')+'</div>';
