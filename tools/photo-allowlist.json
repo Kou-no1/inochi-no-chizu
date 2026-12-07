@@ -716,6 +716,30 @@
       "kind": "代表種の参考写真（海外）",
       "subject": "オニヒトデ属の参考（Acanthaster planciとして掲載）",
       "source": "https://commons.wikimedia.org/wiki/File:Acanthaster_planci.jpg"
+    },
+    {
+      "id": "haiiroshimeji",
+      "file": "Clitocybe_Nebularis.JPG",
+      "author": "Archenzo",
+      "authorMatch": "Archenzo",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "ハイイロシメジ（Clitocybe nebularis、イタリア産）",
+      "source": "https://commons.wikimedia.org/wiki/File:Clitocybe_Nebularis.JPG"
+    },
+    {
+      "id": "himeajirogasa",
+      "file": "Galerina_marginata_01.jpg",
+      "author": "Syrio",
+      "authorMatch": "Syrio",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "実物の参考写真（海外）",
+      "subject": "ヒメアジロガサ（Galerina marginata、イタリア産）",
+      "source": "https://commons.wikimedia.org/wiki/File:Galerina_marginata_01.jpg"
     }
   ]
 }
