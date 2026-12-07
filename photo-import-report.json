@@ -1,10 +1,10 @@
 {
-  "approved": 65,
-  "localized": 65,
-  "files": 130,
-  "bytes": 23228264,
-  "cardBytes": 4876040,
-  "zoomBytes": 18352224,
+  "approved": 68,
+  "localized": 68,
+  "files": 136,
+  "bytes": 23981668,
+  "cardBytes": 5076570,
+  "zoomBytes": 18905098,
   "skipped": {},
   "note": "実バイト・ライセンス・作者・デコード・メタデータ検証。目視同定と端末検証は別。"
 }

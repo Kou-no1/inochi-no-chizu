@@ -839,6 +839,41 @@
     "width": 1531,
     "zoomUrl": "./assets/photos/foxglove-zoom.webp"
   },
+  "giant-salamander": {
+    "author": "Motokoka",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Andrias_japonicus_at_Aquarium.jpg",
+    "height": 1536,
+    "kind": "飼育展示個体の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Andrias_japonicus_at_Aquarium.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Andrias_japonicus_at_Aquarium.jpg",
+    "status": "licensed-reference",
+    "subject": "オオサンショウウオとして掲載された展示個体（交雑の有無は未確認）",
+    "url": "./assets/photos/giant-salamander-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 48292,
+        "height": 480,
+        "path": "./assets/photos/giant-salamander-card.webp",
+        "sha256": "e414556198996359bed0637cf56376c1788d2b5c07c314e246a0748da3996c19",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 167656,
+        "height": 960,
+        "path": "./assets/photos/giant-salamander-zoom.webp",
+        "sha256": "ba66555bc1c0a376057b68dd1daa63c78e563c58d3a0dc141e42dcb4313a68d0",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2048,
+    "zoomUrl": "./assets/photos/giant-salamander-zoom.webp"
+  },
   "gloriosa": {
     "author": "Dr.Subhransu",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -1784,6 +1819,41 @@
     "width": 1600,
     "zoomUrl": "./assets/photos/portuguese-man-o-war-zoom.webp"
   },
+  "puffer-family": {
+    "author": "Totti",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Takifugu_rubripes_Kaikyokan.jpg",
+    "height": 2166,
+    "kind": "飼育展示個体の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Takifugu_rubripes_Kaikyokan.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Takifugu_rubripes_Kaikyokan.jpg",
+    "status": "licensed-reference",
+    "subject": "フグのなかま：トラフグ（Takifugu rubripes）",
+    "url": "./assets/photos/puffer-family-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 85576,
+        "height": 360,
+        "path": "./assets/photos/puffer-family-card.webp",
+        "sha256": "c497b76115dcee9458d80c4592fb56f84ee6fee094b539f3530839254a4e7b03",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 309270,
+        "height": 720,
+        "path": "./assets/photos/puffer-family-zoom.webp",
+        "sha256": "21c8d6f0c536f1fa7e7f414e628cc3667d51e457c8ce90c71b30bd09921e2fdb",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 3851,
+    "zoomUrl": "./assets/photos/puffer-family-zoom.webp"
+  },
   "redback-spider": {
     "author": "Toby Hudson",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -1888,6 +1958,41 @@
     "verification": "local-webp",
     "width": 2048,
     "zoomUrl": "./assets/photos/snowflake-zoom.webp"
+  },
+  "spotted-knifejaw": {
+    "author": "Ishuty",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "石垣鯛_oplegnathus_punctatus.jpg",
+    "height": 356,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/%E7%9F%B3%E5%9E%A3%E9%AF%9B_oplegnathus_punctatus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E5%9E%A3%E9%AF%9B_oplegnathus_punctatus.jpg",
+    "status": "licensed-reference",
+    "subject": "イシガキダイ（Oplegnathus punctatus）",
+    "url": "./assets/photos/spotted-knifejaw-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 66662,
+        "height": 356,
+        "path": "./assets/photos/spotted-knifejaw-card.webp",
+        "sha256": "a79a93736f093b29e86671b0e4dc9f89fb9657349245826b164a96caa9f467f1",
+        "width": 506
+      },
+      "zoom": {
+        "bytes": 75948,
+        "height": 356,
+        "path": "./assets/photos/spotted-knifejaw-zoom.webp",
+        "sha256": "e8f766fe97c5f4d4b7f84bf47f2327c914226b3a54d5d7a030d31d5fdadfa843",
+        "width": 506
+      }
+    },
+    "verification": "local-webp",
+    "width": 506,
+    "zoomUrl": "./assets/photos/spotted-knifejaw-zoom.webp"
   },
   "stonefish": {
     "author": "Liné1",

@@ -1,6 +1,6 @@
 # ローカル写真の出典・ライセンス台帳
 
-WebP登録 65項目 / 130ファイル / 23,228,264 bytes。
+WebP登録 68項目 / 136ファイル / 23,981,668 bytes。
 
 写真は各作品のライセンスに従います。AI生成画像ではありません。
 
@@ -30,6 +30,7 @@ WebP登録 65項目 / 130ファイル / 23,228,264 bytes。
 |fire-coral-fungus|カエンタケ（Trichoderma cornu-damae）|[Kouchan](https://commons.wikimedia.org/wiki/File:Podostroma_cornu-damae.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |fly-agaric|ベニテングタケ|[420 Photography](https://commons.wikimedia.org/wiki/File:Amanita_Muscaria_mushroom.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
 |foxglove|ジギタリスのなかま（Digitalis purpurea）|[Bartosz Cuber](https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_-_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|giant-salamander|オオサンショウウオとして掲載された展示個体（交雑の有無は未確認）|[Motokoka](https://commons.wikimedia.org/wiki/File:Andrias_japonicus_at_Aquarium.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |gloriosa|Gloriosa superba|[Dr.Subhransu](https://commons.wikimedia.org/wiki/File:Gloriosa_superba_plant.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |haiiroshimeji|ハイイロシメジ（Clitocybe nebularis、イタリア産）|[Archenzo](https://commons.wikimedia.org/wiki/File:Clitocybe_Nebularis.JPG)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |hanashinobu|ハナシノブ 'Aso'（栽培株）|[sunoochi](https://commons.wikimedia.org/wiki/File:Polemonium_kiushianum_%27Aso%27_Kitam.%2C_Acta_Phytotax._Geobot._10%283%29_179_%281941%29._%2851219208373%29.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
@@ -57,9 +58,11 @@ WebP登録 65項目 / 130ファイル / 23,228,264 bytes。
 |poison-hemlock|ドクニンジン（Conium maculatum）|[Danny S.](https://commons.wikimedia.org/wiki/File:Conium_maculatum-1.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |pokeweed|ヨウシュヤマゴボウ（Phytolacca americana）の花・若い果実|[John Tann from Sydney, Australia](https://commons.wikimedia.org/wiki/File:Phytolacca_americana_flowers_and_fruit_%2815609607683%29.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
 |portuguese-man-o-war|カツオノエボシ属の参考（Physalia physalis）|[ThomasLöber](https://commons.wikimedia.org/wiki/File:Physalia_physalis.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|puffer-family|フグのなかま：トラフグ（Takifugu rubripes）|[Totti](https://commons.wikimedia.org/wiki/File:Takifugu_rubripes_Kaikyokan.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |redback-spider|セアカゴケグモ（メス）|[Toby Hudson](https://commons.wikimedia.org/wiki/File:Latrodectus_hasselti.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |sea-snake|ウミヘビのなかま：エラブウミヘビ（Laticauda semifasciata）|[Totti](https://commons.wikimedia.org/wiki/File:Laticauda_semifasciata_Kagoshima.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |snowflake|スノーフレーク（Leucojum aestivum）|[Meneerke bloem](https://commons.wikimedia.org/wiki/File:Leucojum_aestivum_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|spotted-knifejaw|イシガキダイ（Oplegnathus punctatus）|[Ishuty](https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E5%9E%A3%E9%AF%9B_oplegnathus_punctatus.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |stonefish|オニダルマオコゼ|[Liné1](https://commons.wikimedia.org/wiki/File:Synanceia_verrucosa_by_Line1.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |striped-catfish|ゴンズイ（Plotosus lineatus）|[Hectonichus](https://commons.wikimedia.org/wiki/File:Plotosidae_-_Plotosus_lineatus.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
 |sugihiratake|スギヒラタケ（Pleurocybella porrigens）|[東電脳公司](https://commons.wikimedia.org/wiki/File:Pleurocybella_porrigens020359.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
