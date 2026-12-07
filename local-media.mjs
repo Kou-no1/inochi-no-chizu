@@ -1049,5 +1049,40 @@ export const localMedia = {
     "verification": "local-webp",
     "width": 1608,
     "zoomUrl": "./assets/photos/wild-boar-zoom.webp"
+  },
+  "yamakagashi": {
+    "author": "Yasunori Koide (Tarabagani)",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Rhabdophis_tigrinus_DSCN2682.JPG",
+    "height": 1308,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Rhabdophis_tigrinus_DSCN2682.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Rhabdophis_tigrinus_DSCN2682.JPG",
+    "status": "licensed-reference",
+    "subject": "ヤマカガシ（頭部）",
+    "url": "./assets/photos/yamakagashi-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 55294,
+        "height": 523,
+        "path": "./assets/photos/yamakagashi-card.webp",
+        "sha256": "82754187044ee39d75716e20e08bb2cafd34abd763b94da170ee2a956bef16c4",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 226726,
+        "height": 1046,
+        "path": "./assets/photos/yamakagashi-zoom.webp",
+        "sha256": "015831f946cd23e5cf1fdbd9c4eaac693e88df931b247ae35f71f65bf00efe99",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 1600,
+    "zoomUrl": "./assets/photos/yamakagashi-zoom.webp"
   }
 };

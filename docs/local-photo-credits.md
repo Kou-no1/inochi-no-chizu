@@ -1,6 +1,6 @@
 # ローカル写真の出典・ライセンス台帳
 
-WebP登録 30項目 / 60ファイル / 10,154,272 bytes。
+WebP登録 31項目 / 62ファイル / 10,436,292 bytes。
 
 写真は各作品のライセンスに従います。AI生成画像ではありません。
 
@@ -36,3 +36,4 @@ WebP登録 30項目 / 60ファイル / 10,154,272 bytes。
 |veratrum|バイケイソウ属の参考（Veratrum album の葉）|[Daniel78](https://commons.wikimedia.org/wiki/File:Veratrum_Album.jpg)|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|WebP変換・表示用縮小・メタデータ除去|
 |water-hemlock|ドクゼリ|[Krzysztof Ziarnek, Kenraiz](https://commons.wikimedia.org/wiki/File:Cicuta_virosa_kz01.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
 |wild-boar|ニホンイノシシ|[urasimaru](https://commons.wikimedia.org/wiki/File:Sus_scrofa_leucomystax.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
+|yamakagashi|ヤマカガシ（頭部）|[Yasunori Koide (Tarabagani)](https://commons.wikimedia.org/wiki/File:Rhabdophis_tigrinus_DSCN2682.JPG)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
