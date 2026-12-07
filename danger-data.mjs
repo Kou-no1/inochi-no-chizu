@@ -20,7 +20,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "代表種の参考写真",
+      "subject": "ツキノワグマ",
+      "file": "Ursusthibetanus.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Ursusthibetanus.JPG",
+      "author": "japanbearandforestsociety",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Ursusthibetanus.JPG/960px-Ursusthibetanus.JPG",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Ursusthibetanus.JPG/1280px-Ursusthibetanus.JPG",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Ursusthibetanus.JPG",
+      "width": 2304,
+      "height": 1728,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -45,7 +60,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "実物の参考写真",
+      "subject": "ニホンマムシ",
+      "file": "Gloydius_blomhoffii.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gloydius_blomhoffii.jpg",
+      "author": "ThreeStar",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Gloydius_blomhoffii.jpg/960px-Gloydius_blomhoffii.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Gloydius_blomhoffii.jpg/1280px-Gloydius_blomhoffii.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Gloydius_blomhoffii.jpg",
+      "width": 4752,
+      "height": 3168,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -70,7 +100,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "実物の参考写真",
+      "subject": "ヤマカガシ（頭部）",
+      "file": "Rhabdophis_tigrinus_DSCN2682.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhabdophis_tigrinus_DSCN2682.JPG",
+      "author": "Tarabagani",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Rhabdophis_tigrinus_DSCN2682.JPG/960px-Rhabdophis_tigrinus_DSCN2682.JPG",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Rhabdophis_tigrinus_DSCN2682.JPG/1280px-Rhabdophis_tigrinus_DSCN2682.JPG",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Rhabdophis_tigrinus_DSCN2682.JPG",
+      "width": 1600,
+      "height": 1308,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -95,7 +140,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "代表種の参考写真",
+      "subject": "オオスズメバチ",
+      "file": "Vespa_mandarinia.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Vespa_mandarinia.jpg",
+      "author": "Gary Alpert at en.wikipedia",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Vespa_mandarinia.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Vespa_mandarinia.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Vespa_mandarinia.jpg",
+      "width": 862,
+      "height": 720,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -193,7 +253,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "飼育個体の参考写真",
+      "subject": "オニダルマオコゼ",
+      "file": "Synanceia_verrucosa_by_Line1.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Synanceia_verrucosa_by_Line1.jpg",
+      "author": "Liné1",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Synanceia_verrucosa_by_Line1.jpg/960px-Synanceia_verrucosa_by_Line1.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Synanceia_verrucosa_by_Line1.jpg/1280px-Synanceia_verrucosa_by_Line1.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Synanceia_verrucosa_by_Line1.jpg",
+      "width": 2304,
+      "height": 2112,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -218,7 +293,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "代表種の参考写真",
+      "subject": "Narcissus tazetta（スイセンのなかま）",
+      "file": "Narcissus_tazetta_in_hakfar_hayarok.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Narcissus_tazetta_in_hakfar_hayarok.jpg",
+      "author": "Bar Harel",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Narcissus_tazetta_in_hakfar_hayarok.jpg/960px-Narcissus_tazetta_in_hakfar_hayarok.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Narcissus_tazetta_in_hakfar_hayarok.jpg/1280px-Narcissus_tazetta_in_hakfar_hayarok.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/Narcissus_tazetta_in_hakfar_hayarok.jpg",
+      "width": 4288,
+      "height": 2848,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -243,7 +333,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "実物の参考写真",
+      "subject": "イヌサフラン",
+      "file": "Colchicum_autumnale_flower.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Colchicum_autumnale_flower.jpg",
+      "author": "Meneerke bloem",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Colchicum_autumnale_flower.jpg/960px-Colchicum_autumnale_flower.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Colchicum_autumnale_flower.jpg/1280px-Colchicum_autumnale_flower.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Colchicum_autumnale_flower.jpg",
+      "width": 2048,
+      "height": 1536,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -291,7 +396,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "実物の参考写真（海外）",
+      "subject": "ドクゼリ",
+      "file": "Cicuta_virosa_kz01.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Cicuta_virosa_kz01.jpg",
+      "author": "Krzysztof Ziarnek, Kenraiz",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Cicuta_virosa_kz01.jpg/960px-Cicuta_virosa_kz01.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Cicuta_virosa_kz01.jpg/1280px-Cicuta_virosa_kz01.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Cicuta_virosa_kz01.jpg",
+      "width": 4391,
+      "height": 2927,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -366,7 +486,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "代表種の参考写真",
+      "subject": "アジサイのなかま",
+      "file": "Hydrangea_macrophylla.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla.jpg",
+      "author": "Vinayaraj",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Hydrangea_macrophylla.jpg/960px-Hydrangea_macrophylla.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Hydrangea_macrophylla.jpg/1280px-Hydrangea_macrophylla.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Hydrangea_macrophylla.jpg",
+      "width": 2526,
+      "height": 1590,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -416,7 +551,22 @@ export const dangerEntries = [
       "checked": "2026-12-07"
     },
     "media": {
-      "status": "pending"
+      "status": "licensed-reference",
+      "kind": "実物の参考写真（海外）",
+      "subject": "ベニテングタケ",
+      "file": "Amanita_Muscaria_mushroom.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Amanita_Muscaria_mushroom.jpg",
+      "author": "420 Photography",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amanita_Muscaria_mushroom.jpg/960px-Amanita_Muscaria_mushroom.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Amanita_Muscaria_mushroom.jpg/1280px-Amanita_Muscaria_mushroom.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amanita_Muscaria_mushroom.jpg",
+      "width": 7144,
+      "height": 4998,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -437,6 +587,96 @@ export const dangerEntries = [
     "source": {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/kinoko/index.html",
       "label": "厚生労働省：毒キノコによる食中毒",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "foxglove",
+    "name": "ジギタリス",
+    "reading": "じぎたりす",
+    "kind": "plant",
+    "places": [
+      "学校・公園",
+      "庭・畑"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "鐘のような花をつける園芸植物。色にはいろいろな種類がある。",
+    "risk": "誤って食べると重い中毒が起こることがある。",
+    "action": "観賞用の植物を食べたり、勝手に持ち帰ったりしない。",
+    "after": "食べた疑いがあればすぐ大人に知らせ、医療機関に相談する。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082047.html",
+      "label": "厚生労働省：ジギタリス",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "pending"
+    }
+  },
+  {
+    "id": "lily-of-valley",
+    "name": "スズランのなかま",
+    "reading": "すずらん",
+    "kind": "plant",
+    "places": [
+      "学校・公園",
+      "庭・畑"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "小さな鐘のような花をつける植物のなかま。",
+    "risk": "食べると中毒が起こるおそれがある。",
+    "action": "花や実を食べず、観賞は触れずに楽しむ。",
+    "after": "食べた疑いがあれば症状を待たず大人に知らせ、医療機関に相談する。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082060.html",
+      "label": "厚生労働省：観賞用有毒植物に関する注意",
+      "checked": "2026-12-07"
+    },
+    "media": {
+      "status": "licensed-reference",
+      "kind": "代表種の参考写真（海外）",
+      "subject": "ドイツスズランを含むスズラン属の参考（Convallaria majalis）",
+      "file": "Convallaria_majalis.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Convallaria_majalis.jpg",
+      "author": "Pasqdnik",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Convallaria_majalis.jpg/960px-Convallaria_majalis.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Convallaria_majalis.jpg/1280px-Convallaria_majalis.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Convallaria_majalis.jpg",
+      "width": 2576,
+      "height": 1920,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
+    }
+  },
+  {
+    "id": "oleander",
+    "name": "キョウチクトウ",
+    "reading": "きょうちくとう",
+    "kind": "plant",
+    "places": [
+      "学校・公園",
+      "庭・畑"
+    ],
+    "hazards": [
+      "食べる"
+    ],
+    "traits": "公園などに植えられることがある花木。",
+    "risk": "食べると重い中毒につながることがある。",
+    "action": "花や葉などを口に入れない。",
+    "after": "食べた疑いがあればすぐ大人に知らせ、医療機関に相談する。",
+    "source": {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082060.html",
+      "label": "厚生労働省：観賞用有毒植物に関する注意",
       "checked": "2026-12-07"
     },
     "media": {
@@ -532,5 +772,27 @@ export const safetyMissions = [
     ],
     "correct": 0,
     "why": "水から安全に出てすぐに助けを求めます。生き物によって適切な処置は違います。"
+  },
+  {
+    "id": "foxglove",
+    "scene": "花壇のきれいな花を友達が食べてみようと言った。どうする？",
+    "choices": [
+      "食べないよう伝えて大人に知らせる",
+      "少しだけ味見する",
+      "花だけなら食べられると思う"
+    ],
+    "correct": 0,
+    "why": "観賞用の花には有毒なものがあります。知らない植物を口に入れないことが大切です。"
+  },
+  {
+    "id": "lily-of-valley",
+    "scene": "知らない植物を食べたかもしれない友達がいる。まだ元気そう。どうする？",
+    "choices": [
+      "症状が出るまで待つ",
+      "すぐ大人に知らせ、医療機関などに相談する",
+      "自分で吐かせる"
+    ],
+    "correct": 1,
+    "why": "症状がなくても早めの相談が必要です。自分で無理に吐かせず、大人に知らせましょう。"
   }
 ];

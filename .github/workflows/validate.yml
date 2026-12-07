@@ -13,4 +13,4 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check app.mjs && node --check danger.mjs && node --check sw.js && node --test
+      - run: node --check app.mjs && node --check danger.mjs && node --check media.mjs && node --check sw.js && node --test

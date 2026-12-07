@@ -24,12 +24,20 @@ export const species = [
     "media": {
       "status": "licensed-reference",
       "kind": "飼育個体の写真",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg/960px-Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg",
+      "subject": "ヤンバルクイナ",
+      "file": "Okinawa_Rail_in_NEO_PARK_OKINAWA,_Japan.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg",
       "author": "Daiju Azuma",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "表示用縮小のみ"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg/960px-Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg/1280px-Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg",
+      "width": 3648,
+      "height": 2736,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -57,12 +65,20 @@ export const species = [
     "media": {
       "status": "licensed-reference",
       "kind": "剥製標本の写真",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Pentalagus_furnessi_Amami.jpg/960px-Pentalagus_furnessi_Amami.jpg",
+      "subject": "アマミノクロウサギ",
+      "file": "Pentalagus_furnessi_Amami.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Pentalagus_furnessi_Amami.jpg",
       "author": "Totti",
       "license": "CC0 1.0",
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "changes": "表示用縮小のみ"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Pentalagus_furnessi_Amami.jpg/960px-Pentalagus_furnessi_Amami.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Pentalagus_furnessi_Amami.jpg/1280px-Pentalagus_furnessi_Amami.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Pentalagus_furnessi_Amami.jpg",
+      "width": 4032,
+      "height": 3024,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -90,12 +106,20 @@ export const species = [
     "media": {
       "status": "licensed-reference",
       "kind": "剥製標本の写真",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bonin_flying_fox_Stuffed_specimen.jpg/960px-Bonin_flying_fox_Stuffed_specimen.jpg",
+      "subject": "オガサワラオオコウモリ",
+      "file": "Bonin_flying_fox_Stuffed_specimen.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Bonin_flying_fox_Stuffed_specimen.jpg",
       "author": "Momotarou2012",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "表示用縮小のみ"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bonin_flying_fox_Stuffed_specimen.jpg/960px-Bonin_flying_fox_Stuffed_specimen.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Bonin_flying_fox_Stuffed_specimen.jpg/1280px-Bonin_flying_fox_Stuffed_specimen.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Bonin_flying_fox_Stuffed_specimen.jpg",
+      "width": 2836,
+      "height": 1596,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -124,12 +148,20 @@ export const species = [
     "media": {
       "status": "licensed-reference",
       "kind": "飼育個体の写真",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Tanakia_tanago_KamoSea.jpg/960px-Tanakia_tanago_KamoSea.jpg",
+      "subject": "ミヤコタナゴ",
+      "file": "Tanakia_tanago_KamoSea.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Tanakia_tanago_KamoSea.jpg",
       "author": "Totti",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "changes": "表示用縮小のみ"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Tanakia_tanago_KamoSea.jpg/960px-Tanakia_tanago_KamoSea.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Tanakia_tanago_KamoSea.jpg/1280px-Tanakia_tanago_KamoSea.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Tanakia_tanago_KamoSea.jpg",
+      "width": 1903,
+      "height": 1427,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -353,12 +385,20 @@ export const species = [
     "media": {
       "status": "licensed-reference",
       "kind": "剥製標本の写真",
-      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Iriomote_cat_Stuffed_specimen.jpg/960px-Iriomote_cat_Stuffed_specimen.jpg",
+      "subject": "イリオモテヤマネコ",
+      "file": "Iriomote_cat_Stuffed_specimen.jpg",
       "source": "https://commons.wikimedia.org/wiki/File:Iriomote_cat_Stuffed_specimen.jpg",
       "author": "Momotarou2012",
       "license": "CC BY-SA 3.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "changes": "表示用縮小のみ"
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Iriomote_cat_Stuffed_specimen.jpg/960px-Iriomote_cat_Stuffed_specimen.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Iriomote_cat_Stuffed_specimen.jpg/1280px-Iriomote_cat_Stuffed_specimen.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Iriomote_cat_Stuffed_specimen.jpg",
+      "width": 3264,
+      "height": 2448,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -384,8 +424,22 @@ export const species = [
     "assessment": "環境省 第5次レッドリスト",
     "distributionPrecision": "region",
     "media": {
-      "status": "pending",
-      "kind": null
+      "status": "licensed-reference",
+      "kind": "野生個体の参考写真",
+      "subject": "ライチョウ（夏羽）",
+      "file": "Lagopus_muta_japonica_male_Otensho.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Lagopus_muta_japonica_male_Otensho.jpg",
+      "author": "Alpsdake",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Lagopus_muta_japonica_male_Otensho.jpg/960px-Lagopus_muta_japonica_male_Otensho.jpg",
+      "zoomUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Lagopus_muta_japonica_male_Otensho.jpg/1280px-Lagopus_muta_japonica_male_Otensho.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Lagopus_muta_japonica_male_Otensho.jpg",
+      "width": 1440,
+      "height": 1192,
+      "changes": "表示用縮小のみ",
+      "checked": "2026-12-07",
+      "verification": "source-page"
     }
   },
   {
@@ -468,5 +522,90 @@ export const species = [
       "status": "pending",
       "kind": null
     }
+  },
+  {
+    "id": "yambaru-long-arm-beetle",
+    "name": "ヤンバルテナガコガネ",
+    "scientific": "Cheirotonus jambar",
+    "group": "昆虫",
+    "rank": "EN",
+    "year": 2020,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "habitats": [
+      "森林"
+    ],
+    "easy": "日本最大級の甲虫。沖縄にだけ暮らす。",
+    "description": "大きな古い木がある自然林に依存する。体長は約5〜6cm。",
+    "threat": "自然林の減少や違法な採集",
+    "protection": "自然林の保全と違法採集の防止",
+    "size": "体長 5〜6cm",
+    "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/yambarutenagakogane.html",
+    "assessment": "環境省 レッドリスト2020",
+    "distributionPrecision": "region",
+    "media": {
+      "status": "pending",
+      "kind": null
+    }
+  },
+  {
+    "id": "amami-ishikawa-frog",
+    "name": "アマミイシカワガエル",
+    "scientific": "Odorrana splendida",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "奄美"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "緑の地に金色の斑紋をもつ、奄美の固有種。",
+    "description": "森と清らかな水辺がつながった環境で暮らす。近縁のオキナワイシカワガエルとは別種。",
+    "threat": "森林環境の改変と水辺環境の分断",
+    "protection": "森林・水辺環境を一体として守る",
+    "size": null,
+    "source": "https://www.env.go.jp/nature/isan/worldheritage/amami/area/a11.html",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "media": {
+      "status": "pending",
+      "kind": null
+    },
+    "assessmentSource": "https://www.env.go.jp/nature/kisho/5th-rl-2026-book/04-5threddatabook-reptiles_amphibians.pdf"
+  },
+  {
+    "id": "okinawa-ishikawa-frog",
+    "name": "オキナワイシカワガエル",
+    "scientific": "Odorrana ishikawae",
+    "group": "両生類",
+    "rank": "EN",
+    "year": 2026,
+    "taxon": "種",
+    "regions": [
+      "沖縄"
+    ],
+    "habitats": [
+      "森林",
+      "河川・湖沼"
+    ],
+    "easy": "緑色の地にまだら模様をもつ、沖縄の固有種。",
+    "description": "森林と水辺の環境に依存する。アマミイシカワガエルに近縁だが、別種として扱われる。",
+    "threat": "森林の改変などによる生息環境の減少",
+    "protection": "森林と水辺の保全",
+    "size": null,
+    "source": "https://www.env.go.jp/nature/nationalparks/list/yambaru/spot/",
+    "assessment": "環境省 第5次レッドリスト",
+    "distributionPrecision": "region",
+    "media": {
+      "status": "pending",
+      "kind": null
+    },
+    "assessmentSource": "https://www.env.go.jp/nature/kisho/5th-rl-2026-book/04-5threddatabook-reptiles_amphibians.pdf"
   }
 ];

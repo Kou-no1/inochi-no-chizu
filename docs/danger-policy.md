@@ -27,3 +27,6 @@
 - カエンタケ：厚生労働省：毒キノコによる食中毒 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/kinoko/index.html
 - ベニテングタケ：厚生労働省：ベニテングタケ https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000142728.html
 - ツキヨタケ：厚生労働省：毒キノコによる食中毒 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/kinoko/index.html
+
+## v0.3.0 更新
+実物参考写真11件を外部参照として登録。代表種・海外個体・飼育個体をラベルで区別。残り10項目は未制作。画像の実バイト取得・表示・専門家レビューは未実施。観賞植物3項目と安全ミッション2問追加。追加資料：厚生労働省「ジギタリス」 https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082047.html および https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082060.html 。
