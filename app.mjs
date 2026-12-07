@@ -56,7 +56,7 @@ document.addEventListener("click",e=>{
  if(b.dataset.level){saved.level=b.dataset.level;writeState(storage,saved);renderSettings();render();return;}
 });
 document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();main.focus();});
-document.addEventListener("input",e=>{if(e.target.id==="search"){filters.query=e.target.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{const r=$("results");if(r){r.innerHTML=results();wireImages();}},130);}});
+document.addEventListener("input",e=>{if(e.target.id==="search"){filters.query=e.target.value;clearTimeout(searchTimer);searchTimer=setTimeout(()=>{const r=$("results");if(r){r.innerHTML=results();wireImages();wirePrefMap();}},130);}});
 function renderSettings(){$("level-options").innerHTML=[["easy","やさしい"],["standard","標準"]].map(([v,l])=>'<button type="button" class="chip" data-level="'+v+'" aria-pressed="'+(saved.level===v)+'">'+l+'</button>').join("");$("contrast").checked=saved.contrast;}
 $("settings").addEventListener("click",()=>{renderSettings();settings.showModal();});
 $("contrast").addEventListener("change",e=>{saved.contrast=e.target.checked;writeState(storage,saved);render();});
