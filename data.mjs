@@ -2,7 +2,7 @@ export const species = [
   {
     "id": "okinawa-rail",
     "name": "ヤンバルクイナ",
-    "scientific": "Gallirallus okinawae",
+    "scientific": "Hypotaenidia okinawae",
     "group": "鳥類",
     "rank": "CR",
     "year": 2026,
@@ -17,7 +17,7 @@ export const species = [
     "description": "赤いくちばしと脚、白黒のしま模様が目印。地上で昆虫などを探す。",
     "threat": "外来生物による捕食・交通事故・森林環境の変化",
     "protection": "外来生物対策や交通事故の防止、生息環境の保全",
-    "size": "全長 30cm",
+    "size": "全長 約35cm（2026年RDB。旧保全資料では約30cm）",
     "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/yambarukuina.html",
     "assessment": "環境省 第5次レッドリスト",
     "distributionPrecision": "region",
@@ -38,7 +38,16 @@ export const species = [
       "changes": "表示用縮小のみ",
       "checked": "2026-12-07",
       "verification": "source-page"
-    }
+    },
+    "previousScientific": "Gallirallus okinawae",
+    "assessmentSource": "https://ikilog.biodic.go.jp/rl_rdb/a/778.html",
+    "taxonomyNote": "環境省第5次レッドデータブック（2026年）では Hypotaenidia okinawae と掲載。旧学名 Gallirallus okinawae でも検索できます。",
+    "evidence": [
+      {
+        "label": "林野庁：ヤンバルクイナの形態",
+        "url": "https://www.rinya.maff.go.jp/kyusyu/okinawa/dousyokubutu/kuina.html"
+      }
+    ]
   },
   {
     "id": "amami-rabbit",

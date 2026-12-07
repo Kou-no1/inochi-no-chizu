@@ -32,6 +32,27 @@ class BuilderTest(unittest.TestCase):
             with self.assertRaises(ValueError):b.inspect(m,self.root)
         m=copy.deepcopy(self.manifest);m["items"].append({**self.row,"id":"other"})
         with self.assertRaisesRegex(ValueError,"duplicate master"):b.inspect(m,self.root)
+    def test_observation_crop_and_native_ppi(self):
+        self.row['observations']=[{'title':'部分図','text':'元画像の一部を使う。','box':[100,100,600,400]}]
+        r=b.inspect(self.manifest,self.root)[0]
+        self.assertGreater(r['observationPpis'][0],300)
+        h,_=b.doc('atlas',[r],True)
+        self.assertIn('観察のポイント',h)
+        self.assertIn('原画の一部を切り出した部分図',h)
+        self.row['observations'][0]['box']=[10,10,100,100]
+        self.assertIn('観察部分図の解像度不足',b.inspect(self.manifest,self.root)[0]['blockers'])
+        self.row['observations'][0]['box']=[1400,900,600,400]
+        with self.assertRaisesRegex(ValueError,'outside native master'):
+            b.inspect(self.manifest,self.root)
+    def test_separate_card_copy(self):
+        self.row['cardDescription']='短いカード専用解説。'
+        r=b.inspect(self.manifest,self.root)[0]
+        h,_=b.doc('cards',[r],True)
+        self.assertIn(self.row['cardDescription'],h)
+        self.assertNotIn(self.row['description'],h)
+        self.row['cardDescription']='長'*81
+        with self.assertRaisesRegex(ValueError,'card description'):
+            b.inspect(self.manifest,self.root)
     def test_real_draft_pdf_output(self):
         path=self.root/"manifest.json";path.write_text(json.dumps(self.manifest,ensure_ascii=False),encoding="utf-8")
         out=self.root/"result"

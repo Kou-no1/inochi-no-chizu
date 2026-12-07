@@ -4,7 +4,7 @@ const clean=s=>String(s??"").normalize("NFKC").toLocaleLowerCase("ja").replace(/
 export function galleryLabel(e){return e.kind?({animal:"危険動物",plant:"危険植物",fungus:"毒キノコ"})[e.kind]:e.group+"・固有"+e.taxon;}
 export function selectGallery(entries,{group="all",query="",favoritesOnly=false,favorites=[]}={}){
  const q=clean(query),ids=new Set(favorites);
- return entries.filter(e=>hasPhoto(e)&&(group==="all"||(group==="endemic"?!e.kind:e.kind===group))&&(!favoritesOnly||ids.has(e.id))&&(!q||clean([e.name,e.scientific,e.reading,e.group,resolvedMedia(e).subject,galleryLabel(e)].filter(Boolean).join(" ")).includes(q)));
+ return entries.filter(e=>hasPhoto(e)&&(group==="all"||(group==="endemic"?!e.kind:e.kind===group))&&(!favoritesOnly||ids.has(e.id))&&(!q||clean([e.name,e.scientific,e.previousScientific,e.reading,e.group,resolvedMedia(e).subject,galleryLabel(e)].filter(Boolean).join(" ")).includes(q)));
 }
 export const adjacent=(entries,id,delta)=>{const index=entries.findIndex(x=>x.id===id);return index<0?null:entries[index+delta]||null;};
 export const availableQuestions=(questions,entries)=>questions.filter(q=>entries.some(e=>e.id===q.entryId&&hasPhoto(e)));

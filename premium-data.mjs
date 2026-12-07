@@ -11,12 +11,13 @@ export const premiumVolume = {
     {
       "id": "okinawa-rail",
       "name": "ヤンバルクイナ",
-      "scientific": "Gallirallus okinawae",
+      "scientific": "Hypotaenidia okinawae",
       "group": "鳥類",
-      "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/yambarukuina.html",
+      "source": "https://ikilog.biodic.go.jp/rl_rdb/a/778.html",
       "rank": "CR",
       "year": 2026,
-      "status": "planned"
+      "status": "draft-created",
+      "previousScientific": "Gallirallus okinawae"
     },
     {
       "id": "amami-rabbit",

@@ -9,7 +9,7 @@ export const initialFilters = () => ({region:"",prefecture:"",group:"",rank:"",h
 const normalize = s => String(s||"").normalize("NFKC").toLocaleLowerCase("ja").replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96)).trim();
 export function filterSpecies(data,f={}) {
  const q=normalize(f.query);
- return data.filter(s=>(!f.region||s.regions.includes(f.region))&&prefectureMatch(s,f.prefecture)&&(!f.group||s.group===f.group)&&(!f.rank||s.rank===f.rank)&&(!f.habitat||s.habitats.includes(f.habitat))&&(!f.scope||f.scope==="all"||(f.scope==="threatened"&&isThreatened(s))||(f.scope==="species"&&s.taxon==="種"&&isThreatened(s))||(f.scope==="subspecies"&&s.taxon==="亜種"&&isThreatened(s))||(f.scope==="watch"&&s.rank==="NT"))&&(!q||normalize([s.name,s.scientific,s.group,...s.regions,...s.habitats].join(" ")).includes(q)));
+ return data.filter(s=>(!f.region||s.regions.includes(f.region))&&prefectureMatch(s,f.prefecture)&&(!f.group||s.group===f.group)&&(!f.rank||s.rank===f.rank)&&(!f.habitat||s.habitats.includes(f.habitat))&&(!f.scope||f.scope==="all"||(f.scope==="threatened"&&isThreatened(s))||(f.scope==="species"&&s.taxon==="種"&&isThreatened(s))||(f.scope==="subspecies"&&s.taxon==="亜種"&&isThreatened(s))||(f.scope==="watch"&&s.rank==="NT"))&&(!q||normalize([s.name,s.scientific,s.previousScientific,s.group,...s.regions,...s.habitats].join(" ")).includes(q)));
 }
 export function readState(storage) {
  const empty={discovered:[],notes:{},level:"standard",contrast:false};

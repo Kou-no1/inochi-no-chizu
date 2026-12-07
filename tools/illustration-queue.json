@@ -480,6 +480,37 @@
         "a4Ppi": 309,
         "a3Ppi": 152
       }
+    },
+    {
+      "id": "okinawa-rail",
+      "name": "ヤンバルクイナ",
+      "scientific": "Hypotaenidia okinawae",
+      "source": "https://ikilog.biodic.go.jp/rl_rdb/a/778.html",
+      "stage": "draft-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と国の評価を一致させる",
+        "目の後ろの白帯・嘴・虹彩・脚の色",
+        "羽の横縞・背の色",
+        "翼・脚・趾と全身の比率の独立確認",
+        "AI生成の明示",
+        "商用利用と第三者権利の確認"
+      ],
+      "draft": {
+        "generator": "GPT Images",
+        "nativePixels": [
+          1536,
+          1024
+        ],
+        "bytes": 2627034,
+        "sha256": "f1ea6fb4e2ff849c80e2ddf414734e55ee91edbccfbc51e1bb0e70a35a435422",
+        "stored": "private creator sample, not committed",
+        "review": "第5次RDBと林野庁資料の形態記述を照合した制作候補。全身比率、翼・趾の形態の独立確認前。既存の実物写真は維持。",
+        "commercialRights": "pending",
+        "a4Ppi": 309,
+        "a3Ppi": 152
+      }
     }
   ]
 }

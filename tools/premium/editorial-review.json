@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "volume": "vol01",
+  "reviewDate": "2026-12-07",
+  "policy": "生物の形態・権利の独立確認が完了するまで販売・アプリへの公開不可。既存の写真を維持。生成物の生物の同定への利用不可。",
+  "drafts": [
+    {
+      "id": "okinawa-rail",
+      "sha256": "f1ea6fb4e2ff849c80e2ddf414734e55ee91edbccfbc51e1bb0e70a35a435422",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2627034,
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/a/778.html",
+        "https://www.rinya.maff.go.jp/kyusyu/okinawa/dousyokubutu/kuina.html"
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "features": [
+        "赤い嘴・虹彩・脚",
+        "目の後ろの白い帯",
+        "暗オリーブ褐色の上面・黒白の横縞の下面",
+        "全身比率・翼・趾の形態は要確認"
+      ],
+      "observationPpis": [
+        360,
+        354
+      ],
+      "status": "draft-created"
+    },
+    {
+      "id": "coastal-violet",
+      "sha256": "0ca7176f233d30f9650e12f6546bbf6542a85d5cd41ec63742e3cf28067608d5",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2876058,
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/c/1505.html"
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "features": [
+        "濃紫から淡紫の花",
+        "厚い心形の葉",
+        "白い距",
+        "太く木化した地下茎の描写は要確認"
+      ],
+      "observationPpis": [
+        402,
+        446
+      ],
+      "status": "draft-created"
+    }
+  ],
+  "next": [
+    {
+      "id": "iriomote-cat",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/iriomoteyamaneko.html",
+        "https://www.rinya.maff.go.jp/kyusyu/keikaku/hogorin/kisyousyu/iriomoteyamaneko.html"
+      ],
+      "features": [
+        "暗褐色の控えめな斑紋",
+        "先が丸い短い耳・耳の後ろの白斑",
+        "額と目の周りの白い模様",
+        "先端まで太く見える尾"
+      ],
+      "instruction": "成獣一頭の全身。象牙色背景、文字・枠・別種・地図なし。資料の比率を確認する。"
+    },
+    {
+      "id": "amami-rabbit",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/amaminokurousagi.html",
+        "https://kyushu.env.go.jp/okinawa/awcc/animal.html"
+      ],
+      "features": [
+        "短い耳・短い手足",
+        "小さな目",
+        "黒褐色の毛",
+        "頑丈な爪"
+      ],
+      "instruction": "成獣一頭。一般的な長耳のウサギの体形にしない。象牙色背景、文字なし。"
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/raicho.html",
+        "https://chubu.env.go.jp/shinetsu/page_00020.html"
+      ],
+      "features": [
+        "季節によって羽色が変化",
+        "繁殖羽は雌雄差",
+        "冬羽は尾を除きほぼ白",
+        "時期・性別を統一して確認"
+      ],
+      "instruction": "成鳥の冬羽を1個体で試作。冬羽の性別を記録し、別の季節の模様を混ぜない。象牙色背景、文字なし。"
+    }
+  ],
+  "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。"
+}
