@@ -1,3 +1,38 @@
 # ローカル写真の出典・ライセンス台帳
 
-写真のローカル変換・審査結果は変換ジョブで登録されます。
+WebP登録 30項目 / 60ファイル / 10,154,272 bytes。
+
+写真は各作品のライセンスに従います。AI生成画像ではありません。
+
+|ID|被写体|作者・出典|ライセンス|加工|
+|---|---|---|---|---|
+|amami-rabbit|アマミノクロウサギ|[Totti](https://commons.wikimedia.org/wiki/File:Pentalagus_furnessi_Amami.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
+|bear|ツキノワグマ|[japanbearandforestsociety](https://commons.wikimedia.org/wiki/File:Ursusthibetanus.JPG)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|blue-octopus|ヒョウモンダコ属の参考|[David Breneman](https://commons.wikimedia.org/wiki/File:Blue-ringed-octopus.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|bonin-flying-fox|オガサワラオオコウモリ|[Momotarou2012](https://commons.wikimedia.org/wiki/File:Bonin_flying_fox_Stuffed_specimen.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|colchicum|イヌサフラン|[Meneerke bloem](https://commons.wikimedia.org/wiki/File:Colchicum_autumnale_flower.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|datura|チョウセンアサガオ属の参考（Datura stramonium）|[Tomascastelazo](https://commons.wikimedia.org/wiki/File:Datura_stramonium.jpg)|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|WebP変換・表示用縮小・メタデータ除去|
+|fly-agaric|ベニテングタケ|[420 Photography](https://commons.wikimedia.org/wiki/File:Amanita_Muscaria_mushroom.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
+|foxglove|ジギタリスのなかま（Digitalis purpurea）|[Bartosz Cuber](https://commons.wikimedia.org/wiki/File:Digitalis_purpurea_-_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|gloriosa|Gloriosa superba|[Dr.Subhransu](https://commons.wikimedia.org/wiki/File:Gloriosa_superba_plant.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|hanashinobu|ハナシノブ 'Aso'（栽培株）|[sunoochi](https://commons.wikimedia.org/wiki/File:Polemonium_kiushianum_%27Aso%27_Kitam.%2C_Acta_Phytotax._Geobot._10%283%29_179_%281941%29._%2851219208373%29.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|
+|hornet|オオスズメバチ（頭部）|[Gary Alpert at en.wikipedia](https://commons.wikimedia.org/wiki/File:Vespa_mandarinia.jpg)|[CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)|WebP変換・表示用縮小・メタデータ除去|
+|hydrangea|アジサイのなかま|[Vinayaraj](https://commons.wikimedia.org/wiki/File:Hydrangea_macrophylla.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|iriomote-cat|イリオモテヤマネコ|[Momotarou2012](https://commons.wikimedia.org/wiki/File:Iriomote_cat_Stuffed_specimen.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|itasenpara|イタセンパラ|[KENPEI](https://commons.wikimedia.org/wiki/File:Acheilognathus_longipinnis1.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去。元画像はTogabiによる色調整あり|
+|japanese-macaque|ニホンザル|[Nasique solidaire](https://commons.wikimedia.org/wiki/File:Macaca_fuscata_Japanese_macaque.jpg)|[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)|WebP変換・表示用縮小・メタデータ除去|
+|japanese-ptarmigan|ライチョウ（夏羽）|[Alpsdake](https://commons.wikimedia.org/wiki/File:Lagopus_muta_japonica_male_Otensho.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|lily-of-valley|ドイツスズランを含むスズラン属の参考（Convallaria majalis）|[Pasqdnik](https://commons.wikimedia.org/wiki/File:Convallaria_majalis.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|lionfish|ハナミノカサゴ（Pterois volitans）|[Pharaoh Hound](https://commons.wikimedia.org/wiki/File:Pterois_volitans.jpg)|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|WebP変換・表示用縮小・メタデータ除去|
+|mamushi|ニホンマムシ|[ThreeStar](https://commons.wikimedia.org/wiki/File:Gloydius_blomhoffii.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|miyako-bitterling|ミヤコタナゴ|[Totti](https://commons.wikimedia.org/wiki/File:Tanakia_tanago_KamoSea.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|narcissus|Narcissus tazetta（スイセンのなかま）|[Bar Harel](https://commons.wikimedia.org/wiki/File:Narcissus_tazetta_in_hakfar_hayarok.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|okinawa-rail|ヤンバルクイナ|[Daiju Azuma](https://commons.wikimedia.org/wiki/File:Okinawa_Rail_in_NEO_PARK_OKINAWA%2C_Japan.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|oleander|キョウチクトウ|[Júlio Reis](https://commons.wikimedia.org/wiki/File:Nerium_oleander_flowers.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|portuguese-man-o-war|カツオノエボシ属の参考（Physalia physalis）|[ThomasLöber](https://commons.wikimedia.org/wiki/File:Physalia_physalis.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|redback-spider|セアカゴケグモ（メス）|[Toby Hudson](https://commons.wikimedia.org/wiki/File:Latrodectus_hasselti.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|stonefish|オニダルマオコゼ|[Liné1](https://commons.wikimedia.org/wiki/File:Synanceia_verrucosa_by_Line1.jpg)|[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|tick|フタトゲチマダニ（吸血後のメス・腹側）|[Commonsource](https://commons.wikimedia.org/wiki/File:Haemaphysalis_longicornis_2.jpg)|[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)|WebP変換・表示用縮小・メタデータ除去|
+|veratrum|バイケイソウ属の参考（Veratrum album の葉）|[Daniel78](https://commons.wikimedia.org/wiki/File:Veratrum_Album.jpg)|[CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)|WebP変換・表示用縮小・メタデータ除去|
+|water-hemlock|ドクゼリ|[Krzysztof Ziarnek, Kenraiz](https://commons.wikimedia.org/wiki/File:Cicuta_virosa_kz01.jpg)|[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)|WebP変換・表示用縮小・メタデータ除去|
+|wild-boar|ニホンイノシシ|[urasimaru](https://commons.wikimedia.org/wiki/File:Sus_scrofa_leucomystax.jpg)|[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)|WebP変換・表示用縮小・メタデータ除去|

@@ -1,0 +1,10 @@
+{
+  "approved": 31,
+  "localized": 30,
+  "files": 60,
+  "bytes": 10154272,
+  "skipped": {
+    "yamakagashi": "artist does not match approved author"
+  },
+  "note": "実バイト・ライセンス・作者・デコード・メタデータ検証。目視同定と端末検証は別。"
+}
