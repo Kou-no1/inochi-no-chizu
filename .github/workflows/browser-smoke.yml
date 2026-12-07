@@ -20,6 +20,14 @@ on:
       - 'style.css'
       - 'tools/browser-smoke.mjs'
       - '.github/workflows/browser-smoke.yml'
+  pull_request:
+    paths:
+      - 'premium*.mjs'
+      - 'app.mjs'
+      - 'sw.js'
+      - 'style.css'
+      - 'tools/browser-smoke.mjs'
+      - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 permissions:
   contents: read
