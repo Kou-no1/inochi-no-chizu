@@ -44,6 +44,39 @@ class BuilderTest(unittest.TestCase):
         self.row['observations'][0]['box']=[1400,900,600,400]
         with self.assertRaisesRegex(ValueError,'outside native master'):
             b.inspect(self.manifest,self.root)
+    def test_full_page_observation_layout_and_quality(self):
+        self.row['observations']=[
+            {'title':'羽','text':'羽の模様を資料と比べる。','feature':'feather','box':[0,0,900,600]},
+            {'title':'目','text':'目の色に注目する。','feature':'eye','box':[400,0,900,600]},
+            {'title':'脚','text':'脚の形を確認する。','feature':'foot','box':[100,400,900,600]},
+            {'title':'嘴','text':'嘴の形を資料と比べる。','feature':'beak','box':[600,400,900,600]}]
+        r=b.inspect(self.manifest,self.root)[0]
+        self.assertEqual(r['observationLayout'],'full-page')
+        self.assertTrue(all(ppi>=300 for ppi in r['observationPpis']))
+        h,pages=b.doc('atlas',[r],True)
+        self.assertEqual(pages,3)
+        self.assertEqual(h.count('class="obs-page-card"'),4)
+        self.assertIn('原画から切り出したネイティブ画素',h)
+        self.row['observations'][0]['box']=[0,0,500,300]
+        r=b.inspect(self.manifest,self.root)[0]
+        self.assertIn('観察部分図の解像度不足',r['blockers'])
+        self.row['observations'][0]['box']=self.row['observations'][1]['box']
+        with self.assertRaisesRegex(ValueError,'duplicate observation'):b.inspect(self.manifest,self.root)
+        self.row['observations'][0]['box']=[0,0,900,600]
+        self.row['observationLayout']='inline'
+        with self.assertRaisesRegex(ValueError,'inline supports'):b.inspect(self.manifest,self.root)
+        self.row['observationLayout']='full-page'
+        self.row['observations'][0]['feature']='unknown'
+        with self.assertRaisesRegex(ValueError,'invalid observation feature'):b.inspect(self.manifest,self.root)
+        self.row['observations']=[]
+        with self.assertRaisesRegex(ValueError,'requires observation'):b.inspect(self.manifest,self.root)
+    def test_explicit_full_page_with_two_crops(self):
+        self.row['observationLayout']='full-page'
+        self.row['observations']=[{'title':'目','text':'資料で確認。','box':[0,0,900,600]},{'title':'毛','text':'資料で確認。','box':[400,0,900,600]}]
+        r=b.inspect(self.manifest,self.root)[0]
+        self.assertEqual(b.doc('atlas',[r],True)[1],3)
+        self.assertEqual(b.doc('poster',[r],True)[1],1)
+        self.assertEqual(b.doc('cards',[r],True)[1],1)
     def test_separate_card_copy(self):
         self.row['cardDescription']='短いカード専用解説。'
         r=b.inspect(self.manifest,self.root)[0]
@@ -60,12 +93,16 @@ class BuilderTest(unittest.TestCase):
         actual=b.read_catalog(Path(__file__).resolve().parents[2]/"data.mjs")
         entry=next(e for e in actual if e["id"]=="coastal-violet")
         self.row.update(id=entry["id"],name=entry["name"],scientific=entry["scientific"],year=entry["year"],rank=entry["rank"]+"｜絶滅危惧Ⅱ類",source=entry["source"])
+        self.row['observations']=[{'title':'部分図'+str(i+1),'text':'試験用の部分図。','box':[i*100,0,900,600]} for i in range(4)]
         path.write_text(json.dumps(self.manifest,ensure_ascii=False),encoding="utf-8")
         r=b.build(path,out,catalog_path=Path(__file__).resolve().parents[2]/"data.mjs")
         self.assertEqual(r["mode"],"draft-not-for-sale")
         self.assertEqual(len(r["files"]),3)
-        self.assertEqual({x["file"]:x["pages"] for x in r["files"]},{"atlas.pdf":2,"poster.pdf":1,"cards.pdf":1})
+        self.assertEqual({x["file"]:x["pages"] for x in r["files"]},{"atlas.pdf":3,"poster.pdf":1,"cards.pdf":1})
         self.assertTrue(all(x["bytes"]<b.LIMIT for x in r["files"]))
         self.assertTrue((out/"quality-report.json").is_file())
+        self.assertEqual(r["checks"][0]["observationLayout"],"full-page")
+        self.assertEqual(r["checks"][0]["observationCount"],4)
+        self.assertEqual(len(r["checks"][0]["observationPpis"]),4)
         with self.assertRaises(ValueError):b.build(path,out)
 if __name__=="__main__":unittest.main()
