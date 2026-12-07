@@ -34,6 +34,41 @@
     "width": 288,
     "zoomUrl": "./assets/photos/abe-salamander-zoom.webp"
   },
+  "amami-ishikawa-frog": {
+    "author": "Mmsmr",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "アマミイシカワガエル.jpg",
+    "height": 3456,
+    "kind": "実物の参考写真",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/%E3%82%A2%E3%83%9E%E3%83%9F%E3%82%A4%E3%82%B7%E3%82%AB%E3%83%AF%E3%82%AC%E3%82%A8%E3%83%AB.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E3%82%A2%E3%83%9E%E3%83%9F%E3%82%A4%E3%82%B7%E3%82%AB%E3%83%AF%E3%82%AC%E3%82%A8%E3%83%AB.jpg",
+    "status": "licensed-reference",
+    "subject": "アマミイシカワガエル（Odorrana splendida）",
+    "url": "./assets/photos/amami-ishikawa-frog-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 107308,
+        "height": 480,
+        "path": "./assets/photos/amami-ishikawa-frog-card.webp",
+        "sha256": "d455dd17d1146d48ebfd2d1d0d17fc7e2b36e5cbf300aa5b81acbb9e7adbd7ee",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 488806,
+        "height": 960,
+        "path": "./assets/photos/amami-ishikawa-frog-zoom.webp",
+        "sha256": "e6f70486d04919c457691c86cd37c8f26ba1e2258aa5cd6699d537cf847fc31d",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 4608,
+    "zoomUrl": "./assets/photos/amami-ishikawa-frog-zoom.webp"
+  },
   "amami-rabbit": {
     "author": "Totti",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -244,6 +279,76 @@
     "width": 2212,
     "zoomUrl": "./assets/photos/bonin-melastome-zoom.webp"
   },
+  "bonin-pigeon": {
+    "author": "Totti",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Columba_janthina_nitens_inokashira_1.jpg",
+    "height": 991,
+    "kind": "飼育個体の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Columba_janthina_nitens_inokashira_1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Columba_janthina_nitens_inokashira_1.jpg",
+    "status": "licensed-reference",
+    "subject": "アカガシラカラスバト",
+    "url": "./assets/photos/bonin-pigeon-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 25638,
+        "height": 446,
+        "path": "./assets/photos/bonin-pigeon-card.webp",
+        "sha256": "9e91c7dd8f342dc12881a26a54460c542633cd22f54e742020e03abcd2620d35",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 96158,
+        "height": 891,
+        "path": "./assets/photos/bonin-pigeon-zoom.webp",
+        "sha256": "00b9bf4f8d4509c4b68bc4e6345f653963ee261dba87a64d2bd14ec73be1b0ff",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 1423,
+    "zoomUrl": "./assets/photos/bonin-pigeon-zoom.webp"
+  },
+  "carolina-jasmine": {
+    "author": "Jim Evans",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Carolina_jessamine_shrub_--_Gelsemium_sempervirens.jpg",
+    "height": 2230,
+    "kind": "実物の参考写真（海外）",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Carolina_jessamine_shrub_--_Gelsemium_sempervirens.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Carolina_jessamine_shrub_--_Gelsemium_sempervirens.jpg",
+    "status": "licensed-reference",
+    "subject": "カロライナジャスミン（Gelsemium sempervirens）",
+    "url": "./assets/photos/carolina-jasmine-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 159004,
+        "height": 482,
+        "path": "./assets/photos/carolina-jasmine-card.webp",
+        "sha256": "352ee98b1d41d77ccf5df66b147f4b8b9424a12dfc7d2434b5aa14f2e7bcd6f8",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 692996,
+        "height": 963,
+        "path": "./assets/photos/carolina-jasmine-zoom.webp",
+        "sha256": "0135c16784ba40dfc5a237496de16d5cd7bb58f8aa7fab705f4c5cb19dac9e1b",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2963,
+    "zoomUrl": "./assets/photos/carolina-jasmine-zoom.webp"
+  },
   "colchicum": {
     "author": "Meneerke bloem",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -279,6 +384,41 @@
     "width": 2048,
     "zoomUrl": "./assets/photos/colchicum-zoom.webp"
   },
+  "cone-snail": {
+    "author": "Didier Descouens",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Cone_géographique.jpg",
+    "height": 4592,
+    "kind": "貝殻標本の参考写真",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Cone_g%C3%A9ographique.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cone_g%C3%A9ographique.jpg",
+    "status": "licensed-reference",
+    "subject": "アンボイナの貝殻（Conus geographus）",
+    "url": "./assets/photos/cone-snail-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 60730,
+        "height": 640,
+        "path": "./assets/photos/cone-snail-card.webp",
+        "sha256": "d52785333baa2475531570f6f92900e1e7051b12b8eb87283b8d8e62d68c9dae",
+        "width": 605
+      },
+      "zoom": {
+        "bytes": 201020,
+        "height": 1280,
+        "path": "./assets/photos/cone-snail-zoom.webp",
+        "sha256": "178944f0d95cf8491f3a08eebaf6dc79f3ab34dc80ee53ca9d75f5ff0cfe25c7",
+        "width": 1211
+      }
+    },
+    "verification": "local-webp",
+    "width": 4344,
+    "zoomUrl": "./assets/photos/cone-snail-zoom.webp"
+  },
   "datura": {
     "author": "Tomascastelazo",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -313,6 +453,41 @@
     "verification": "local-webp",
     "width": 2240,
     "zoomUrl": "./assets/photos/datura-zoom.webp"
+  },
+  "fire-coral-fungus": {
+    "author": "Kouchan",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Podostroma_cornu-damae.jpg",
+    "height": 1944,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Podostroma_cornu-damae.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Podostroma_cornu-damae.jpg",
+    "status": "licensed-reference",
+    "subject": "カエンタケ（Trichoderma cornu-damae）",
+    "url": "./assets/photos/fire-coral-fungus-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 115404,
+        "height": 480,
+        "path": "./assets/photos/fire-coral-fungus-card.webp",
+        "sha256": "92600465f80dc1cb034938da6ac1e8bb4b64f83afd85652748b93297a6ac7dca",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 421134,
+        "height": 960,
+        "path": "./assets/photos/fire-coral-fungus-zoom.webp",
+        "sha256": "1b5c58ca562f68910fc0c5534e79f8d2c9da7d6561b95845f618f2db965a76df",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2592,
+    "zoomUrl": "./assets/photos/fire-coral-fungus-zoom.webp"
   },
   "fly-agaric": {
     "author": "420 Photography",
@@ -734,6 +909,41 @@
     "width": 2106,
     "zoomUrl": "./assets/photos/lionfish-zoom.webp"
   },
+  "long-spined-urchin": {
+    "author": "MartinThoma",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Diadema-setosum.jpg",
+    "height": 1920,
+    "kind": "飼育個体の参考写真（海外）",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/34/Diadema-setosum.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Diadema-setosum.jpg",
+    "status": "licensed-reference",
+    "subject": "ガンガゼ（Diadema setosum）",
+    "url": "./assets/photos/long-spined-urchin-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 63358,
+        "height": 480,
+        "path": "./assets/photos/long-spined-urchin-card.webp",
+        "sha256": "bd3a95fa047cd9a0372177a6ee7d562570dd3d39115d43ef0865dd83bc6e28a2",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 208906,
+        "height": 960,
+        "path": "./assets/photos/long-spined-urchin-zoom.webp",
+        "sha256": "55275cbf8e25f263c499f90ba940c7f9b165fb5ce5044594c5ef686c5014ba78",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2560,
+    "zoomUrl": "./assets/photos/long-spined-urchin-zoom.webp"
+  },
   "mamushi": {
     "author": "ThreeStar",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -804,6 +1014,41 @@
     "width": 1903,
     "zoomUrl": "./assets/photos/miyako-bitterling-zoom.webp"
   },
+  "moonlight-mushroom": {
+    "author": "Japonica",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Lampteromyces_japonicus_1999_1022.jpg",
+    "height": 1433,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Lampteromyces_japonicus_1999_1022.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lampteromyces_japonicus_1999_1022.jpg",
+    "status": "licensed-reference",
+    "subject": "ツキヨタケ（Omphalotus japonicus）",
+    "url": "./assets/photos/moonlight-mushroom-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 127340,
+        "height": 426,
+        "path": "./assets/photos/moonlight-mushroom-card.webp",
+        "sha256": "ff8448f7e8e81bd3e5e3d089d4a9b7a41023a8190b9921c79a54e0ab9a6b3e61",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 661062,
+        "height": 851,
+        "path": "./assets/photos/moonlight-mushroom-zoom.webp",
+        "sha256": "cf299594fe43bf5358c0b46a4ceb1857e69d8cb25faedbee96fe5cbaa073799b",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2155,
+    "zoomUrl": "./assets/photos/moonlight-mushroom-zoom.webp"
+  },
   "narcissus": {
     "author": "Bar Harel",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -838,6 +1083,76 @@
     "verification": "local-webp",
     "width": 4288,
     "zoomUrl": "./assets/photos/narcissus-zoom.webp"
+  },
+  "nigakuritake": {
+    "author": "DidierFy",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Hypholoma_fasciculare_10.2026_010.jpg",
+    "height": 8192,
+    "kind": "実物の参考写真（海外）",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/22/Hypholoma_fasciculare_10.2026_010.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hypholoma_fasciculare_10.2026_010.jpg",
+    "status": "licensed-reference",
+    "subject": "ニガクリタケ（Hypholoma fasciculare）",
+    "url": "./assets/photos/nigakuritake-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 114030,
+        "height": 640,
+        "path": "./assets/photos/nigakuritake-card.webp",
+        "sha256": "e6cd87048ac237264509cdfae4b1d35ab535e99f2d1f4ad53955563932d9e15a",
+        "width": 480
+      },
+      "zoom": {
+        "bytes": 431314,
+        "height": 1280,
+        "path": "./assets/photos/nigakuritake-zoom.webp",
+        "sha256": "3f63d10ecb60f30463ae7deea6a5cc54f14bd819ef065acdd8d9cb71666d6107",
+        "width": 960
+      }
+    },
+    "verification": "local-webp",
+    "width": 6144,
+    "zoomUrl": "./assets/photos/nigakuritake-zoom.webp"
+  },
+  "okinawa-ishikawa-frog": {
+    "author": "B. P. White",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Odorrana_ishikawae_589480781.jpg",
+    "height": 1365,
+    "kind": "実物の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Odorrana_ishikawae_589480781.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Odorrana_ishikawae_589480781.jpg",
+    "status": "licensed-reference",
+    "subject": "オキナワイシカワガエル（Odorrana ishikawae）",
+    "url": "./assets/photos/okinawa-ishikawa-frog-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 63286,
+        "height": 427,
+        "path": "./assets/photos/okinawa-ishikawa-frog-card.webp",
+        "sha256": "97a8eb255e7391ff1dbfafdf818d06ad646616d53d1a4943b68069436ae185b9",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 251834,
+        "height": 853,
+        "path": "./assets/photos/okinawa-ishikawa-frog-zoom.webp",
+        "sha256": "b3d115404f6c008f1ee16debc3c2db5eaf516d571f20e1cad9557e82b44b7945",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2048,
+    "zoomUrl": "./assets/photos/okinawa-ishikawa-frog-zoom.webp"
   },
   "okinawa-rail": {
     "author": "Daiju Azuma",
@@ -1048,6 +1363,41 @@
     "verification": "local-webp",
     "width": 2304,
     "zoomUrl": "./assets/photos/stonefish-zoom.webp"
+  },
+  "striped-catfish": {
+    "author": "Hectonichus",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Plotosidae_-_Plotosus_lineatus.jpg",
+    "height": 805,
+    "kind": "実物の参考写真（海外）",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Plotosidae_-_Plotosus_lineatus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Plotosidae_-_Plotosus_lineatus.jpg",
+    "status": "licensed-reference",
+    "subject": "ゴンズイ（Plotosus lineatus）",
+    "url": "./assets/photos/striped-catfish-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 156086,
+        "height": 481,
+        "path": "./assets/photos/striped-catfish-card.webp",
+        "sha256": "7e04f9062f72e6282a523343e6f1f2ea825eea30b96d114dd9cc077fc2e4cce0",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 406490,
+        "height": 805,
+        "path": "./assets/photos/striped-catfish-zoom.webp",
+        "sha256": "dfb4ea4fa56e00fccd94afc64d0d27bdbfa4395d6ca272bf41c19bb1df778e2d",
+        "width": 1072
+      }
+    },
+    "verification": "local-webp",
+    "width": 1072,
+    "zoomUrl": "./assets/photos/striped-catfish-zoom.webp"
   },
   "tick": {
     "author": "Commonsource",
