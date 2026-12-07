@@ -813,6 +813,102 @@
       "kind": "飼育展示個体の参考写真",
       "subject": "ニホンイシガメ（Mauremys japonica）",
       "source": "https://commons.wikimedia.org/wiki/File:Mauremys_japonica_Lake_Biwa_Museum_1.jpg"
+    },
+    {
+      "id": "ryukyu-leaf-turtle",
+      "file": "Geoemyda_japonica.jpg",
+      "author": "Protostega123",
+      "authorMatch": "Protostega123",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "リュウキュウヤマガメ（Geoemyda japonica）",
+      "source": "https://commons.wikimedia.org/wiki/File:Geoemyda_japonica.jpg"
+    },
+    {
+      "id": "yaeyama-box-turtle",
+      "file": "Cuora_flavomarginata_evelynae_(Iriomote).jpg",
+      "author": "merec0",
+      "authorMatch": "merec0",
+      "licenses": [
+        "CC BY 2.0"
+      ],
+      "kind": "野生個体の参考写真",
+      "subject": "ヤエヤマセマルハコガメ（Cuora flavomarginata evelynae）",
+      "source": "https://commons.wikimedia.org/wiki/File:Cuora_flavomarginata_evelynae_(Iriomote).jpg"
+    },
+    {
+      "id": "yaeyama-pond-turtle",
+      "file": "Mauremys_mutica_kami_Stuffed_specimen.jpg",
+      "author": "Photaro",
+      "authorMatch": "Photaro",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "博物館の剥製標本の参考写真",
+      "subject": "ヤエヤマイシガメ（Mauremys mutica kami）",
+      "source": "https://commons.wikimedia.org/wiki/File:Mauremys_mutica_kami_Stuffed_specimen.jpg"
+    },
+    {
+      "id": "northern-medaka",
+      "file": "Oryzias_sakaizumii.jpg",
+      "author": "Brent Tibbats",
+      "authorMatch": "Brent Tibbats",
+      "licenses": [
+        "CC BY 3.0"
+      ],
+      "kind": "飼育展示個体の参考写真（原画像640px）",
+      "subject": "キタノメダカ（Oryzias sakaizumii）",
+      "source": "https://commons.wikimedia.org/wiki/File:Oryzias_sakaizumii.jpg"
+    },
+    {
+      "id": "nagoya-pond-frog",
+      "file": "Rana_porosa_brevipoda.jpg",
+      "author": "Koolah",
+      "authorMatch": "Koolah",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "野生個体の参考写真（原画像640px）",
+      "subject": "ナゴヤダルマガエル（Pelophylax porosus brevipodus、旧学名 Rana porosa brevipoda）",
+      "source": "https://commons.wikimedia.org/wiki/File:Rana_porosa_brevipoda.jpg"
+    },
+    {
+      "id": "sharp-diving-beetle",
+      "file": "Dytiscus_sharpi_in_Kamogawa_Seaworld_2017-07-24_No.1.jpg",
+      "author": "要塞騎士",
+      "authorMatch": "要塞騎士",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育・繁殖展示個体の参考写真",
+      "subject": "シャープゲンゴロウモドキ（Dytiscus sharpi）",
+      "source": "https://commons.wikimedia.org/wiki/File:Dytiscus_sharpi_in_Kamogawa_Seaworld_2017-07-24_No.1.jpg"
+    },
+    {
+      "id": "habu",
+      "file": "Protobothrops_flavoviridis,_Sunshine_Aquarium.jpg",
+      "author": "Motokoka",
+      "authorMatch": "Motokoka",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育展示個体の参考写真",
+      "subject": "ハブ（Protobothrops flavoviridis）",
+      "source": "https://commons.wikimedia.org/wiki/File:Protobothrops_flavoviridis%2C_Sunshine_Aquarium.jpg"
+    },
+    {
+      "id": "hime-habu",
+      "file": "Ovophis_Okinavensis_at_iZoo.jpg",
+      "author": "Syced",
+      "authorMatch": "Syced",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "飼育展示個体の参考写真",
+      "subject": "ヒメハブ（Ovophis okinavensis）",
+      "source": "https://commons.wikimedia.org/wiki/File:Ovophis_Okinavensis_at_iZoo.jpg"
     }
   ]
 }

@@ -36,3 +36,14 @@
 
 /* v0.14: national pooled category I (CR+EN), distinct from IA/IB */
 .rank.I{background:#f8e2d6;color:#77301e;border:1px solid #cd8b76}
+
+/* v0.17: local GPT Images habitat artwork, clearly separate from specimen photography */
+.museum-stage-art{aspect-ratio:4/3;background:#263d36;isolation:isolate}
+.museum-scene-wrap{position:relative;width:100%;height:100%;overflow:hidden;background:var(--scene-fallback,#263d36)}
+.museum-scene-wrap .museum-scene{width:100%;height:100%;display:block;object-fit:cover;object-position:center 53%}
+.museum-stage-art .museum-scene-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#142b3490 0%,transparent 35%);pointer-events:none}
+.stage-number{z-index:1;background:#152b35d9;border:1px solid #ffffff4d}
+.stage-specimen{z-index:1;width:39%;bottom:25px;right:10px;border:2px solid #f6f1db;background:#fff}
+.stage-ai-label{position:absolute;z-index:1;bottom:4px;left:9px;color:white;background:#132c35dc;border-radius:4px;padding:2px 5px;font-size:.62rem;line-height:1.35}
+.sea-stage-figure{margin:0;min-width:0}.sea-stage-figure .museum-scene-wrap{aspect-ratio:16/10;border-radius:12px}.sea-stage-figure figcaption{font-size:.72rem;color:var(--muted);margin-top:5px}
+@media(max-width:670px){.museum-stage-art{aspect-ratio:4/3}.stage-specimen{width:39%;bottom:22px;right:5px}.stage-ai-label{bottom:3px;left:5px;font-size:.53rem;padding:2px 4px}}
