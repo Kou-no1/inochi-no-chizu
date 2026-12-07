@@ -910,6 +910,41 @@ export const localMedia = {
     "width": 1200,
     "zoomUrl": "./assets/photos/gloriosa-zoom.webp"
   },
+  "habu": {
+    "author": "Motokoka",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Protobothrops_flavoviridis,_Sunshine_Aquarium.jpg",
+    "height": 3456,
+    "kind": "飼育展示個体の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/31/Protobothrops_flavoviridis%2C_Sunshine_Aquarium.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Protobothrops_flavoviridis%2C_Sunshine_Aquarium.jpg",
+    "status": "licensed-reference",
+    "subject": "ハブ（Protobothrops flavoviridis）",
+    "url": "./assets/photos/habu-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 60470,
+        "height": 480,
+        "path": "./assets/photos/habu-card.webp",
+        "sha256": "5fd7d8ae8487826e4593aa355a8eff5564e50c2a4072c1fcf2bbbef808a8a3d5",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 274734,
+        "height": 960,
+        "path": "./assets/photos/habu-zoom.webp",
+        "sha256": "683572c55488baf427706c5f8d62ede797de22282f1608c329993010efde93f3",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 4608,
+    "zoomUrl": "./assets/photos/habu-zoom.webp"
+  },
   "haiiroshimeji": {
     "author": "Archenzo",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -1014,6 +1049,41 @@ export const localMedia = {
     "verification": "local-webp",
     "width": 4800,
     "zoomUrl": "./assets/photos/hashiridokoro-zoom.webp"
+  },
+  "hime-habu": {
+    "author": "Syced",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Ovophis_Okinavensis_at_iZoo.jpg",
+    "height": 3024,
+    "kind": "飼育展示個体の参考写真",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Ovophis_Okinavensis_at_iZoo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ovophis_Okinavensis_at_iZoo.jpg",
+    "status": "licensed-reference",
+    "subject": "ヒメハブ（Ovophis okinavensis）",
+    "url": "./assets/photos/hime-habu-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 50780,
+        "height": 480,
+        "path": "./assets/photos/hime-habu-card.webp",
+        "sha256": "5985c7b01362eb92a1dd4eea89ef6d4edb7ee165ead17d053df2eed2a5ad2f21",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 166882,
+        "height": 960,
+        "path": "./assets/photos/hime-habu-zoom.webp",
+        "sha256": "5e172356c3777ac1f1ef905e909ba7c723aac22206c15d808f10b32428b86448",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 4032,
+    "zoomUrl": "./assets/photos/hime-habu-zoom.webp"
   },
   "himeajirogasa": {
     "author": "Syrio",
@@ -1540,6 +1610,41 @@ export const localMedia = {
     "width": 2155,
     "zoomUrl": "./assets/photos/moonlight-mushroom-zoom.webp"
   },
+  "nagoya-pond-frog": {
+    "author": "Koolah",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Rana_porosa_brevipoda.jpg",
+    "height": 480,
+    "kind": "野生個体の参考写真（原画像640px）",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Rana_porosa_brevipoda.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Rana_porosa_brevipoda.jpg",
+    "status": "licensed-reference",
+    "subject": "ナゴヤダルマガエル（Pelophylax porosus brevipodus、旧学名 Rana porosa brevipoda）",
+    "url": "./assets/photos/nagoya-pond-frog-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 33790,
+        "height": 480,
+        "path": "./assets/photos/nagoya-pond-frog-card.webp",
+        "sha256": "b8ca208001cfffb76b8c9714cc2d71ac5520e0e6d0142da1df5fb55113e609fa",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 42070,
+        "height": 480,
+        "path": "./assets/photos/nagoya-pond-frog-zoom.webp",
+        "sha256": "ae26bd79b6076bd4a4b0581c1b9e758d59a5d1083709fb1813796764aeb145f8",
+        "width": 640
+      }
+    },
+    "verification": "local-webp",
+    "width": 640,
+    "zoomUrl": "./assets/photos/nagoya-pond-frog-zoom.webp"
+  },
   "narcissus": {
     "author": "Bar Harel",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -1609,6 +1714,41 @@ export const localMedia = {
     "verification": "local-webp",
     "width": 6144,
     "zoomUrl": "./assets/photos/nigakuritake-zoom.webp"
+  },
+  "northern-medaka": {
+    "author": "Brent Tibbats",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Oryzias_sakaizumii.jpg",
+    "height": 452,
+    "kind": "飼育展示個体の参考写真（原画像640px）",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Oryzias_sakaizumii.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Oryzias_sakaizumii.jpg",
+    "status": "licensed-reference",
+    "subject": "キタノメダカ（Oryzias sakaizumii）",
+    "url": "./assets/photos/northern-medaka-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 28122,
+        "height": 452,
+        "path": "./assets/photos/northern-medaka-card.webp",
+        "sha256": "6d4b5afd9f7d743286c7956a57f337ce42a52840574e50ae68cc0669d5074f54",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 36814,
+        "height": 452,
+        "path": "./assets/photos/northern-medaka-zoom.webp",
+        "sha256": "bc9ce4a2153a97cd7378c4b3ea608e5f36d979336441efca5c4d939d471d5a7b",
+        "width": 640
+      }
+    },
+    "verification": "local-webp",
+    "width": 640,
+    "zoomUrl": "./assets/photos/northern-medaka-zoom.webp"
   },
   "okinawa-ishikawa-frog": {
     "author": "B. P. White",
@@ -1925,6 +2065,41 @@ export const localMedia = {
     "width": 3052,
     "zoomUrl": "./assets/photos/redback-spider-zoom.webp"
   },
+  "ryukyu-leaf-turtle": {
+    "author": "Protostega123",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Geoemyda_japonica.jpg",
+    "height": 4032,
+    "kind": "飼育個体の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Geoemyda_japonica.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Geoemyda_japonica.jpg",
+    "status": "licensed-reference",
+    "subject": "リュウキュウヤマガメ（Geoemyda japonica）",
+    "url": "./assets/photos/ryukyu-leaf-turtle-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 104590,
+        "height": 640,
+        "path": "./assets/photos/ryukyu-leaf-turtle-card.webp",
+        "sha256": "4cd932a32d947c8407d2dea1b567d4eb9a06fc92549779dd5029f769d3ec17f0",
+        "width": 480
+      },
+      "zoom": {
+        "bytes": 424530,
+        "height": 1280,
+        "path": "./assets/photos/ryukyu-leaf-turtle-zoom.webp",
+        "sha256": "c0eb326ab49f1b6424629dc8fa947fbb47a6b5a74abe8cac54a41a53f91aa61d",
+        "width": 960
+      }
+    },
+    "verification": "local-webp",
+    "width": 3024,
+    "zoomUrl": "./assets/photos/ryukyu-leaf-turtle-zoom.webp"
+  },
   "sea-snake": {
     "author": "Totti",
     "changes": "WebP変換・表示用縮小・メタデータ除去",
@@ -1959,6 +2134,41 @@ export const localMedia = {
     "verification": "local-webp",
     "width": 4032,
     "zoomUrl": "./assets/photos/sea-snake-zoom.webp"
+  },
+  "sharp-diving-beetle": {
+    "author": "要塞騎士",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Dytiscus_sharpi_in_Kamogawa_Seaworld_2017-07-24_No.1.jpg",
+    "height": 2448,
+    "kind": "飼育・繁殖展示個体の参考写真",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Dytiscus_sharpi_in_Kamogawa_Seaworld_2017-07-24_No.1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Dytiscus_sharpi_in_Kamogawa_Seaworld_2017-07-24_No.1.jpg",
+    "status": "licensed-reference",
+    "subject": "シャープゲンゴロウモドキ（Dytiscus sharpi）",
+    "url": "./assets/photos/sharp-diving-beetle-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 36124,
+        "height": 480,
+        "path": "./assets/photos/sharp-diving-beetle-card.webp",
+        "sha256": "e39b0d3dc2d0c29d2c368b3cc160bce4140cebf3fa65fb51fbbe811a245c77f5",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 144428,
+        "height": 960,
+        "path": "./assets/photos/sharp-diving-beetle-zoom.webp",
+        "sha256": "70116e875c5454552444f9c1607065e5b83e41cc1840fa73b6652a0620c8b6ae",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 3264,
+    "zoomUrl": "./assets/photos/sharp-diving-beetle-zoom.webp"
   },
   "snowflake": {
     "author": "Meneerke bloem",
@@ -2344,6 +2554,76 @@ export const localMedia = {
     "verification": "local-webp",
     "width": 1608,
     "zoomUrl": "./assets/photos/wild-boar-zoom.webp"
+  },
+  "yaeyama-box-turtle": {
+    "author": "merec0",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Cuora_flavomarginata_evelynae_(Iriomote).jpg",
+    "height": 1920,
+    "kind": "野生個体の参考写真",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Cuora_flavomarginata_evelynae_%28Iriomote%29.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cuora_flavomarginata_evelynae_%28Iriomote%29.jpg",
+    "status": "licensed-reference",
+    "subject": "ヤエヤマセマルハコガメ（Cuora flavomarginata evelynae）",
+    "url": "./assets/photos/yaeyama-box-turtle-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 101524,
+        "height": 480,
+        "path": "./assets/photos/yaeyama-box-turtle-card.webp",
+        "sha256": "96082b85bad175837f025c464d77e1d752294da152d8bcb40ae6ba49caee2b65",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 342664,
+        "height": 960,
+        "path": "./assets/photos/yaeyama-box-turtle-zoom.webp",
+        "sha256": "b4f93462815c1a18417ef84406a1f0b9beb3cd0b69d75043ad8cd024030c3901",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 2560,
+    "zoomUrl": "./assets/photos/yaeyama-box-turtle-zoom.webp"
+  },
+  "yaeyama-pond-turtle": {
+    "author": "Photaro",
+    "changes": "WebP変換・表示用縮小・メタデータ除去",
+    "checked": "2026-12-07",
+    "file": "Mauremys_mutica_kami_Stuffed_specimen.jpg",
+    "height": 2023,
+    "kind": "博物館の剥製標本の参考写真",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "local": true,
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Mauremys_mutica_kami_Stuffed_specimen.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mauremys_mutica_kami_Stuffed_specimen.jpg",
+    "status": "licensed-reference",
+    "subject": "ヤエヤマイシガメ（Mauremys mutica kami）",
+    "url": "./assets/photos/yaeyama-pond-turtle-card.webp",
+    "variants": {
+      "card": {
+        "bytes": 40396,
+        "height": 360,
+        "path": "./assets/photos/yaeyama-pond-turtle-card.webp",
+        "sha256": "3f477c45a2af390c52a0bb3a7ee7f9a91b301be1590e5b6f50c83cd60bc5d491",
+        "width": 640
+      },
+      "zoom": {
+        "bytes": 186394,
+        "height": 719,
+        "path": "./assets/photos/yaeyama-pond-turtle-zoom.webp",
+        "sha256": "bf32eac6d0cc535b121bbda8c0bc24ff57612c1b7d749a1ed5ba824b1debbaf7",
+        "width": 1280
+      }
+    },
+    "verification": "local-webp",
+    "width": 3600,
+    "zoomUrl": "./assets/photos/yaeyama-pond-turtle-zoom.webp"
   },
   "yamakagashi": {
     "author": "Yasunori Koide (Tarabagani)",
