@@ -11,7 +11,7 @@ assert.equal(await page.locator(".museum-stages .museum-ai-landscape").count(),6
 await page.locator(".museum-stages .museum-stage").last().scrollIntoViewIfNeeded();await page.waitForFunction(()=>[...document.querySelectorAll(".museum-stages .museum-ai-landscape")].every(img=>img.complete&&img.naturalWidth===512&&img.naturalHeight===512));assert.equal(await page.locator(".museum-stages .stage-ai-label").count(),6);await page.locator(".museum-hero").scrollIntoViewIfNeeded();
 await page.waitForFunction(()=>[...document.querySelectorAll(".museum-mosaic img")].every(img=>img.complete&&img.naturalWidth>0));
 await page.screenshot({path:"museum-desktop.png",animations:"disabled"});
-await page.locator(".museum-hero [data-jump-map]").click();assert.ok(await page.locator("#museum-map").isVisible());
+await page.locator(".premium-entrance [data-page=\"premium\"]").click();await page.locator(".premium-hero").waitFor();assert.match(await page.locator(".premium-state").innerText(),/販売開始前/);assert.equal(await page.locator(".premium-product").count(),3);assert.equal(await page.locator(".premium-species>div").count(),20);assert.equal(await page.locator(".premium-hero a.premium-primary").count(),0);await page.locator(".premium-free [data-page=\"atlas\"]").click();await page.locator('nav [data-page="map"]').click();await page.locator(".museum-hero [data-jump-map]").click();assert.ok(await page.locator("#museum-map").isVisible());
 await page.locator('nav [data-page="gallery"]').click();
 await page.locator("#gallery-results .gallery-card").first().waitFor();
 assert.ok(await page.locator(".gallery-card").count()>=52);

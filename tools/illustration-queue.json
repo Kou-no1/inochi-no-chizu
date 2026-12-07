@@ -449,6 +449,37 @@
         "独立した確認者による形態の確認",
         "同一IDに利用可能な写真がないことを確認"
       ]
+    },
+    {
+      "id": "coastal-violet",
+      "name": "イソスミレ",
+      "scientific": "Viola grayi",
+      "source": "https://ikilog.biodic.go.jp/rl_rdb/c/1505.html",
+      "stage": "draft-review",
+      "mediaType": "ai-illustration",
+      "release": "blocked",
+      "checks": [
+        "学名と分類群の一致",
+        "出典資料に照らした色・形・数・比率",
+        "AI生成の明示",
+        "正確な生息地を含まない",
+        "独立した形態確認",
+        "実物写真と混同しない"
+      ],
+      "draft": {
+        "generator": "GPT Images",
+        "nativePixels": [
+          1536,
+          1024
+        ],
+        "bytes": 2876058,
+        "sha256": "0ca7176f233d30f9650e12f6546bbf6542a85d5cd41ec63742e3cf28067608d5",
+        "stored": "private creator sample, not committed",
+        "review": "葉・花・距に関する環境省の記述を参照。地下茎・形態・比率は独立確認前。",
+        "commercialRights": "pending",
+        "a4Ppi": 309,
+        "a3Ppi": 152
+      }
     }
   ]
 }

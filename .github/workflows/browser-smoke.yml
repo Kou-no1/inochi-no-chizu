@@ -6,6 +6,7 @@ on:
       - 'app.mjs'
       - 'gallery*.mjs'
       - 'museum*.mjs'
+      - 'premium*.mjs'
       - 'stage-art.mjs'
       - 'assets/stages/**'
       - 'assets/stage-art-index.json'

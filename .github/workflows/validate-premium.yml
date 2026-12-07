@@ -1,0 +1,29 @@
+name: Validate premium print builder
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/premium/**'
+      - 'data.mjs'
+      - '.github/workflows/validate-premium.yml'
+  pull_request:
+    paths:
+      - 'tools/premium/**'
+      - 'data.mjs'
+      - '.github/workflows/validate-premium.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  draft-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r tools/premium/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - run: python -m unittest discover -s tools/premium -p 'test_*.py'
