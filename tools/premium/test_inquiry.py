@@ -37,6 +37,13 @@ class InquiryTest(unittest.TestCase):
         self.assertIn("考察の例・指導のポイント",teacher)
         self.assertNotIn("<img",student)
         self.assertNotIn("<img",teacher)
+        links=inquiry.load_worksheet_links(rows,cross)
+        self.assertEqual(len(links),45)
+        for code in links.values():
+            self.assertIn(code,student)
+            self.assertIn(code,teacher)
+        self.assertEqual(len(set(links.values())),45)
+        self.assertIn("紙の教材とつなぐ",student)
         self.assertIn("詳しい生息地点は探したり共有したりしない",student)
     def test_changed_plan_and_duplicate_cross_rejected(self):
         d=json.loads(TOPICS.read_text(encoding="utf-8"))
@@ -48,6 +55,20 @@ class InquiryTest(unittest.TestCase):
         d["cross"][0]["ids"]=["okinawa-rail","okinawa-rail"]
         bad.write_text(json.dumps(d),encoding="utf-8")
         with self.assertRaisesRegex(ValueError,"two distinct"): inquiry.load_content(CATALOG,PLAN,bad)
+    def test_worksheet_link_corruption_refused(self):
+        rows,cross=inquiry.load_content(CATALOG,PLAN,TOPICS)
+        text=(ROOT/"worksheet-links.mjs").read_text(encoding="utf-8").strip()
+        prefix="export const worksheetLinks = "
+        original=json.loads(text[len(prefix):-1])
+        for mutate in ("duplicate","species","kind","pair"):
+            data=json.loads(json.dumps(original))
+            if mutate=="duplicate": data[1]["id"]=data[0]["id"]
+            elif mutate=="species": data[0]["speciesIds"]=["unknown"]
+            elif mutate=="kind": data[0]["kind"]="compare"
+            else: data[1]["id"]="IC01-99-B"
+            path=self.root/(mutate+".mjs")
+            path.write_text(prefix+json.dumps(data)+";",encoding="utf-8")
+            with self.assertRaises(ValueError): inquiry.load_worksheet_links(rows,cross,path)
     def test_public_or_existing_output_refused(self):
         with self.assertRaisesRegex(ValueError,"outside the public repository"):
             inquiry.build(ROOT/"unsafe-inquiry-test")
@@ -60,6 +81,8 @@ class InquiryTest(unittest.TestCase):
         self.assertEqual(report["studentPages"],46)
         self.assertEqual(report["teacherPages"],26)
         self.assertFalse(report["artIncluded"])
+        self.assertEqual(report["worksheetLinks"],45)
+        self.assertFalse(report["qrIncluded"])
         self.assertTrue((out/"inquiry-report.json").is_file())
         self.assertEqual(sum(f["pages"] for f in report["files"]),72)
         for f in report["files"]:
