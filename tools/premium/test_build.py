@@ -26,6 +26,28 @@ class BuilderTest(unittest.TestCase):
     def test_sale_blocked(self):
         with self.assertRaisesRegex(ValueError,"20 approved"):
             b.inspect(self.manifest,self.root,True,[])
+    def test_revision_only_artwork_and_editorial_gate(self):
+        flagged=copy.deepcopy(self.manifest)
+        flagged["items"][0]["revisionRequired"]=True
+        with self.assertRaisesRegex(ValueError,"revision-only artwork"):
+            b.inspect(flagged,self.root)
+        registry=Path(__file__).with_name("editorial-review.json")
+        known=b.blocked_master_digests(registry)
+        self.assertTrue(known)
+        bad=copy.deepcopy(self.manifest)
+        bad["items"][0]["sha256"]=next(iter(known))
+        with self.assertRaisesRegex(ValueError,"revision-only artwork"):
+            b.inspect(bad,self.root)
+        plan=Path(__file__).resolve().parents[2]/"premium-data.mjs"
+        self.assertEqual(len(b.read_plan(plan)),20)
+        with self.assertRaisesRegex(ValueError,"editorial revision required"):
+            b.read_plan(plan,release=True)
+        content=json.loads(plan.read_text(encoding="utf-8").strip()[len("export const premiumVolume = "):-1])
+        for row in content["items"]:
+            if row["status"]=="revision-required": row["status"]="draft-created"
+        clean=self.root/"plan.mjs"
+        clean.write_text("export const premiumVolume = "+json.dumps(content)+";\n",encoding="utf-8")
+        self.assertEqual(b.read_plan(clean,release=True),b.read_plan(plan))
     def test_hash_and_native_size_and_duplicate_rejected(self):
         for key,value in (("sha256","bad"),("nativePixels",[3072,2048]),("upscaled",True),("exhibit","danger")):
             m=copy.deepcopy(self.manifest);m["items"][0][key]=value
