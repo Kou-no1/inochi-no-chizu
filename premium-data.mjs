@@ -57,7 +57,7 @@ export const premiumVolume = {
       "source": "https://ikilog.biodic.go.jp/rl_rdb/a/751.html",
       "rank": "VU",
       "year": 2026,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "ryukyu-leaf-turtle",
