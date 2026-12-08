@@ -108,26 +108,84 @@
       ],
       "status": "draft-created",
       "productionNote": "独立したGPT Images全身原画候補。耳・目・前脚・爪の位置、比率と本数、毛色を独立審査で照合する。A3観察形式の試作は実PDF最低309ppi。大判全身画は約152ppiで未達。原画は私的制作セットに保持。"
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "sha256": "67430fe1d9c92112f2e692361aeb1681ae8806199a13ec2405291c5e5ac4f6d3",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2366073,
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/raicho.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/a/799.html",
+        "https://chubu.env.go.jp/shinetsu/page_00020.html",
+        "https://chubu.env.go.jp/blog/2019/05/post-815.html"
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "features": [
+        "冬羽のオスを想定した一個体",
+        "尾を除いて白い羽毛",
+        "目の周りの黒い線",
+        "羽毛に覆われた足・爪の形と本数は審査で照合"
+      ],
+      "observationPpis": [
+        350,
+        413
+      ],
+      "status": "draft-created",
+      "productionNote": "冬羽のオスの単体原画候補。顔・嘴・過眼線・脚・爪・尾の比率と形を独立審査で確認。部分図は原画ネイティブ座標から切り出し。配置計算値：A4・A3観察形式309ppi、従来大判152ppi。今回はPDF実出力・実機印刷未実施。"
     }
   ],
   "next": [
     {
-      "id": "japanese-ptarmigan",
+      "id": "giant-salamander",
       "status": "brief-ready",
       "source": [
-        "https://www.env.go.jp/nature/kisho/hogozoushoku/raicho.html",
-        "https://chubu.env.go.jp/shinetsu/page_00020.html"
+        "https://ikilog.biodic.go.jp/rl_rdb/a/751.html"
       ],
       "features": [
-        "季節によって羽色が変化",
-        "繁殖羽は雌雄差",
-        "冬羽は尾を除きほぼ白",
-        "時期・性別を統一して確認"
+        "大きく平たい頭部",
+        "暗褐色の体と不規則な黒い斑紋・小さなイボ",
+        "体側から四肢後面の皮膚のひだ",
+        "短い四肢・後肢5趾・左右に平たい尾"
       ],
-      "instruction": "成鳥の冬羽を1個体で試作。冬羽の性別を記録し、別の季節の模様を混ぜない。象牙色背景、文字なし。"
+      "instruction": "在来種の成体1頭。上方斜めから全身。象牙色無地背景、文字・枠・他個体なし。近縁種・交雑個体との同定に使用不可。体型と趾数は独立確認。"
+    },
+    {
+      "id": "ryukyu-leaf-turtle",
+      "status": "brief-ready",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/a/938.html"
+      ],
+      "features": [
+        "長卵形で低いドーム状の背甲",
+        "背甲中央と左右に各1本の隆起",
+        "鋸歯状の背甲後縁",
+        "褐色系の背甲と赤みのある不規則な頭頸部模様"
+      ],
+      "instruction": "陸生の成体1頭を斜め上から描き、背甲3本の隆起と後縁を見せる。頭部・四肢・全身を切らない。無地背景、文字なし。個体変異を考慮する。"
+    },
+    {
+      "id": "amami-ishikawa-frog",
+      "status": "brief-ready",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/a/731.html",
+        "https://www.env.go.jp/nature/isan/worldheritage/amami/area/a11.html"
+      ],
+      "features": [
+        "黄緑色系の地色と細かい暗色斑",
+        "暗色斑の淡い中心部",
+        "黄色みのある胴側面",
+        "指先の吸盤・発達した後肢のみずかき"
+      ],
+      "instruction": "成体1頭を斜め上から描く。近縁のオキナワイシカワガエルと同一視しない。背面模様と指先を確認できる構図、象牙色無地背景、文字なし。"
     }
   ],
   "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
   "phase22Rejected": "UI・文字入りの生成3件は、独立した原画ではなく、未確認・誤った評価や数値が含まれるため不採用。アマミノクロウサギとライチョウの採用原画は未制作。",
-  "phase26Rejected": "ライチョウ制作試行でイリオモテヤマネコの文字入りポスターが生成されたため不採用。ライチョウはbrief-readyのまま。"
+  "phase26Rejected": "ライチョウ制作試行でイリオモテヤマネコの文字入りポスターが生成されたため不採用。ライチョウはbrief-readyのまま。",
+  "phase27Rejected": "オオサンショウウオ制作試行は進捗報告風画像となり、未確認の記載を含むため不採用。ライチョウの独立原画候補1点だけを登録。"
 }

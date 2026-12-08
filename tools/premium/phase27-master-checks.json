@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "volume": "vol01",
+  "date": "2026-12-08",
+  "mode": "draft-not-for-sale",
+  "scope": "actual three private PNG files verified by hash and decoded; placement PPI calculations, not PDF measurements",
+  "items": [
+    {
+      "id": "amami-rabbit",
+      "sha256": "1af61bc19dc97931ac80d578e0fb5530f0732dcb25750d8dc1007965e1197186",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2993873,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        420,
+        383
+      ]
+    },
+    {
+      "id": "iriomote-cat",
+      "sha256": "b657994d77e3be6d27f4b2c934d44b0c5d0090ff7a25bf988be075213c5cfa1d",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2851817,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        385,
+        429
+      ]
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "sha256": "67430fe1d9c92112f2e692361aeb1681ae8806199a13ec2405291c5e5ac4f6d3",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2366073,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        350,
+        413
+      ],
+      "observationBoxes": [
+        [
+          850,
+          0,
+          560,
+          400
+        ],
+        [
+          480,
+          630,
+          700,
+          394
+        ]
+      ]
+    }
+  ],
+  "missingPrivateMasters": [
+    "okinawa-rail",
+    "coastal-violet"
+  ],
+  "publicationReview": "pending"
+}

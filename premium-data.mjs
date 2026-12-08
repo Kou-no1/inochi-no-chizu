@@ -47,7 +47,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/raicho.html",
       "rank": "EN",
       "year": 2026,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "giant-salamander",
