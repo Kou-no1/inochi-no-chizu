@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "volume": "vol01",
-  "reviewDate": "2026-12-07",
+  "reviewDate": "2026-12-08",
   "policy": "生物の形態・権利の独立確認が完了するまで販売・アプリへの公開不可。既存の写真を維持。生成物の生物の同定への利用不可。",
   "drafts": [
     {
@@ -81,24 +81,36 @@
       ],
       "status": "draft-created",
       "productionNote": "独立した全身のGPT Images原画候補。耳の後ろの白斑の位置、体型、尾、模様は独立審査で要確認。A3の255mm配置は約153ppi。原画は私的制作セットに保持。"
-    }
-  ],
-  "next": [
+    },
     {
       "id": "amami-rabbit",
-      "status": "brief-ready",
+      "sha256": "1af61bc19dc97931ac80d578e0fb5530f0732dcb25750d8dc1007965e1197186",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2993873,
       "source": [
         "https://www.env.go.jp/nature/kisho/hogozoushoku/amaminokurousagi.html",
         "https://kyushu.env.go.jp/okinawa/awcc/animal.html"
       ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
       "features": [
         "短い耳・短い手足",
         "小さな目",
         "黒褐色の毛",
         "頑丈な爪"
       ],
-      "instruction": "成獣一頭。一般的な長耳のウサギの体形にしない。象牙色背景、文字なし。"
-    },
+      "observationPpis": [
+        420,
+        383
+      ],
+      "status": "draft-created",
+      "productionNote": "独立したGPT Images全身原画候補。耳・目・前脚・爪の位置、比率と本数、毛色を独立審査で照合する。A3観察形式の試作は実PDF最低309ppi。大判全身画は約152ppiで未達。原画は私的制作セットに保持。"
+    }
+  ],
+  "next": [
     {
       "id": "japanese-ptarmigan",
       "status": "brief-ready",
@@ -116,5 +128,6 @@
     }
   ],
   "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
-  "phase22Rejected": "UI・文字入りの生成3件は、独立した原画ではなく、未確認・誤った評価や数値が含まれるため不採用。アマミノクロウサギとライチョウの採用原画は未制作。"
+  "phase22Rejected": "UI・文字入りの生成3件は、独立した原画ではなく、未確認・誤った評価や数値が含まれるため不採用。アマミノクロウサギとライチョウの採用原画は未制作。",
+  "phase26Rejected": "ライチョウ制作試行でイリオモテヤマネコの文字入りポスターが生成されたため不採用。ライチョウはbrief-readyのまま。"
 }

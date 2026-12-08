@@ -27,7 +27,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/amaminokurousagi.html",
       "rank": "EN",
       "year": 2020,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "iriomote-cat",
