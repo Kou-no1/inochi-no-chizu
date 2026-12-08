@@ -10,7 +10,7 @@ class ClassroomTest(unittest.TestCase):
         self.assertEqual(len(rows),5)
         html,n=classroom.document(rows)
         self.assertEqual(n,12)
-        self.assertEqual(html.count("制作試作・販売不可"),12)
+        self.assertEqual(html.count('<span class="draft">制作試作・販売不可</span>'),12)
         for lesson,plan,entries in rows:
             self.assertIn(lesson["code"],html)
             self.assertIn(plan["question"],html)
