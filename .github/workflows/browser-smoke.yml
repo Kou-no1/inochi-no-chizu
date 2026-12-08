@@ -11,6 +11,7 @@ on:
       - 'learning-course.mjs'
       - 'journal*.mjs'
       - 'worksheet*.mjs'
+      - 'educator*.mjs'
       - 'premium*.mjs'
       - 'stage-art.mjs'
       - 'assets/stages/**'
@@ -34,6 +35,7 @@ on:
       - 'learning-course.mjs'
       - 'journal*.mjs'
       - 'worksheet*.mjs'
+      - 'educator*.mjs'
       - 'app.mjs'
       - 'sw.js'
       - 'style.css'
@@ -73,4 +75,5 @@ jobs:
             course-mobile.png
             journal-mobile.png
             worksheet-mobile.png
+            educator-mobile.png
           if-no-files-found: ignore

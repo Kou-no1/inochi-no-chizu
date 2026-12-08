@@ -159,3 +159,21 @@
 .worksheet-specimens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}.worksheet-specimen{background:white;border:1px solid #c8d2c6;border-radius:10px;padding:10px;display:grid;gap:7px;min-width:0}.worksheet-specimen h4{margin:0}.worksheet-specimen .photo{aspect-ratio:4/3}.worksheet-specimen .photo img{object-fit:contain}.worksheet-specimen .credit{font-size:.75rem;overflow-wrap:anywhere}.worksheet-actions{display:flex;gap:8px;flex-wrap:wrap}.worksheet-compare{flex:1 1 100%;display:grid;gap:8px}.worksheet-compare button{justify-self:start}.contrast .worksheet-flow>li,.contrast .worksheet-specimen,.contrast .worksheet-input input{background:white;color:#111;border:2px solid #111}
 @media(max-width:670px){.worksheet-input form{grid-template-columns:1fr}.worksheet-actions button,.worksheet-compare button{width:100%}.worksheet-specimens{grid-template-columns:1fr}.worksheet-input input{font-size:16px}}
 @media print{.worksheet-entry{display:none!important}}
+
+/* Phase 37: adult-facing, no tracking or registration */
+.educator-options,.educator-actions{display:grid;gap:12px;margin-bottom:16px;min-width:0}
+.educator-mode,.educator-lesson-list{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.educator-lesson-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.educator-choice{min-width:0;min-height:52px;text-align:left;border:2px solid #80998c;background:white;color:#193c34;font-weight:700;border-radius:10px;padding:10px;overflow-wrap:anywhere}
+.educator-choice[aria-pressed=true]{background:#28534a;border-color:#28534a;color:white}
+.educator-options h2,.educator-actions h2{font-size:1.3rem}
+.educator-specimens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.educator-specimens article{min-width:0;display:grid;gap:8px;border:1px solid #b7c8b7;background:#f8f9f4;padding:10px;border-radius:10px}
+.educator-specimens .photo{aspect-ratio:16/10;border-radius:8px}.educator-specimens .photo img{object-fit:contain}.educator-specimens .credit{font-size:.75rem;overflow-wrap:anywhere}
+.educator-actions button,.educator-intro button{min-height:48px;overflow-wrap:anywhere}
+.educator-sheet{width:min(100%,190mm);margin:18px auto;padding:8mm;border:1px solid #a7b8a7;background:white;color:#182c25;border-radius:8px;font-size:10.5pt;line-height:1.4;display:grid;gap:3mm;overflow-wrap:anywhere}
+.educator-sheet header{border-bottom:2px solid #28534a;padding-bottom:2mm}.educator-sheet h2{font-size:18pt;line-height:1.3;margin:1mm 0}.educator-sheet h3{font-size:11pt;margin:1.4mm 0}.educator-sheet header p,.educator-source,.educator-sheet footer{font-size:8.5pt}
+.educator-sheet section{break-inside:avoid}.educator-timeline{margin:0;padding:0;list-style:none;display:grid;gap:2mm}.educator-timeline li{border-bottom:1px solid #c5d1c5;padding:0 0 1.4mm}
+.educator-sheet footer{border-top:1px solid #9fb4a2;padding:2mm 0 0;text-align:left;background:white;color:#172822}.educator-note{margin:16px 0}
+.contrast .educator-choice,.contrast .educator-specimens article{background:white;color:#111;border:2px solid #111}.contrast .educator-choice[aria-pressed=true]{background:#111;color:white}
+@media(max-width:670px){.educator-lesson-list,.educator-specimens{grid-template-columns:1fr}.educator-sheet{padding:4mm}.educator-actions .inline-actions button{flex:1 1 100%}}
+@media print{body.print-educator>.top,body.print-educator>footer,body.print-educator>.skip,body.print-educator>dialog,body.print-educator #main>:not(.educator-sheet){display:none!important}body.print-educator #main{display:block!important;width:auto;max-width:none;min-height:0;margin:0;padding:0}body.print-educator .educator-sheet{width:190mm;max-width:100%;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}body.print-educator .educator-sheet footer{display:block}}
