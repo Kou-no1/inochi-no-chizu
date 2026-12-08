@@ -1,5 +1,6 @@
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
 const root=process.env.ATLAS_URL||"http://127.0.0.1:8000/";
 const browser=await chromium.launch({headless:true});
 try{
@@ -108,6 +109,27 @@ await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{t
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>{const img=document.querySelector(".gallery-card img");return img?.complete&&img.naturalWidth>0;});
 await page.locator('nav [data-page="map"]').click();await page.locator(".museum-stages .museum-stage").last().scrollIntoViewIfNeeded();await page.waitForFunction(()=>[...document.querySelectorAll(".museum-stages .museum-ai-landscape")].every(img=>img.complete&&img.naturalWidth===512));
-await page.locator(".premium-entrance [data-page='premium']").click();await page.locator(".premium-hero [data-page='premium/sample']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator(".sample-choice").count(),3);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"offline sample mobile overflow");await page.locator('nav [data-page="map"]').click();await page.locator("[data-home-action='observe']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator("main [data-page='premium']").count(),0);await page.locator(".sample-intro [data-page='map']").click();await page.locator(".home-course-start").click();await page.locator(".course-catalog").waitFor();await page.locator(".course-catalog-button[data-page='course/5']").click();await page.locator(".course-lesson").waitFor();await page.locator("[data-course-answer='0']").click();assert.match(await page.locator(".course-progress").innerText(),/1 \/ 3/);assert.equal(errors.length,0,errors.join("\n"));await context.close();
+await page.locator(".premium-entrance [data-page='premium']").click();await page.locator(".premium-hero [data-page='premium/sample']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator(".sample-choice").count(),3);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"offline sample mobile overflow");await page.locator('nav [data-page="map"]').click();await page.locator("[data-home-action='observe']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator("main [data-page='premium']").count(),0);await page.locator(".sample-intro [data-page='map']").click();await page.locator(".home-course-start").click();await page.locator(".course-catalog").waitFor();await page.locator(".course-catalog-button[data-page='course/5']").click();await page.locator(".course-lesson").waitFor();await page.locator("[data-course-answer='0']").click();assert.match(await page.locator(".course-progress").innerText(),/1 \/ 3/);
+await page.locator(".course-next [data-page='journal/miyako-bitterling']").click();await page.locator("#journal-form").waitFor();
+const previous=await page.evaluate(()=>Object.fromEntries(["inochi-no-chizu-v1","inochi-gallery-v1","inochi-expedition-v1","inochi-danger-v1","inochi-home-guide-v1","inochi-course-v1"].map(k=>[k,localStorage.getItem(k)])));
+await page.locator("#journal-fact").fill("貝の中に卵を産む");
+await page.locator("#journal-thought").fill("<script>試験専用</script>");
+await page.locator("#journal-question").fill("どんな水辺が必要？");
+await page.locator("#journal-form button[type=submit]").click();assert.match(await page.locator(".journal-save-status").innerText(),/保存しました/);assert.equal(await page.locator(".journal-record").count(),1);assert.match(await page.locator(".journal-record").innerText(),/<script>試験専用<\/script>/);
+await page.reload({waitUntil:"domcontentloaded"});await page.locator(".journal-record").waitFor();assert.match(await page.locator(".journal-record").innerText(),/どんな水辺/);
+await page.setViewportSize({width:320,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"journal overflow");await page.setViewportSize({width:390,height:844});await page.screenshot({path:"journal-mobile.png",animations:"disabled"});
+await page.locator(".journal-history [data-page='backup']").click();await page.locator("[data-backup-download]").waitFor();
+const [download]=await Promise.all([page.waitForEvent("download"),page.locator("[data-backup-download]").click()]);
+const raw=await readFile(await download.path(),"utf8"),backup=JSON.parse(raw);assert.equal(backup.format,"inochi-learning-backup");assert.equal(backup.records.length,7);
+for(const [key,value] of Object.entries(previous))assert.equal(backup.records.find(r=>r.key===key).raw,value);
+assert.ok(backup.records.find(r=>r.key==="inochi-inquiry-journal-v1").raw.includes("貝の中に卵を産む"));
+const beforePreview=await page.evaluate(()=>localStorage.getItem("inochi-inquiry-journal-v1"));
+await page.locator("#backup-file").setInputFiles({name:"backup.json",mimeType:"application/json",buffer:Buffer.from(raw)});
+await page.waitForFunction(()=>document.querySelector(".backup-preview").textContent.includes("この端末の記録は変更していません"));
+await page.locator("#backup-file").setInputFiles({name:"invalid.json",mimeType:"application/json",buffer:Buffer.from('{"schemaVersion":999}')});
+await page.waitForFunction(()=>document.querySelector(".backup-preview").textContent.includes("対応するバックアップ形式ではない"));
+assert.equal(await page.evaluate(()=>localStorage.getItem("inochi-inquiry-journal-v1")),beforePreview);
+assert.deepEqual(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(previous)),previous);
+assert.equal(errors.length,0,errors.join("\n"));await context.close();
 console.log("PASS: museum desktop/mobile layout, all six GPT Images WebP landscapes online/offline, habitat stages, discovery cards, gallery, study, expedition, persistent records, offline thumbnail.");
 }finally{await browser.close();}
