@@ -142,6 +142,19 @@ await page.reload({waitUntil:"domcontentloaded"});await page.locator(".worksheet
 await page.setViewportSize({width:320,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"worksheet overflow");
 await page.setViewportSize({width:390,height:844});await page.screenshot({path:"worksheet-mobile.png",animations:"disabled"});
 assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),bridgeBefore);
+
+await page.locator(".journal-head [data-page='map']").click();await page.locator(".premium-entrance [data-page='educator']").click();await page.locator(".educator-options").waitFor();
+assert.equal(await page.locator(".educator-lesson-list button").count(),5);assert.equal(await page.locator(".educator-timeline li").count(),5);
+await page.locator(".educator-mode [data-page='educator/water/home']").click();await page.waitForFunction(()=>document.querySelector(".educator-sheet header").textContent.includes("家庭で約15分"));assert.equal(await page.locator(".educator-timeline li").count(),3);
+await page.locator(".educator-lesson-list [data-page='educator/forest/home']").click();await page.waitForFunction(()=>document.querySelector(".educator-sheet header").textContent.includes("森と道路"));
+assert.match(await page.locator(".educator-sheet").innerText(),/IC01-C01/);
+await page.setViewportSize({width:320,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"educator overflow");
+await page.setViewportSize({width:390,height:844});await page.screenshot({path:"educator-mobile.png",animations:"disabled"});
+await page.emulateMedia({media:"print"});assert.equal(await page.locator(".educator-options").isVisible(),false);assert.equal(await page.locator(".educator-sheet").isVisible(),true);
+await page.setViewportSize({width:1280,height:900});const educatorPdf=await page.pdf({format:"A4",printBackground:true});assert.equal((educatorPdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1,"educator print must fit one page");
+await page.emulateMedia({media:"screen"});await page.locator(".educator-actions [data-page='worksheet/IC01-C01']").click();await page.locator(".worksheet-linked").waitFor();
+assert.equal(await page.locator("body").evaluate(e=>e.classList.contains("print-educator")),false);
+assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),bridgeBefore);
 assert.equal(errors.length,0,errors.join("\n"));await context.close();
 console.log("PASS: museum desktop/mobile layout, all six GPT Images WebP landscapes online/offline, habitat stages, discovery cards, gallery, study, expedition, persistent records, offline thumbnail.");
 }finally{await browser.close();}
