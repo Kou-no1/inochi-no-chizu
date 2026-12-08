@@ -130,6 +130,18 @@ await page.locator("#backup-file").setInputFiles({name:"invalid.json",mimeType:"
 await page.waitForFunction(()=>document.querySelector(".backup-preview").textContent.includes("対応するバックアップ形式ではない"));
 assert.equal(await page.evaluate(()=>localStorage.getItem("inochi-inquiry-journal-v1")),beforePreview);
 assert.deepEqual(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(previous)),previous);
+
+await page.locator(".journal-head [data-page='notes']").click();await page.locator(".journal-entry-actions [data-page='worksheet']").click();await page.locator("#worksheet-code-form").waitFor();
+const bridgeBefore=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+await page.locator("#worksheet-code").fill("IC01-99-A");await page.locator("#worksheet-code-form button").click();assert.match(await page.locator(".worksheet-status").innerText(),/見つかりません/);
+await page.locator("#worksheet-code").fill("ｉｃ０１－０１－ａ");await page.locator("#worksheet-code-form button").click();await page.locator(".worksheet-linked").waitFor();assert.match(await page.locator(".worksheet-topic").innerText(),/ヤンバルクイナ/);
+await page.locator("#worksheet-code").fill("IC01-C02");await page.locator("#worksheet-code-form button").click();await page.waitForFunction(()=>location.hash==="#worksheet/IC01-C02"&&document.querySelector(".worksheet-topic")?.textContent.includes("ミヤコタナゴ"));
+assert.equal(await page.locator(".worksheet-specimen").count(),2);assert.equal(await page.locator(".worksheet-linked [data-page='journal/miyako-bitterling']").count(),1);
+assert.match(await page.locator(".worksheet-compare").innerText(),/ミヤコタナゴ/);
+await page.reload({waitUntil:"domcontentloaded"});await page.locator(".worksheet-linked").waitFor();
+await page.setViewportSize({width:320,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"worksheet overflow");
+await page.setViewportSize({width:390,height:844});await page.screenshot({path:"worksheet-mobile.png",animations:"disabled"});
+assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),bridgeBefore);
 assert.equal(errors.length,0,errors.join("\n"));await context.close();
 console.log("PASS: museum desktop/mobile layout, all six GPT Images WebP landscapes online/offline, habitat stages, discovery cards, gallery, study, expedition, persistent records, offline thumbnail.");
 }finally{await browser.close();}

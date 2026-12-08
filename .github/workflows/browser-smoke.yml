@@ -10,6 +10,7 @@ on:
       - 'course-model.mjs'
       - 'learning-course.mjs'
       - 'journal*.mjs'
+      - 'worksheet*.mjs'
       - 'premium*.mjs'
       - 'stage-art.mjs'
       - 'assets/stages/**'
@@ -32,6 +33,7 @@ on:
       - 'course-model.mjs'
       - 'learning-course.mjs'
       - 'journal*.mjs'
+      - 'worksheet*.mjs'
       - 'app.mjs'
       - 'sw.js'
       - 'style.css'
@@ -70,4 +72,5 @@ jobs:
             course-desktop.png
             course-mobile.png
             journal-mobile.png
+            worksheet-mobile.png
           if-no-files-found: ignore
