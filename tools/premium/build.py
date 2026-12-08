@@ -10,7 +10,8 @@ LIMIT=48_000_000 # margin below note's documented 50 MB/file limit
 DPI=300
 VOLUME="日本の美しい希少生物20選"
 FORMATS={"atlas":(210,297,126,84),"poster":(297,420,255,170),"cards":(210,297,78,52)}
-OBSERVATION_BOXES={"inline":(43,29),"full-page":(64,44)}
+OBSERVATION_BOXES={"inline":(43,29),"full-page":(64,44),"poster-study":(43,29)}
+POSTER_LAYOUTS={"large":(255,170),"study":(126,84)}
 OBSERVATION_FEATURES={"feather","fur","eye","scale","beak","foot","shell","skin","flower","leaf","stem","wing","antenna","other"}
 
 def esc(v): return html.escape(str(v or ""),quote=True)
@@ -23,11 +24,25 @@ def approval(row,field):
     r=row.get(field,{})
     return r.get("status")=="approved" and all(isinstance(r.get(k),str) and r[k].strip() for k in ("reviewer","date","evidence"))
 
-def inspect(manifest, root, release=False, catalog=None):
+def read_plan(path):
+    src=Path(path).read_text(encoding="utf-8").strip()
+    prefix="export const premiumVolume = "
+    if not src.startswith(prefix) or not src.endswith(";"):
+        raise ValueError("unexpected premium plan format")
+    plan=json.loads(src[len(prefix):-1])
+    if plan.get("id")!="vol01" or len(plan.get("items",[]))!=20:
+        raise ValueError("unexpected premium volume plan")
+    ids=[row["id"] for row in plan["items"]]
+    if len(set(ids))!=20:
+        raise ValueError("duplicate editorial plan ID")
+    return ids
+
+def inspect(manifest, root, release=False, catalog=None, plan=None):
     rows=manifest.get("items",[])
     if not rows or len(rows)>20 or len({r['id'] for r in rows})!=len(rows): raise ValueError("1–20 distinct catalog items required")
     if release and len(rows)!=20: raise ValueError("Vol.01 requires 20 approved items")
     if release and catalog is None: raise ValueError("release requires the current catalog")
+    if release and (plan is None or [r["id"] for r in rows]!=list(plan)): raise ValueError("release requires the exact Vol.01 editorial plan in order")
     known={e["id"]:e for e in (catalog or [])}
     checked=[]
     master_hashes=set()
@@ -53,6 +68,10 @@ def inspect(manifest, root, release=False, catalog=None):
         if [w,h]!=r.get('nativePixels'): raise ValueError('declared and actual pixel dimensions differ')
         if r.get('upscaled') is not False: raise ValueError('native non-upscaled master declaration required')
         placements={k:fit(w,h,a,b) for k,(_,_,a,b) in FORMATS.items()}
+        poster_layout=r.get("posterLayout","large")
+        if not isinstance(poster_layout,str) or poster_layout not in POSTER_LAYOUTS:
+            raise ValueError("invalid poster layout")
+        placements["poster"]=fit(w,h,*POSTER_LAYOUTS[poster_layout])
         if 'cardDescription' in r and (not isinstance(r['cardDescription'],str) or not 1<=len(r['cardDescription'])<=80): raise ValueError('card description exceeds layout budget')
         observations=r.get('observations',[])
         if not isinstance(observations,list) or len(observations)>4: raise ValueError('at most four observation crops')
@@ -60,7 +79,10 @@ def inspect(manifest, root, release=False, catalog=None):
         if not isinstance(layout,str) or layout not in OBSERVATION_BOXES: raise ValueError('invalid observation layout')
         if layout=='inline' and len(observations)>2: raise ValueError('inline supports at most two observation crops')
         if layout=='full-page' and not observations: raise ValueError('full-page requires observation crops')
+        if poster_layout=='study' and not observations: raise ValueError('study poster requires observation crops')
+        if layout=='poster-study': raise ValueError('poster-study is reserved for poster placement')
         crop_ppis=[]
+        poster_crop_ppis=[]
         seen_boxes=set()
         seen_titles=set()
         for ob in observations:
@@ -76,19 +98,22 @@ def inspect(manifest, root, release=False, catalog=None):
             seen_titles.add(title)
             if 'feature' in ob and (not isinstance(ob['feature'],str) or ob['feature'] not in OBSERVATION_FEATURES): raise ValueError('invalid observation feature')
             crop_ppis.append(fit(cw,ch,*OBSERVATION_BOXES[layout])[2])
+            if poster_layout=='study': poster_crop_ppis.append(fit(cw,ch,*OBSERVATION_BOXES['poster-study'])[2])
         blockers=[]
         if any(ppi<DPI for ppi in crop_ppis): blockers.append('観察部分図の解像度不足')
+        if any(ppi<DPI for ppi in poster_crop_ppis): blockers.append('A3観察ポスターの部分図解像度不足')
         if not approval(r,'scienceReview') or r.get('scienceReview',{}).get('independent') is not True: blockers.append('形態・分類の独立確認')
         if not approval(r,'rightsReview'): blockers.append('商用利用・第三者権利の確認')
         for k,(_,_,dpi) in placements.items():
             if dpi<DPI: blockers.append(f'{k} 解像度不足 ({math.floor(dpi)} ppi)')
         if release and blockers: raise ValueError(f"{r['id']}: "+' / '.join(blockers))
-        checked.append({**r,'path':p,'width':w,'height':h,'placements':placements,'observationPpis':crop_ppis,'observationLayout':layout,'blockers':blockers})
+        checked.append({**r,'path':p,'width':w,'height':h,'placements':placements,'observationPpis':crop_ppis,'observationLayout':layout,'posterLayout':poster_layout,'posterObservationPpis':poster_crop_ppis,'blockers':blockers})
     if release and not approval(manifest,'publicationReview'): raise ValueError('publication approval not recorded')
     return checked
 
 CSS='''*{box-sizing:border-box}html,body{margin:0;background:#fff;font-family:"Noto Sans CJK JP","BIZ UDPGothic",Meiryo,sans-serif;color:#213b3a}body{font-size:10pt;line-height:1.62}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:"Noto Serif CJK JP",serif;font-weight:700;line-height:1.25}a{color:#355d53;text-decoration:none;overflow-wrap:anywhere}.page{position:relative;break-after:page;overflow:hidden;background:#fbf8ef}.page:last-child{break-after:auto}.inner{padding:15mm 17mm}.topline{display:flex;justify-content:space-between;gap:8mm;align-items:center;border-bottom:.35mm solid #b29a66;padding-bottom:3mm;font-size:9pt;letter-spacing:.08em;color:#35584f}.edition{font-weight:700;color:#836735;font-size:8pt;letter-spacing:.14em}.draft{background:#f7e7d8;color:#783f23;font-weight:700;padding:1.5mm 3mm;border:.25mm solid #c4a187;border-radius:1.5mm;letter-spacing:0;font-size:8pt}.name{font-size:31pt;letter-spacing:.045em}.latin{font:italic 12pt Georgia,serif;color:#49675e}.plate{margin:5mm auto 2mm;display:flex;align-items:center;justify-content:center}.plate img{display:block;object-fit:contain}.label{font-size:7.5pt;color:#655e4f;line-height:1.5}.factrow{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:5mm 0}.factrow>div{border-top:.35mm solid #b29a66;padding:3mm 0 1mm}.factrow small{display:block;font-size:8pt;color:#6c735f}.factrow strong{font-size:12pt;color:#21483c}.details{display:grid;gap:3mm}.details h3{font-size:10pt;color:#806232;font-weight:700}.details p{font-size:10pt}.fine{font-size:7.3pt;color:#5b675e;line-height:1.5;overflow-wrap:anywhere}.bottom{position:absolute;bottom:9mm;left:17mm;right:17mm;border-top:.25mm solid #b9ae94;padding-top:2mm;display:flex;justify-content:space-between;gap:4mm;font-size:8pt;color:#617369}.cover{background:#193a39;color:#fff8e5}.cover .inner{padding:18mm 16mm}.cover .topline{color:#dfd3b0;border-color:#c1a673}.cover h1{font-size:34pt;letter-spacing:.04em;margin:10mm 0 2mm}.cover .premium{font:17pt Georgia,serif;letter-spacing:.25em;color:#e3c58b}.cover .subtitle{font-size:14pt;margin-top:6mm;color:#f0e2c2}.cover .cover-art{border:1mm double #d6bc86;padding:3mm;background:#fff9e8;border-radius:2mm;margin:7mm auto 4mm;width:max-content}.cover .bottom{color:#e2d6b6;border-color:#9f9d79}.cover-note{font-size:9pt;line-height:1.7;color:#e1d6bf}.poster .inner{padding:17mm 20mm}.poster .name{font-size:45pt;text-align:center;margin:12mm 0 2mm}.poster .latin{text-align:center;font-size:17pt}.poster .plate{margin:10mm auto 3mm}.poster .poster-copy{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:10mm;font-size:14pt}.poster .poster-copy h3{color:#806232;font-size:12pt;margin-bottom:2mm}.poster .poster-fine{margin-top:9mm}.poster .bottom{left:20mm;right:20mm}.cards{background:white}.cards .inner{padding:8mm 10mm}.cards .topline{margin-bottom:5mm}.cardgrid{display:grid;grid-template-columns:repeat(2,90mm);grid-auto-rows:125mm;gap:3mm 5mm}.cutcard{border:.35mm dashed #8c967e;padding:4mm;display:flex;flex-direction:column;min-height:0;background:#fbf8ef;overflow:hidden}.cardhead{background:#264b43;color:#ffedc8;margin:-4mm -4mm 3mm;padding:2mm 4mm;display:flex;justify-content:space-between;font-size:8pt;letter-spacing:.1em}.cutcard h2{font-size:15pt;margin-top:2mm}.cutcard .latin{font-size:8pt}.cutcard .plate{margin:2mm auto}.cutcard .label{font-size:6.5pt}.cutcard .cardfacts{margin:2mm 0;font-size:9pt;line-height:1.45}.cutcard .fine{margin-top:auto;font-size:6.3pt}.cardback{border:.35mm dashed #8c967e;background:#faf7ee;padding:6mm;font-size:10pt}.cardback h2{font-size:15pt;margin:2mm 0 4mm}.line{border-bottom:.25mm solid #b1b8ab;height:9mm}.smallprint{font-size:7pt;margin-top:4mm;color:#53665b}.obs-panel{border:.25mm solid #d6cbb0;background:#f3efe4;border-radius:2mm;padding:2.5mm}.obs-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin:2mm 0}.obs-card{display:flex;align-items:center;gap:2mm;min-width:0}.obs-card img{display:block;object-fit:contain;border:.2mm solid #d6cbb0}.obs-card strong{display:block;font-size:9pt;color:#21483c}.obs-card p{font-size:8.2pt;line-height:1.4}.obs-panel>.label{font-size:6.8pt}'''
 CSS+='''.obs-plate .name{font-size:26pt;margin-top:5mm}.obs-intro{margin:3mm 0 5mm;font-size:10pt}.obs-page-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm}.obs-page-card{border:.3mm solid #c7b991;background:#fffdf5;border-radius:2mm;padding:3mm;min-height:72mm;display:flex;flex-direction:column;gap:1.5mm;min-width:0}.obs-page-card figure{height:44mm;display:flex;align-items:center;justify-content:center;background:#f3efe4}.obs-page-card img{display:block;object-fit:contain}.obs-page-card strong{font-size:11pt;color:#21483c}.obs-page-card p{font-size:9pt;line-height:1.5;overflow-wrap:anywhere}.obs-page-card .label{font-size:7pt;color:#655e4f}.obs-page-foot{margin-top:5mm;border-top:.25mm solid #d6cbb0;padding-top:3mm}.obs-page-foot p{margin-bottom:2mm}'''
+CSS+='''.study-poster .name{font-size:36pt;margin:9mm 0 2mm;text-align:center}.study-poster .latin{text-align:center;font-size:15pt}.study-poster .study-plate{display:grid;grid-template-columns:126mm minmax(0,1fr);gap:9mm;align-items:center;margin:10mm 0 8mm}.study-poster .study-plate figure{margin:0}.study-poster .study-plate img{margin:auto}.study-poster .study-summary{display:grid;gap:5mm;min-width:0;font-size:12pt}.study-poster .study-summary h3,.study-poster .study-details h3{font-size:13pt;color:#806232;margin-bottom:1mm}.study-poster .study-details{border:.35mm solid #c7b991;padding:5mm;background:#f3efe4;border-radius:2mm}.study-poster .study-crops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4mm;margin:3mm 0}.study-poster .study-crops .obs-page-card{min-height:49mm;gap:1.2mm;padding:2.5mm}.study-poster .study-crops .obs-page-card figure{height:29mm}.study-poster .study-crops .obs-page-card p{font-size:10pt}.study-poster .study-crops .obs-page-card .label{font-size:8pt}.study-poster .study-protection{margin-top:6mm;border-top:.3mm solid #b29a66;padding-top:4mm;font-size:12pt}.study-poster .study-fine{margin-top:4mm}.study-poster .bottom{left:20mm;right:20mm}'''
 def label(r,fmt,draft):
     return f'GPT Imagesによる生成画 / 実物写真ではありません / {r["width"]}×{r["height"]} px / 配置時 約{math.floor(r["placements"][fmt][2])} ppi'+(' / 形態確認前・販売不可' if draft else '')
 def pic(r,fmt):
@@ -105,7 +130,7 @@ def observation_cards(r,layout):
             buf=io.BytesIO(); im.crop((x,y,x+cw,y+ch)).save(buf,format='PNG')
             data=base64.b64encode(buf.getvalue()).decode()
             img=f'<img src="data:image/png;base64,{data}" alt="{esc(ob["title"])}の原画部分図" style="width:{w:.3f}mm;height:{h:.3f}mm">'
-            if layout=='full-page':
+            if layout in ('full-page','poster-study'):
                 cards.append(f'<article class="obs-page-card"><figure>{img}</figure><strong>{i:02d}｜{esc(ob["title"])}</strong><p>{esc(ob["text"])}</p><p class="label">{cw}×{ch} px / 配置時 約{math.floor(ppi)} ppi</p></article>')
             else:
                 cards.append(f'<div class="obs-card">{img}<div><strong>{esc(ob["title"])}</strong><p>{esc(ob["text"])}</p></div></div>')
@@ -127,6 +152,19 @@ def observation_plate(r,draft,number):
         source(r)+'<p class="fine">絵だけで野生の生き物を同定したり、採取・捕獲したりしないでください。</p></div>'+
         footer(f'{number:02d} / DETAIL',draft))
 
+def study_poster(r,draft,number):
+    return (header(draft,'A3 / STUDY POSTER')+
+        '<h1 class="name">'+esc(r['name'])+'</h1><p class="latin">'+esc(r['scientific'])+'</p>'+
+        '<div class="study-plate"><figure class="plate">'+pic(r,'poster')+'</figure>'+
+        '<div class="study-summary"><div><h3>どんな生き物？</h3><p>'+esc(r['description'])+'</p></div>'+
+        '<div><h3>すみか・評価</h3><p>'+esc(r['habitat'])+'<br>'+esc(r['rank'])+'（'+esc(r['year'])+'年）</p></div></div></div>'+
+        '<p class="label">'+esc(label(r,'poster',draft))+' / 全身画は最大126mmの配置枠を使用</p>'+
+        '<div class="study-details"><h3>細部をじっくり観察しよう</h3><div class="study-crops">'+observation_cards(r,'poster-study')+'</div>'+
+        '<p class="label">原画から切り出した部分図。画素は追加せず、同じ原画の特徴を資料と照合します。</p></div>'+
+        '<div class="study-protection"><h3>いのちを守るために</h3><p>'+esc(r['protection'])+'</p></div>'+
+        '<div class="study-fine">'+source(r)+'<p class="fine">絵だけで種の同定や安全性の判断をせず、野生の生き物の捕獲・採取はしないでください。</p></div>'+
+        footer(f'A3 / STUDY / {number:02d}',draft))
+
 def header(draft,tag='PREMIUM / VOL.01'):
     return '<div class="topline"><span>まなびたね｜いのちの地図</span><span class="edition">'+esc(tag)+'</span>'+('<span class="draft">制作試作・販売不可</span>' if draft else '')+'</div>'
 def footer(page,draft):
@@ -146,6 +184,9 @@ def doc(fmt,rows,draft):
                 pages.append(page(observation_plate(r,draft,i),'obs-plate'))
     elif fmt=='poster':
         for i,r in enumerate(rows,1):
+            if r['posterLayout']=='study':
+                pages.append(page(study_poster(r,draft,i),'poster study-poster'))
+                continue
             body=header(draft,'NATURAL HISTORY POSTER')+'<h1 class="name">'+esc(r['name'])+'</h1><p class="latin">'+esc(r['scientific'])+'</p><figure class="plate">'+pic(r,fmt)+'</figure><p class="label" style="text-align:center">'+esc(label(r,fmt,draft))+'</p><div class="poster-copy"><div><h3>生き物の特徴</h3><p>'+esc(r['description'])+'</p></div><div><h3>すみかと評価</h3><p>'+esc(r['habitat'])+'<br>'+esc(r['rank'])+'（'+esc(r['year'])+'年）</p></div></div><div class="poster-fine">'+source(r)+'<p class="fine">'+esc(r['protection'])+'</p></div>'+footer(f'A3 / {i:02d}',draft)
             pages.append(page(body,'poster'))
     else:
@@ -198,14 +239,15 @@ def read_catalog(path):
     if not src.startswith(prefix) or not src.endswith(';'): raise ValueError('unexpected catalog format')
     return json.loads(src[len(prefix):-1])
 
-def build(manifest_path,out,release=False,browser_path=None,catalog_path=None):
+def build(manifest_path,out,release=False,browser_path=None,catalog_path=None,plan_path=None):
     manifest_path=Path(manifest_path).resolve(); out=Path(out).resolve()
     repo=Path(__file__).resolve().parents[2]
     if (repo/'data.mjs').is_file():
         if manifest_path.is_relative_to(repo) or out.is_relative_to(repo): raise ValueError('private input and output must be outside the public repository')
         catalog_path=catalog_path or repo/'data.mjs'
+        plan_path=plan_path or repo/'premium-data.mjs'
     manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
-    rows=inspect(manifest,manifest_path.parent,release,read_catalog(catalog_path) if catalog_path else None)
+    rows=inspect(manifest,manifest_path.parent,release,read_catalog(catalog_path) if catalog_path else None,read_plan(plan_path) if release and plan_path else None)
     if (repo/'data.mjs').is_file() and any(r['path'].is_relative_to(repo) for r in rows): raise ValueError('private masters must be outside the public repository')
     if out.exists() and any(out.iterdir()): raise ValueError('Output directory must be empty')
     out.mkdir(parents=True,exist_ok=True)
@@ -228,11 +270,11 @@ def build(manifest_path,out,release=False,browser_path=None,catalog_path=None):
                         if release and actual<299.9: raise ValueError('actual embedded image resolution below 300 ppi')
                         results.append({'file':part.name,'pages':n,'bytes':part.stat().st_size,'sha256':sha(part),'minEffectivePpi':math.floor(actual)})
             finally: browser.close()
-        report={'mode':'release' if release else 'draft-not-for-sale','items':len(rows),'files':results,'checks':[{'id':r['id'],'nativePixels':[r['width'],r['height']],'placements':{k:{'widthMm':round(a,2),'heightMm':round(b,2),'ppi':math.floor(d)} for k,(a,b,d) in r['placements'].items()},'observationPpis':[math.floor(d) for d in r['observationPpis']],'observationLayout':r['observationLayout'],'observationCount':len(r.get('observations',[])),'blockers':r['blockers']} for r in rows]}
+        report={'mode':'release' if release else 'draft-not-for-sale','items':len(rows),'files':results,'checks':[{'id':r['id'],'nativePixels':[r['width'],r['height']],'placements':{k:{'widthMm':round(a,2),'heightMm':round(b,2),'ppi':math.floor(d)} for k,(a,b,d) in r['placements'].items()},'observationPpis':[math.floor(d) for d in r['observationPpis']],'observationLayout':r['observationLayout'],'observationCount':len(r.get('observations',[])),'posterLayout':r['posterLayout'],'posterObservationPpis':[math.floor(d) for d in r['posterObservationPpis']],'blockers':r['blockers']} for r in rows]}
         (temp/'quality-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         for file in temp.iterdir(): shutil.copy2(file,out/file.name)
     return report
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--release',action='store_true');p.add_argument('--browser');p.add_argument('--catalog',type=Path);a=p.parse_args();print(json.dumps(build(a.manifest,a.out,a.release,a.browser,a.catalog),ensure_ascii=False,indent=2))
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--release',action='store_true');p.add_argument('--browser');p.add_argument('--catalog',type=Path);p.add_argument('--plan',type=Path);a=p.parse_args();print(json.dumps(build(a.manifest,a.out,a.release,a.browser,a.catalog,a.plan),ensure_ascii=False,indent=2))
 if __name__=='__main__': main()
