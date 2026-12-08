@@ -24,7 +24,7 @@ def approval(row,field):
     r=row.get(field,{})
     return r.get("status")=="approved" and all(isinstance(r.get(k),str) and r[k].strip() for k in ("reviewer","date","evidence"))
 
-def read_plan(path):
+def read_plan(path, release=False):
     src=Path(path).read_text(encoding="utf-8").strip()
     prefix="export const premiumVolume = "
     if not src.startswith(prefix) or not src.endswith(";"):
@@ -35,7 +35,27 @@ def read_plan(path):
     ids=[row["id"] for row in plan["items"]]
     if len(set(ids))!=20:
         raise ValueError("duplicate editorial plan ID")
+    if release:
+        pending=[row["id"] for row in plan["items"] if row.get("status")=="revision-required"]
+        if pending: raise ValueError("editorial revision required: "+", ".join(pending))
     return ids
+
+def blocked_master_digests(registry_path=None):
+    """Known revision-only trials may not enter any print or viewer manifest."""
+    path=Path(registry_path) if registry_path else Path(__file__).with_name("editorial-review.json")
+    if not path.is_file():
+        if registry_path is not None: raise ValueError("revision registry not found")
+        return set()
+    registry=json.loads(path.read_text(encoding="utf-8"))
+    blocked=set()
+    for trial in registry.get("revisionTrials",[]):
+        for variant in trial.get("variants",[]):
+            if variant.get("status")!="revision-required": continue
+            digest=variant.get("sha256")
+            if not isinstance(digest,str) or not re.fullmatch(r"[a-f0-9]{64}",digest):
+                raise ValueError("invalid revision registry digest")
+            blocked.add(digest)
+    return blocked
 
 def inspect(manifest, root, release=False, catalog=None, plan=None):
     rows=manifest.get("items",[])
@@ -46,7 +66,10 @@ def inspect(manifest, root, release=False, catalog=None, plan=None):
     known={e["id"]:e for e in (catalog or [])}
     checked=[]
     master_hashes=set()
+    blocked=blocked_master_digests()
     for r in rows:
+        if r.get("revisionRequired",False) is not False or r.get("sha256") in blocked:
+            raise ValueError("revision-only artwork is excluded: "+str(r.get("id")))
         if not re.fullmatch(r"[a-z][a-z0-9-]*",r['id']): raise ValueError("invalid id")
         if r.get('origin')!='gpt-images' or r.get('exhibit')!='endemic': raise ValueError("Vol.01 only accepts original endemic-specimen art")
         for k in ('name','scientific','rank','year','source','description','habitat','protection','master','sha256'):
@@ -247,7 +270,7 @@ def build(manifest_path,out,release=False,browser_path=None,catalog_path=None,pl
         catalog_path=catalog_path or repo/'data.mjs'
         plan_path=plan_path or repo/'premium-data.mjs'
     manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
-    rows=inspect(manifest,manifest_path.parent,release,read_catalog(catalog_path) if catalog_path else None,read_plan(plan_path) if release and plan_path else None)
+    rows=inspect(manifest,manifest_path.parent,release,read_catalog(catalog_path) if catalog_path else None,read_plan(plan_path,release=True) if release and plan_path else None)
     if (repo/'data.mjs').is_file() and any(r['path'].is_relative_to(repo) for r in rows): raise ValueError('private masters must be outside the public repository')
     if out.exists() and any(out.iterdir()): raise ValueError('Output directory must be empty')
     out.mkdir(parents=True,exist_ok=True)

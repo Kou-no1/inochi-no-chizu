@@ -251,15 +251,16 @@
       "id": "bonin-pigeon",
       "status": "brief-ready",
       "source": [
-        "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html"
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/a/777.html"
       ],
       "features": [
-        "大型のハトの体型",
-        "黒い羽と金属的な光沢",
-        "頭上の淡いぶどう赤褐色",
-        "黒い嘴"
+        "頭上はぶどう赤褐色",
+        "全身黒色で頭から胸に紫〜緑の金属光沢",
+        "黒い嘴",
+        "暗紫色の脚"
       ],
-      "instruction": "成鳥1羽を側方斜めから全身。象牙色無地背景、文字・枠なし。頭上の色、羽の光沢、嘴、足と尾の比率を資料・独立審査で確認する。"
+      "instruction": "成鳥1羽の全身、象牙色無地背景。黒い嘴・暗紫色の脚を必須照合点とする。頭部の赤褐色は控えめに、黒い体、金属光沢は頭から胸を中心に表現する。再制作した原画を独立審査に回す。修正確認用3点は制作manifestに入れない。"
     }
   ],
   "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
@@ -269,5 +270,63 @@
   "phase28Rejected": "リュウキュウヤマガメの生成試行はオオサンショウウオの文字入りポスターになり、VUと異なるEN表記や未確認の数値・繁殖期を含むため不採用。原画候補はオオサンショウウオの独立した単体画1点のみ追加。",
   "phase29Rejected": "アマミイシカワガエルの生成試行は2種の文字入り図鑑誌面となり、現行カタログと異なるVU表記を含むため不採用。今回登録する原画候補はリュウキュウヤマガメの単体画1点のみ。",
   "phase30Note": "アマミイシカワガエルの独立した原画候補1点を登録。次の2種は制作指示のみ。",
-  "phase31Note": "オガサワラオオコウモリの独立した原画候補1点を追加。アカガシラカラスバトは制作指示を保持。"
+  "phase31Note": "オガサワラオオコウモリの独立した原画候補1点を追加。アカガシラカラスバトは制作指示を保持。",
+  "revisionTrials": [
+    {
+      "id": "bonin-pigeon",
+      "status": "revision-required",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/a/777.html"
+      ],
+      "variants": [
+        {
+          "id": "pigeon-v1",
+          "sha256": "521eab7cc05ee1007342022691b92a16aaff437ee6181440b3afe0d49921cf84",
+          "bytes": 2478611,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "issues": [
+            "嘴が淡色",
+            "脚が赤く、暗紫色の記載と差がある",
+            "頭部の色・翼の光沢範囲・比率を再確認"
+          ],
+          "status": "revision-required"
+        },
+        {
+          "id": "pigeon-v2",
+          "sha256": "e0f72ecf84eec003a8bb87f74a5a4b7718041d16d2bcabf59884f662877584bd",
+          "bytes": 2716780,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "issues": [
+            "脚が赤い",
+            "植物・岩が混入し無地背景指定に不一致",
+            "嘴・頭部・翼の色を再確認"
+          ],
+          "status": "revision-required"
+        },
+        {
+          "id": "pigeon-v3",
+          "sha256": "849e569a333fe6796256fdb2f55d5c72b1d2f9e9c0b69f47963aec8f405fafaa",
+          "bytes": 2557038,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "issues": [
+            "脚が赤く暗紫色の記載と差がある",
+            "嘴先端が淡色",
+            "頭部の色・翼の光沢範囲・比率を再確認"
+          ],
+          "status": "revision-required"
+        }
+      ]
+    }
+  ],
+  "phase32Note": "アカガシラカラスバトの3案は形態・構図の不一致が残ったため修正待ちとし、原画候補9種には加算しない。前回の私的原画実ファイル7種・14点の部分図のハッシュ、寸法、画素一致を確認。"
 }

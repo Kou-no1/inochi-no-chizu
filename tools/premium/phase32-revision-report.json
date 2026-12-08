@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "volume": "vol01",
+  "date": "2026-12-08",
+  "id": "bonin-pigeon",
+  "status": "revision-required",
+  "releaseAllowed": false,
+  "source": [
+    "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html",
+    "https://ikilog.biodic.go.jp/rl_rdb/a/777.html"
+  ],
+  "targetFeatures": [
+    "頭上はぶどう赤褐色",
+    "全身黒色で頭から胸に紫〜緑の金属光沢",
+    "黒い嘴",
+    "暗紫色の脚"
+  ],
+  "variants": [
+    {
+      "id": "pigeon-v1",
+      "file": "review-only/pigeon-v1.png",
+      "sha256": "521eab7cc05ee1007342022691b92a16aaff437ee6181440b3afe0d49921cf84",
+      "bytes": 2478611,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "issues": [
+        "嘴が淡色",
+        "脚が赤く、暗紫色の記載と差がある",
+        "頭部の色・翼の光沢範囲・比率を再確認"
+      ],
+      "status": "revision-required"
+    },
+    {
+      "id": "pigeon-v2",
+      "file": "review-only/pigeon-v2.png",
+      "sha256": "e0f72ecf84eec003a8bb87f74a5a4b7718041d16d2bcabf59884f662877584bd",
+      "bytes": 2716780,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "issues": [
+        "脚が赤い",
+        "植物・岩が混入し無地背景指定に不一致",
+        "嘴・頭部・翼の色を再確認"
+      ],
+      "status": "revision-required"
+    },
+    {
+      "id": "pigeon-v3",
+      "file": "review-only/pigeon-v3.png",
+      "sha256": "849e569a333fe6796256fdb2f55d5c72b1d2f9e9c0b69f47963aec8f405fafaa",
+      "bytes": 2557038,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "issues": [
+        "脚が赤く暗紫色の記載と差がある",
+        "嘴先端が淡色",
+        "頭部の色・翼の光沢範囲・比率を再確認"
+      ],
+      "status": "revision-required"
+    }
+  ],
+  "acceptedMasterCount": 9,
+  "verifiedPrivateMasterCount": 7,
+  "verifiedCrops": 14,
+  "missingPrivateMasters": [
+    "okinawa-rail",
+    "coastal-violet"
+  ],
+  "nextAction": "黒い嘴、暗紫色の脚、頭部の色と光沢範囲、体型を確認し、独立した単体原画を再制作する。"
+}
