@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "productId": "inochi-inquiry-vol01",
+  "edition": "draft-0.1",
+  "status": "draft-not-for-sale",
+  "title": "いのちの地図｜絶滅危惧種の探究学習パック Vol.01",
+  "audience": "小学3〜6年生を中心に、家庭学習・総合的な学習・理科や社会の探究に。学年と時間は目安。",
+  "proposedPriceYen": 980,
+  "teacherPackPriceHypothesisYen": 1480,
+  "free": "無料の図鑑・観察室・比較・学習コース・探究手帳・家庭授業用進行メモを維持する。購入しなくても基本学習は完結。",
+  "distinction": "20種の資料調べと発展探究、5つの教科横断比較、教師・保護者用の考察例、45分の授業案を、同じ教材IDと印刷形式で編集。原画の枚数やAI代替不可能性を販売理由にしない。",
+  "inclusion": {
+    "studentPages": 46,
+    "teacherPages": 26,
+    "classroomPages": 12,
+    "worksheets": 45,
+    "species": 20,
+    "crossTopics": 5,
+    "artIncluded": false,
+    "qrIncluded": false
+  },
+  "useScopeProposal": "購入者本人の家庭内利用、または購入した教師の担当学級での印刷・配布を候補とする。学校全体への共有・再配布・再販売の可否は販売前に確定する。現時点では利用許諾を付与しない。",
+  "environment": "A4印刷またはPDF閲覧。アプリ連動は任意。正式な公開URL、端末・QRの動作は販売前に確認する。",
+  "correctionProposal": "誤りを確認した場合は訂正内容・対象版・更新日を記録し、販売先で案内する方針。問い合わせ方法は公開時に確定する。",
+  "approvals": [
+    {
+      "id": "science",
+      "label": "全種の説明・評価年・出典・問いと考察例の独立内容確認",
+      "status": "pending"
+    },
+    {
+      "id": "print",
+      "label": "実PDF全ページの目視、A4実寸、カラー・白黒・書き込み欄、実機印刷",
+      "status": "pending"
+    },
+    {
+      "id": "classroom",
+      "label": "実授業・家庭での使いやすさ、対象学年と学習指導要領、支援の確認",
+      "status": "pending"
+    },
+    {
+      "id": "value",
+      "label": "汎用AI・無料資料・現行アプリと公平に比較し、時短と成果の質を検証",
+      "status": "pending"
+    },
+    {
+      "id": "rights",
+      "label": "本文・原画・写真・フォント等の権利、印刷・配布条件を確認",
+      "status": "pending"
+    },
+    {
+      "id": "url",
+      "label": "正規公開URL・教材ID・QR・スマホ実機の確認",
+      "status": "pending"
+    },
+    {
+      "id": "store",
+      "label": "note等の現行配布仕様・価格・利用条件・訂正窓口・兼業許可を確認",
+      "status": "pending"
+    },
+    {
+      "id": "assets",
+      "label": "無料サンプルPDF・商品紹介画像・短い動画・成人向け告知を確認",
+      "status": "pending"
+    },
+    {
+      "id": "publication",
+      "label": "本番公開・販売について明示的な最終承認",
+      "status": "pending"
+    }
+  ]
+}
