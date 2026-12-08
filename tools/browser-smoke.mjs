@@ -25,6 +25,31 @@ await page.locator("[data-sample-answer='1']").click();assert.equal(await page.l
 await page.locator("[data-sample-retry]").click();await page.locator("[data-sample-answer='0']").click();assert.equal(await page.locator(".sample-completion").isVisible(),true);
 await page.locator(".sample-completion [data-open]").click();await page.locator(".detail-info").waitFor();assert.match(await page.locator(".detail-info h1").innerText(),/ミヤコタナゴ/);
 await page.locator(".back").click();await page.locator(".sample-observe").waitFor();await page.locator(".sample-intro [data-page='map']").click();await page.locator(".home-learning-hero").waitFor();
+await page.locator(".home-course-start").click();await page.locator(".course-lesson").waitFor();
+assert.match(await page.locator(".course-head h1").innerText(),/魚と貝/);
+assert.match(await page.locator(".course-progress").innerText(),/0 \/ 3/);
+await page.locator("[data-course-answer='1']").click();assert.match(await page.locator(".course-feedback").innerText(),/資料を見直そう/);assert.match(await page.locator(".course-progress").innerText(),/0 \/ 3/);
+await page.locator("[data-course-answer='0']").click();assert.match(await page.locator(".course-feedback").innerText(),/正解/);assert.match(await page.locator(".course-progress").innerText(),/1 \/ 3/);
+await page.locator(".course-deeper").click();await page.locator(".sample-observe").waitFor();await page.locator(".course-return button").click();await page.locator(".course-lesson").waitFor();
+assert.match(await page.locator(".course-progress").innerText(),/1 \/ 3/);
+await page.locator(".course-next [data-page='course/5/water-network']").click();await page.locator(".course-question").waitFor();await page.locator("[data-course-answer='1']").click();assert.match(await page.locator(".course-progress").innerText(),/2 \/ 3/);
+await page.locator(".course-next [data-page='course/5/protect-network']").click();await page.locator(".course-question").waitFor();await page.locator("[data-course-answer='2']").click();assert.match(await page.locator(".course-progress").innerText(),/3 \/ 3/);assert.equal(await page.locator(".course-finish").isVisible(),true);
+await page.reload({waitUntil:"domcontentloaded"});await page.locator(".course-lesson").waitFor();assert.match(await page.locator(".course-progress").innerText(),/3 \/ 3/);assert.equal(await page.locator("main [data-page='premium']").count(),0);
+assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-course-v1")).completed["5"]),["fish-eggs","water-network","protect-network"]);
+await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:"course-desktop.png",animations:"disabled"});
+for(const width of [320,375,390,768,1024,1440]){
+  await page.setViewportSize({width,height:844});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"course overflow at "+width);
+  assert.ok(await page.locator(".course-step,.course-answer").evaluateAll(bs=>bs.every(b=>b.getBoundingClientRect().width>=48&&b.getBoundingClientRect().height>=48)),"course target at "+width);
+  if(width===390){await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:"course-mobile.png",animations:"disabled"});}
+}
+await page.setViewportSize({width:1280,height:900});
+await page.locator(".course-head [data-page='course']").click();await page.locator(".course-catalog").waitFor();assert.equal(await page.locator(".course-catalog-button").count(),9);
+for(const grade of ["pre","1","2","3","4","5","6","middle","older"]){
+  await page.locator(".course-catalog-button[data-page='course/"+grade+"']").click();await page.locator(".course-lesson").waitFor();assert.equal(await page.locator(".course-step").count(),3);assert.equal(await page.locator(".course-answer").count(),3);await page.locator(".course-head [data-page='course']").click();await page.locator(".course-catalog").waitFor();
+}
+await page.locator(".course-catalog-button[data-page='course/5']").click();await page.locator(".course-lesson").waitFor();await page.locator(".course-reset summary").click();page.once("dialog",d=>d.accept());await page.locator("[data-course-reset]").click();assert.match(await page.locator(".course-progress").innerText(),/0 \/ 3/);
+await page.locator(".course-head [data-page='map']").click();await page.locator(".home-learning-hero").waitFor();
 await page.locator("[data-home-grade='']").click();assert.equal(await page.locator(".home-recommend").count(),0);
 for(const width of [320,375,390,768,1024,1440]){
   await page.setViewportSize({width,height:844});
@@ -83,6 +108,6 @@ await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{t
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>{const img=document.querySelector(".gallery-card img");return img?.complete&&img.naturalWidth>0;});
 await page.locator('nav [data-page="map"]').click();await page.locator(".museum-stages .museum-stage").last().scrollIntoViewIfNeeded();await page.waitForFunction(()=>[...document.querySelectorAll(".museum-stages .museum-ai-landscape")].every(img=>img.complete&&img.naturalWidth===512));
-await page.locator(".premium-entrance [data-page='premium']").click();await page.locator(".premium-hero [data-page='premium/sample']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator(".sample-choice").count(),3);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"offline sample mobile overflow");await page.locator('nav [data-page="map"]').click();await page.locator("[data-home-action='observe']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator("main [data-page='premium']").count(),0);assert.equal(errors.length,0,errors.join("\n"));await context.close();
+await page.locator(".premium-entrance [data-page='premium']").click();await page.locator(".premium-hero [data-page='premium/sample']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator(".sample-choice").count(),3);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"offline sample mobile overflow");await page.locator('nav [data-page="map"]').click();await page.locator("[data-home-action='observe']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator("main [data-page='premium']").count(),0);await page.locator(".sample-intro [data-page='map']").click();await page.locator(".home-course-start").click();await page.locator(".course-catalog").waitFor();await page.locator(".course-catalog-button[data-page='course/5']").click();await page.locator(".course-lesson").waitFor();await page.locator("[data-course-answer='0']").click();assert.match(await page.locator(".course-progress").innerText(),/1 \/ 3/);assert.equal(errors.length,0,errors.join("\n"));await context.close();
 console.log("PASS: museum desktop/mobile layout, all six GPT Images WebP landscapes online/offline, habitat stages, discovery cards, gallery, study, expedition, persistent records, offline thumbnail.");
 }finally{await browser.close();}

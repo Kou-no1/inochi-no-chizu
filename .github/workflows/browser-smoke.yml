@@ -7,6 +7,8 @@ on:
       - 'gallery*.mjs'
       - 'museum*.mjs'
       - 'home-guide.mjs'
+      - 'course-model.mjs'
+      - 'learning-course.mjs'
       - 'premium*.mjs'
       - 'stage-art.mjs'
       - 'assets/stages/**'
@@ -26,6 +28,8 @@ on:
       - 'premium*.mjs'
       - 'museum*.mjs'
       - 'home-guide.mjs'
+      - 'course-model.mjs'
+      - 'learning-course.mjs'
       - 'app.mjs'
       - 'sw.js'
       - 'style.css'
@@ -61,4 +65,6 @@ jobs:
             museum-mobile.png
             home-purpose-desktop.png
             home-purpose-mobile.png
+            course-desktop.png
+            course-mobile.png
           if-no-files-found: ignore
