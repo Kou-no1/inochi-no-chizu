@@ -2,6 +2,7 @@
 """Private draft-only, art-independent inquiry workbook for the Vol.01 editorial plan."""
 import argparse
 import json
+import re
 import math
 import shutil
 import tempfile

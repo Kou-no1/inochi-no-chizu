@@ -85,6 +85,29 @@ class InquiryTest(unittest.TestCase):
         self.assertFalse(report["qrIncluded"])
         self.assertTrue((out/"inquiry-report.json").is_file())
         self.assertEqual(sum(f["pages"] for f in report["files"]),72)
+        rows,cross=inquiry.load_content(CATALOG,PLAN,TOPICS)
+        codes=inquiry.load_worksheet_links(rows,cross)
+        expected_student=[[]]
+        expected_teacher=[[]]
+        for row in rows:
+            sid=row["entry"]["id"]
+            a,b=codes[("observe",sid)],codes[("inquire",sid)]
+            expected_student.extend([[a],[b]])
+            expected_teacher.append([a,b])
+        for c in cross:
+            code=codes[("compare",c["id"])]
+            expected_student.append([code])
+            expected_teacher.append([code])
+        for kind,expected in (("student",expected_student),("teacher",expected_teacher)):
+            actual=[]
+            for item in report["files"]:
+                if not item["file"].startswith(kind): continue
+                with fitz.open(out/item["file"]) as pdf:
+                    actual.extend(pg.get_text().replace(" ","").replace("\n","") for pg in pdf)
+            self.assertEqual(len(actual),len(expected))
+            for page,want in zip(actual,expected):
+                for code in codes.values():
+                    self.assertEqual(code in page,code in want,code)
         for f in report["files"]:
             with fitz.open(out/f["file"]) as pdf:
                 self.assertEqual(len(pdf),f["pages"])
