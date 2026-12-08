@@ -216,25 +216,37 @@
       ],
       "status": "draft-created",
       "productionNote": "GPT Imagesの単体全身原画候補。背面の斑紋の大きさ・淡色の中心、胴側面の色、目・鼓膜・吸盤・後肢のみずかきと指の形や本数を独立審査で確認。A4/A3観察形式357ppi、従来大判176ppi、部分図420/385ppi（配置計算）。実PDF生成・実機印刷は未実施。"
-    }
-  ],
-  "next": [
+    },
     {
       "id": "bonin-flying-fox",
-      "status": "brief-ready",
+      "sha256": "b2500d2ee1a03f4736ad388fb62bc42f306d00b1699e74e93ba5214981a33839",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2285190,
       "source": [
         "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaraokomori.html",
         "https://www.env.go.jp/nature/isan/worldheritage/ogasawara/area/a10.html",
-        "https://jpnrdb.com/database_2023/prefecture/detail/30/1/"
+        "https://www.env.go.jp/press/files/jp/114457.pdf#page=1"
       ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
       "features": [
         "暗褐色の全身の毛",
         "灰白色の光沢のある混じり毛",
         "前腕と翼膜のつくり",
         "樹枝に逆さにぶら下がる休息姿勢"
       ],
-      "instruction": "成体1頭を、短い枝にぶら下がり翼をたたむ姿勢で描く。背景は象牙色無地、文字・枠なし。頭部・翼膜・足指の形を専門資料と照合する。形態資料の種別解説にはCR表記があるが、評価はRL2020のENを参照し、評価年と出典を分離する。"
-    },
+      "observationPpis": [
+        406,
+        420
+      ],
+      "status": "draft-created",
+      "productionNote": "GPT Imagesの単体原画候補。逆さにぶら下がる姿勢、頭部の比率、体毛の色と混じり毛、前腕・翼膜、後肢・趾数などを独立審査で確認する。形態資料の旧CR表記とカタログの2020年EN評価を区別。manifestには評価資料をsource、種別資料をmorphologySourceとして記録。A4・A3観察形式309ppi、従来大判152ppi、部分図406/420ppi（配置計算）。実PDF生成・実機印刷未実施。"
+    }
+  ],
+  "next": [
     {
       "id": "bonin-pigeon",
       "status": "brief-ready",
@@ -256,5 +268,6 @@
   "phase27Rejected": "オオサンショウウオ制作試行は進捗報告風画像となり、未確認の記載を含むため不採用。ライチョウの独立原画候補1点だけを登録。",
   "phase28Rejected": "リュウキュウヤマガメの生成試行はオオサンショウウオの文字入りポスターになり、VUと異なるEN表記や未確認の数値・繁殖期を含むため不採用。原画候補はオオサンショウウオの独立した単体画1点のみ追加。",
   "phase29Rejected": "アマミイシカワガエルの生成試行は2種の文字入り図鑑誌面となり、現行カタログと異なるVU表記を含むため不採用。今回登録する原画候補はリュウキュウヤマガメの単体画1点のみ。",
-  "phase30Note": "アマミイシカワガエルの独立した原画候補1点を登録。次の2種は制作指示のみ。"
+  "phase30Note": "アマミイシカワガエルの独立した原画候補1点を登録。次の2種は制作指示のみ。",
+  "phase31Note": "オガサワラオオコウモリの独立した原画候補1点を追加。アカガシラカラスバトは制作指示を保持。"
 }
