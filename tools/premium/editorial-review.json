@@ -189,23 +189,65 @@
       ],
       "status": "draft-created",
       "productionNote": "GPT Imagesの単体全身原画候補。背甲の隆起・後縁、頭頸部の模様、吻端、腹甲と四肢、趾の比率と本数は独立審査で照合する。A4/A3観察形式357ppi、従来大判176ppi。今回実PDF出力・実機印刷は未実施。"
-    }
-  ],
-  "next": [
+    },
     {
       "id": "amami-ishikawa-frog",
-      "status": "brief-ready",
+      "sha256": "294c0eccdbb34a4df94be9dc0fd87ea8a01cf6d8ac74c94594cf32555302ff83",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "bytes": 2821400,
       "source": [
         "https://ikilog.biodic.go.jp/rl_rdb/a/731.html",
         "https://www.env.go.jp/nature/isan/worldheritage/amami/area/a11.html"
       ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
       "features": [
         "黄緑色系の地色と細かい暗色斑",
         "暗色斑の淡い中心部",
         "黄色みのある胴側面",
         "指先の吸盤・発達した後肢のみずかき"
       ],
-      "instruction": "成体1頭を斜め上から描く。近縁のオキナワイシカワガエルと同一視しない。背面模様と指先を確認できる構図、象牙色無地背景、文字なし。"
+      "observationPpis": [
+        420,
+        385
+      ],
+      "status": "draft-created",
+      "productionNote": "GPT Imagesの単体全身原画候補。背面の斑紋の大きさ・淡色の中心、胴側面の色、目・鼓膜・吸盤・後肢のみずかきと指の形や本数を独立審査で確認。A4/A3観察形式357ppi、従来大判176ppi、部分図420/385ppi（配置計算）。実PDF生成・実機印刷は未実施。"
+    }
+  ],
+  "next": [
+    {
+      "id": "bonin-flying-fox",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaraokomori.html",
+        "https://www.env.go.jp/nature/isan/worldheritage/ogasawara/area/a10.html",
+        "https://jpnrdb.com/database_2023/prefecture/detail/30/1/"
+      ],
+      "features": [
+        "暗褐色の全身の毛",
+        "灰白色の光沢のある混じり毛",
+        "前腕と翼膜のつくり",
+        "樹枝に逆さにぶら下がる休息姿勢"
+      ],
+      "instruction": "成体1頭を、短い枝にぶら下がり翼をたたむ姿勢で描く。背景は象牙色無地、文字・枠なし。頭部・翼膜・足指の形を専門資料と照合する。形態資料の種別解説にはCR表記があるが、評価はRL2020のENを参照し、評価年と出典を分離する。"
+    },
+    {
+      "id": "bonin-pigeon",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html"
+      ],
+      "features": [
+        "大型のハトの体型",
+        "黒い羽と金属的な光沢",
+        "頭上の淡いぶどう赤褐色",
+        "黒い嘴"
+      ],
+      "instruction": "成鳥1羽を側方斜めから全身。象牙色無地背景、文字・枠なし。頭上の色、羽の光沢、嘴、足と尾の比率を資料・独立審査で確認する。"
     }
   ],
   "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
@@ -213,5 +255,6 @@
   "phase26Rejected": "ライチョウ制作試行でイリオモテヤマネコの文字入りポスターが生成されたため不採用。ライチョウはbrief-readyのまま。",
   "phase27Rejected": "オオサンショウウオ制作試行は進捗報告風画像となり、未確認の記載を含むため不採用。ライチョウの独立原画候補1点だけを登録。",
   "phase28Rejected": "リュウキュウヤマガメの生成試行はオオサンショウウオの文字入りポスターになり、VUと異なるEN表記や未確認の数値・繁殖期を含むため不採用。原画候補はオオサンショウウオの独立した単体画1点のみ追加。",
-  "phase29Rejected": "アマミイシカワガエルの生成試行は2種の文字入り図鑑誌面となり、現行カタログと異なるVU表記を含むため不採用。今回登録する原画候補はリュウキュウヤマガメの単体画1点のみ。"
+  "phase29Rejected": "アマミイシカワガエルの生成試行は2種の文字入り図鑑誌面となり、現行カタログと異なるVU表記を含むため不採用。今回登録する原画候補はリュウキュウヤマガメの単体画1点のみ。",
+  "phase30Note": "アマミイシカワガエルの独立した原画候補1点を登録。次の2種は制作指示のみ。"
 }

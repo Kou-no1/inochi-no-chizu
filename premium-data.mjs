@@ -77,7 +77,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/isan/worldheritage/amami/area/a11.html",
       "rank": "EN",
       "year": 2026,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "bonin-flying-fox",
