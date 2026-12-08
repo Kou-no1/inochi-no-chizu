@@ -16,7 +16,8 @@ test("printable sample is distinct from paid files and has source and safety not
 test("free sample is reachable and in the service worker shell, and print class is cleaned up",()=>{
  const read=p=>readFileSync(new URL("../"+p,import.meta.url),"utf8");
  assert.match(read("app.mjs"),/renderPremiumSample\(main,seed\)/);
- assert.match(read("app.mjs"),/classList\.remove\("print-study","print-premium-sample"\)/);
+ const cleanup=read("app.mjs").match(/document\.body\.classList\.remove\(([^)]+)\)/)?.[1]||"";
+ for(const cls of ["print-study","print-premium-sample","print-educator"])assert.ok(cleanup.includes('"'+cls+'"'),"missing print cleanup: "+cls);
  assert.match(read("sw.js"),/"\.\/premium-sample\.mjs"/);
  assert.match(read("premium.mjs"),/data-page="premium\/sample"/);
  assert.match(read("style.css"),/body\.print-premium-sample #main>:not\(\.sample-sheet\)/);
