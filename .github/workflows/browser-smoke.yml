@@ -9,6 +9,7 @@ on:
       - 'home-guide.mjs'
       - 'course-model.mjs'
       - 'learning-course.mjs'
+      - 'journal*.mjs'
       - 'premium*.mjs'
       - 'stage-art.mjs'
       - 'assets/stages/**'
@@ -30,6 +31,7 @@ on:
       - 'home-guide.mjs'
       - 'course-model.mjs'
       - 'learning-course.mjs'
+      - 'journal*.mjs'
       - 'app.mjs'
       - 'sw.js'
       - 'style.css'
@@ -67,4 +69,5 @@ jobs:
             home-purpose-mobile.png
             course-desktop.png
             course-mobile.png
+            journal-mobile.png
           if-no-files-found: ignore
