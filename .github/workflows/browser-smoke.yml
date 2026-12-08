@@ -6,6 +6,7 @@ on:
       - 'app.mjs'
       - 'gallery*.mjs'
       - 'museum*.mjs'
+      - 'home-guide.mjs'
       - 'premium*.mjs'
       - 'stage-art.mjs'
       - 'assets/stages/**'
@@ -23,6 +24,8 @@ on:
   pull_request:
     paths:
       - 'premium*.mjs'
+      - 'museum*.mjs'
+      - 'home-guide.mjs'
       - 'app.mjs'
       - 'sw.js'
       - 'style.css'
@@ -56,4 +59,6 @@ jobs:
           path: |
             museum-desktop.png
             museum-mobile.png
+            home-purpose-desktop.png
+            home-purpose-mobile.png
           if-no-files-found: ignore

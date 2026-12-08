@@ -7,7 +7,7 @@ export function publishedArticle(v=premiumVolume){
  try{const u=new URL(v.releaseArticle);return u.protocol==="https:"&&u.hostname==="note.com"&&!u.username&&!u.password&&!u.port&&!u.search&&!u.hash&&/^\/manabitane_jp\/n\/n[a-z0-9]+$/.test(u.pathname)?u.href:null;}catch{return null;}
 }
 export function premiumEntrance(){
- return '<section class="premium-entrance"><div><span class="premium-overline">MANABITANE NATURAL HISTORY / PREMIUM</span><h2>美しい図鑑を、手元にも。</h2><p>印刷して楽しむ自然史図鑑・ポスター・発見カード・探究教材の制作企画。</p><p class="muted">有料教材の準備中。今の無料図鑑は引き続き使えます。</p></div><button class="premium-primary" data-page="premium">図鑑の制作企画を見る →</button></section>';
+ return '<section class="premium-entrance"><div><span class="premium-overline">MANABITANE NATURAL HISTORY / PREMIUM</span><h2>保護者・先生へ｜家庭・授業で使う教材</h2><p>印刷して楽しむ自然史図鑑・ポスター・発見カード・探究教材の制作企画。</p><p class="muted">有料教材の準備中。今の無料図鑑は引き続き使えます。</p></div><button class="premium-primary" data-page="premium">教材の内容・無料見本を見る →</button></section>';
 }
 function mock(e,kind){
  const copy=kind==="atlas"?"A4 図鑑":kind==="poster"?"A3 ポスター":"発見カード";
