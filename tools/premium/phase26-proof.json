@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "volume": "vol01",
+  "date": "2026-12-08",
+  "status": "draft-not-for-sale",
+  "scope": "local separate two-page A3 print proof; not official repository builder output",
+  "proofSha256": "28065ba3f729e1bc0191012b1d4078b548ad4829ff9103584d73125adfd330a2",
+  "pageCount": 2,
+  "checks": [
+    {
+      "id": "amami-rabbit",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "sha256": "1af61bc19dc97931ac80d578e0fb5530f0732dcb25750d8dc1007965e1197186",
+      "bytes": 2993873,
+      "posterLayout": "study",
+      "fullBodyPpi": 309,
+      "largePosterPpi": 152,
+      "observationPpis": [
+        420,
+        383
+      ],
+      "proofPdfMinPpi": 309
+    },
+    {
+      "id": "iriomote-cat",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "sha256": "b657994d77e3be6d27f4b2c934d44b0c5d0090ff7a25bf988be075213c5cfa1d",
+      "bytes": 2851817,
+      "posterLayout": "study",
+      "fullBodyPpi": 309,
+      "largePosterPpi": 152,
+      "observationPpis": [
+        385,
+        429
+      ],
+      "proofPdfMinPpi": 309
+    }
+  ],
+  "review": "science/rights/publication pending; other two previously recorded draft masters not included"
+}
