@@ -207,7 +207,7 @@ export const premiumVolume = {
       "source": "https://ikilog.biodic.go.jp/rl_rdb/c/821.html",
       "rank": "EN",
       "year": 2025,
-      "status": "planned"
+      "status": "draft-created"
     }
   ]
 };

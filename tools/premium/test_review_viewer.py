@@ -6,12 +6,12 @@ import unittest
 import zipfile
 from pathlib import Path
 from PIL import Image
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 import build_review as review
 
 class ReviewTest(unittest.TestCase):
-    def fixture(self,root):
-        queue=json.loads((review.HERE/'phase46-science-review-queue.json').read_text(encoding='utf-8'))
+    def fixture(self,root,queue_name='phase46-science-review-queue.json'):
+        queue=json.loads((review.HERE/queue_name).read_text(encoding='utf-8'))
         expected=[]; items=[]; members={}
         for i,r in enumerate(queue['items']):
             if r['assetStatus']!='verified-private-candidate':continue
@@ -49,13 +49,13 @@ class ReviewTest(unittest.TestCase):
                     page.on('request',lambda req:external.append(req.url) if req.url.startswith(('http:','https:')) else None)
                     page.route('**/*',lambda route:route.abort() if route.request.url.startswith(('http:','https:')) else route.continue_())
                     page.goto((root/'preview'/'review.html').as_uri())
-                    page.wait_for_function('document.querySelector(".viewport img")?.naturalWidth===80')
+                    expect(page.locator('.viewport img')).to_have_js_property('naturalWidth',80)
                     self.assertEqual(page.locator('#species-list button').count(),20)
                     self.assertEqual(page.locator('.stats strong').all_inner_texts(),['10','2','8'])
                     page.get_by_role('button',name='4倍',exact=True).click()
                     self.assertEqual(page.locator('.viewport img').evaluate('(e)=>e.style.width'),'400%')
                     page.get_by_role('button',name='部分図 1',exact=True).click()
-                    page.wait_for_function('document.querySelector(".viewport img").naturalWidth===20')
+                    expect(page.locator('.viewport img')).to_have_js_property('naturalWidth',20)
                     page.locator('.check').first.get_by_role('button',name='要修正',exact=True).click()
                     page.locator('.check textarea').first.fill('照合テスト <script>文字のみ</script>')
                     with page.expect_download() as d:page.locator('#export').click()
@@ -65,22 +65,34 @@ class ReviewTest(unittest.TestCase):
                     self.assertEqual(page.locator('#species-list button').count(),8)
                     page.locator('#species-list button').first.click();self.assertEqual(page.locator('.viewport').count(),0)
                     page.locator('#import').set_input_files({'name':'bad.json','mimeType':'application/json','buffer':b'{"releaseAllowed":true}'})
-                    page.wait_for_function('document.querySelector("#notice").textContent.includes("読み込めません")')
+                    expect(page.locator('#notice')).to_contain_text('読み込めません')
                     page.locator('#filters').get_by_role('button',name='実原画あり・未審査',exact=True).click()
                     for i in range(10):
                         page.locator('#species-list button').nth(i).click()
-                        page.wait_for_function('document.querySelector(".viewport img")?.naturalWidth>0 && [...document.querySelectorAll(".crop img")].every(i=>i.complete&&i.naturalWidth>0)')
+                        expect(page.locator('.viewport img')).to_have_js_property('naturalWidth',80)
+                        expect(page.locator('.crop img').nth(0)).to_have_js_property('naturalWidth',20)
+                        expect(page.locator('.crop img').nth(1)).to_have_js_property('naturalWidth',30)
                         self.assertEqual(page.locator('.crop img').count(),2)
                     page.locator('#species-list button').first.click()
                     self.assertIn('照合テスト',page.locator('.check textarea').first.input_value())
                     page.once('dialog',lambda d:d.accept())
                     page.locator('#import').set_input_files({'name':'notes.json','mimeType':'application/json','buffer':json.dumps(exported,ensure_ascii=False).encode()})
-                    page.wait_for_function('document.querySelector("#notice").textContent.includes("読み込みました")')
+                    expect(page.locator('#notice')).to_contain_text('読み込みました')
                     for w in [320,390,768,1280]:
                         page.set_viewport_size({'width':w,'height':900})
-                        self.assertTrue(page.evaluate('document.documentElement.scrollWidth<=innerWidth+2'),str(w))
+                        self.assertTrue(page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+2'),str(w))
                     self.assertEqual(errors,[]);self.assertEqual(external,[])
                 finally:browser.close()
+    def test_new_inventory_and_queue_not_mutated(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);a,q,s=self.fixture(root,'phase48-science-review-queue.json');before=copy.deepcopy(q)
+            r=review.build(a,q,s,review.HERE/'reviewer.html',root/'new.zip')
+            self.assertEqual(q,before)
+            self.assertEqual((r['registeredDrafts'],r['verifiedMasters'],r['verifiedCrops'],r['remainingSpecies'],r['missingPrivateMasters']),(13,11,22,7,2))
+            with zipfile.ZipFile(root/'new.zip') as z:
+                self.assertEqual(len(z.namelist()),36)
+                self.assertIsNone(z.testzip())
+                self.assertIn('11種の原画・22部分図',z.read('README.txt').decode('utf-8'))
     def test_rejected_outputs(self):
         from build import blocked_master_digests
         r=json.loads((review.HERE/'phase47-review-record.json').read_text(encoding='utf-8'))

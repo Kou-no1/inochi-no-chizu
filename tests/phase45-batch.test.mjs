@@ -2,8 +2,8 @@ import test from "node:test";import assert from "node:assert/strict";import {rea
 test("phase 45 partial batch records one new independent candidate and all eight remaining briefs without false completion",()=>{
  const read=p=>JSON.parse(readFileSync(new URL("../tools/premium/"+p,import.meta.url),"utf8")),p=read("phase45-master-checks.json"),b=read("phase45-batch-report.json"),r=read("editorial-review.json");
  assert.equal(b.requestedSpecies,9);assert.deepEqual(b.acceptedCandidates,["bonin-pigeon"]);assert.equal(b.remainingSpecies.length,8);assert.equal(new Set(b.remainingSpecies).size,8);
- assert.deepEqual(new Set(b.remainingSpecies),new Set(r.next.map(x=>x.id)));
- assert.deepEqual(new Set(b.remainingSpecies),new Set(premiumVolume.items.filter(x=>x.status!=="draft-created").map(x=>x.id)));
+ assert.ok(r.next.every(x=>b.remainingSpecies.includes(x.id)));
+ assert.ok(premiumVolume.items.filter(x=>x.status!=="draft-created").every(x=>b.remainingSpecies.includes(x.id)));assert.ok(b.remainingSpecies.every(id=>r.next.some(x=>x.id===id)||r.drafts.some(x=>x.id===id)));
  assert.equal(b.registeredDraftCount,12);assert.equal(b.verifiedPrivateMasterCount,10);assert.equal(b.verifiedCrops,20);assert.equal(b.rejectedOutputCount,7);assert.equal(b.rejectedOutputs.length,7);
  assert.equal(b.releaseAllowed,false);assert.equal(b.publicationReview,"pending");assert.equal(publishedArticle(),null);
  const trial=r.revisionTrials.find(x=>x.id==="phase45-nonspecimen-outputs");assert.deepEqual(trial.variants,b.rejectedOutputs);
