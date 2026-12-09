@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "registeredDrafts": 12,
+  "verifiedMasters": 10,
+  "verifiedCrops": 20,
+  "missingPrivateMasters": 2,
+  "remainingSpecies": 8,
+  "checkpoints": 86,
+  "sourceArchiveSHA256": "be743c8a343a8e04322c7e5cb3f61d6ef7dc2c5ed925b5028c02472d13ecbe1d",
+  "localBundle": {
+    "file": "inochi_phase47_offline_review.zip",
+    "bytes": 36824743,
+    "sha256": "1ad74b2ef5b0e493b74e84377705e2e85017da539c1fd3ffc0c2e9c49e1413bf",
+    "members": 33,
+    "crc": "passed",
+    "assetHashesAndCropPixels": "passed",
+    "syntax": "passed",
+    "browser": "not completed: file and localhost navigation blocked by local test environment"
+  },
+  "rejectedOutputs": [
+    {
+      "id": "phase47-hanashinobu",
+      "sha256": "53a10831434a57ee1cf0e7475da8d94b931c71d0a5c7dd05f9d18c2b250ac8bd",
+      "bytes": 3157446,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "hanashinobu"
+      ],
+      "issues": [
+        "単体原画ではなく一覧・完成報告画像",
+        "制作数・評価・コミット表記は不正確"
+      ]
+    },
+    {
+      "id": "phase47-dragonfly",
+      "sha256": "a648669a69aadc8e7268477325ce831239eb615e2f3540a349ae5ae9ae6aeb71",
+      "bytes": 2939641,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "bonin-dragonfly"
+      ],
+      "issues": [
+        "単体原画ではなく一覧・完成報告画像",
+        "制作数・評価・コミット表記は不正確"
+      ]
+    }
+  ],
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}
