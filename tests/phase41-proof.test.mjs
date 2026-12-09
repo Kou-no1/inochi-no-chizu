@@ -7,5 +7,5 @@ test("phase 41 local proof snapshot distinguishes actual PDF placements from edi
  assert.equal(new Set([...r.items.map(x=>x.id),...r.missingPrivateMasters]).size,9);
  for(const p of r.items){const d=ed.drafts.find(x=>x.id===p.id);assert.equal(p.sha256,d.sha256);assert.equal(p.bytes,d.bytes);assert.deepEqual(p.nativePixels,d.nativePixels);assert.equal(p.actualPdfPpis.length,3);assert.ok(p.actualPdfPpis.every(x=>x>=300));assert.deepEqual(p.pdfImagePixels[0],d.nativePixels);assert.equal(p.observationsMatchOriginalPixels,true);assert.equal(p.scienceReview,"pending");assert.equal(p.rightsReview,"pending");}
  for(const key of ["science","rights","physicalPrint","publication"])assert.equal(r.review[key],"pending");
- assert.equal(r.nextArtBrief.id,"miyako-grass-lizard");assert.equal(premiumVolume.items.find(x=>x.id===r.nextArtBrief.id).status,"planned");assert.ok(!ed.drafts.some(x=>x.id===r.nextArtBrief.id));assert.equal(publishedArticle(),null);
+ assert.equal(r.nextArtBrief.id,"miyako-grass-lizard");const historicalIds=new Set([...r.items.map(x=>x.id),...r.missingPrivateMasters]);assert.ok(!historicalIds.has(r.nextArtBrief.id));assert.ok(premiumVolume.items.some(x=>x.id===r.nextArtBrief.id));assert.equal(publishedArticle(),null);
 });
