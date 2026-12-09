@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "requestedSpecies": 9,
+  "acceptedCandidates": [
+    "bonin-pigeon"
+  ],
+  "remainingSpecies": [
+    "bonin-tiger-beetle",
+    "bonin-dragonfly",
+    "yaku-gecko",
+    "miyako-bitterling",
+    "sharp-diving-beetle",
+    "bonin-melastome",
+    "hanashinobu",
+    "tsukumo-pasque-flower"
+  ],
+  "rejectedOutputCount": 7,
+  "rejectedOutputs": [
+    {
+      "id": "phase45-tiger-beetle",
+      "sha256": "0190db725caa5b568ca4d59512bd14b7073760dec9ebb5d5ae75926948f1884a",
+      "bytes": 3608724,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "bonin-tiger-beetle"
+      ],
+      "issues": [
+        "指定された独立単体原画ではない",
+        "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+      ]
+    },
+    {
+      "id": "phase45-dragonfly",
+      "sha256": "90974242a4fdfc0802b1dca86e7ca66c489ce7431bc020faa27db2877cfc3c00",
+      "bytes": 3087396,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "bonin-dragonfly"
+      ],
+      "issues": [
+        "指定された独立単体原画ではない",
+        "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+      ]
+    },
+    {
+      "id": "phase45-gecko",
+      "sha256": "1f15c14eb5e86c6c6ebe730c1bb4050c339a9c2ee6ece78ffd340fc4216587ad",
+      "bytes": 3648084,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "yaku-gecko"
+      ],
+      "issues": [
+        "指定された独立単体原画ではない",
+        "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+      ]
+    },
+    {
+      "id": "phase45-bitterling",
+      "sha256": "1291d4f8c4944ee045d83b1b6387077bed71a928bd5fc5f5ef2d5a303d8e34d3",
+      "bytes": 3434773,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "miyako-bitterling"
+      ],
+      "issues": [
+        "指定された独立単体原画ではない",
+        "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+      ]
+    },
+    {
+      "id": "phase45-diving-beetle",
+      "sha256": "e27266710bcda5fae42ab550a981a3ed69cb49227c5d74c3205d88754afd13ec",
+      "bytes": 3363904,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "sharp-diving-beetle"
+      ],
+      "issues": [
+        "指定された独立単体原画ではない",
+        "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+      ]
+    },
+    {
+      "id": "phase45-plant-batch",
+      "sha256": "ca8fb6cbc1701ed5e8d2c9933d2c5cbee023ce5f2d5d2abccf5172b0a46f02ac",
+      "bytes": 3769966,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "bonin-melastome",
+        "hanashinobu",
+        "tsukumo-pasque-flower"
+      ],
+      "issues": [
+        "指定された独立単体原画ではない",
+        "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+      ]
+    },
+    {
+      "id": "phase45-melastome",
+      "sha256": "721e1f0d51d40191ff7e52d0c85a9a5eca448e46686091322e6b1d51d72e2676",
+      "bytes": 3432267,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "bonin-melastome"
+      ],
+      "issues": [
+        "指定された独立単体原画ではない",
+        "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+      ]
+    }
+  ],
+  "registeredDraftCount": 12,
+  "verifiedPrivateMasterCount": 10,
+  "verifiedCrops": 20,
+  "reason": "Image generation returned incorrect multi-species layouts instead of independent originals for the remaining targets. No fabricated completion or registration of those outputs.",
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending"
+}

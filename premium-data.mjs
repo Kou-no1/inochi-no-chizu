@@ -97,7 +97,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html",
       "rank": "CR",
       "year": 2026,
-      "status": "revision-required"
+      "status": "draft-created"
     },
     {
       "id": "bonin-tiger-beetle",

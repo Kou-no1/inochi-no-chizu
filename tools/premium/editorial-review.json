@@ -300,23 +300,80 @@
       ],
       "status": "draft-created",
       "productionNote": "GPT Imagesの地上部単体原画候補。花弁の実際の枚数・先端形状・萼片の構造・根生葉の複葉構造と小葉・茎の毛・全体の比率を独立審査する。形態の完全一致は未確認。原寸PNGから花と葉の部分図を切り出し、独立A4校正PDFの実効PPI309.6/385.4/499.2を測定。目視はレイアウトのみ。実機印刷・科学・権利審査は未完。"
-    }
-  ],
-  "next": [
+    },
     {
       "id": "bonin-pigeon",
-      "status": "brief-ready",
+      "sha256": "a700d30818abc8671ffe315ff6d3ea8e34bd4571d50a9eb406a021c58b89f654",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2527580,
       "source": [
         "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html",
         "https://ikilog.biodic.go.jp/rl_rdb/a/777.html"
       ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
       "features": [
-        "頭上はぶどう赤褐色",
-        "全身黒色で頭から胸に紫〜緑の金属光沢",
+        "暗い全身羽毛",
+        "ワインレッドの頭部",
+        "頭から胸の紫緑色の金属光沢",
         "黒い嘴",
         "暗紫色の脚"
       ],
-      "instruction": "成鳥1羽の全身、象牙色無地背景。黒い嘴・暗紫色の脚を必須照合点とする。頭部の赤褐色は控えめに、黒い体、金属光沢は頭から胸を中心に表現する。再制作した原画を独立審査に回す。修正確認用3点は制作manifestに入れない。"
+      "observationPpis": [
+        420,
+        425
+      ],
+      "status": "draft-created",
+      "productionNote": "以前の3試作とは別のGPT Images独立全身画。黒い嘴・暗紫色の脚という前回の指摘は候補画像で改善しているが、羽色・光沢の範囲・全身比率・趾・嘴・虹彩の形態適合性は独立審査前。新たなPDFは生成していない。配置計算PPIのみ。"
+    }
+  ],
+  "next": [
+    {
+      "id": "bonin-tiger-beetle",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawarahanmyo.html"
+      ],
+      "features": [
+        "背面の暗緑色",
+        "下面と肢の金緑色光沢",
+        "長い触角と大きな複眼",
+        "発達した大顎と6本の脚"
+      ],
+      "instruction": "成虫一頭を斜め上から、全身の形と頭部・脚の関節が見えるように描く。別種の派手な模様を足さない。環境省の写真・記載で上翅の模様、脚・大顎・触角の比率を照合。背景は象牙色無地、文字なし。過去の修正待ちは維持。"
+    },
+    {
+      "id": "bonin-dragonfly",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaratonbo.html",
+        "https://www.env.go.jp/nature/np/animal_prot/fauna/insc02_ogasawarensis.html"
+      ],
+      "features": [
+        "全身の鈍い暗緑色金属光沢",
+        "腹部のわずかな黄色斑",
+        "4枚の無色透明な翅",
+        "黒い翅脈と縁紋"
+      ],
+      "instruction": "成虫一頭を背面斜め上から。翅を全て画面内に収め、後翅の形、翅脈、縁紋、脚6本、腹部の色・分節と比率を資料で照合する。象牙色無地、文字なし。"
+    },
+    {
+      "id": "yaku-gecko",
+      "status": "brief-ready",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/a/957.html"
+      ],
+      "features": [
+        "灰褐色または緑褐色の背面",
+        "背中の左右2列の点状暗色斑",
+        "黄色みを帯びる唇板",
+        "尾の大型鱗と環状溝",
+        "趾の付着器"
+      ],
+      "instruction": "成体一頭を斜め上から全身。鼻間板、尾先まで続く大型鱗の対、趾と付着器を専門資料で確認し、近縁種との識別を画像で保証しない。象牙色無地、文字なし。"
     },
     {
       "id": "miyako-bitterling",
@@ -335,6 +392,64 @@
         "繁殖期雄の紫・朱赤・黒・白の婚姻色"
       ],
       "instruction": "繁殖期の雄一頭の全身側面。口ひげを極短く、側線は前方のみで尾に達する線を描かない。背びれの斑紋と白い上端、腹びれ・尻びれの色を公的資料で照合。象牙色無地背景、文字・枠・複数個体なし。試作2点は除外し、形態確認後のみ候補登録。"
+    },
+    {
+      "id": "sharp-diving-beetle",
+      "status": "brief-ready",
+      "source": [
+        "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0013.html"
+      ],
+      "features": [
+        "雄の長卵形の体",
+        "緑味を帯びた黒褐色の背面",
+        "前胸・上翅側縁の黄色い縁取り",
+        "扁平な遊泳用後脚",
+        "前脚・中脚の吸盤構造"
+      ],
+      "instruction": "雄一頭を斜め上から全身。6本の脚、触角、頭部の形、縁取りを確認。京都府資料は特定の亜種を扱うため、亜種差を混同せず独立審査する。象牙色無地、文字なし。"
+    },
+    {
+      "id": "bonin-melastome",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html",
+        "https://umdb.um.u-tokyo.ac.jp/DKankoub/Publish_db/1996Koishikawa300/09/0900.html"
+      ],
+      "features": [
+        "通常4枚の白い花弁",
+        "長楕円形の葉",
+        "葉の基部から走る複数の葉脈",
+        "常緑小低木の枝葉"
+      ],
+      "instruction": "花と葉が確認できる開花枝一つを描く。通常の4弁花を選び、葯や葉脈、葉の付き方、近縁種との違いを資料で審査する。象牙色無地、文字なし。採取や生育地点は示さない。"
+    },
+    {
+      "id": "hanashinobu",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/hanashinobu.html"
+      ],
+      "features": [
+        "青紫色で5裂する花冠",
+        "茎上部の円錐状花序",
+        "下部の葉の5〜11対の裂片",
+        "上部では小さくなる葉"
+      ],
+      "instruction": "開花した地上部一株。葉柄と小葉、茎上部の花序、5裂花冠の構造・比率を確認。象牙色無地、文字なし。採取や生育地点を示さない。"
+    },
+    {
+      "id": "tsukumo-pasque-flower",
+      "status": "brief-ready",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/c/821.html"
+      ],
+      "features": [
+        "黄白色の単生花",
+        "萼片背面に密生する白い長毛",
+        "根出葉は1回3出複葉",
+        "3全裂する茎葉"
+      ],
+      "instruction": "開花した地上部一株を斜め上から。萼片の裏の長毛と黄白色の花、根出葉・茎葉の構造を見せる。花弁と萼片を混同しない。象牙色無地、文字なし。採取や生育地点は示さない。"
     }
   ],
   "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
@@ -439,10 +554,138 @@
           "status": "revision-required"
         }
       ]
+    },
+    {
+      "id": "phase45-nonspecimen-outputs",
+      "status": "revision-required",
+      "variants": [
+        {
+          "id": "phase45-tiger-beetle",
+          "sha256": "0190db725caa5b568ca4d59512bd14b7073760dec9ebb5d5ae75926948f1884a",
+          "bytes": 3608724,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "status": "revision-required",
+          "intendedSpecies": [
+            "bonin-tiger-beetle"
+          ],
+          "issues": [
+            "指定された独立単体原画ではない",
+            "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+          ]
+        },
+        {
+          "id": "phase45-dragonfly",
+          "sha256": "90974242a4fdfc0802b1dca86e7ca66c489ce7431bc020faa27db2877cfc3c00",
+          "bytes": 3087396,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "status": "revision-required",
+          "intendedSpecies": [
+            "bonin-dragonfly"
+          ],
+          "issues": [
+            "指定された独立単体原画ではない",
+            "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+          ]
+        },
+        {
+          "id": "phase45-gecko",
+          "sha256": "1f15c14eb5e86c6c6ebe730c1bb4050c339a9c2ee6ece78ffd340fc4216587ad",
+          "bytes": 3648084,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "status": "revision-required",
+          "intendedSpecies": [
+            "yaku-gecko"
+          ],
+          "issues": [
+            "指定された独立単体原画ではない",
+            "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+          ]
+        },
+        {
+          "id": "phase45-bitterling",
+          "sha256": "1291d4f8c4944ee045d83b1b6387077bed71a928bd5fc5f5ef2d5a303d8e34d3",
+          "bytes": 3434773,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "status": "revision-required",
+          "intendedSpecies": [
+            "miyako-bitterling"
+          ],
+          "issues": [
+            "指定された独立単体原画ではない",
+            "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+          ]
+        },
+        {
+          "id": "phase45-diving-beetle",
+          "sha256": "e27266710bcda5fae42ab550a981a3ed69cb49227c5d74c3205d88754afd13ec",
+          "bytes": 3363904,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "status": "revision-required",
+          "intendedSpecies": [
+            "sharp-diving-beetle"
+          ],
+          "issues": [
+            "指定された独立単体原画ではない",
+            "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+          ]
+        },
+        {
+          "id": "phase45-plant-batch",
+          "sha256": "ca8fb6cbc1701ed5e8d2c9933d2c5cbee023ce5f2d5d2abccf5172b0a46f02ac",
+          "bytes": 3769966,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "status": "revision-required",
+          "intendedSpecies": [
+            "bonin-melastome",
+            "hanashinobu",
+            "tsukumo-pasque-flower"
+          ],
+          "issues": [
+            "指定された独立単体原画ではない",
+            "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+          ]
+        },
+        {
+          "id": "phase45-melastome",
+          "sha256": "721e1f0d51d40191ff7e52d0c85a9a5eca448e46686091322e6b1d51d72e2676",
+          "bytes": 3432267,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "status": "revision-required",
+          "intendedSpecies": [
+            "bonin-melastome"
+          ],
+          "issues": [
+            "指定された独立単体原画ではない",
+            "複数種・一覧等の構成が混入。未検証の文字・進捗・評価表示を原画・教材に使わない。"
+          ]
+        }
+      ]
     }
   ],
   "phase32Note": "アカガシラカラスバトの3案は形態・構図の不一致が残ったため修正待ちとし、原画候補9種には加算しない。前回の私的原画実ファイル7種・14点の部分図のハッシュ、寸法、画素一致を確認。",
   "phase42Note": "ミヤコカナヘビの独立原画候補1点を追加。実ファイル8種・部分図16点を全件照合。新規1種の独立実PDFを校正。ヤンバルクイナ・イソスミレは過去の利用可能なZIPとPNGを探索したが既知SHA-256一致の原画未取得。",
   "phase43Note": "ミヤコタナゴ2試作を修正待ちに分離。候補10種を維持。Phase 42私的ZIPの8種・16部分図を既知台帳ダイジェストとRGB画素で再検証。公開・販売なし。",
-  "phase44Note": "キタダケソウの地上部単体原画候補1点追加。実ファイル9種・部分図18点、既知修正待ち5点の除外を読み取り専用監査で確認。科学・権利・販売未承認。"
+  "phase44Note": "キタダケソウの地上部単体原画候補1点追加。実ファイル9種・部分図18点、既知修正待ち5点の除外を読み取り専用監査で確認。科学・権利・販売未承認。",
+  "phase45Note": "残り9種の一括制作を試行。ハト1種を新たな候補に登録。指定外の出力7点は不採用・既知ハッシュ拒否対象に追加。残り8種の制作指示を整備。台帳12/20、実ファイル10種。20種完成・公開承認は未達。"
 }
