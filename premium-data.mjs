@@ -177,7 +177,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/kitadakeso.html",
       "rank": "VU",
       "year": 2025,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "bonin-melastome",
