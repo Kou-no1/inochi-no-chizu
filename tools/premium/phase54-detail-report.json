@@ -1,0 +1,60 @@
+{
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "speciesId": "sharp-diving-beetle",
+  "views": [
+    {
+      "id": "whole",
+      "pixels": [
+        1536,
+        1024
+      ],
+      "placementPpi": 309,
+      "sha256": "5e4de56095dcfd36b8709e652a803bf0754fb68cdd4b4ef78dd264642d2e6cfc"
+    },
+    {
+      "id": "head",
+      "pixels": [
+        660,
+        540
+      ],
+      "placementPpi": 472,
+      "sha256": "14c4ca506396931b07b241eab91dc6e317c199f25f7c2565753e59dda5b53e99"
+    },
+    {
+      "id": "swim",
+      "pixels": [
+        680,
+        400
+      ],
+      "placementPpi": 401,
+      "sha256": "476c96ed94597bf79df037a3979acec6a9f591b8919f78215529c52e9706b7ed"
+    },
+    {
+      "id": "shell",
+      "pixels": [
+        825,
+        580
+      ],
+      "placementPpi": 507,
+      "sha256": "97c22f1ff7465d63f554ab7854fda4053e1e306fbe4047e343469c1f39f147b6"
+    }
+  ],
+  "parts": 6,
+  "missions": 2,
+  "quiz": 3,
+  "bytes": 6458166,
+  "sha256": "71750cffc069ed2725956a670364f65c207011d33ceb499d4be1b6ef81c0b93a",
+  "localValidation": {
+    "realArt": "Chromium set_content with offline context; 4 views, 6 hotspots, zoom, description modes, mission, quiz, 5 widths; no JS errors or HTTP(S) requests",
+    "fixture": "passed with system chromium",
+    "navigation": "file navigation blocked by environment, tested exact self-contained HTML via set_content",
+    "visual": "desktop and mobile screenshots inspected"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}
