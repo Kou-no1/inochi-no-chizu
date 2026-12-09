@@ -469,15 +469,20 @@
       "status": "brief-ready",
       "source": [
         "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html",
-        "https://umdb.um.u-tokyo.ac.jp/DKankoub/Publish_db/1996Koishikawa300/09/0900.html"
+        "https://umdb.um.u-tokyo.ac.jp/DKankoub/Publish_db/1996Koishikawa300/09/0900.html",
+        "https://www.env.go.jp/nature/kisho/5th-rl-2025-book/06-5threddatabook-vascularplant01.pdf#page=1369"
       ],
       "features": [
         "通常4枚の白い花弁",
         "長楕円形の葉",
         "葉の基部から走る複数の葉脈",
-        "常緑小低木の枝葉"
+        "常緑小低木の枝葉",
+        "雄しべ8本（第5次RDB）",
+        "枝先近くの葉腋に単生する花",
+        "対生する葉・3〜5行脈"
       ],
-      "instruction": "花と葉が確認できる開花枝一つを描く。通常の4弁花を選び、葯や葉脈、葉の付き方、近縁種との違いを資料で審査する。象牙色無地、文字なし。採取や生育地点は示さない。"
+      "instruction": "一枝、白い4弁の花1輪。雄しべは8本を明確に描き、枝端近くの葉腋に単生する花、対生する披針状長楕円形の葉・3〜5行脈、葉柄を確認。象牙色無地背景、文字なし。他種・報告画像なし。採取や生育地点は示さない。",
+      "assessmentNote": "第5次RDBでは Melastoma tetramerum var. tetramerum、CR。種別解説の学名は Melastoma tetramerum。試作は雄しべ数等の修正待ち。"
     }
   ],
   "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
@@ -829,6 +834,64 @@
           ]
         }
       ]
+    },
+    {
+      "id": "phase50-revision-only",
+      "status": "revision-required",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html",
+        "https://www.env.go.jp/nature/kisho/5th-rl-2025-book/06-5threddatabook-vascularplant01.pdf#page=1369"
+      ],
+      "variants": [
+        {
+          "id": "melastome-v1",
+          "intendedSpecies": [
+            "bonin-melastome"
+          ],
+          "sha256": "a14b2f6dbb0528e9ecc76ec882df899c486c80512ebceb7d103ada234c01eea1",
+          "bytes": 2967517,
+          "nativePixels": [
+            1091,
+            1442
+          ],
+          "issues": [
+            "4弁の白花は見えるが、雄しべが資料の8本より多く描かれているように見える。花ごとの本数、花の位置、葉柄・対生・3〜5行脈を再照合する。"
+          ],
+          "status": "revision-required"
+        },
+        {
+          "id": "melastome-v2",
+          "intendedSpecies": [
+            "bonin-melastome"
+          ],
+          "sha256": "1258b5ccc502d0a2f05682218f82fbb6aa75d770a2e81d51fc1f9c6d8f468e29",
+          "bytes": 3068804,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "issues": [
+            "指定外の複数種・文字入り完成報告画像。実際の制作数・評価・GitHub情報と異なる。"
+          ],
+          "status": "revision-required"
+        },
+        {
+          "id": "gecko-v1",
+          "intendedSpecies": [
+            "yaku-gecko"
+          ],
+          "sha256": "eb39398823824d1b28dc3beafb2afcac665095e754905aae9ef2393f48981617",
+          "bytes": 3036414,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "issues": [
+            "指定外の複数種・文字入り完成報告画像。実際の制作数・評価・GitHub情報と異なる。"
+          ],
+          "status": "revision-required"
+        }
+      ]
     }
   ],
   "phase32Note": "アカガシラカラスバトの3案は形態・構図の不一致が残ったため修正待ちとし、原画候補9種には加算しない。前回の私的原画実ファイル7種・14点の部分図のハッシュ、寸法、画素一致を確認。",
@@ -839,5 +902,6 @@
   "phase46Note": "ハナシノブとツクモグサの画像生成試行は独立単体原画にならず除外。候補12/20種を維持。Phase45の実ファイル10種・20部分図の画素を保った10ページ独立校正PDFを生成・検証し、20種の審査台帳を追加。",
   "phase47Note": "ハナシノブ・オガサワラトンボの生成試行は指定外の報告画像になったため不採用。候補12/20種維持。10原画・20部分図を検査して、全20種・86チェック項目のオフライン確認室を制作。ローカル実行環境のブラウザー遷移制限により操作テスト未完。",
   "phase48Note": "ツクモグサ独立原画1点を候補登録。候補13/20種・実ファイル11種・22部分図。指定外2出力は除外。Phase47のCSPによるテスト失敗をセキュリティ緩和せず修正。確認室ビルダーの件数固定を解消し、古いスナップショットの互換性を維持。",
-  "phase49Note": "前回生成のハナシノブ独立原画を実バイト検査し候補登録。候補14/20、実原画12種、24部分図、残り6種。Phase48の図鑑・ブラウザーCI成功、印刷CIキャンセルを確認。既存の不採用ハッシュ18点を維持。確認室CLIの既定の台帳・スナップショットを現行版に更新。"
+  "phase49Note": "前回生成のハナシノブ独立原画を実バイト検査し候補登録。候補14/20、実原画12種、24部分図、残り6種。Phase48の図鑑・ブラウザーCI成功、印刷CIキャンセルを確認。既存の不採用ハッシュ18点を維持。確認室CLIの既定の台帳・スナップショットを現行版に更新。",
+  "phase50Note": "ムニンノボタン単体試作は雄しべ数などの不一致を確認する必要があるため修正待ち。指定外の報告画像2点を含む3試作を隔離。採用候補14/20、実原画12種、24部分図を維持。既存ZIPを再検査し、現行の原画確認室を私的生成。実画像でのローカル操作検証はfile遷移制限で未完。"
 }

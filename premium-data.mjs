@@ -187,7 +187,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html",
       "rank": "CR",
       "year": 2025,
-      "status": "planned"
+      "status": "revision-required"
     },
     {
       "id": "hanashinobu",

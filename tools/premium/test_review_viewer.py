@@ -103,6 +103,16 @@ class ReviewTest(unittest.TestCase):
                 self.assertEqual(len(z.namelist()),39)
                 self.assertIsNone(z.testzip())
                 self.assertIn('12種の原画・24部分図',z.read('README.txt').decode('utf-8'))
+    def test_phase50_updated_queue(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);a,q,s=self.fixture(root,'phase50-science-review-queue.json');before=copy.deepcopy(q)
+            r=review.build(a,q,s,review.HERE/'reviewer.html',root/'phase50.zip')
+            self.assertEqual(q,before)
+            self.assertEqual((r['registeredDrafts'],r['verifiedMasters'],r['verifiedCrops'],r['remainingSpecies'],r['missingPrivateMasters']),(14,12,24,6,2))
+            with zipfile.ZipFile(root/'phase50.zip') as z:
+                self.assertEqual(len(z.namelist()),39)
+                self.assertIsNone(z.testzip())
+                self.assertIn('雄しべ8本',z.read('review.html').decode('utf-8'))
     def test_rejected_outputs(self):
         from build import blocked_master_digests
         r=json.loads((review.HERE/'phase47-review-record.json').read_text(encoding='utf-8'))
