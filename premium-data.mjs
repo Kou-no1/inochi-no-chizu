@@ -127,7 +127,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakokanahebi.html",
       "rank": "EN",
       "year": 2026,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "yaku-gecko",

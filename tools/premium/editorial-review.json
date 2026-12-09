@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "volume": "vol01",
-  "reviewDate": "2026-12-08",
+  "reviewDate": "2026-12-09",
   "policy": "生物の形態・権利の独立確認が完了するまで販売・アプリへの公開不可。既存の写真を維持。生成物の生物の同定への利用不可。",
   "drafts": [
     {
@@ -244,6 +244,34 @@
       ],
       "status": "draft-created",
       "productionNote": "GPT Imagesの単体原画候補。逆さにぶら下がる姿勢、頭部の比率、体毛の色と混じり毛、前腕・翼膜、後肢・趾数などを独立審査で確認する。形態資料の旧CR表記とカタログの2020年EN評価を区別。manifestには評価資料をsource、種別資料をmorphologySourceとして記録。A4・A3観察形式309ppi、従来大判152ppi、部分図406/420ppi（配置計算）。実PDF生成・実機印刷未実施。"
+    },
+    {
+      "id": "miyako-grass-lizard",
+      "sha256": "a0f8ed0f8c9b6a660231d8a56280fd89cf0b8132067db164dc8d8483d6c6d12c",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "bytes": 2210234,
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakokanahebi.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/a/944.html"
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "features": [
+        "細い頭と胴",
+        "頭胴長の約3〜3.5倍の尾",
+        "鮮緑色の背面",
+        "褐色を帯びる四肢",
+        "頭胴部側面に白線がない"
+      ],
+      "observationPpis": [
+        401,
+        413
+      ],
+      "status": "draft-created",
+      "productionNote": "GPT Imagesの単体全身原画候補。尾の比率・頭胴の細さ・背面色・側面の白線の有無・四肢の色・趾の数と形・鱗列を独立審査で確認する。画像内の比率や形態の専門的適合は未確認。ネイティブPNG、アップスケールなし。独立A4校正PDFの3配置実効PPIは357.6/401.7/413.5。実機印刷・権利審査未実施。"
     }
   ],
   "next": [
@@ -261,6 +289,23 @@
         "暗紫色の脚"
       ],
       "instruction": "成鳥1羽の全身、象牙色無地背景。黒い嘴・暗紫色の脚を必須照合点とする。頭部の赤褐色は控えめに、黒い体、金属光沢は頭から胸を中心に表現する。再制作した原画を独立審査に回す。修正確認用3点は制作manifestに入れない。"
+    },
+    {
+      "id": "miyako-bitterling",
+      "status": "brief-ready",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakotanago.html",
+        "https://www.kahaku.go.jp/research/db/zoology/uodas_freshdb/area/cyprinnidae/acheilognathinae/tanakia/108.html",
+        "https://www.pref.kanagawa.jp/docs/a4y/images/miyakotanago.html"
+      ],
+      "features": [
+        "小型で側扁した魚体",
+        "短い口ひげ一対",
+        "不完全な側線",
+        "背びれの暗色斑を資料で照合",
+        "繁殖期の雄は婚姻色を示し雌とは色彩が異なる"
+      ],
+      "instruction": "成体の雄（繁殖期）一頭の全身を横から描く。象牙色無地背景、文字・枠・他の生き物なし。国立科学博物館・公的資料の体型、口ひげ、側線、鰭の形と色彩を独立審査で照合する。雌や近縁種の形態・色彩を混ぜない。"
     }
   ],
   "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
@@ -328,5 +373,6 @@
       ]
     }
   ],
-  "phase32Note": "アカガシラカラスバトの3案は形態・構図の不一致が残ったため修正待ちとし、原画候補9種には加算しない。前回の私的原画実ファイル7種・14点の部分図のハッシュ、寸法、画素一致を確認。"
+  "phase32Note": "アカガシラカラスバトの3案は形態・構図の不一致が残ったため修正待ちとし、原画候補9種には加算しない。前回の私的原画実ファイル7種・14点の部分図のハッシュ、寸法、画素一致を確認。",
+  "phase42Note": "ミヤコカナヘビの独立原画候補1点を追加。実ファイル8種・部分図16点を全件照合。新規1種の独立実PDFを校正。ヤンバルクイナ・イソスミレは過去の利用可能なZIPとPNGを探索したが既知SHA-256一致の原画未取得。"
 }
