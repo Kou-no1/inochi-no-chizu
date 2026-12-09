@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "registeredDrafts": 14,
+  "verifiedMasters": 12,
+  "verifiedCrops": 24,
+  "remainingSpecies": 6,
+  "missingPrivateMasters": [
+    "coastal-violet",
+    "okinawa-rail"
+  ],
+  "sourceArchiveSHA256": "cab44bb9e4567daea996d2189a379bdafe743f70bb77ace290b9b9239598e418",
+  "rejectedOutputs": [
+    {
+      "id": "melastome-v1",
+      "intendedSpecies": [
+        "bonin-melastome"
+      ],
+      "file": "review-only/melastome-v1.png",
+      "sha256": "a14b2f6dbb0528e9ecc76ec882df899c486c80512ebceb7d103ada234c01eea1",
+      "bytes": 2967517,
+      "nativePixels": [
+        1091,
+        1442
+      ],
+      "issues": [
+        "4弁の白花は見えるが、雄しべが資料の8本より多く描かれているように見える。花ごとの本数、花の位置、葉柄・対生・3〜5行脈を再照合する。"
+      ],
+      "status": "revision-required"
+    },
+    {
+      "id": "melastome-v2",
+      "intendedSpecies": [
+        "bonin-melastome"
+      ],
+      "file": "review-only/melastome-v2.png",
+      "sha256": "1258b5ccc502d0a2f05682218f82fbb6aa75d770a2e81d51fc1f9c6d8f468e29",
+      "bytes": 3068804,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "issues": [
+        "指定外の複数種・文字入り完成報告画像。実際の制作数・評価・GitHub情報と異なる。"
+      ],
+      "status": "revision-required"
+    },
+    {
+      "id": "gecko-v1",
+      "intendedSpecies": [
+        "yaku-gecko"
+      ],
+      "file": "review-only/gecko-v1.png",
+      "sha256": "eb39398823824d1b28dc3beafb2afcac665095e754905aae9ef2393f48981617",
+      "bytes": 3036414,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "issues": [
+        "指定外の複数種・文字入り完成報告画像。実際の制作数・評価・GitHub情報と異なる。"
+      ],
+      "status": "revision-required"
+    }
+  ],
+  "source": [
+    "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html",
+    "https://www.env.go.jp/nature/kisho/5th-rl-2025-book/06-5threddatabook-vascularplant01.pdf#page=1369"
+  ],
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending",
+  "revisionArchive": {
+    "file": "inochi_phase50_revision_only.zip",
+    "sha256": "633551b3b650cfe3e09d99f38c5071058709caae96ae6ce7db93eb0d4a1de461",
+    "bytes": 8904576,
+    "members": 5,
+    "crcPassed": true
+  },
+  "viewerArchive": {
+    "file": "inochi_phase50_offline_review.zip",
+    "sha256": "124a5c646d36fe5d60392c478702ca8a0351e372802745e08bb62f12bf293033",
+    "bytes": 44553877,
+    "members": 39,
+    "checkpoints": 91,
+    "crcPassed": true,
+    "browser": "local browser blocked by administrator at file navigation; actual-image operations not verified",
+    "syntax": "passed"
+  }
+}
