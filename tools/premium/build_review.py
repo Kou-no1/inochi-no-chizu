@@ -1,4 +1,4 @@
-"""Read-only, draft-only offline specimen review bundle from Phase 46 snapshots."""
+"""Read-only, draft-only offline specimen review bundle from verified historical or current snapshots."""
 import argparse, copy, hashlib, io, json, re, zipfile, tempfile, shutil
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -73,5 +73,5 @@ def build(archive,queue,snapshot,template,out):
         with out.open('xb') as f, temp.open('rb') as src: shutil.copyfileobj(src,f)
     return report
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--archive',required=True,type=Path);p.add_argument('--queue',type=Path,default=HERE/'phase46-science-review-queue.json');p.add_argument('--snapshot',type=Path,default=HERE/'phase46-proof-review.json');p.add_argument('--template',type=Path,default=HERE/'reviewer.html');p.add_argument('--out',required=True,type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--archive',required=True,type=Path);p.add_argument('--queue',type=Path,default=HERE/'phase49-science-review-queue.json');p.add_argument('--snapshot',type=Path,default=HERE/'phase49-master-checks.json');p.add_argument('--template',type=Path,default=HERE/'reviewer.html');p.add_argument('--out',required=True,type=Path);a=p.parse_args()
     print(json.dumps(build(a.archive,json.loads(a.queue.read_text(encoding='utf-8')),json.loads(a.snapshot.read_text(encoding='utf-8')),a.template,a.out),ensure_ascii=False,indent=2))
