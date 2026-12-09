@@ -427,7 +427,8 @@
       "id": "hanashinobu",
       "status": "brief-ready",
       "source": [
-        "https://www.env.go.jp/nature/kisho/hogozoushoku/hanashinobu.html"
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/hanashinobu.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/c/464.html"
       ],
       "features": [
         "青紫色で5裂する花冠",
@@ -435,7 +436,8 @@
         "下部の葉の5〜11対の裂片",
         "上部では小さくなる葉"
       ],
-      "instruction": "開花した地上部一株。葉柄と小葉、茎上部の花序、5裂花冠の構造・比率を確認。象牙色無地、文字なし。採取や生育地点を示さない。"
+      "instruction": "開花した地上部一株。葉柄と小葉、茎上部の花序、5裂花冠の構造・比率を確認。象牙色無地、文字なし。採取や生育地点を示さない。",
+      "assessmentNote": "環境省種別解説の学名 Polemonium kiushianum と第5次RDBの評価時学名 Polemonium caeruleum subsp. kiushianum を別記。CR評価の一致を確認した。既存カタログの学名は変更せず、分類学的整理は独立審査で確認する。"
     },
     {
       "id": "tsukumo-pasque-flower",
@@ -681,11 +683,52 @@
           ]
         }
       ]
+    },
+    {
+      "id": "phase46-nonspecimen-outputs",
+      "status": "revision-required",
+      "variants": [
+        {
+          "id": "phase46-hanashinobu",
+          "sha256": "996a3b29d0304eee1438ed3574414ce510d31b993d4e7bdaf48c7d89653e06c0",
+          "bytes": 3206562,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "status": "revision-required",
+          "intendedSpecies": [
+            "hanashinobu"
+          ],
+          "issues": [
+            "指定された単体原画ではない",
+            "不正確な完成報告・制作数・評価表示を含む"
+          ]
+        },
+        {
+          "id": "phase46-tsukumo",
+          "sha256": "0d0fe513ab3d0c1369a8c8a4fef84a9ce709cf5a5c54cf8753324eae7276dd2e",
+          "bytes": 2654108,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "status": "revision-required",
+          "intendedSpecies": [
+            "tsukumo-pasque-flower"
+          ],
+          "issues": [
+            "指定された単体原画ではない",
+            "不正確な完成報告・制作数・評価表示を含む"
+          ]
+        }
+      ]
     }
   ],
   "phase32Note": "アカガシラカラスバトの3案は形態・構図の不一致が残ったため修正待ちとし、原画候補9種には加算しない。前回の私的原画実ファイル7種・14点の部分図のハッシュ、寸法、画素一致を確認。",
   "phase42Note": "ミヤコカナヘビの独立原画候補1点を追加。実ファイル8種・部分図16点を全件照合。新規1種の独立実PDFを校正。ヤンバルクイナ・イソスミレは過去の利用可能なZIPとPNGを探索したが既知SHA-256一致の原画未取得。",
   "phase43Note": "ミヤコタナゴ2試作を修正待ちに分離。候補10種を維持。Phase 42私的ZIPの8種・16部分図を既知台帳ダイジェストとRGB画素で再検証。公開・販売なし。",
   "phase44Note": "キタダケソウの地上部単体原画候補1点追加。実ファイル9種・部分図18点、既知修正待ち5点の除外を読み取り専用監査で確認。科学・権利・販売未承認。",
-  "phase45Note": "残り9種の一括制作を試行。ハト1種を新たな候補に登録。指定外の出力7点は不採用・既知ハッシュ拒否対象に追加。残り8種の制作指示を整備。台帳12/20、実ファイル10種。20種完成・公開承認は未達。"
+  "phase45Note": "残り9種の一括制作を試行。ハト1種を新たな候補に登録。指定外の出力7点は不採用・既知ハッシュ拒否対象に追加。残り8種の制作指示を整備。台帳12/20、実ファイル10種。20種完成・公開承認は未達。",
+  "phase46Note": "ハナシノブとツクモグサの画像生成試行は独立単体原画にならず除外。候補12/20種を維持。Phase45の実ファイル10種・20部分図の画素を保った10ページ独立校正PDFを生成・検証し、20種の審査台帳を追加。"
 }
