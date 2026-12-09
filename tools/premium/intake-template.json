@@ -88,28 +88,6 @@
           "box": []
         }
       ]
-    },
-    {
-      "id": "sharp-diving-beetle",
-      "origin": "gpt-images",
-      "nativeOriginal": false,
-      "visualCheck": {
-        "singleSpecimen": false,
-        "noTextOrPanels": false,
-        "note": ""
-      },
-      "observations": [
-        {
-          "title": "",
-          "note": "",
-          "box": []
-        },
-        {
-          "title": "",
-          "note": "",
-          "box": []
-        }
-      ]
     }
   ]
 }
