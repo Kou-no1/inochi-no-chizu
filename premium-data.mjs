@@ -197,7 +197,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/hanashinobu.html",
       "rank": "CR",
       "year": 2025,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "tsukumo-pasque-flower",
