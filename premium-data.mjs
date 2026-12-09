@@ -157,7 +157,7 @@ export const premiumVolume = {
       "source": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0013.html",
       "rank": "CR",
       "year": 2020,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "coastal-violet",

@@ -65,7 +65,11 @@ class IntakeTest(unittest.TestCase):
     def test_phase52_exclusions(self):
         report=json.loads((c.HERE/"phase52-intake-record.json").read_text(encoding="utf-8"))
         allowed,excluded=c.registry_sets(self.registry)
-        self.assertEqual(len(allowed),5)
+        historical=set(report["remainingSpecies"])
+        registered={r["id"] for r in self.registry["drafts"]}
+        self.assertEqual(len(historical),5)
+        self.assertTrue(set(allowed)<=historical)
+        self.assertTrue(historical<=set(allowed)|registered)
         self.assertTrue({x["sha256"] for x in report["rejectedOutputs"]}<=excluded)
         self.assertEqual(report["verifiedMasters"],13)
         self.assertFalse(report["releaseAllowed"])
