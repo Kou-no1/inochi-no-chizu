@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "registeredDrafts": 15,
+  "verifiedMasters": 13,
+  "verifiedCrops": 26,
+  "remainingSpecies": [
+    "bonin-tiger-beetle",
+    "bonin-dragonfly",
+    "yaku-gecko",
+    "miyako-bitterling",
+    "sharp-diving-beetle"
+  ],
+  "missingPrivateMasters": [
+    "coastal-violet",
+    "okinawa-rail"
+  ],
+  "sourceArchive": {
+    "file": "inochi_phase51_private_production.zip",
+    "bytes": 47927711,
+    "sha256": "2d81ceaf081164bcbb02d19021744e79fde5c9472c8f725d77c4f5ad1e44c95f",
+    "crc": "passed",
+    "masterHashes": "passed",
+    "nativeCropPixels": "passed"
+  },
+  "rejectedOutputs": [
+    {
+      "id": "phase52-gecko-output",
+      "intendedSpecies": [
+        "yaku-gecko"
+      ],
+      "sha256": "5383946bae3973f258614245d5a68061f942390e9aa16f38c1bee15510e544ce",
+      "bytes": 2597819,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "指定種と異なる生物の図鑑誌面",
+        "進捗・評価・学名等が未確認"
+      ]
+    },
+    {
+      "id": "phase52-diving-beetle-output",
+      "intendedSpecies": [
+        "sharp-diving-beetle"
+      ],
+      "sha256": "f02b5d550470d66c3770bc4ae3a574db675d9474ab526e743a01561768e67525",
+      "bytes": 2654866,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "指定種と異なる生物の図鑑誌面",
+        "進捗・ファイル・コミット表記は実際と異なる"
+      ]
+    },
+    {
+      "id": "phase52-tiger-beetle-output",
+      "intendedSpecies": [
+        "bonin-tiger-beetle"
+      ],
+      "sha256": "e81792c5f6047d0dc9b10eaca0014a8f4fa5951b5bbcbe8afff0fca19e221f9d",
+      "bytes": 2846066,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "独立原画ではなく図鑑誌面・文字入り",
+        "評価と形態・生態情報は未検証"
+      ]
+    }
+  ],
+  "priorCI": {
+    "atlas": "success",
+    "premium": "success",
+    "browser": "failure before browser tests: Ubuntu dependency packages unavailable"
+  },
+  "newCandidateCount": 0,
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}
