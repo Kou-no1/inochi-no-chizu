@@ -1,0 +1,14 @@
+import test from "node:test";import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {premiumVolume} from "../premium-data.mjs";import {publishedArticle} from "../premium.mjs";
+const read=p=>JSON.parse(readFileSync(new URL("../tools/premium/"+p,import.meta.url),"utf8"));
+test("Phase 48 records the new portrait master and current review inventory without claiming release",()=>{
+ const p=read("phase48-master-checks.json"),r=read("editorial-review.json"),q=read("phase48-science-review-queue.json");
+ assert.equal(p.releaseAllowed,false);assert.equal(p.items.length,11);assert.equal(p.items.reduce((n,x)=>n+x.observationBoxes.length,0),22);
+ assert.equal(p.archive.verifiedMasters,11);assert.equal(p.archive.verifiedCrops,22);assert.equal(p.archive.crcPassed,true);
+ const ids=[...p.items.map(x=>x.id),...p.missingPrivateMasters];assert.equal(new Set(ids).size,13);assert.ok(ids.every(id=>r.drafts.some(x=>x.id===id)));
+ const ppi=(w,h,a,b)=>Math.floor(25.4/Math.min(a/w,b/h));
+ for(const c of p.items){const d=r.drafts.find(x=>x.id===c.id);assert.equal(c.sha256,d.sha256);assert.equal(c.bytes,d.bytes);assert.deepEqual(c.nativePixels,d.nativePixels);assert.deepEqual(c.observationPpis,d.observationPpis);const [w,h]=c.nativePixels;assert.equal(c.atlasPpi,ppi(w,h,126,84));assert.equal(c.studyPosterPpi,ppi(w,h,126,84));assert.equal(c.largePosterPpi,ppi(w,h,255,170));assert.equal(c.cardPpi,ppi(w,h,78,52));for(const [i,[x,y,cw,ch]] of c.observationBoxes.entries()){assert.ok(x>=0&&y>=0&&cw>0&&ch>0&&x+cw<=w&&y+ch<=h);assert.equal(c.observationPpis[i],ppi(cw,ch,43,29));assert.ok(c.observationPpis[i]>=300);}assert.equal(c.scienceReview,"pending");assert.equal(c.rightsReview,"pending");}
+ const flower=p.items.find(x=>x.id==="tsukumo-pasque-flower");assert.deepEqual(flower.nativePixels,[1091,1442]);assert.equal(flower.atlasPpi,436);assert.equal(premiumVolume.items.find(x=>x.id===flower.id).status,"draft-created");
+ const blocked=r.revisionTrials.flatMap(t=>t.variants).map(t=>t.sha256);assert.ok(new Set(blocked).size>=18);for(const e of p.rejectedOutputs){assert.ok(blocked.includes(e.sha256));assert.ok(!p.items.some(x=>x.sha256===e.sha256));}
+ assert.equal(q.items.length,20);assert.equal(q.items.filter(x=>x.assetStatus==="verified-private-candidate").length,11);assert.equal(q.items.filter(x=>x.assetStatus==="registered-master-not-recovered").length,2);assert.equal(q.items.filter(x=>x.assetStatus==="awaiting-independent-art").length,7);
+ assert.ok(q.items.every(x=>Object.values(x.reviews).every(y=>y==="pending")));assert.equal(p.independentProof,undefined);assert.equal(publishedArticle(),null);
+});

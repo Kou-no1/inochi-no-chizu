@@ -1,5 +1,5 @@
 """Read-only, draft-only offline specimen review bundle from Phase 46 snapshots."""
-import argparse, hashlib, io, json, re, zipfile, tempfile, shutil
+import argparse, copy, hashlib, io, json, re, zipfile, tempfile, shutil
 from pathlib import Path
 from urllib.parse import urlsplit
 from PIL import Image, ImageChops
@@ -21,11 +21,16 @@ def build(archive,queue,snapshot,template,out):
     digest=sha(archive.read_bytes()); ref=snapshot['archive']
     if snapshot.get('releaseAllowed') is not False or digest!=ref['sha256'] or archive.stat().st_size!=ref['bytes']: raise ValueError('source archive differs from verified snapshot')
     if queue.get('releaseAllowed') is not False or queue.get('volume')!='vol01' or len(queue['items'])!=20: raise ValueError('draft review queue required')
-    rows=queue['items']; ids=[r['id'] for r in rows]
+    rows=copy.deepcopy(queue['items']); ids=[r['id'] for r in rows]
     if len(set(ids))!=20 or any(not re.fullmatch(r'[a-z][a-z0-9-]{0,79}',s) for s in ids): raise ValueError('invalid queue IDs')
     expected={r['id']:r for r in snapshot['items']}
     verified={r['id'] for r in rows if r['assetStatus']=='verified-private-candidate'}
-    if len(expected)!=10 or set(expected)!=verified or sum(r['assetStatus']=='registered-master-not-recovered' for r in rows)!=2 or sum(r['assetStatus']=='awaiting-independent-art' for r in rows)!=8: raise ValueError('asset inventory differs')
+    missing=sum(r['assetStatus']=='registered-master-not-recovered' for r in rows)
+    remaining=sum(r['assetStatus']=='awaiting-independent-art' for r in rows)
+    count=len(verified)
+    if not 1<=count<=20 or len(expected)!=len(snapshot['items']) or set(expected)!=verified or count+missing+remaining!=20: raise ValueError('asset inventory differs')
+    for key,value in (('verifiedMasters',count),('verifiedCrops',2*count)):
+        if key in ref and ref[key]!=value: raise ValueError('archive counts differ')
     for r in rows:
         if not all(r.get(k) for k in ('name','scientific','rank','year','source','checkpoints')) or not all(good_url(u) for u in r['source']) or not all(c.get('status')=='pending' and c.get('label') for c in r['checkpoints']) or set(r['reviews'])!={'science','rights','physicalPrint','publication'} or set(r['reviews'].values())!={'pending'}: raise ValueError('invalid or approved queue item')
     with tempfile.TemporaryDirectory(prefix='inochi-review-') as td:
@@ -34,7 +39,7 @@ def build(archive,queue,snapshot,template,out):
             names=z.namelist()
             if len(names)!=len(set(names)) or len(names)>150 or sum(i.file_size for i in z.infolist())>200_000_000 or z.testzip() is not None: raise ValueError('invalid source ZIP')
             manifest=json.loads(z.read('manifest.json')); items=manifest['items']
-            if manifest.get('volume')!='vol01' or manifest.get('publicationReview',{}).get('status')!='pending' or len(items)!=10 or {r['id'] for r in items}!=verified: raise ValueError('invalid source manifest')
+            if manifest.get('volume')!='vol01' or manifest.get('publicationReview',{}).get('status')!='pending' or len(items)!=count or {r['id'] for r in items}!=verified: raise ValueError('invalid source manifest')
             for r in items:
                 sid=r['id']; e=expected[sid]; path='masters/'+sid+'.png';raw=z.read(path);im=png(raw)
                 if r['master']!=path or sha(raw)!=r['sha256'] or sha(raw)!=e['sha256'] or list(im.size)!=r['nativePixels'] or list(im.size)!=e['nativePixels'] or r.get('origin')!='gpt-images' or r.get('upscaled') is not False or r.get('scienceReview',{}).get('status')!='pending' or r.get('rightsReview',{}).get('status')!='pending': raise ValueError('master mismatch '+sid)
@@ -51,10 +56,10 @@ def build(archive,queue,snapshot,template,out):
         html=Path(template).read_text(encoding='utf-8')
         if html.count('__REVIEW_DATA__')!=1: raise ValueError('invalid template')
         (stage/'review.html').write_text(html.replace('__REVIEW_DATA__',content),encoding='utf-8')
-        (stage/'README.txt').write_text('いのちの地図｜原画確認室（制作試作・販売不可）\nZIPをすべて展開し、review.htmlをブラウザーで開きます。画像はローカルにあり、通信不要です。\n10種の原画・20部分図、元原画未取得2種、独立原画未作成8種。\n照合メモはJSONで保存・再読込できます。科学・権利・印刷・販売承認にはなりません。\n原画や児童データに書き込みません。資料リンクは利用者が開く場合のみ通信します。\n',encoding='utf-8')
+        (stage/'README.txt').write_text(f'いのちの地図｜原画確認室（制作試作・販売不可）\nZIPをすべて展開し、review.htmlをブラウザーで開きます。画像はローカルにあり、通信不要です。\n{count}種の原画・{2*count}部分図、元原画未取得{missing}種、独立原画未作成{remaining}種。\n照合メモはJSONで保存・再読込できます。科学・権利・印刷・販売承認にはなりません。\n原画や児童データに書き込みません。資料リンクは利用者が開く場合のみ通信します。\n',encoding='utf-8')
         for n,b in assets.items():
             p=stage/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
-        report={'schema':1,'mode':'draft-not-for-sale','releaseAllowed':False,'archiveSHA256':digest,'registeredDrafts':12,'verifiedMasters':10,'verifiedCrops':20,'remainingSpecies':8,'missingPrivateMasters':2,'reviews':'pending','files':[{'file':p.relative_to(stage).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())} for p in sorted(stage.rglob('*')) if p.is_file()]}
+        report={'schema':1,'mode':'draft-not-for-sale','releaseAllowed':False,'archiveSHA256':digest,'registeredDrafts':count+missing,'verifiedMasters':count,'verifiedCrops':2*count,'remainingSpecies':remaining,'missingPrivateMasters':missing,'reviews':'pending','files':[{'file':p.relative_to(stage).as_posix(),'bytes':p.stat().st_size,'sha256':sha(p.read_bytes())} for p in sorted(stage.rglob('*')) if p.is_file()]}
         (stage/'review-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
         temp=Path(td)/'bundle.zip'
         with zipfile.ZipFile(temp,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
