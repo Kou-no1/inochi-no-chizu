@@ -1,0 +1,820 @@
+{
+  "schema": 1,
+  "volume": "vol01",
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "notes": "科学的な正確性・権利・実機印刷の認定ではなく、審査に必要な項目の一覧。項目の完了は独立審査後のみ。 Phase48: ツクモグサの独立候補を追加。形態・権利・印刷・出版審査は未完。 Phase49: ハナシノブの原画候補を追加。葉縁・花冠・毛と学名表記差は独立審査に残す。 Phase50: ムニンノボタン試作は修正待ち。雄しべ数・花の位置・葉の特徴を追加。 Phase51: ムニンノボタンの新規原画候補を追加。葯の色・長短と花・葉の位置などは引き続き審査。",
+  "items": [
+    {
+      "id": "okinawa-rail",
+      "name": "ヤンバルクイナ",
+      "scientific": "Hypotaenidia okinawae",
+      "rank": "CR",
+      "year": 2026,
+      "editorialStatus": "draft-created",
+      "assetStatus": "registered-master-not-recovered",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/a/778.html",
+        "https://www.rinya.maff.go.jp/kyusyu/okinawa/dousyokubutu/kuina.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "赤い嘴・虹彩・脚",
+          "status": "pending"
+        },
+        {
+          "label": "目の後ろの白い帯",
+          "status": "pending"
+        },
+        {
+          "label": "暗オリーブ褐色の上面・黒白の横縞の下面",
+          "status": "pending"
+        },
+        {
+          "label": "全身比率・翼・趾の形態は要確認",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "amami-rabbit",
+      "name": "アマミノクロウサギ",
+      "scientific": "Pentalagus furnessi",
+      "rank": "EN",
+      "year": 2020,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/amaminokurousagi.html",
+        "https://kyushu.env.go.jp/okinawa/awcc/animal.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "短い耳・短い手足",
+          "status": "pending"
+        },
+        {
+          "label": "小さな目",
+          "status": "pending"
+        },
+        {
+          "label": "黒褐色の毛",
+          "status": "pending"
+        },
+        {
+          "label": "頑丈な爪",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "iriomote-cat",
+      "name": "イリオモテヤマネコ",
+      "scientific": "Prionailurus bengalensis iriomotensis",
+      "rank": "CR",
+      "year": 2020,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/iriomoteyamaneko.html",
+        "https://www.rinya.maff.go.jp/kyusyu/keikaku/hogorin/kisyousyu/iriomoteyamaneko.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "暗褐色の控えめな斑紋",
+          "status": "pending"
+        },
+        {
+          "label": "先が丸い短い耳・耳の後ろの白斑",
+          "status": "pending"
+        },
+        {
+          "label": "額と目の周りの白い模様",
+          "status": "pending"
+        },
+        {
+          "label": "先端まで太く見える尾",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "name": "ライチョウ",
+      "scientific": "Lagopus muta japonica",
+      "rank": "EN",
+      "year": 2026,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/raicho.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/a/799.html",
+        "https://chubu.env.go.jp/shinetsu/page_00020.html",
+        "https://chubu.env.go.jp/blog/2019/05/post-815.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "冬羽のオスを想定した一個体",
+          "status": "pending"
+        },
+        {
+          "label": "尾を除いて白い羽毛",
+          "status": "pending"
+        },
+        {
+          "label": "目の周りの黒い線",
+          "status": "pending"
+        },
+        {
+          "label": "羽毛に覆われた足・爪の形と本数は審査で照合",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "giant-salamander",
+      "name": "オオサンショウウオ",
+      "scientific": "Andrias japonicus",
+      "rank": "VU",
+      "year": 2026,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/a/751.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "大きく平たい頭と小さな目",
+          "status": "pending"
+        },
+        {
+          "label": "体の小さなイボと不規則な暗色斑紋",
+          "status": "pending"
+        },
+        {
+          "label": "体側から四肢後面にかけての皮膚のひだ",
+          "status": "pending"
+        },
+        {
+          "label": "短い四肢・後肢5趾・側扁した尾（形と本数は要独立審査）",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "ryukyu-leaf-turtle",
+      "name": "リュウキュウヤマガメ",
+      "scientific": "Geoemyda japonica",
+      "rank": "EN",
+      "year": 2026,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/a/938.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "長卵形で低いドーム状の背甲",
+          "status": "pending"
+        },
+        {
+          "label": "背甲中央と左右に各1本の隆起",
+          "status": "pending"
+        },
+        {
+          "label": "鋸歯状の背甲後縁",
+          "status": "pending"
+        },
+        {
+          "label": "褐色系の背甲と赤みのある不規則な頭頸部模様",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "amami-ishikawa-frog",
+      "name": "アマミイシカワガエル",
+      "scientific": "Odorrana splendida",
+      "rank": "EN",
+      "year": 2026,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/isan/worldheritage/amami/area/a11.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/a/731.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "黄緑色系の地色と細かい暗色斑",
+          "status": "pending"
+        },
+        {
+          "label": "暗色斑の淡い中心部",
+          "status": "pending"
+        },
+        {
+          "label": "黄色みのある胴側面",
+          "status": "pending"
+        },
+        {
+          "label": "指先の吸盤・発達した後肢のみずかき",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "bonin-flying-fox",
+      "name": "オガサワラオオコウモリ",
+      "scientific": "Pteropus pselaphon",
+      "rank": "EN",
+      "year": 2020,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaraokomori.html",
+        "https://www.env.go.jp/nature/isan/worldheritage/ogasawara/area/a10.html",
+        "https://www.env.go.jp/press/files/jp/114457.pdf#page=1"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "暗褐色の全身の毛",
+          "status": "pending"
+        },
+        {
+          "label": "灰白色の光沢のある混じり毛",
+          "status": "pending"
+        },
+        {
+          "label": "前腕と翼膜のつくり",
+          "status": "pending"
+        },
+        {
+          "label": "樹枝に逆さにぶら下がる休息姿勢",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "bonin-pigeon",
+      "name": "アカガシラカラスバト",
+      "scientific": "Columba janthina nitens",
+      "rank": "CR",
+      "year": 2026,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/a/777.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "暗い全身羽毛",
+          "status": "pending"
+        },
+        {
+          "label": "ワインレッドの頭部",
+          "status": "pending"
+        },
+        {
+          "label": "頭から胸の紫緑色の金属光沢",
+          "status": "pending"
+        },
+        {
+          "label": "黒い嘴",
+          "status": "pending"
+        },
+        {
+          "label": "暗紫色の脚",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "bonin-tiger-beetle",
+      "name": "オガサワラハンミョウ",
+      "scientific": "Cicindela bonina",
+      "rank": "CR",
+      "year": 2020,
+      "editorialStatus": "revision-required",
+      "assetStatus": "awaiting-independent-art",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawarahanmyo.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "背面の暗緑色",
+          "status": "pending"
+        },
+        {
+          "label": "下面と肢の金緑色光沢",
+          "status": "pending"
+        },
+        {
+          "label": "長い触角と大きな複眼",
+          "status": "pending"
+        },
+        {
+          "label": "発達した大顎と6本の脚",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "bonin-dragonfly",
+      "name": "オガサワラトンボ",
+      "scientific": "Hemicordulia ogasawarensis",
+      "rank": "CR",
+      "year": 2020,
+      "editorialStatus": "planned",
+      "assetStatus": "awaiting-independent-art",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaratonbo.html",
+        "https://www.env.go.jp/nature/np/animal_prot/fauna/insc02_ogasawarensis.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "全身の鈍い暗緑色金属光沢",
+          "status": "pending"
+        },
+        {
+          "label": "腹部のわずかな黄色斑",
+          "status": "pending"
+        },
+        {
+          "label": "4枚の無色透明な翅",
+          "status": "pending"
+        },
+        {
+          "label": "黒い翅脈と縁紋",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "miyako-grass-lizard",
+      "name": "ミヤコカナヘビ",
+      "scientific": "Takydromus toyamai",
+      "rank": "EN",
+      "year": 2026,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakokanahebi.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/a/944.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "細い頭と胴",
+          "status": "pending"
+        },
+        {
+          "label": "頭胴長の約3〜3.5倍の尾",
+          "status": "pending"
+        },
+        {
+          "label": "鮮緑色の背面",
+          "status": "pending"
+        },
+        {
+          "label": "褐色を帯びる四肢",
+          "status": "pending"
+        },
+        {
+          "label": "頭胴部側面に白線がない",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "yaku-gecko",
+      "name": "ヤクヤモリ",
+      "scientific": "Gekko yakuensis",
+      "rank": "VU",
+      "year": 2026,
+      "editorialStatus": "planned",
+      "assetStatus": "awaiting-independent-art",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/a/957.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "灰褐色または緑褐色の背面",
+          "status": "pending"
+        },
+        {
+          "label": "背中の左右2列の点状暗色斑",
+          "status": "pending"
+        },
+        {
+          "label": "黄色みを帯びる唇板",
+          "status": "pending"
+        },
+        {
+          "label": "尾の大型鱗と環状溝",
+          "status": "pending"
+        },
+        {
+          "label": "趾の付着器",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "miyako-bitterling",
+      "name": "ミヤコタナゴ",
+      "scientific": "Tanakia tanago",
+      "rank": "CR",
+      "year": 2020,
+      "editorialStatus": "revision-required",
+      "assetStatus": "awaiting-independent-art",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakotanago.html",
+        "https://www.kahaku.go.jp/research/db/zoology/uodas_freshdb/area/cyprinnidae/acheilognathinae/tanakia/108.html",
+        "https://www.pref.kanagawa.jp/docs/a4y/images/miyakotanago.html",
+        "https://www.town.onjuku.chiba.jp/sub6/3/mtanago/chara.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "小型で側扁した魚体",
+          "status": "pending"
+        },
+        {
+          "label": "口の端の短い口ひげ一対",
+          "status": "pending"
+        },
+        {
+          "label": "不完全な側線（前方のみ）",
+          "status": "pending"
+        },
+        {
+          "label": "背びれ条間の紡錘形暗色斑",
+          "status": "pending"
+        },
+        {
+          "label": "繁殖期雄の紫・朱赤・黒・白の婚姻色",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "sharp-diving-beetle",
+      "name": "シャープゲンゴロウモドキ",
+      "scientific": "Dytiscus sharpi",
+      "rank": "CR",
+      "year": 2020,
+      "editorialStatus": "planned",
+      "assetStatus": "awaiting-independent-art",
+      "source": [
+        "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0013.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "雄の長卵形の体",
+          "status": "pending"
+        },
+        {
+          "label": "緑味を帯びた黒褐色の背面",
+          "status": "pending"
+        },
+        {
+          "label": "前胸・上翅側縁の黄色い縁取り",
+          "status": "pending"
+        },
+        {
+          "label": "扁平な遊泳用後脚",
+          "status": "pending"
+        },
+        {
+          "label": "前脚・中脚の吸盤構造",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "coastal-violet",
+      "name": "イソスミレ",
+      "scientific": "Viola grayi",
+      "rank": "VU",
+      "year": 2025,
+      "editorialStatus": "draft-created",
+      "assetStatus": "registered-master-not-recovered",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/c/1505.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "濃紫から淡紫の花",
+          "status": "pending"
+        },
+        {
+          "label": "厚い心形の葉",
+          "status": "pending"
+        },
+        {
+          "label": "白い距",
+          "status": "pending"
+        },
+        {
+          "label": "太く木化した地下茎の描写は要確認",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "kitadake-flower",
+      "name": "キタダケソウ",
+      "scientific": "Callianthemum hondoense",
+      "rank": "VU",
+      "year": 2025,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/kitadakeso.html",
+        "https://hanatachi.sakura.ne.jp/pl1a/kinpouge/sub/kitadakesou.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "白い花弁6〜8枚・先端の浅いくぼみ",
+          "status": "pending"
+        },
+        {
+          "label": "多数の雄しべと雌しべ",
+          "status": "pending"
+        },
+        {
+          "label": "根生葉は長い柄をもつ2〜3回3出複葉",
+          "status": "pending"
+        },
+        {
+          "label": "丸みを帯び深く分かれた小葉",
+          "status": "pending"
+        },
+        {
+          "label": "花弁と萼片を区別する",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "bonin-melastome",
+      "name": "ムニンノボタン",
+      "scientific": "Melastoma tetramerum",
+      "rank": "CR",
+      "year": 2025,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html",
+        "https://umdb.um.u-tokyo.ac.jp/DKankoub/Publish_db/1996Koishikawa300/09/0900.html",
+        "https://www.env.go.jp/nature/kisho/5th-rl-2025-book/06-5threddatabook-vascularplant01.pdf#page=1369"
+      ],
+      "assessmentNote": "第5次RDBの評価時学名 Melastoma tetramerum var. tetramerum、CR。種別解説の学名 Melastoma tetramerum を既存カタログに保持。新試作で4弁・8雄しべの描写を目視確認したが、葯の色・長短等を含む形態は独立審査前。",
+      "checkpoints": [
+        {
+          "label": "通常4枚の白い花弁",
+          "status": "pending"
+        },
+        {
+          "label": "長楕円形の葉",
+          "status": "pending"
+        },
+        {
+          "label": "葉の基部から走る複数の葉脈",
+          "status": "pending"
+        },
+        {
+          "label": "常緑小低木の枝葉",
+          "status": "pending"
+        },
+        {
+          "label": "雄しべ8本（第5次RDB）",
+          "status": "pending"
+        },
+        {
+          "label": "枝先近くの葉腋に単生する花",
+          "status": "pending"
+        },
+        {
+          "label": "対生する葉・3〜5行脈",
+          "status": "pending"
+        },
+        {
+          "label": "雄しべの長短と葯の色・形の違いを資料で確認",
+          "status": "pending"
+        },
+        {
+          "label": "葉柄・葉縁・花と葉の位置関係は独立審査",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "hanashinobu",
+      "name": "ハナシノブ",
+      "scientific": "Polemonium kiushianum",
+      "rank": "CR",
+      "year": 2025,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/hanashinobu.html",
+        "https://ikilog.biodic.go.jp/rl_rdb/c/464.html"
+      ],
+      "assessmentNote": "環境省種別解説の学名 Polemonium kiushianum と第5次RDBの評価時学名 Polemonium caeruleum subsp. kiushianum を別記。CR評価の一致を確認した。既存カタログの学名は変更せず、分類学的整理は独立審査で確認する。",
+      "checkpoints": [
+        {
+          "label": "青紫色で5裂する花冠",
+          "status": "pending"
+        },
+        {
+          "label": "茎上部の円錐状花序",
+          "status": "pending"
+        },
+        {
+          "label": "下部の葉の5〜11対の裂片",
+          "status": "pending"
+        },
+        {
+          "label": "上部では小さくなる葉",
+          "status": "pending"
+        },
+        {
+          "label": "葉縁の形状・裂片の付き方・葉柄の有無は要照合",
+          "status": "pending"
+        },
+        {
+          "label": "茎の毛と花冠・葯の構造は要照合",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    },
+    {
+      "id": "tsukumo-pasque-flower",
+      "name": "ツクモグサ",
+      "scientific": "Pulsatilla nipponica",
+      "rank": "EN",
+      "year": 2025,
+      "editorialStatus": "draft-created",
+      "assetStatus": "verified-private-candidate",
+      "source": [
+        "https://ikilog.biodic.go.jp/rl_rdb/c/821.html"
+      ],
+      "assessmentNote": null,
+      "checkpoints": [
+        {
+          "label": "黄白色の単生花",
+          "status": "pending"
+        },
+        {
+          "label": "萼片背面に密生する白い長毛",
+          "status": "pending"
+        },
+        {
+          "label": "根出葉は1回3出複葉",
+          "status": "pending"
+        },
+        {
+          "label": "3全裂する茎葉",
+          "status": "pending"
+        }
+      ],
+      "reviews": {
+        "science": "pending",
+        "rights": "pending",
+        "physicalPrint": "pending",
+        "publication": "pending"
+      }
+    }
+  ]
+}

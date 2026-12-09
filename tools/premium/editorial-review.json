@@ -384,6 +384,40 @@
       "status": "draft-created",
       "assessmentNote": "環境省種別解説の学名 Polemonium kiushianum と第5次RDBの評価時学名 Polemonium caeruleum subsp. kiushianum を別記。CR評価の一致を確認した。既存カタログの学名は変更せず、分類学的整理は独立審査で確認する。",
       "productionNote": "前回生成された独立した縦長GPT Images植物画の実ファイルを検証。花序、花冠5裂、下部の葉5〜11対の裂片、葉縁の鋸歯の描写・毛・比率の適合性は独立審査で確認する。環境省の種別解説と第5次RDBの学名表記差を維持。A4観察配置437ppi、部分図455/614ppiは計算値。実PDF・実機印刷・形態と権利の承認なし。"
+    },
+    {
+      "id": "bonin-melastome",
+      "sha256": "f4d3a427bf0bbf9ee8cfba4c5103a74f3fa795f2554399286eeb05740a41183d",
+      "nativePixels": [
+        1091,
+        1442
+      ],
+      "bytes": 2511675,
+      "source": [
+        "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html",
+        "https://umdb.um.u-tokyo.ac.jp/DKankoub/Publish_db/1996Koishikawa300/09/0900.html",
+        "https://www.env.go.jp/nature/kisho/5th-rl-2025-book/06-5threddatabook-vascularplant01.pdf#page=1369"
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "features": [
+        "通常4枚の白い花弁",
+        "長楕円形の葉",
+        "葉の基部から走る複数の葉脈",
+        "常緑小低木の枝葉",
+        "雄しべ8本（第5次RDB）",
+        "枝先近くの葉腋に単生する花",
+        "対生する葉・3〜5行脈",
+        "雄しべの長短と葯の色・形の違いを資料で確認",
+        "葉柄・葉縁・花と葉の位置関係は独立審査"
+      ],
+      "observationPpis": [
+        477,
+        350
+      ],
+      "status": "draft-created",
+      "assessmentNote": "第5次RDBの評価時学名 Melastoma tetramerum var. tetramerum、CR。種別解説の学名 Melastoma tetramerum を既存カタログに保持。新試作で4弁・8雄しべの描写を目視確認したが、葯の色・長短等を含む形態は独立審査前。",
+      "productionNote": "前回の修正専用試作とは異なるGPT Images独立植物画。一輪の白い4弁と8個の葯を目視で確認。葯の色と長短、花の位置、葉柄と葉脈・対生の適合性は未確認で、独立審査・必要な修正が残る。1091×1442px。A4/A3観察枠436ppi、部分図477/350ppiは配置計算。実PDF・実機印刷・権利承認なし。"
     }
   ],
   "next": [
@@ -463,26 +497,6 @@
         "前脚・中脚の吸盤構造"
       ],
       "instruction": "雄一頭を斜め上から全身。6本の脚、触角、頭部の形、縁取りを確認。京都府資料は特定の亜種を扱うため、亜種差を混同せず独立審査する。象牙色無地、文字なし。"
-    },
-    {
-      "id": "bonin-melastome",
-      "status": "brief-ready",
-      "source": [
-        "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html",
-        "https://umdb.um.u-tokyo.ac.jp/DKankoub/Publish_db/1996Koishikawa300/09/0900.html",
-        "https://www.env.go.jp/nature/kisho/5th-rl-2025-book/06-5threddatabook-vascularplant01.pdf#page=1369"
-      ],
-      "features": [
-        "通常4枚の白い花弁",
-        "長楕円形の葉",
-        "葉の基部から走る複数の葉脈",
-        "常緑小低木の枝葉",
-        "雄しべ8本（第5次RDB）",
-        "枝先近くの葉腋に単生する花",
-        "対生する葉・3〜5行脈"
-      ],
-      "instruction": "一枝、白い4弁の花1輪。雄しべは8本を明確に描き、枝端近くの葉腋に単生する花、対生する披針状長楕円形の葉・3〜5行脈、葉柄を確認。象牙色無地背景、文字なし。他種・報告画像なし。採取や生育地点は示さない。",
-      "assessmentNote": "第5次RDBでは Melastoma tetramerum var. tetramerum、CR。種別解説の学名は Melastoma tetramerum。試作は雄しべ数等の修正待ち。"
     }
   ],
   "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
@@ -903,5 +917,6 @@
   "phase47Note": "ハナシノブ・オガサワラトンボの生成試行は指定外の報告画像になったため不採用。候補12/20種維持。10原画・20部分図を検査して、全20種・86チェック項目のオフライン確認室を制作。ローカル実行環境のブラウザー遷移制限により操作テスト未完。",
   "phase48Note": "ツクモグサ独立原画1点を候補登録。候補13/20種・実ファイル11種・22部分図。指定外2出力は除外。Phase47のCSPによるテスト失敗をセキュリティ緩和せず修正。確認室ビルダーの件数固定を解消し、古いスナップショットの互換性を維持。",
   "phase49Note": "前回生成のハナシノブ独立原画を実バイト検査し候補登録。候補14/20、実原画12種、24部分図、残り6種。Phase48の図鑑・ブラウザーCI成功、印刷CIキャンセルを確認。既存の不採用ハッシュ18点を維持。確認室CLIの既定の台帳・スナップショットを現行版に更新。",
-  "phase50Note": "ムニンノボタン単体試作は雄しべ数などの不一致を確認する必要があるため修正待ち。指定外の報告画像2点を含む3試作を隔離。採用候補14/20、実原画12種、24部分図を維持。既存ZIPを再検査し、現行の原画確認室を私的生成。実画像でのローカル操作検証はfile遷移制限で未完。"
+  "phase50Note": "ムニンノボタン単体試作は雄しべ数などの不一致を確認する必要があるため修正待ち。指定外の報告画像2点を含む3試作を隔離。採用候補14/20、実原画12種、24部分図を維持。既存ZIPを再検査し、現行の原画確認室を私的生成。実画像でのローカル操作検証はfile遷移制限で未完。",
+  "phase51Note": "ムニンノボタンの独立した再試作を候補登録。4弁と8雄しべを目視確認。葯の色・長短などは専門審査待ち。候補15/20、実原画13種・26部分図。既存の修正待ち21点のハッシュを維持。Phase50全CI成功を確認。"
 }
