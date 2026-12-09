@@ -147,7 +147,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakotanago.html",
       "rank": "CR",
       "year": 2020,
-      "status": "planned"
+      "status": "revision-required"
     },
     {
       "id": "sharp-diving-beetle",

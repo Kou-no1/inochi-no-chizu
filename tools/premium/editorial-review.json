@@ -296,16 +296,17 @@
       "source": [
         "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakotanago.html",
         "https://www.kahaku.go.jp/research/db/zoology/uodas_freshdb/area/cyprinnidae/acheilognathinae/tanakia/108.html",
-        "https://www.pref.kanagawa.jp/docs/a4y/images/miyakotanago.html"
+        "https://www.pref.kanagawa.jp/docs/a4y/images/miyakotanago.html",
+        "https://www.town.onjuku.chiba.jp/sub6/3/mtanago/chara.html"
       ],
       "features": [
         "小型で側扁した魚体",
-        "短い口ひげ一対",
-        "不完全な側線",
-        "背びれの暗色斑を資料で照合",
-        "繁殖期の雄は婚姻色を示し雌とは色彩が異なる"
+        "口の端の短い口ひげ一対",
+        "不完全な側線（前方のみ）",
+        "背びれ条間の紡錘形暗色斑",
+        "繁殖期雄の紫・朱赤・黒・白の婚姻色"
       ],
-      "instruction": "成体の雄（繁殖期）一頭の全身を横から描く。象牙色無地背景、文字・枠・他の生き物なし。国立科学博物館・公的資料の体型、口ひげ、側線、鰭の形と色彩を独立審査で照合する。雌や近縁種の形態・色彩を混ぜない。"
+      "instruction": "繁殖期の雄一頭の全身側面。口ひげを極短く、側線は前方のみで尾に達する線を描かない。背びれの斑紋と白い上端、腹びれ・尻びれの色を公的資料で照合。象牙色無地背景、文字・枠・複数個体なし。試作2点は除外し、形態確認後のみ候補登録。"
     }
   ],
   "rejected": "今回の完成誌面風の生成2件は、指定した個体原画と異なり、評価・説明の誤りも含むため不採用。2枚目のヤンバルクイナ原画は比較候補として保留し、同一種の重複登録を行わない。",
@@ -371,8 +372,48 @@
           "status": "revision-required"
         }
       ]
+    },
+    {
+      "id": "miyako-bitterling",
+      "status": "revision-required",
+      "source": [
+        "https://www.kahaku.go.jp/research/db/zoology/uodas_freshdb/area/cyprinnidae/acheilognathinae/tanakia/108.html",
+        "https://www.pref.kanagawa.jp/docs/a4y/images/miyakotanago.html",
+        "https://www.town.onjuku.chiba.jp/sub6/3/mtanago/chara.html"
+      ],
+      "variants": [
+        {
+          "id": "bitterling-v1",
+          "sha256": "bfc4e0e0a6c1813fc91d5ed2f459d5c2b97062d0842d475a988200e0e8a8e990",
+          "bytes": 2674308,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "issues": [
+            "口ひげが長い",
+            "体側に尾まで続く線が見える。不完全な側線との整合性を確認する必要あり"
+          ],
+          "status": "revision-required"
+        },
+        {
+          "id": "bitterling-v2",
+          "sha256": "c91e4c595f5669024f14466484a5d9851e77b1f3216a4de0f48330b2dc6a4037",
+          "bytes": 2943328,
+          "nativePixels": [
+            1536,
+            1024
+          ],
+          "issues": [
+            "文字入り図鑑誌面であり単体原画ではない",
+            "数値・説明・原画情報が未検証"
+          ],
+          "status": "revision-required"
+        }
+      ]
     }
   ],
   "phase32Note": "アカガシラカラスバトの3案は形態・構図の不一致が残ったため修正待ちとし、原画候補9種には加算しない。前回の私的原画実ファイル7種・14点の部分図のハッシュ、寸法、画素一致を確認。",
-  "phase42Note": "ミヤコカナヘビの独立原画候補1点を追加。実ファイル8種・部分図16点を全件照合。新規1種の独立実PDFを校正。ヤンバルクイナ・イソスミレは過去の利用可能なZIPとPNGを探索したが既知SHA-256一致の原画未取得。"
+  "phase42Note": "ミヤコカナヘビの独立原画候補1点を追加。実ファイル8種・部分図16点を全件照合。新規1種の独立実PDFを校正。ヤンバルクイナ・イソスミレは過去の利用可能なZIPとPNGを探索したが既知SHA-256一致の原画未取得。",
+  "phase43Note": "ミヤコタナゴ2試作を修正待ちに分離。候補10種を維持。Phase 42私的ZIPの8種・16部分図を既知台帳ダイジェストとRGB画素で再検証。公開・販売なし。"
 }

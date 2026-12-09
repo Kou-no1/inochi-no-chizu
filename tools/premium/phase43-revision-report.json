@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "miyako-bitterling",
+  "status": "revision-required",
+  "releaseAllowed": false,
+  "variants": [
+    {
+      "id": "bitterling-v1",
+      "file": "review-only/bitterling-v1.png",
+      "sha256": "bfc4e0e0a6c1813fc91d5ed2f459d5c2b97062d0842d475a988200e0e8a8e990",
+      "bytes": 2674308,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "issues": [
+        "口ひげが長い",
+        "体側に尾まで続く線が見える。不完全な側線との整合性を確認する必要あり"
+      ],
+      "status": "revision-required"
+    },
+    {
+      "id": "bitterling-v2",
+      "file": "review-only/bitterling-v2.png",
+      "sha256": "c91e4c595f5669024f14466484a5d9851e77b1f3216a4de0f48330b2dc6a4037",
+      "bytes": 2943328,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "issues": [
+        "文字入り図鑑誌面であり単体原画ではない",
+        "数値・説明・原画情報が未検証"
+      ],
+      "status": "revision-required"
+    }
+  ],
+  "registeredDraftCount": 10,
+  "verifiedPrivateMasterCount": 8,
+  "verifiedCrops": 16,
+  "source": [
+    "https://www.kahaku.go.jp/research/db/zoology/uodas_freshdb/area/cyprinnidae/acheilognathinae/tanakia/108.html",
+    "https://www.pref.kanagawa.jp/docs/a4y/images/miyakotanago.html",
+    "https://www.town.onjuku.chiba.jp/sub6/3/mtanago/chara.html"
+  ],
+  "revisionArchive": {
+    "bytes": 5449540,
+    "sha256": "a5416ab048594eca774b399a87f4d0208433e2057a5a8243c44860e2e57bc09e"
+  },
+  "existingArchiveAudit": {
+    "sha256": "0552522de30a8227391773610c8ad4fc6c1895ec000a8c98765dfdc1379a8148",
+    "registeredDrafts": 10,
+    "verifiedMasters": 8,
+    "verifiedCrops": 16,
+    "missingPrivateMasters": [
+      "coastal-violet",
+      "okinawa-rail"
+    ],
+    "blockedTrialCount": 5,
+    "registryScope": "Phase 42 quality snapshot plus historical registered digests and actual rejected trial hashes",
+    "releaseAllowed": false
+  }
+}
