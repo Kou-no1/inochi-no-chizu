@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "scope": "independent local A4 proof generated from existing private Phase 31 PNGs and exact native crops; not the official print builder or a sale file",
+  "sourceZip": "inochi_phase31_private_production.zip",
+  "sourceZipSHA256": "ecde71ad09ee41f195d2557667dc46758c5fa2d739a17285d9b5e3c359baa40b",
+  "proof": {
+    "pages": 7,
+    "format": "A4 portrait",
+    "bytes": 31492391,
+    "sha256": "5817466c5dbc21d0eef659062819b941feba58f34ee87a46f78db40cb0a38879",
+    "imagePlacements": 21,
+    "minimumActualPpi": 309.8
+  },
+  "registeredDraftCount": 9,
+  "verifiedPrivateMasterCount": 7,
+  "missingPrivateMasters": [
+    "okinawa-rail",
+    "coastal-violet"
+  ],
+  "items": [
+    {
+      "id": "amami-rabbit",
+      "sha256": "1af61bc19dc97931ac80d578e0fb5530f0732dcb25750d8dc1007965e1197186",
+      "bytes": 2993873,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "actualPdfPpis": [
+        309.8,
+        419.2,
+        382.8
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          620,
+          480
+        ],
+        [
+          650,
+          380
+        ]
+      ],
+      "observationsMatchOriginalPixels": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "iriomote-cat",
+      "sha256": "b657994d77e3be6d27f4b2c934d44b0c5d0090ff7a25bf988be075213c5cfa1d",
+      "bytes": 2851817,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "actualPdfPpis": [
+        309.8,
+        384,
+        428
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          600,
+          440
+        ],
+        [
+          700,
+          490
+        ]
+      ],
+      "observationsMatchOriginalPixels": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "sha256": "67430fe1d9c92112f2e692361aeb1681ae8806199a13ec2405291c5e5ac4f6d3",
+      "bytes": 2366073,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "actualPdfPpis": [
+        309.8,
+        349.1,
+        412.3
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          560,
+          400
+        ],
+        [
+          700,
+          394
+        ]
+      ],
+      "observationsMatchOriginalPixels": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "giant-salamander",
+      "sha256": "962d0f8dfa8e816e0438f9a5d634aeb4adb89a403f3724c234115b304cb96b3f",
+      "bytes": 2695865,
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "actualPdfPpis": [
+        357.8,
+        437.5,
+        500.6
+      ],
+      "pdfImagePixels": [
+        [
+          1774,
+          887
+        ],
+        [
+          720,
+          500
+        ],
+        [
+          850,
+          450
+        ]
+      ],
+      "observationsMatchOriginalPixels": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "ryukyu-leaf-turtle",
+      "sha256": "6de0408a807ae22e605b801f0b3fea59e04d7c87c842b62938e636c65cc47a2f",
+      "bytes": 2875564,
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "actualPdfPpis": [
+        357.8,
+        414.8,
+        483.1
+      ],
+      "pdfImagePixels": [
+        [
+          1774,
+          887
+        ],
+        [
+          700,
+          420
+        ],
+        [
+          780,
+          550
+        ]
+      ],
+      "observationsMatchOriginalPixels": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "amami-ishikawa-frog",
+      "sha256": "294c0eccdbb34a4df94be9dc0fd87ea8a01cf6d8ac74c94594cf32555302ff83",
+      "bytes": 2821400,
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "actualPdfPpis": [
+        357.8,
+        421.6,
+        386.4
+      ],
+      "pdfImagePixels": [
+        [
+          1774,
+          887
+        ],
+        [
+          650,
+          480
+        ],
+        [
+          640,
+          440
+        ]
+      ],
+      "observationsMatchOriginalPixels": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "bonin-flying-fox",
+      "sha256": "b2500d2ee1a03f4736ad388fb62bc42f306d00b1699e74e93ba5214981a33839",
+      "bytes": 2285190,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "actualPdfPpis": [
+        309.8,
+        407.7,
+        419.6
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          620,
+          464
+        ],
+        [
+          590,
+          480
+        ]
+      ],
+      "observationsMatchOriginalPixels": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    }
+  ],
+  "review": {
+    "layout": "all pages rendered and contact sheet inspected",
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  },
+  "nextArtBrief": {
+    "id": "miyako-grass-lizard",
+    "status": "brief-ready",
+    "sources": [
+      "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakokanahebi.html",
+      "https://ikilog.biodic.go.jp/rl_rdb/a/944.html"
+    ],
+    "features": [
+      "細い頭と胴",
+      "頭胴長の約3〜3.5倍の尾",
+      "鮮やかな緑色の背面",
+      "褐色ないし赤褐色の四肢",
+      "頭胴部側面に白線がない"
+    ],
+    "instruction": "成体一頭の全身を象牙色無地背景に収める。長い尾を短縮・切断せず、文字・UI・他の個体なし。近縁種との識別に用いない。独立形態審査を実施する。",
+    "lastTrial": "指定した単体原画ではなく不正確な進捗図が生成されたため不採用。原画台帳・販売素材に加えない。"
+  }
+}
