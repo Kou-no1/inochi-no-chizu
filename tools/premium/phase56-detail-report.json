@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "sourceArchiveSHA256": "3ea08d31a81ccd3f01b9ecb113cdc47d9a609b6cb4eefde391d282043a1a3fa1",
+  "artifact": {
+    "file": "inochi_phase56_detail_collection.zip",
+    "bytes": 29010666,
+    "sha256": "4007cb0a3f91a38cce33c5bf66cf8bfdf168fda3f3e3d1421351cd524c78615a"
+  },
+  "species": 5,
+  "wholeViews": 5,
+  "nativeCropViews": 15,
+  "dedicatedViews": 2,
+  "parts": 22,
+  "missions": 10,
+  "quiz": 15,
+  "views": [
+    {
+      "id": "sharp-diving-beetle",
+      "nativePpis": [
+        309,
+        472,
+        401,
+        507
+      ],
+      "dedicatedPpis": [
+        309,
+        309
+      ]
+    },
+    {
+      "id": "amami-rabbit",
+      "nativePpis": [
+        309,
+        420,
+        383,
+        525
+      ]
+    },
+    {
+      "id": "bonin-melastome",
+      "nativePpis": [
+        436,
+        477,
+        350,
+        578
+      ]
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "nativePpis": [
+        309,
+        350,
+        413,
+        632
+      ]
+    },
+    {
+      "id": "giant-salamander",
+      "nativePpis": [
+        357,
+        437,
+        502,
+        455
+      ]
+    }
+  ],
+  "dedicatedNew": {
+    "speciesId": "sharp-diving-beetle",
+    "id": "head-original",
+    "title": "頭部・専用原画",
+    "file": "head-original.png",
+    "sha256": "3f9970390d6f546087577e5e704396b19a8e3e246db0d2d7ef5fbcde70dc168f",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "origin": "gpt-images",
+    "upscaled": false,
+    "scienceReview": "pending",
+    "rightsReview": "pending",
+    "points": {
+      "eye": [
+        480,
+        475
+      ],
+      "antenna": [
+        320,
+        140
+      ],
+      "pronotum": [
+        780,
+        840
+      ]
+    },
+    "source": "kyoto",
+    "note": "独立生成した頭部と前胸の候補。複眼・触角・前胸背板の位置を観察する。口器・触角節数・頭部斑紋・縁取りの種固有の形態は独立審査前。顕微鏡写真ではない。"
+  },
+  "rejectedOutputs": [
+    {
+      "id": "phase56-elytra-layout",
+      "intendedSpecies": [
+        "sharp-diving-beetle"
+      ],
+      "sha256": "db6784b2b578244197e076a1c661341a115d71280a86c267ad3512b859c6a5dc",
+      "bytes": 2754815,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "上翅の独立した拡大原画ではなく、文字・UI・複数図を含む誌面",
+        "評価・スケール・解剖ラベルは未検証で利用不可"
+      ]
+    }
+  ],
+  "validation": {
+    "actualFiles": "ZIP CRC and member hashes; 20 native images RGB pixel equality; two dedicated PNG byte equality",
+    "browser": "offline set_content per page, all 22 view switches, 22 labels, 15 quizzes, 10 missions displayed and first mission checked per page, 5 widths per species; no page errors or HTTP(S) requests",
+    "navigation": "index and links inspected; direct file navigation not tested",
+    "review": "source materials checked; generated morphology not certified"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}
