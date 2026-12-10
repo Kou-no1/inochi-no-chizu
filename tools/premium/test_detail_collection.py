@@ -59,11 +59,35 @@ class DetailCollectionTest(unittest.TestCase):
         self.assertTrue(page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+2'),(topic['id'],w))
        summary.press('Enter')
        self.assertFalse(section.evaluate('(e)=>e.open'))
+      inquiry=spec.get('habitatInquiries',[])
+      self.assertEqual(r['habitatInquiries'],len(inquiry))
+      expect(page.locator('.inquiry-link')).to_have_count(len(inquiry))
+      for i,item in enumerate(inquiry):
+       link=page.locator('.inquiry-link').nth(i)
+       expect(link).to_have_attribute('href',item['speciesId']+'.html#inquiry-'+item['id'])
+       expect(link).to_contain_text(item['predict'])
+      if inquiry:
+       # Actual offline file-to-file navigation using the generated fixture archive.
+       target=root/'expanded';z.extractall(target)
+       page.goto((target/'index.html').as_uri())
+       page.locator('.inquiry-link').first.click()
+       self.assertTrue(page.url.endswith('#inquiry-'+inquiry[0]['id']))
+       expect(page.locator('#inquiry-'+inquiry[0]['id'])).to_be_visible()
       page.close()
       for row in r['items']:
        sid=row['speciesId'];page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda req:external.append(req.url) if req.url.startswith(('https:','http:')) else None)
        html=z.read(sid+'.html').decode();d=json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>',html,re.S).group(1))
        page.set_content(html,wait_until='load');expect(page.locator('#tabs button')).to_have_count(len(d['views']));expect(page.locator('#tabs [data-kind="whole"]')).to_have_count(1);expect(page.locator('#tabs [data-kind="crop"]')).to_have_count(len(row['nativeViews'])-1);expect(page.locator('#tabs [data-kind="dedicated"]')).to_have_count(len(row['dedicatedViews']));expect(page.locator('#parts button')).to_have_count(row['parts']);expect(page.locator('header a')).to_have_attribute('href','index.html')
+       lessons=[x for x in inquiry if x['speciesId']==sid]
+       expect(page.locator('#inquiries')).to_be_visible() if lessons else expect(page.locator('#inquiries')).to_be_hidden()
+       for item in lessons:
+        panel=page.locator('#inquiry-'+item['id']);part=next(p for p in d['parts'] if p['id']==item['partId']);source=next(s for s in d['sources'] if s['id']==part['source'])
+        evidence=panel.locator('details');expect(evidence.locator('p').first).to_be_hidden()
+        panel.locator('button').click();expect(page.locator('#description h3')).to_have_text(part['label']);expect(page.locator('#inquiryReturn')).to_have_attribute('href','#inquiry-'+item['id']);expect(page.locator('#viewport')).to_be_focused()
+        summary=evidence.locator('summary');summary.focus();summary.press('Enter');expect(evidence).to_contain_text(part['detail']);expect(evidence.locator('p').first).to_be_visible();expect(evidence).to_contain_text(item['limit']);expect(evidence.locator('a')).to_have_attribute('href',source['url']);expect(panel).to_contain_text(item['transfer']);expect(page.locator('#score')).to_have_text('0 / 3')
+        summary.press('Enter');expect(evidence.locator('p').first).to_be_hidden()
+        for w in (320,1280):
+         page.set_viewport_size({'width':w,'height':844});self.assertTrue(page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+2'),(sid,w))
        for v in d['views']:
         raw=base64.b64decode(v['image'].split(',',1)[1]);x,y,w,h=v['box']
         if v.get('kind')=='dedicated-original':self.assertEqual(raw,dedicated[v['id']].read_bytes())
@@ -138,8 +162,8 @@ class DetailCollectionPhase57Test(DetailCollectionTest):
    with self.assertRaisesRegex(ValueError,'too many dedicated'):
     c.add_dedicated(d,v,root,used)
 
-class DetailCollectionPhase63Test(DetailCollectionTest):
- spec_name='detail-collection-phase63.json'
+class DetailCollectionPhase64Test(DetailCollectionTest):
+ spec_name='detail-collection-phase64.json'
  counts=(14,56,6,58,28,42)
 
 if __name__=='__main__':unittest.main()
