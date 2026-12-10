@@ -27,7 +27,10 @@
     "1–4x scrollable zoom",
     "simple/detailed",
     "missions",
-    "quiz"
+    "quiz",
+    "source-kind text on thumbnails",
+    "independent detail count on index cards",
+    "preserve selected part when opening linked dedicated original"
   ],
   "rollout": {
     "first": "sharp-diving-beetle",
@@ -37,7 +40,7 @@
       "species": 14,
       "wholeViews": 14,
       "nativeCropViews": 42,
-      "dedicatedOriginalCandidates": 3,
+      "dedicatedOriginalCandidates": 4,
       "parts": 58,
       "missions": 28,
       "quiz": 42,
