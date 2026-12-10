@@ -32,6 +32,25 @@
   "rollout": {
     "first": "sharp-diving-beetle",
     "production": "20 species, 20 whole + at least 60 detail views; dedicated detail art prioritized, crops count only as provisional views",
-    "scope": "private prototype only; no publication or paid gating"
+    "scope": "private prototype only; no publication or paid gating",
+    "current": {
+      "species": 3,
+      "wholeViews": 3,
+      "nativeCropViews": 9,
+      "dedicatedOriginalCandidates": 1,
+      "parts": 14,
+      "missions": 6,
+      "quiz": 9,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "publication": "pending"
+    }
+  },
+  "dedicatedAssetRequirements": {
+    "nativeLongEdge": 1536,
+    "minimumPlacementPpi": 300,
+    "independentCoordinates": true,
+    "distinguishFromNativeCrop": true,
+    "retainRawBytes": true
   }
 }

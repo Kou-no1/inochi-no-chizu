@@ -1,0 +1,66 @@
+import base64,copy,io,json,re,tempfile,unittest,zipfile
+from pathlib import Path
+from PIL import Image,ImageChops
+from playwright.sync_api import sync_playwright,expect
+import build_detail_collection as c
+import build_detail_atlas as atlas
+
+class DetailCollectionTest(unittest.TestCase):
+ def fixture(self,root):
+  spec=json.loads((c.HERE/'detail-collection.json').read_text(encoding='utf-8'))
+  first=json.loads((c.HERE/'detail-atlas.json').read_text(encoding='utf-8'))
+  a=root/'source.zip';rows=[];masters={}
+  with zipfile.ZipFile(a,'w') as z:
+   for n,cfg in enumerate([first,*spec['configs']]):
+    im=Image.new('RGB',tuple(cfg['nativePixels']),(220+n*8,210,190));im.putpixel((20,20),(15,30,50));buf=io.BytesIO();im.save(buf,format='PNG');raw=buf.getvalue()
+    sid=cfg['speciesId'];cfg['masterSHA256']=atlas.sha(raw);path='masters/'+sid+'.png'
+    z.writestr(path,raw);masters[sid]=im
+    rows.append(dict(id=sid,master=path,name=cfg['name'],scientific=cfg['scientific'],nativePixels=cfg['nativePixels'],sha256=cfg['masterSHA256'],origin='gpt-images',upscaled=False,scienceReview={'status':'pending'},rightsReview={'status':'pending'}))
+   z.writestr('manifest.json',json.dumps(dict(volume='vol01',publicationReview={'status':'pending'},items=rows)))
+  extra=spec['dedicated'][0];p=root/extra['file'];Image.new('RGB',(1536,1024),(125,100,55)).save(p);extra['sha256']=atlas.sha(p.read_bytes())
+  return a,spec,first,masters,p
+ def test_collection_and_offline_browser(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td);a,spec,first,masters,dedicated=self.fixture(root);template=c.HERE/'detail-atlas.html';out=root/'collection.zip';before=a.read_bytes();original=copy.deepcopy(spec)
+   r=c.build(a,spec,first,root,template,out)
+   self.assertEqual((r['species'],r['nativeViews'],r['dedicatedViews'],r['parts'],r['missions'],r['quiz']),(3,12,1,14,6,9))
+   self.assertEqual(before,a.read_bytes());self.assertEqual(original,spec);self.assertFalse(r['releaseAllowed'])
+   with zipfile.ZipFile(out) as z:
+    self.assertIsNone(z.testzip());self.assertEqual(len(z.namelist()),6)
+    for f in r['files']:self.assertEqual(atlas.sha(z.read(f['file'])),f['sha256'])
+    with sync_playwright() as pw:
+     browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
+     try:
+      ctx=browser.new_context(viewport={'width':1280,'height':900},offline=True);errors=[];external=[]
+      page=ctx.new_page();page.set_content(z.read('index.html').decode());expect(page.locator('.card')).to_have_count(3);page.close()
+      for row in r['items']:
+       sid=row['speciesId'];page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda req:external.append(req.url) if req.url.startswith(('https:','http:')) else None)
+       html=z.read(sid+'.html').decode();d=json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>',html,re.S).group(1))
+       page.set_content(html,wait_until='load');expect(page.locator('#tabs button')).to_have_count(len(d['views']));expect(page.locator('#parts button')).to_have_count(row['parts']);expect(page.locator('header a')).to_have_attribute('href','index.html')
+       for v in d['views']:
+        raw=base64.b64decode(v['image'].split(',',1)[1]);x,y,w,h=v['box']
+        if v.get('kind')=='dedicated-original':self.assertEqual(raw,dedicated.read_bytes())
+        else:
+         with Image.open(io.BytesIO(raw)) as im:self.assertIsNone(ImageChops.difference(im.convert('RGB'),masters[sid].crop((x,y,x+w,y+h))).getbbox())
+        page.locator('#tabs').get_by_role('button',name=v['title'],exact=True).click();expect(page.locator('#image')).to_have_js_property('naturalWidth',w)
+        page.get_by_role('button',name='4倍',exact=True).click();expect(page.locator('#meta')).to_contain_text('4倍');page.get_by_role('button',name='1倍',exact=True).click()
+        if v.get('kind')=='dedicated-original':
+         expect(page.locator('#meta')).to_contain_text('独立生成・未審査の専用原画');expect(page.locator('.spot')).to_have_count(1);page.locator('.spot').click();expect(page.locator('#description')).to_contain_text('遊泳用後脚')
+       for part in d['parts']:
+        page.locator('#parts button').filter(has_text=part['label']).click();expect(page.locator('#description h3')).to_have_text(part['label'])
+        page.get_by_role('button',name='くわしい',exact=True).click();expect(page.locator('#description')).to_contain_text(part['detail']);page.get_by_role('button',name='かんたん',exact=True).click()
+       for i,q in enumerate(d['quiz']):
+        page.locator('#quiz .choices button').nth(q['correct']).click();expect(page.locator('#score')).to_have_text(f'{i+1} / 3')
+        if i<2:page.get_by_role('button',name='次の問題',exact=True).click()
+       page.locator('#missions input').first.check();self.assertTrue(page.locator('#missions input').first.is_checked())
+       for w in [320,390,768,1024,1440]:
+        page.set_viewport_size({'width':w,'height':844});self.assertTrue(page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+2'),(sid,w))
+       page.close()
+      self.assertEqual(errors,[]);self.assertEqual(external,[])
+     finally:browser.close()
+   for change,msg in [(lambda v:v.update(sha256='0'*64),'digest mismatch'),(lambda v:v.update(upscaled=True),'unapproved native'),(lambda v:v.update(points={'hindleg':[9999,0]}),'hotspot')]:
+    bad=copy.deepcopy(spec);change(bad['dedicated'][0])
+    with self.assertRaisesRegex(ValueError,msg):c.build(a,bad,first,root,template,root/'bad.zip')
+   with self.assertRaisesRegex(ValueError,'digest mismatch or duplicate'):c.build(a,spec,first,root,template,root/'blocked.zip',{'revisionTrials':[{'variants':[{'sha256':spec['dedicated'][0]['sha256'],'status':'revision-required'}]}]})
+   self.assertFalse((root/'bad.zip').exists());self.assertFalse((root/'blocked.zip').exists())
+if __name__=='__main__':unittest.main()
