@@ -1,0 +1,2641 @@
+{
+  "schema": 1,
+  "releaseAllowed": false,
+  "configs": [
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "amami-rabbit",
+      "name": "アマミノクロウサギ",
+      "scientific": "Pentalagus furnessi",
+      "masterSHA256": "1af61bc19dc97931ac80d578e0fb5530f0732dcb25750d8dc1007965e1197186",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1536,
+            1024
+          ]
+        },
+        {
+          "id": "head",
+          "title": "耳・目",
+          "box": [
+            100,
+            20,
+            620,
+            480
+          ]
+        },
+        {
+          "id": "feet",
+          "title": "前脚・爪",
+          "box": [
+            180,
+            630,
+            650,
+            380
+          ]
+        },
+        {
+          "id": "coat",
+          "title": "体毛",
+          "box": [
+            660,
+            30,
+            740,
+            600
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "ear",
+          "label": "耳（みみ）",
+          "point": [
+            490,
+            120
+          ],
+          "view": "head",
+          "where": "頭の上",
+          "simple": "音を聞くところ。耳が短いことにも注目しよう。",
+          "detail": "本種の耳は他のウサギと比べて短い。耳は音を受け取る器官だが、短いことの進化的な理由はここでは断定しない。",
+          "meaning": "音を聞く",
+          "observe": "耳の大きさと頭の大きさを比べる。",
+          "source": "awcc"
+        },
+        {
+          "id": "eye",
+          "label": "目（め）",
+          "point": [
+            382,
+            305
+          ],
+          "view": "head",
+          "where": "頭の側面",
+          "simple": "周りのようすを見るよ。",
+          "detail": "本種は眼が小さく、主に夜に活動する。眼の形だけから夜の視力は判断できない。",
+          "meaning": "周囲を見る",
+          "observe": "目の位置を確かめる。",
+          "source": "forest"
+        },
+        {
+          "id": "claw",
+          "label": "爪（つめ）",
+          "point": [
+            525,
+            935
+          ],
+          "view": "feet",
+          "where": "脚の先",
+          "simple": "土を掘るのに役立つ丈夫な爪。",
+          "detail": "発達した爪で休息や繁殖のための巣穴を掘る。",
+          "meaning": "土を掘る",
+          "observe": "短い脚と爪の形を観察する。",
+          "source": "awcc"
+        },
+        {
+          "id": "fur",
+          "label": "体毛（たいもう）",
+          "point": [
+            1065,
+            310
+          ],
+          "view": "coat",
+          "where": "全身を覆う毛",
+          "simple": "体を覆う黒褐色の毛だよ。",
+          "detail": "本種の黒褐色の体毛を観察する。哺乳類の体毛は一般に体表を覆う。色や毛の構造の適応的な意味はこの図から断定しない。",
+          "meaning": "体表を覆う",
+          "observe": "毛の向きや色の違いを見つける。",
+          "source": "forest"
+        }
+      ],
+      "missions": [
+        "短い耳と脚を見つけよう。",
+        "爪と巣穴をつくる暮らしの関係を説明しよう。"
+      ],
+      "quiz": [
+        {
+          "question": "巣穴を掘るのに役立つのは？",
+          "choices": [
+            "丈夫な爪",
+            "耳",
+            "目"
+          ],
+          "correct": 0,
+          "explanation": "発達した爪で穴を掘る。"
+        },
+        {
+          "question": "耳が短いことの進化的な理由は、この絵だけで分かる？",
+          "choices": [
+            "必ず分かる",
+            "追加資料が必要",
+            "耳がない"
+          ],
+          "correct": 1,
+          "explanation": "形の観察と、進化的な理由の証明は別。"
+        },
+        {
+          "question": "本種が主に活動する時間帯は？",
+          "choices": [
+            "昼だけ",
+            "決まっていないと資料にある",
+            "夜"
+          ],
+          "correct": 2,
+          "explanation": "環境省の資料では夜行性と説明される。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "awcc",
+          "label": "奄美野生生物保護センター（環境省）",
+          "url": "https://kyushu.env.go.jp/okinawa/awcc/animal.html"
+        },
+        {
+          "id": "forest",
+          "label": "九州森林管理局・アマミノクロウサギ",
+          "url": "https://www.rinya.maff.go.jp/kyusyu/keikaku/hogorin/kisyousyu/amaminokurousagi.html"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。耳・目・爪・体毛の描写を独立審査する。原画は種の同定や採取に使用しない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "bonin-melastome",
+      "name": "ムニンノボタン",
+      "scientific": "Melastoma tetramerum",
+      "masterSHA256": "f4d3a427bf0bbf9ee8cfba4c5103a74f3fa795f2554399286eeb05740a41183d",
+      "nativePixels": [
+        1091,
+        1442
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1091,
+            1442
+          ]
+        },
+        {
+          "id": "flower",
+          "title": "花のつくり",
+          "box": [
+            365,
+            20,
+            610,
+            545
+          ]
+        },
+        {
+          "id": "leaf",
+          "title": "葉脈",
+          "box": [
+            490,
+            510,
+            580,
+            400
+          ]
+        },
+        {
+          "id": "node",
+          "title": "葉の付き方",
+          "box": [
+            180,
+            690,
+            680,
+            660
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "petal",
+          "label": "花弁（かべん）",
+          "point": [
+            820,
+            150
+          ],
+          "view": "flower",
+          "where": "花の外側の白い部分",
+          "simple": "花びらのこと。多くの花では花粉を運ぶ生き物を引きつける。",
+          "detail": "環境省によれば本種は通常4弁で、一部5弁もある。花弁は一般に花粉媒介者への目印になることがある。",
+          "meaning": "花の形や目印",
+          "observe": "花びらを数えてみよう。",
+          "source": "env"
+        },
+        {
+          "id": "stamen",
+          "label": "雄しべ（おしべ）",
+          "point": [
+            720,
+            320
+          ],
+          "view": "flower",
+          "where": "花の中心近くの黄色い葯をもつ部分",
+          "simple": "花粉をつくるところ。",
+          "detail": "雄しべの先の葯で花粉がつくられる。原画の葯の色や形、本数は専門審査が必要。",
+          "meaning": "花粉をつくる",
+          "observe": "黄色い葯と細い柄を見つけよう。",
+          "source": "flower"
+        },
+        {
+          "id": "vein",
+          "label": "葉脈（ようみゃく）",
+          "point": [
+            810,
+            715
+          ],
+          "view": "leaf",
+          "where": "葉の中に見える筋",
+          "simple": "水や養分を運ぶ通り道。",
+          "detail": "葉脈には水や養分を運ぶ管がある。葉脈の分かれ方は植物の形態を比べる手がかりにもなる。",
+          "meaning": "水や養分を運ぶ",
+          "observe": "太い筋と細い筋を探す。",
+          "source": "vein"
+        },
+        {
+          "id": "node",
+          "label": "茎と葉の付き方",
+          "point": [
+            390,
+            938
+          ],
+          "view": "node",
+          "where": "葉と枝がつながる部分",
+          "simple": "葉を支える枝と、葉が付く場所だよ。",
+          "detail": "葉は茎や枝の節に付く。原画の対生の描写と葉柄・節の形は独立審査する。",
+          "meaning": "葉を支え、位置を保つ",
+          "observe": "葉がどの位置で枝から伸びているか比べよう。",
+          "source": "env"
+        }
+      ],
+      "missions": [
+        "白い花弁と雄しべを見分けよう。",
+        "葉の太い筋と、枝への付き方を比べよう。"
+      ],
+      "quiz": [
+        {
+          "question": "花粉がつくられるのは？",
+          "choices": [
+            "葉脈",
+            "雄しべの葯",
+            "枝"
+          ],
+          "correct": 1,
+          "explanation": "雄しべの葯で花粉がつくられる。"
+        },
+        {
+          "question": "葉脈の働きは？",
+          "choices": [
+            "水や養分を運ぶ",
+            "音を聞く",
+            "水をかいて泳ぐ"
+          ],
+          "correct": 0,
+          "explanation": "葉には水や養分を運ぶ管がある。"
+        },
+        {
+          "question": "ムニンノボタンの花弁はいつも4枚？",
+          "choices": [
+            "絶対に4枚",
+            "絶対に5枚",
+            "通常4枚だが5弁もある"
+          ],
+          "correct": 2,
+          "explanation": "環境省の種別解説では一部5弁もあると記載。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "env",
+          "label": "環境省・ムニンノボタン",
+          "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html"
+        },
+        {
+          "id": "flower",
+          "label": "花のつくりと実のでき方（Yahoo!きっず）",
+          "url": "https://kids.yahoo.co.jp/study/science/sci022.html"
+        },
+        {
+          "id": "vein",
+          "label": "国立科学博物館・葉脈標本データベース",
+          "url": "https://www.kahaku.go.jp/research/db/geology-paleontology/cleared_leaf/introduction/"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。花冠・葯・対生・葉脈の形態は独立審査前。花の一般的な働きと種固有の記載を区別する。野生株を採取しない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "japanese-ptarmigan",
+      "name": "ライチョウ",
+      "scientific": "Lagopus muta japonica",
+      "masterSHA256": "67430fe1d9c92112f2e692361aeb1681ae8806199a13ec2405291c5e5ac4f6d3",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1536,
+            1024
+          ]
+        },
+        {
+          "id": "head",
+          "title": "目・くちばし",
+          "box": [
+            850,
+            0,
+            560,
+            400
+          ]
+        },
+        {
+          "id": "feet",
+          "title": "足の羽毛",
+          "box": [
+            480,
+            630,
+            700,
+            394
+          ]
+        },
+        {
+          "id": "plumage",
+          "title": "冬羽と尾",
+          "box": [
+            50,
+            245,
+            1070,
+            650
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "eye",
+          "label": "目（め）",
+          "point": [
+            1145,
+            77
+          ],
+          "view": "head",
+          "where": "頭の側面",
+          "simple": "周囲のようすを見る目。",
+          "detail": "冬羽の雄を想定した図。目の周りの黒い線の描写は独立審査前で、目の色や形だけから視力は判断しない。",
+          "meaning": "周囲を見る",
+          "observe": "目の位置と周囲の羽の色を観察しよう。",
+          "source": "rdb"
+        },
+        {
+          "id": "beak",
+          "label": "くちばし",
+          "point": [
+            1261,
+            99
+          ],
+          "view": "head",
+          "where": "頭の先",
+          "simple": "植物の芽や種などを食べるときに使う。",
+          "detail": "環境省の資料では植物の芽・種子などが主な食物で、季節によって昆虫も食べる。嘴は食物を取る器官。",
+          "meaning": "食物を取る",
+          "observe": "短いくちばしの形を確かめよう。",
+          "source": "env"
+        },
+        {
+          "id": "foot",
+          "label": "足を覆う羽毛",
+          "point": [
+            700,
+            903
+          ],
+          "view": "feet",
+          "where": "足や指",
+          "simple": "寒いところで体の熱を逃がしにくくするよ。",
+          "detail": "上野動物園の資料では足の指先まで羽毛が覆い、寒さに耐える特徴として紹介される。",
+          "meaning": "寒さに対する適応",
+          "observe": "足と指の羽毛を探そう。",
+          "source": "zoo"
+        },
+        {
+          "id": "feather",
+          "label": "冬羽（ふゆばね）",
+          "point": [
+            655,
+            481
+          ],
+          "view": "plumage",
+          "where": "全身を覆う羽毛",
+          "simple": "冬は白くなり、雪にまぎれやすいよ。",
+          "detail": "日本のライチョウは年に3回換羽し、環境の色に似た保護色を示す。冬羽は尾を除き白くなる。",
+          "meaning": "周囲にまぎれやすくする",
+          "observe": "白い羽と黒い尾の違いを見よう。",
+          "source": "rdb"
+        }
+      ],
+      "missions": [
+        "足の羽毛と白い冬羽を見つけよう。",
+        "冬羽と雪のある環境の関係を資料から説明しよう。"
+      ],
+      "quiz": [
+        {
+          "question": "冬羽の多くは何色？",
+          "choices": [
+            "白",
+            "緑",
+            "青"
+          ],
+          "correct": 0,
+          "explanation": "尾を除き白い冬羽になる。"
+        },
+        {
+          "question": "足の指先の羽毛は何に役立つ？",
+          "choices": [
+            "においを感じる",
+            "寒さに耐える",
+            "魚を捕る"
+          ],
+          "correct": 1,
+          "explanation": "指先まで羽毛が覆い、寒い環境に適応している。"
+        },
+        {
+          "question": "季節ごとの羽色の変化をどう確かめる？",
+          "choices": [
+            "一枚の絵だけで決める",
+            "すべての鳥で同じだと考える",
+            "異なる季節の資料を比べる"
+          ],
+          "correct": 2,
+          "explanation": "季節の異なる資料を比較しよう。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "env",
+          "label": "環境省・ライチョウ",
+          "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/raicho.html"
+        },
+        {
+          "id": "rdb",
+          "label": "環境省 第5次RDB・ライチョウ",
+          "url": "https://ikilog.biodic.go.jp/rl_rdb/a/799.html"
+        },
+        {
+          "id": "zoo",
+          "label": "上野動物園・ライチョウ",
+          "url": "https://www.tokyo-zoo.net/ueno/encyclopedia/rock-ptarmigan/index.html"
+        }
+      ],
+      "warning": "冬羽の雄を想定したGPT Images生成原画候補。目の周り、羽色、趾と爪の形は独立審査前。原画は同定や野生個体への接近に使わない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "giant-salamander",
+      "name": "オオサンショウウオ",
+      "scientific": "Andrias japonicus",
+      "masterSHA256": "962d0f8dfa8e816e0438f9a5d634aeb4adb89a403f3724c234115b304cb96b3f",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1774,
+            887
+          ]
+        },
+        {
+          "id": "head",
+          "title": "口・目",
+          "box": [
+            0,
+            340,
+            720,
+            500
+          ]
+        },
+        {
+          "id": "skin",
+          "title": "皮膚・ひだ",
+          "box": [
+            515,
+            150,
+            850,
+            450
+          ]
+        },
+        {
+          "id": "tail",
+          "title": "尾の形",
+          "box": [
+            1040,
+            0,
+            734,
+            520
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "mouth",
+          "label": "口（くち）",
+          "point": [
+            285,
+            764
+          ],
+          "view": "head",
+          "where": "平たい頭の先",
+          "simple": "水といっしょに獲物を吸いこむよ。",
+          "detail": "上野動物園の資料では、口元に来た獲物を水と一緒に吸い込んで食べると説明される。",
+          "meaning": "獲物を取り込む",
+          "observe": "口の横幅に注目しよう。",
+          "source": "zoo"
+        },
+        {
+          "id": "eye",
+          "label": "目（め）",
+          "point": [
+            330,
+            699
+          ],
+          "view": "head",
+          "where": "頭の左右",
+          "simple": "小さな目で周囲を感じるよ。",
+          "detail": "種別資料では頭が大きく平たく、目は小さいとされる。目の形だけで見え方は断定しない。",
+          "meaning": "視覚で周囲を知る",
+          "observe": "広い頭に対する目の大きさを比べよう。",
+          "source": "morph"
+        },
+        {
+          "id": "skin",
+          "label": "皮膚（ひふ）",
+          "point": [
+            900,
+            435
+          ],
+          "view": "skin",
+          "where": "体の表面と側面のひだ",
+          "simple": "皮膚からも呼吸するよ。",
+          "detail": "成体は皮膚呼吸と肺呼吸をする。側面には皮膚のひだがあるが、図のひだの形や呼吸への寄与の大きさは未検証。",
+          "meaning": "呼吸に関わる",
+          "observe": "ひだと斑紋を探し、肺呼吸もすることを確かめよう。",
+          "source": "aqua"
+        },
+        {
+          "id": "tail",
+          "label": "尾（お）",
+          "point": [
+            1510,
+            145
+          ],
+          "view": "tail",
+          "where": "体の後ろ",
+          "simple": "平たい尾は、水の中で動くのに役立つ。",
+          "detail": "種別資料では尾が側方に扁平になると説明される。泳ぐ際の運動に関わるが、尾の形だけで種を識別しない。",
+          "meaning": "水中での移動",
+          "observe": "胴と尾の形の違いを確かめよう。",
+          "source": "rdb"
+        }
+      ],
+      "missions": [
+        "平たい頭と体側のひだを探そう。",
+        "水中生活と皮膚呼吸・肺呼吸の関係を資料から説明しよう。"
+      ],
+      "quiz": [
+        {
+          "question": "成体の呼吸は？",
+          "choices": [
+            "えらだけ",
+            "皮膚と肺",
+            "葉で呼吸"
+          ],
+          "correct": 1,
+          "explanation": "成体は皮膚呼吸と肺呼吸をする。"
+        },
+        {
+          "question": "獲物を食べるときは？",
+          "choices": [
+            "口から水と一緒に吸い込む",
+            "皮膚で食べる",
+            "尾で食べる"
+          ],
+          "correct": 0,
+          "explanation": "水と一緒に獲物を口に取り込む。"
+        },
+        {
+          "question": "近縁種や交雑個体をこの絵だけで識別できる？",
+          "choices": [
+            "必ずできる",
+            "色だけでできる",
+            "専門調査が必要"
+          ],
+          "correct": 2,
+          "explanation": "生成原画は同定に使わず、専門的な調査を要する。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "rdb",
+          "label": "環境省 第5次RDB・オオサンショウウオ",
+          "url": "https://ikilog.biodic.go.jp/rl_rdb/a/751.html"
+        },
+        {
+          "id": "morph",
+          "label": "国土交通省・オオサンショウウオ（形態）",
+          "url": "https://www.cgr.mlit.go.jp/ootagawa/Bio/amphi/index406.htm"
+        },
+        {
+          "id": "zoo",
+          "label": "上野動物園・採食と呼吸",
+          "url": "https://www.tokyo-zoo.net/ueno/blog/12211/index.html"
+        },
+        {
+          "id": "aqua",
+          "label": "京都水族館・特徴と呼吸",
+          "url": "https://www.kyoto-aquarium.com/column/667/"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。頭・皮膚のひだ・尾・趾の描写は独立審査前。近縁種や交雑個体の同定に使わず、捕獲・移動しない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "ryukyu-leaf-turtle",
+      "name": "リュウキュウヤマガメ",
+      "scientific": "Geoemyda japonica",
+      "masterSHA256": "6de0408a807ae22e605b801f0b3fea59e04d7c87c842b62938e636c65cc47a2f",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1774,
+            887
+          ]
+        },
+        {
+          "id": "head",
+          "title": "頭部・目",
+          "box": [
+            0,
+            150,
+            700,
+            420
+          ]
+        },
+        {
+          "id": "shell",
+          "title": "背甲・隆起",
+          "box": [
+            900,
+            0,
+            780,
+            550
+          ]
+        },
+        {
+          "id": "feet",
+          "title": "前脚・爪",
+          "box": [
+            100,
+            430,
+            700,
+            457
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "eye",
+          "label": "目（め）",
+          "point": [
+            210,
+            310
+          ],
+          "view": "head",
+          "where": "頭の側面",
+          "simple": "周りのようすを見るところ。",
+          "detail": "頭部の色や模様には個体差がある。目の形や色だけで視力や種を判断しない。",
+          "meaning": "周囲を見る",
+          "observe": "目と頭頸部の模様を資料と比べよう。",
+          "source": "rdb"
+        },
+        {
+          "id": "ridge",
+          "label": "背甲（はいこう）",
+          "point": [
+            1120,
+            220
+          ],
+          "view": "shell",
+          "where": "背中の甲羅",
+          "simple": "体を守るかたい甲羅だよ。",
+          "detail": "カメの背甲は肋骨や背骨と一体になった構造である。本種の背甲には3本の顕著な隆起がある。隆起そのものの役割は断定しない。",
+          "meaning": "体を覆い守る",
+          "observe": "甲羅の盛り上がった筋を探そう。",
+          "source": "shell"
+        },
+        {
+          "id": "edge",
+          "label": "背甲の後縁",
+          "point": [
+            1508,
+            370
+          ],
+          "view": "shell",
+          "where": "甲羅の後ろのふち",
+          "simple": "ギザギザした形が特徴だよ。",
+          "detail": "種別資料では後縁が顕著な鋸歯状になる。形態比較の手がかりであり、ギザギザの機能はこの資料だけでは分からない。",
+          "meaning": "形態を比べる手がかり",
+          "observe": "甲羅の中央と後ろのふちを比べよう。",
+          "source": "rdb"
+        },
+        {
+          "id": "foot",
+          "label": "前脚と爪",
+          "point": [
+            603,
+            785
+          ],
+          "view": "feet",
+          "where": "体の前側の脚の先",
+          "simple": "地面を歩くときに使うよ。",
+          "detail": "森林の林床で暮らす陸生のカメ。四肢は地面を移動する器官で、図の指や爪の本数と形は独立照合が必要。",
+          "meaning": "地上を移動する",
+          "observe": "前脚の太さと爪の形を見よう。",
+          "source": "rdb"
+        }
+      ],
+      "missions": [
+        "背甲の隆起とギザギザした後縁を見つけよう。",
+        "甲羅が体の骨とつながっていることを資料で確かめよう。"
+      ],
+      "quiz": [
+        {
+          "question": "カメの甲羅は自由に脱げる？",
+          "choices": [
+            "脱げる",
+            "骨格とつながっているので脱げない",
+            "冬だけ脱げる"
+          ],
+          "correct": 1,
+          "explanation": "背甲は体の骨格と一体になっている。"
+        },
+        {
+          "question": "本種の背甲の隆起は資料では何本？",
+          "choices": [
+            "3本",
+            "1本",
+            "10本"
+          ],
+          "correct": 0,
+          "explanation": "中央と左右に1本ずつ、計3本の隆起が記載される。"
+        },
+        {
+          "question": "後縁のギザギザの働きはこの資料だけで断定できる？",
+          "choices": [
+            "必ず泳ぐため",
+            "必ず獲物を捕るため",
+            "機能の確認には追加資料が必要"
+          ],
+          "correct": 2,
+          "explanation": "特徴の記載と機能の証明は別。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "rdb",
+          "label": "環境省 第5次RDB・リュウキュウヤマガメ",
+          "url": "https://ikilog.biodic.go.jp/rl_rdb/a/938.html"
+        },
+        {
+          "id": "shell",
+          "label": "理化学研究所・カメの甲羅と骨格",
+          "url": "https://www.riken.jp/press/2013/20130709_1/index.html"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。背甲の隆起・後縁、頭頸部の模様、爪・指の本数は独立審査前。甲羅を脱げると考えない。原画で同定せず、野生個体を捕獲・移動しない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "amami-ishikawa-frog",
+      "name": "アマミイシカワガエル",
+      "scientific": "Odorrana splendida",
+      "masterSHA256": "294c0eccdbb34a4df94be9dc0fd87ea8a01cf6d8ac74c94594cf32555302ff83",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1774,
+            887
+          ]
+        },
+        {
+          "id": "head",
+          "title": "目・頭の形",
+          "box": [
+            160,
+            20,
+            650,
+            480
+          ]
+        },
+        {
+          "id": "skin",
+          "title": "背面の斑紋",
+          "box": [
+            640,
+            20,
+            740,
+            450
+          ]
+        },
+        {
+          "id": "feet",
+          "title": "指先・水かき",
+          "box": [
+            920,
+            440,
+            640,
+            440
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "eye",
+          "label": "目（め）",
+          "point": [
+            515,
+            232
+          ],
+          "view": "head",
+          "where": "頭の上側",
+          "simple": "周りのようすを見るよ。",
+          "detail": "目は視覚器官で、外から見える位置や形を観察できる。目の見え方や視力は生成画から判断しない。",
+          "meaning": "周囲を見る",
+          "observe": "左右の目の位置を探そう。",
+          "source": "rdb"
+        },
+        {
+          "id": "pattern",
+          "label": "背面の斑紋（はんもん）",
+          "point": [
+            940,
+            230
+          ],
+          "view": "skin",
+          "where": "背中の模様",
+          "simple": "緑と暗い模様の組み合わせを見よう。",
+          "detail": "種別資料では暗色斑の中心が淡く、側面が黄色みを帯びる。近縁種との識別には他の特徴や専門資料も必要で、模様の機能を断定しない。",
+          "meaning": "形態を比べる手がかり",
+          "observe": "暗い模様の中心と周囲の色を比べよう。",
+          "source": "rdb"
+        },
+        {
+          "id": "pad",
+          "label": "指先の吸盤（きゅうばん）",
+          "point": [
+            1127,
+            832
+          ],
+          "view": "feet",
+          "where": "指の先端の丸い部分",
+          "simple": "ものにくっつくのに役立つよ。",
+          "detail": "種別資料では吸盤が比較的発達している。カエル類では指先の吸盤が面への付着を助ける。付着の仕組みや強さは種ごとの検証が必要。",
+          "meaning": "面への付着を助ける",
+          "observe": "丸く広がった指先を探そう。",
+          "source": "zoo"
+        },
+        {
+          "id": "web",
+          "label": "水かき",
+          "point": [
+            1190,
+            728
+          ],
+          "view": "feet",
+          "where": "後ろ脚の指の間",
+          "simple": "水を押して泳ぐのに役立つよ。",
+          "detail": "後肢のみずかきが比較的よく発達するとの記載がある。カエル類の水かきは泳ぐときに水を押す面積を広げる。",
+          "meaning": "水中を移動する",
+          "observe": "指と指の間の膜を探そう。",
+          "source": "zoo"
+        }
+      ],
+      "missions": [
+        "後ろ脚の吸盤と水かきを区別して見つけよう。",
+        "森林と水辺の両方が必要な理由を資料から考えよう。"
+      ],
+      "quiz": [
+        {
+          "question": "吸盤がある場所は？",
+          "choices": [
+            "背中",
+            "指先",
+            "おなか"
+          ],
+          "correct": 1,
+          "explanation": "指先に丸く広がる部分がある。"
+        },
+        {
+          "question": "水かきの一般的な働きは？",
+          "choices": [
+            "水を押す面積を広げる",
+            "音を聞く",
+            "食べ物をかむ"
+          ],
+          "correct": 0,
+          "explanation": "水を押す面積が広がり、泳ぐ助けになる。"
+        },
+        {
+          "question": "このカエルの保全に大切な環境は？",
+          "choices": [
+            "乾いた砂漠",
+            "海だけ",
+            "森林ときれいな流水環境"
+          ],
+          "correct": 2,
+          "explanation": "種別資料では森林と渓流の環境が必要とされる。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "rdb",
+          "label": "環境省 第5次RDB・アマミイシカワガエル",
+          "url": "https://ikilog.biodic.go.jp/rl_rdb/a/731.html"
+        },
+        {
+          "id": "zoo",
+          "label": "上野動物園・カエルの観察ポイント",
+          "url": "https://www.tokyo-zoo.net/ueno/blog/13859/index.html"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。斑紋・鼓膜・吸盤・水かき・指の本数は独立審査前。指先の働きは一般的なカエル類の説明。原画で同定せず捕獲・移動しない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "miyako-grass-lizard",
+      "name": "ミヤコカナヘビ",
+      "scientific": "Takydromus toyamai",
+      "masterSHA256": "a0f8ed0f8c9b6a660231d8a56280fd89cf0b8132067db164dc8d8483d6c6d12c",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1774,
+            887
+          ]
+        },
+        {
+          "id": "head",
+          "title": "頭部・鱗",
+          "box": [
+            20,
+            0,
+            680,
+            450
+          ]
+        },
+        {
+          "id": "feet",
+          "title": "後脚・趾",
+          "box": [
+            550,
+            120,
+            700,
+            430
+          ]
+        },
+        {
+          "id": "tail",
+          "title": "長い尾",
+          "box": [
+            820,
+            250,
+            930,
+            570
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "eye",
+          "label": "目（め）",
+          "point": [
+            190,
+            108
+          ],
+          "view": "head",
+          "where": "頭の左右",
+          "simple": "周りを見るところ。",
+          "detail": "本種は日中に活動する。目は視覚に関わるが、視力は目の形だけでは分からない。",
+          "meaning": "周囲を見る",
+          "observe": "頭の細さと目の位置を比べよう。",
+          "source": "rdb"
+        },
+        {
+          "id": "scale",
+          "label": "鱗（うろこ）",
+          "point": [
+            540,
+            245
+          ],
+          "view": "head",
+          "where": "体の表面",
+          "simple": "体を覆う小さな鱗だよ。",
+          "detail": "爬虫類の角質化した鱗は体表を覆い、水分が失われにくくする働きがある。図の鱗列や種固有の枚数は未確認。",
+          "meaning": "体表を覆い乾燥を防ぐ",
+          "observe": "鱗の並び方を見つけよう。",
+          "source": "skin"
+        },
+        {
+          "id": "toe",
+          "label": "後脚と趾（あしゆび）",
+          "point": [
+            752,
+            435
+          ],
+          "view": "feet",
+          "where": "体の後ろ側の脚と指",
+          "simple": "地面や草の上を動くときに使うよ。",
+          "detail": "四肢は移動に関わる。種別資料では四肢が褐色を帯びることが多いとされ、指の構造や本数は専門照合が必要。",
+          "meaning": "移動する",
+          "observe": "緑の背面と褐色の脚を見比べよう。",
+          "source": "rdb"
+        },
+        {
+          "id": "tail",
+          "label": "長い尾（お）",
+          "point": [
+            1617,
+            448
+          ],
+          "view": "tail",
+          "where": "体の後ろに続く細長い部分",
+          "simple": "とても長い尾が特徴だよ。",
+          "detail": "種別資料では尾が頭胴長の約3〜3.5倍。原画から正確な比率を測定したり、この種における長い尾の適応的な理由を断定したりしない。",
+          "meaning": "体型を比べる手がかり",
+          "observe": "全体図に戻って頭から胴と尾の長さを比べよう。",
+          "source": "rdb"
+        }
+      ],
+      "missions": [
+        "全体図で胴と長い尾の関係を見つけよう。",
+        "体表の鱗と褐色の脚を観察しよう。"
+      ],
+      "quiz": [
+        {
+          "question": "資料では尾は頭胴長の何倍ほど？",
+          "choices": [
+            "約3〜3.5倍",
+            "約0.5倍",
+            "約10倍"
+          ],
+          "correct": 0,
+          "explanation": "資料にある頭胴長と尾の比率を確認しよう。"
+        },
+        {
+          "question": "爬虫類の鱗の一般的な働きは？",
+          "choices": [
+            "音を聞く",
+            "体表を覆い乾燥を防ぐ",
+            "植物のように光合成する"
+          ],
+          "correct": 1,
+          "explanation": "鱗は体表を覆い、水分が失われにくくする。"
+        },
+        {
+          "question": "長い尾の適応的な理由は絵だけで断定できる？",
+          "choices": [
+            "必ず断定できる",
+            "絵の長さを測れば理由が分かる",
+            "専門資料や調査が必要"
+          ],
+          "correct": 2,
+          "explanation": "形の観察と適応の理由の検証は別。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "rdb",
+          "label": "環境省 第5次RDB・ミヤコカナヘビ",
+          "url": "https://ikilog.biodic.go.jp/rl_rdb/a/944.html"
+        },
+        {
+          "id": "env",
+          "label": "環境省・ミヤコカナヘビ",
+          "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakokanahebi.html"
+        },
+        {
+          "id": "skin",
+          "label": "エキゾチックアニマル情報室・爬虫類の脱皮の生理",
+          "url": "https://www.exoinfo.jp/health/4242/"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。鱗列、体色、四肢・趾、尾の比率は独立審査前。画像を実寸や種の同定に使わず、野生個体を捕獲・移動しない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "iriomote-cat",
+      "name": "イリオモテヤマネコ",
+      "scientific": "Prionailurus bengalensis iriomotensis",
+      "masterSHA256": "b657994d77e3be6d27f4b2c934d44b0c5d0090ff7a25bf988be075213c5cfa1d",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1536,
+            1024
+          ]
+        },
+        {
+          "id": "head",
+          "title": "耳・目の周り",
+          "box": [
+            70,
+            20,
+            600,
+            440
+          ]
+        },
+        {
+          "id": "coat",
+          "title": "体の斑紋",
+          "box": [
+            550,
+            140,
+            700,
+            490
+          ]
+        },
+        {
+          "id": "tail",
+          "title": "尾の形",
+          "box": [
+            1000,
+            330,
+            536,
+            600
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "ear",
+          "label": "耳（みみ）",
+          "point": [
+            173,
+            90
+          ],
+          "view": "head",
+          "where": "頭の上",
+          "simple": "音を聞くところ。耳の先が丸いよ。",
+          "detail": "耳介の先は丸く短く、後ろに白斑がある。耳は音を受け取るが、この正面図だけでは耳の裏の模様を確かめられない。",
+          "meaning": "音を聞く",
+          "observe": "耳の先の形を見よう。",
+          "source": "morph"
+        },
+        {
+          "id": "eye",
+          "label": "目の周りの模様",
+          "point": [
+            291,
+            242
+          ],
+          "view": "head",
+          "where": "額から目の周り",
+          "simple": "白い模様が目印になるよ。",
+          "detail": "額や目の周囲の白い斑紋は形態比較の手がかり。模様の適応的な理由は資料だけでは断定しない。",
+          "meaning": "形を比べる手がかり",
+          "observe": "目の周りと額の模様を探そう。",
+          "source": "morph"
+        },
+        {
+          "id": "spots",
+          "label": "体の斑紋（はんもん）",
+          "point": [
+            890,
+            330
+          ],
+          "view": "coat",
+          "where": "背中から体側",
+          "simple": "暗い色の模様があるよ。",
+          "detail": "淡褐色の地に暗褐色の斑紋がある。図の模様の位置や濃さは独立審査前。保護色としての効果はこの絵からは判断しない。",
+          "meaning": "形態を比べる手がかり",
+          "observe": "背と体側の模様を比べよう。",
+          "source": "morph"
+        },
+        {
+          "id": "tail",
+          "label": "尾（お）",
+          "point": [
+            1370,
+            694
+          ],
+          "view": "tail",
+          "where": "体の後ろ",
+          "simple": "太く見える尾だよ。",
+          "detail": "毛が長く、イエネコより尾の先まで太く見えると説明される。尾の個別の機能や形の理由を原画から断定しない。",
+          "meaning": "体型を比べる手がかり",
+          "observe": "尾の先と根元の太さを比べよう。",
+          "source": "morph"
+        }
+      ],
+      "missions": [
+        "丸い耳と額の白い模様を探そう。",
+        "体の斑紋と太い尾を資料と比べよう。"
+      ],
+      "quiz": [
+        {
+          "question": "耳の先は資料ではどんな形？",
+          "choices": [
+            "丸い",
+            "針のように細い",
+            "羽の形"
+          ],
+          "correct": 0,
+          "explanation": "先が丸く短い耳が特徴。"
+        },
+        {
+          "question": "環境省の資料による食物は？",
+          "choices": [
+            "木の蜜だけ",
+            "さまざまな動物",
+            "米だけ"
+          ],
+          "correct": 1,
+          "explanation": "小型哺乳類・鳥・カエルなど多様な動物を食べる。"
+        },
+        {
+          "question": "この原画だけで野生のネコを同定できる？",
+          "choices": [
+            "必ずできる",
+            "尾だけでできる",
+            "専門資料が必要"
+          ],
+          "correct": 2,
+          "explanation": "生成原画を同定に使わない。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "morph",
+          "label": "九州森林管理局・イリオモテヤマネコの形態",
+          "url": "https://www.rinya.maff.go.jp/kyusyu/keikaku/hogorin/kisyousyu/iriomoteyamaneko.html"
+        },
+        {
+          "id": "env",
+          "label": "環境省・イリオモテヤマネコ",
+          "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/iriomoteyamaneko.html"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。部位の形態・色彩・比率は独立審査前。一般的な器官の働きと種固有の特徴を区別する。原画を同定・採取・捕獲に使わない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "bonin-flying-fox",
+      "name": "オガサワラオオコウモリ",
+      "scientific": "Pteropus pselaphon",
+      "masterSHA256": "b2500d2ee1a03f4736ad388fb62bc42f306d00b1699e74e93ba5214981a33839",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1536,
+            1024
+          ]
+        },
+        {
+          "id": "head",
+          "title": "顔・体毛",
+          "box": [
+            440,
+            560,
+            620,
+            464
+          ]
+        },
+        {
+          "id": "wing",
+          "title": "たたんだ翼膜",
+          "box": [
+            430,
+            180,
+            590,
+            480
+          ]
+        },
+        {
+          "id": "feet",
+          "title": "後足・枝につかまる姿",
+          "box": [
+            470,
+            0,
+            620,
+            460
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "mouth",
+          "label": "口（くち）",
+          "point": [
+            835,
+            942
+          ],
+          "view": "head",
+          "where": "頭の先",
+          "simple": "果実などを食べる口。",
+          "detail": "本種は植物の果実や花蜜、葉を主に食べる。図に描かれた口の形や歯の詳細は独立審査前。",
+          "meaning": "食物を取り込む",
+          "observe": "鼻と口の位置を見よう。",
+          "source": "env"
+        },
+        {
+          "id": "fur",
+          "label": "体毛（たいもう）",
+          "point": [
+            754,
+            687
+          ],
+          "view": "head",
+          "where": "頭から胴を覆う毛",
+          "simple": "暗い毛の中に明るい毛が混じるよ。",
+          "detail": "全身の暗褐色の毛に光沢のある灰白色の毛が混じる。毛色の役割を絵だけで断定しない。",
+          "meaning": "体表を覆う",
+          "observe": "暗い毛と明るい毛を見比べよう。",
+          "source": "env"
+        },
+        {
+          "id": "wing",
+          "label": "翼膜（よくまく）",
+          "point": [
+            738,
+            398
+          ],
+          "view": "wing",
+          "where": "たたんだ翼の膜",
+          "simple": "広げて飛ぶための翼だよ。",
+          "detail": "コウモリ類では指の間などに広がる膜が翼を構成する。この原画は翼をたたんだ状態で、内部の骨や膜の正確な構造は確認できない。",
+          "meaning": "飛ぶための翼",
+          "observe": "膜の折り重なりを探そう。",
+          "source": "wing"
+        },
+        {
+          "id": "foot",
+          "label": "後足（あとあし）",
+          "point": [
+            810,
+            64
+          ],
+          "view": "feet",
+          "where": "枝につかまる足",
+          "simple": "木にぶら下がって休むときに使うよ。",
+          "detail": "本種は日中に樹林内で木にぶら下がって休息する。原画の足指や爪の形は独立審査前。",
+          "meaning": "休息時に枝をつかむ",
+          "observe": "枝にかかる足指を見よう。",
+          "source": "env"
+        }
+      ],
+      "missions": [
+        "枝をつかむ後足と翼膜を見つけよう。",
+        "飛ぶときと休むときの翼の使い方を考えよう。"
+      ],
+      "quiz": [
+        {
+          "question": "日中はどんな姿で休む？",
+          "choices": [
+            "木にぶら下がる",
+            "水底に沈む",
+            "土に根を張る"
+          ],
+          "correct": 0,
+          "explanation": "木にぶら下がって休む。"
+        },
+        {
+          "question": "翼膜の働きは？",
+          "choices": [
+            "葉をつくる",
+            "飛ぶ",
+            "花粉をつくる"
+          ],
+          "correct": 1,
+          "explanation": "翼膜は飛行に関わる。"
+        },
+        {
+          "question": "主な食物は？",
+          "choices": [
+            "石",
+            "魚だけ",
+            "果実や花蜜、葉"
+          ],
+          "correct": 2,
+          "explanation": "植物の果実や花蜜、葉を主に食べる。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "env",
+          "label": "環境省・オガサワラオオコウモリ（形態・生活）",
+          "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/ogasawaraokomori.html"
+        },
+        {
+          "id": "wing",
+          "label": "相模原市立博物館・コウモリの飛膜（一般）",
+          "url": "https://www.sagami-portal.com/city/scmblog/archives/11012"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。部位の形態・色彩・比率は独立審査前。一般的な器官の働きと種固有の特徴を区別する。原画を同定・採取・捕獲に使わない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "bonin-pigeon",
+      "name": "アカガシラカラスバト",
+      "scientific": "Columba janthina nitens",
+      "masterSHA256": "a700d30818abc8671ffe315ff6d3ea8e34bd4571d50a9eb406a021c58b89f654",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1536,
+            1024
+          ]
+        },
+        {
+          "id": "head",
+          "title": "頭部・くちばし",
+          "box": [
+            190,
+            0,
+            640,
+            480
+          ]
+        },
+        {
+          "id": "wing",
+          "title": "翼の羽毛",
+          "box": [
+            600,
+            260,
+            820,
+            620
+          ]
+        },
+        {
+          "id": "feet",
+          "title": "脚と趾",
+          "box": [
+            300,
+            590,
+            720,
+            434
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "beak",
+          "label": "くちばし",
+          "point": [
+            263,
+            134
+          ],
+          "view": "head",
+          "where": "頭の先",
+          "simple": "木の実などを食べるときに使うよ。",
+          "detail": "黒い嘴が特徴で、木の実を主に食べる森林性の鳥。図の嘴の形や色は独立審査前。",
+          "meaning": "食物を取る",
+          "observe": "黒いくちばしを探そう。",
+          "source": "env"
+        },
+        {
+          "id": "neck",
+          "label": "頭と首の羽色",
+          "point": [
+            480,
+            198
+          ],
+          "view": "head",
+          "where": "頭上から首",
+          "simple": "赤褐色の頭と光沢のある羽が目印。",
+          "detail": "頭部はワインレッドで頭から胸に紫〜緑の金属光沢がある。色の見え方と適応的な理由は区別して考える。",
+          "meaning": "形態を比べる手がかり",
+          "observe": "赤褐色と緑の光沢を見比べよう。",
+          "source": "rdb"
+        },
+        {
+          "id": "wing",
+          "label": "翼（つばさ）",
+          "point": [
+            898,
+            523
+          ],
+          "view": "wing",
+          "where": "体の左右の折りたたんだ翼",
+          "simple": "飛ぶための羽が並ぶよ。",
+          "detail": "鳥の前肢は羽毛に覆われた翼である。図は折りたたんだ翼で、羽の種類と並びは専門照合前。",
+          "meaning": "空を飛ぶ",
+          "observe": "重なる羽の向きを観察しよう。",
+          "source": "wing"
+        },
+        {
+          "id": "feet",
+          "label": "脚と趾（あしゆび）",
+          "point": [
+            660,
+            926
+          ],
+          "view": "feet",
+          "where": "体の下の脚と指",
+          "simple": "歩いたり、止まったりするときに使う。",
+          "detail": "第5次RDBでは脚は暗紫色と記載される。趾の本数・関節・色の描写は独立審査前。",
+          "meaning": "移動・支持",
+          "observe": "脚の色と指の向きを見よう。",
+          "source": "rdb"
+        }
+      ],
+      "missions": [
+        "赤褐色の頭と黒いくちばしを見つけよう。",
+        "翼の羽毛と脚を比べ、働きの違いを考えよう。"
+      ],
+      "quiz": [
+        {
+          "question": "頭上の色の特徴は？",
+          "choices": [
+            "ぶどう赤褐色",
+            "白だけ",
+            "黄色だけ"
+          ],
+          "correct": 0,
+          "explanation": "頭はワインレッドを呈する。"
+        },
+        {
+          "question": "主な食物は？",
+          "choices": [
+            "砂",
+            "木の実",
+            "石"
+          ],
+          "correct": 1,
+          "explanation": "森林の木の実を主に食べる。"
+        },
+        {
+          "question": "飛ぶ働きを担う器官は？",
+          "choices": [
+            "くちばし",
+            "脚だけ",
+            "翼"
+          ],
+          "correct": 2,
+          "explanation": "鳥の翼は前肢が変化した構造である。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "env",
+          "label": "環境省・アカガシラカラスバト",
+          "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html"
+        },
+        {
+          "id": "rdb",
+          "label": "環境省 第5次RDB・アカガシラカラスバト",
+          "url": "https://ikilog.biodic.go.jp/rl_rdb/a/777.html"
+        },
+        {
+          "id": "wing",
+          "label": "神奈川県立生命の星・地球博物館・鳥類の翼",
+          "url": "https://nh.kanagawa-museum.jp/exhibition/permanent/life.html"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。部位の形態・色彩・比率は独立審査前。一般的な器官の働きと種固有の特徴を区別する。原画を同定・採取・捕獲に使わない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "kitadake-flower",
+      "name": "キタダケソウ",
+      "scientific": "Callianthemum hondoense",
+      "masterSHA256": "74eeb16bba31c1795b87178de152c6d8464714c4b0a493cdeae4fd448f95df72",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1536,
+            1024
+          ]
+        },
+        {
+          "id": "flower",
+          "title": "花弁・花の中心",
+          "box": [
+            400,
+            5,
+            560,
+            440
+          ]
+        },
+        {
+          "id": "leaf",
+          "title": "根生葉",
+          "box": [
+            730,
+            430,
+            680,
+            570
+          ]
+        },
+        {
+          "id": "stem",
+          "title": "花を支える茎",
+          "box": [
+            360,
+            250,
+            780,
+            730
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "petal",
+          "label": "花弁（かべん）",
+          "point": [
+            816,
+            146
+          ],
+          "view": "flower",
+          "where": "花の白い部分",
+          "simple": "花びらの数や形を見よう。",
+          "detail": "環境省資料では花弁は6〜8枚。一般に花弁は花粉媒介者への目印になることがあるが、本種での役割は個別の資料で確認する。",
+          "meaning": "花の特徴を比べる",
+          "observe": "白い花弁を一枚ずつ数えよう。",
+          "source": "env"
+        },
+        {
+          "id": "stamen",
+          "label": "雄しべ（おしべ）",
+          "point": [
+            686,
+            235
+          ],
+          "view": "flower",
+          "where": "花の中心近く",
+          "simple": "花粉をつくるところだよ。",
+          "detail": "雄しべの先の葯で花粉がつくられる。原画の雄しべ・雌しべの配置や数は独立審査前。",
+          "meaning": "花粉をつくる",
+          "observe": "黄色い葯を探そう。",
+          "source": "flower"
+        },
+        {
+          "id": "leaf",
+          "label": "葉（は）",
+          "point": [
+            1110,
+            625
+          ],
+          "view": "leaf",
+          "where": "株の根元付近から伸びる葉",
+          "simple": "日光を受けて養分をつくるよ。",
+          "detail": "一般に緑の葉では光合成が行われる。根生葉の複葉構造や切れ込みは専門資料と照合する。",
+          "meaning": "光合成で養分をつくる",
+          "observe": "細かく分かれた葉を見よう。",
+          "source": "leaf"
+        },
+        {
+          "id": "stem",
+          "label": "茎（くき）",
+          "point": [
+            692,
+            460
+          ],
+          "view": "stem",
+          "where": "花を支える細い部分",
+          "simple": "花を支え、水を運ぶ通り道でもあるよ。",
+          "detail": "茎は地上部を支え、根から吸収した水などが通る。茎の毛や葉の付き方は独立審査前。",
+          "meaning": "花を支え水を運ぶ",
+          "observe": "花から株の根元へ茎をたどろう。",
+          "source": "leaf"
+        }
+      ],
+      "missions": [
+        "白い花弁と黄色い雄しべを見分けよう。",
+        "根元の葉と花を支える茎を比べよう。"
+      ],
+      "quiz": [
+        {
+          "question": "資料にある花弁の枚数は？",
+          "choices": [
+            "6〜8枚",
+            "1枚だけ",
+            "20枚以上"
+          ],
+          "correct": 0,
+          "explanation": "環境省資料では6〜8枚。"
+        },
+        {
+          "question": "花粉をつくるのは？",
+          "choices": [
+            "葉の先",
+            "雄しべの葯",
+            "茎の毛"
+          ],
+          "correct": 1,
+          "explanation": "雄しべの葯で花粉がつくられる。"
+        },
+        {
+          "question": "高山植物を観察するときは？",
+          "choices": [
+            "採取する",
+            "踏み込む",
+            "決められた道から観察する"
+          ],
+          "correct": 2,
+          "explanation": "盗掘や踏み込みを避ける。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "env",
+          "label": "環境省・キタダケソウ",
+          "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/kitadakeso.html"
+        },
+        {
+          "id": "flower",
+          "label": "花のつくりと実のでき方",
+          "url": "https://kids.yahoo.co.jp/study/science/sci022.html"
+        },
+        {
+          "id": "leaf",
+          "label": "植物の体のはたらきと光合成",
+          "url": "https://kids.yahoo.co.jp/study/science/sci029.html"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。部位の形態・色彩・比率は独立審査前。一般的な器官の働きと種固有の特徴を区別する。原画を同定・採取・捕獲に使わない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "tsukumo-pasque-flower",
+      "name": "ツクモグサ",
+      "scientific": "Pulsatilla nipponica",
+      "masterSHA256": "58e0ac25c6db793fbd501862399f2038d1140971dd1087b4f57528ab0c0fa1d2",
+      "nativePixels": [
+        1091,
+        1442
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1091,
+            1442
+          ]
+        },
+        {
+          "id": "flower",
+          "title": "萼片・花の中心",
+          "box": [
+            240,
+            0,
+            670,
+            480
+          ]
+        },
+        {
+          "id": "leaf",
+          "title": "根出葉",
+          "box": [
+            530,
+            770,
+            555,
+            610
+          ]
+        },
+        {
+          "id": "stem",
+          "title": "茎と茎葉",
+          "box": [
+            190,
+            400,
+            710,
+            570
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "sepal",
+          "label": "萼片（がくへん）",
+          "point": [
+            372,
+            311
+          ],
+          "view": "flower",
+          "where": "花の外側の黄白色の部分",
+          "simple": "花びらのように見える部分。外側の白い毛にも注目。",
+          "detail": "本種の萼片の背面には白い長毛が密生する。花弁と萼片を区別し、毛の具体的な適応機能は資料で確認する。",
+          "meaning": "形態を比べる手がかり",
+          "observe": "花の外側に描かれた毛を探そう。",
+          "source": "rdb"
+        },
+        {
+          "id": "stamen",
+          "label": "雄しべ（おしべ）",
+          "point": [
+            552,
+            279
+          ],
+          "view": "flower",
+          "where": "花の中心近く",
+          "simple": "花粉をつくるところ。",
+          "detail": "一般に雄しべの葯で花粉がつくられる。図の雄しべと雌しべの形は専門照合前。",
+          "meaning": "花粉をつくる",
+          "observe": "花の中心と外側を比べよう。",
+          "source": "flower"
+        },
+        {
+          "id": "leaf",
+          "label": "根出葉（こんしゅつよう）",
+          "point": [
+            827,
+            1040
+          ],
+          "view": "leaf",
+          "where": "株の根元から伸びる葉",
+          "simple": "緑の葉は光合成をするよ。",
+          "detail": "根出葉は1回3出複葉と記載される。緑の葉は光合成を行うが、生成画から正確な葉の分かれ方を判定しない。",
+          "meaning": "光合成で養分をつくる",
+          "observe": "小葉と葉の切れ込みを資料と比べよう。",
+          "source": "rdb"
+        },
+        {
+          "id": "stem",
+          "label": "茎（くき）",
+          "point": [
+            478,
+            760
+          ],
+          "view": "stem",
+          "where": "花と根元をつなぐ部分",
+          "simple": "花や葉を支えるよ。",
+          "detail": "茎は地上部を支え、水などの通り道にもなる。茎葉は3全裂と記載されるが、図の形は独立審査前。",
+          "meaning": "地上部を支え水を運ぶ",
+          "observe": "茎と途中にある葉の位置を見よう。",
+          "source": "leaf"
+        }
+      ],
+      "missions": [
+        "花の外側と白い毛を見つけよう。",
+        "根出葉と茎葉の位置の違いを資料と比べよう。"
+      ],
+      "quiz": [
+        {
+          "question": "萼片の背面にある特徴は？",
+          "choices": [
+            "白い長毛",
+            "魚の鱗",
+            "透明な翅"
+          ],
+          "correct": 0,
+          "explanation": "白い長毛が密生する。"
+        },
+        {
+          "question": "根出葉の形は資料では？",
+          "choices": [
+            "一本の針だけ",
+            "1回3出複葉",
+            "円形一枚だけ"
+          ],
+          "correct": 1,
+          "explanation": "第5次RDBに1回3出複葉と記載される。"
+        },
+        {
+          "question": "毛の適応的な理由はこの絵だけで分かる？",
+          "choices": [
+            "必ず分かる",
+            "色だけで分かる",
+            "追加資料や調査が必要"
+          ],
+          "correct": 2,
+          "explanation": "形態の記載と機能の証明は別。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "rdb",
+          "label": "環境省 第5次RDB・ツクモグサ",
+          "url": "https://ikilog.biodic.go.jp/rl_rdb/c/821.html"
+        },
+        {
+          "id": "flower",
+          "label": "花のつくりと実のでき方",
+          "url": "https://kids.yahoo.co.jp/study/science/sci022.html"
+        },
+        {
+          "id": "leaf",
+          "label": "植物の体のはたらきと光合成",
+          "url": "https://kids.yahoo.co.jp/study/science/sci029.html"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。部位の形態・色彩・比率は独立審査前。一般的な器官の働きと種固有の特徴を区別する。原画を同定・採取・捕獲に使わない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "hanashinobu",
+      "name": "ハナシノブ",
+      "scientific": "Polemonium kiushianum",
+      "masterSHA256": "99ba49cef86d719e22b236a91963ae6fc2100c7bf40d016a4105d088d53e6cd0",
+      "nativePixels": [
+        1086,
+        1448
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1086,
+            1448
+          ]
+        },
+        {
+          "id": "flower",
+          "title": "花冠・雄しべ",
+          "box": [
+            240,
+            0,
+            570,
+            520
+          ]
+        },
+        {
+          "id": "leaf",
+          "title": "下部の葉",
+          "box": [
+            20,
+            885,
+            1040,
+            480
+          ]
+        },
+        {
+          "id": "stem",
+          "title": "茎・葉の位置",
+          "box": [
+            290,
+            400,
+            610,
+            660
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "corolla",
+          "label": "花冠（かかん）",
+          "point": [
+            384,
+            246
+          ],
+          "view": "flower",
+          "where": "青紫色の花",
+          "simple": "花びら全体の形を見よう。",
+          "detail": "花冠は青紫色で5裂する。一般に花の色や形は花粉媒介者への目印になることがある。種固有の花冠の構造は独立審査前。",
+          "meaning": "花の形を比べる",
+          "observe": "花冠の裂片を数えてみよう。",
+          "source": "env"
+        },
+        {
+          "id": "stamen",
+          "label": "雄しべ（おしべ）",
+          "point": [
+            347,
+            267
+          ],
+          "view": "flower",
+          "where": "花の中心付近",
+          "simple": "花粉をつくるところ。",
+          "detail": "雄しべの葯で花粉がつくられる。画像内の葯の形と数は独立審査前。",
+          "meaning": "花粉をつくる",
+          "observe": "花冠と中心の色を見比べよう。",
+          "source": "flower"
+        },
+        {
+          "id": "leaf",
+          "label": "葉の裂片（れっぺん）",
+          "point": [
+            831,
+            1065
+          ],
+          "view": "leaf",
+          "where": "下の方にある羽状に分かれた葉",
+          "simple": "緑の葉は養分をつくるよ。",
+          "detail": "下部の葉は羽状に全裂し、裂片は5〜11対と記載される。葉の一般的な働きは光合成である。",
+          "meaning": "光合成で養分をつくる",
+          "observe": "葉の左右の裂片を資料と比べよう。",
+          "source": "env"
+        },
+        {
+          "id": "stem",
+          "label": "茎（くき）",
+          "point": [
+            523,
+            749
+          ],
+          "view": "stem",
+          "where": "花と葉を支える直立した部分",
+          "simple": "花や葉を支え、水を通すよ。",
+          "detail": "茎は地上部を支え、水などを運ぶ。上部ほど葉が小さく、葉柄がなくなる特徴も資料で確認しよう。",
+          "meaning": "支えと水の移動",
+          "observe": "茎の上と下の葉を比べよう。",
+          "source": "leaf"
+        }
+      ],
+      "missions": [
+        "青紫色の花冠とその中心を見よう。",
+        "茎の上と下で葉の大きさを比べよう。"
+      ],
+      "quiz": [
+        {
+          "question": "花冠は資料では何裂？",
+          "choices": [
+            "5裂",
+            "2裂",
+            "12裂"
+          ],
+          "correct": 0,
+          "explanation": "青紫色の5裂花冠と記載される。"
+        },
+        {
+          "question": "下部の葉の裂片は何対ほど？",
+          "choices": [
+            "1対だけ",
+            "5〜11対",
+            "50対以上"
+          ],
+          "correct": 1,
+          "explanation": "環境省資料では5〜11対。"
+        },
+        {
+          "question": "葉で光を使って養分をつくる働きは？",
+          "choices": [
+            "遊泳",
+            "換羽",
+            "光合成"
+          ],
+          "correct": 2,
+          "explanation": "緑の葉では光合成が行われる。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "env",
+          "label": "環境省・ハナシノブ",
+          "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/hanashinobu.html"
+        },
+        {
+          "id": "flower",
+          "label": "花のつくりと実のでき方",
+          "url": "https://kids.yahoo.co.jp/study/science/sci022.html"
+        },
+        {
+          "id": "leaf",
+          "label": "植物の体のはたらきと光合成",
+          "url": "https://kids.yahoo.co.jp/study/science/sci029.html"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。部位の形態・色彩・比率は独立審査前。一般的な器官の働きと種固有の特徴を区別する。原画を同定・採取・捕獲に使わない。"
+    }
+  ],
+  "dedicated": [
+    {
+      "speciesId": "sharp-diving-beetle",
+      "id": "swim-original",
+      "title": "遊泳毛・専用原画",
+      "file": "swim-original.png",
+      "sha256": "71764ff3a2b271b2b70435469633589ed82ad2791c7102db3f50b8d04bdefea3",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "hindleg": [
+          1030,
+          650
+        ]
+      },
+      "source": "swimming",
+      "note": "独立生成した後脚の拡大原画候補。元原画の切り出しではない。関節・跗節・遊泳毛の位置や数などは専門照合前。実物の顕微鏡写真ではない。"
+    },
+    {
+      "speciesId": "sharp-diving-beetle",
+      "id": "head-original",
+      "title": "頭部・専用原画",
+      "file": "head-original.png",
+      "sha256": "3f9970390d6f546087577e5e704396b19a8e3e246db0d2d7ef5fbcde70dc168f",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "eye": [
+          480,
+          475
+        ],
+        "antenna": [
+          320,
+          140
+        ],
+        "pronotum": [
+          780,
+          840
+        ]
+      },
+      "source": "kyoto",
+      "note": "独立生成した頭部と前胸の候補。複眼・触角・前胸背板の位置を観察する。口器・触角節数・頭部斑紋・縁取りの種固有の形態は独立審査前。顕微鏡写真ではない。"
+    },
+    {
+      "speciesId": "sharp-diving-beetle",
+      "id": "elytra-original",
+      "title": "上翅・専用原画",
+      "file": "elytra-original.png",
+      "sha256": "bb41cd3bf450196c068af7f059bfbd55a3a3bc39c0f092d79d2796c7c14f3143",
+      "nativePixels": [
+        1024,
+        1536
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "elytra": [
+          370,
+          700
+        ],
+        "margin": [
+          60,
+          620
+        ]
+      },
+      "source": "kyoto",
+      "note": "独立生成した上翅の拡大原画候補。中央の境目、黄色い側縁、表面の点刻を観察する。点刻の並び・色・形状・亜種差は専門審査前。実物の顕微鏡写真ではない。"
+    },
+    {
+      "speciesId": "amami-rabbit",
+      "id": "rabbit-head-original",
+      "title": "頭部・専用原画",
+      "file": "rabbit-head-original.png",
+      "sha256": "1458e6c6525fd349de93797770499263f549ddd19c77202d553130039af1a7ae",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "ear": [
+          1110,
+          190
+        ],
+        "eye": [
+          640,
+          480
+        ],
+        "fur": [
+          1190,
+          620
+        ]
+      },
+      "source": "awcc",
+      "note": "独立生成したアマミノクロウサギの頭部候補。耳・目・体毛を観察する。耳介と眼の相対的な大きさ、鼻面、毛色と毛の質は独立審査前。実物の拡大写真ではない。"
+    },
+    {
+      "speciesId": "amami-rabbit",
+      "id": "rabbit-paw-original",
+      "title": "前脚・爪・専用原画",
+      "file": "rabbit-paw-original.png",
+      "sha256": "d8ed813565c5061cc20fe283d5c07ecc48c029d16b02e8551cf753844df13c2b",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "claw": [
+          395,
+          795
+        ]
+      },
+      "source": "awcc",
+      "note": "独立生成した前脚・爪の候補。見えている爪の形を観察する。指・爪の数、長さ、曲がり、毛並み、種固有の形態は独立審査前。実物写真・実寸測定には使用しない。"
+    },
+    {
+      "speciesId": "amami-rabbit",
+      "id": "rabbit-fur-original",
+      "title": "体毛・専用原画",
+      "file": "rabbit-fur-original.png",
+      "sha256": "464a101c4aa3b12d699db628d0244667f1cd7f0c17d42dc9b9ca78a0b5237c25",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "fur": [
+          780,
+          520
+        ]
+      },
+      "source": "forest",
+      "note": "独立生成した黒褐色の体毛の拡大候補。毛並みと色の違いを観察する。実際の毛の密度・太さ・色・種固有の特徴は科学審査前で、実物写真や実寸測定には使用しない。"
+    },
+    {
+      "speciesId": "japanese-ptarmigan",
+      "id": "ptarmigan-feet-original",
+      "title": "冬の足・羽毛・専用原画",
+      "file": "ptarmigan-feet-original.png",
+      "sha256": "27c35aa488aa3d58a9a61e568ced2dd02aebb902725d5dff475daaa4ec58ac8a",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "foot": [
+          1000,
+          725
+        ]
+      },
+      "source": "zoo",
+      "note": "足と指先を覆う羽毛の独立生成候補。足全体の比率、趾・爪の数と露出、羽毛の形状は独立科学審査前。哺乳類の足のように見える可能性があり、実物写真・種同定・実寸測定に使わない。"
+    },
+    {
+      "speciesId": "japanese-ptarmigan",
+      "id": "ptarmigan-head-original",
+      "title": "冬羽の頭部・専用原画",
+      "file": "ptarmigan-head-original.png",
+      "sha256": "688ad16d2c35436c604d0e9871478257358e31eb1239a49108d95fb7b1d61112",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "eye": [
+          690,
+          353
+        ],
+        "beak": [
+          230,
+          465
+        ]
+      },
+      "source": "rdb",
+      "note": "冬羽の雄を想定した頭部の独立生成候補。くちばし先端の曲がり・頭部とくちばしの比率・黒い過眼線・眼上部の描写を専門資料と照合する。猛禽類のような形に見える可能性があり、種同定・実寸測定・実物写真として使用しない。"
+    },
+    {
+      "speciesId": "japanese-ptarmigan",
+      "id": "ptarmigan-plumage-original",
+      "title": "冬羽と尾・専用原画",
+      "file": "ptarmigan-plumage-original.png",
+      "sha256": "9ee95811e8a6d417fa1359aa563c9394a491d056fb700db4ff05546b4cddd71e",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "feather": [
+          1060,
+          630
+        ]
+      },
+      "source": "rdb",
+      "note": "白い羽と黒い尾羽を観察する独立生成候補。尾羽の本数・配列・露出、白い羽の重なり、種固有の冬羽の形態は独立審査前。実物写真、種同定、実寸測定に使用しない。"
+    }
+  ],
+  "comparisonPairs": [
+    {
+      "id": "water-movement",
+      "title": "水の中をどう進む？",
+      "items": [
+        {
+          "speciesId": "sharp-diving-beetle",
+          "partId": "hindleg"
+        },
+        {
+          "speciesId": "giant-salamander",
+          "partId": "tail"
+        }
+      ],
+      "question": "水中で移動する2種。どんな形の部位を使っているかな？",
+      "look": "平たい後脚と尾の形、体に付く位置を見比べよう。"
+    },
+    {
+      "id": "ground-movement",
+      "title": "地面で使う脚と爪",
+      "items": [
+        {
+          "speciesId": "amami-rabbit",
+          "partId": "claw"
+        },
+        {
+          "speciesId": "ryukyu-leaf-turtle",
+          "partId": "foot"
+        }
+      ],
+      "question": "土を掘る爪と、地面を移動する前脚。共通して見える特徴は？",
+      "look": "爪の形や脚の先のつくりに注目しよう。図だけから力の強さを比べない。"
+    },
+    {
+      "id": "body-cover",
+      "title": "毛と羽で体を覆う",
+      "items": [
+        {
+          "speciesId": "amami-rabbit",
+          "partId": "fur"
+        },
+        {
+          "speciesId": "japanese-ptarmigan",
+          "partId": "feather"
+        }
+      ],
+      "question": "体を覆う毛と冬羽には、どんな見た目の違いがある？",
+      "look": "毛や羽の重なり方・色を比べよう。絵の色だけで保温力は判断できない。"
+    },
+    {
+      "id": "flight",
+      "title": "空を飛ぶ翼の形",
+      "items": [
+        {
+          "speciesId": "bonin-flying-fox",
+          "partId": "wing"
+        },
+        {
+          "speciesId": "bonin-pigeon",
+          "partId": "wing"
+        }
+      ],
+      "question": "どちらも飛ぶための翼。つくりの違いはどこに見える？",
+      "look": "翼膜の形と、羽が重なる翼の形を見比べよう。"
+    },
+    {
+      "id": "tips",
+      "title": "指先の形と働き",
+      "items": [
+        {
+          "speciesId": "amami-ishikawa-frog",
+          "partId": "pad"
+        },
+        {
+          "speciesId": "miyako-grass-lizard",
+          "partId": "toe"
+        }
+      ],
+      "question": "指先の形に注目すると、どんな違いを見つけられる？",
+      "look": "カエルの広がった指先とカナヘビのあしゆびを見よう。"
+    },
+    {
+      "id": "hearing",
+      "title": "音を聞く耳",
+      "items": [
+        {
+          "speciesId": "amami-rabbit",
+          "partId": "ear"
+        },
+        {
+          "speciesId": "iriomote-cat",
+          "partId": "ear"
+        }
+      ],
+      "question": "耳の輪郭と頭に付く位置は、どのように違って見える？",
+      "look": "耳の大きさを頭との関係で見る。図の倍率は違うので実寸を比べない。"
+    },
+    {
+      "id": "flower-centres",
+      "title": "花粉をつくる雄しべ①",
+      "items": [
+        {
+          "speciesId": "bonin-melastome",
+          "partId": "stamen"
+        },
+        {
+          "speciesId": "tsukumo-pasque-flower",
+          "partId": "stamen"
+        }
+      ],
+      "question": "花の中心にある雄しべの形や並び方を比べてみよう。",
+      "look": "葯と柄、花の中心と外側の違いを探そう。"
+    },
+    {
+      "id": "flower-centres-2",
+      "title": "花粉をつくる雄しべ②",
+      "items": [
+        {
+          "speciesId": "kitadake-flower",
+          "partId": "stamen"
+        },
+        {
+          "speciesId": "hanashinobu",
+          "partId": "stamen"
+        }
+      ],
+      "question": "同じ働きをする雄しべでも、どんな見え方の違いがある？",
+      "look": "雄しべの位置と花びら・花冠の関係を見よう。"
+    }
+  ],
+  "habitatInquiries": [
+    {
+      "id": "paddle",
+      "speciesId": "sharp-diving-beetle",
+      "partId": "hindleg",
+      "title": "水を押す脚",
+      "context": "水の中で移動するゲンゴロウ。",
+      "predict": "脚で水を押すなら、どんな形が使いやすいと思う？",
+      "limit": "図の毛の本数や泳ぐ速さは確認できない。資料はゲンゴロウ類についての説明も含む。",
+      "transfer": "水を押すオールと脚の共通点を、形と働きの言葉で説明してみよう。"
+    },
+    {
+      "id": "burrow",
+      "speciesId": "amami-rabbit",
+      "partId": "claw",
+      "title": "土を掘る爪",
+      "context": "休息や繁殖のために巣穴を掘るアマミノクロウサギ。",
+      "predict": "土を掘るとき、脚の先のどんな特徴が役立つと思う？",
+      "limit": "画像だけでは爪の強度、正確な本数や長さは分からない。",
+      "transfer": "身近な道具で土を掘るものを思い出し、爪との共通点と違いを話そう。"
+    },
+    {
+      "id": "winter",
+      "speciesId": "japanese-ptarmigan",
+      "partId": "foot",
+      "title": "寒い場所で過ごす足",
+      "context": "寒さに耐えて暮らすライチョウ。",
+      "predict": "足を羽毛が覆っていると、どんなことが考えられる？",
+      "limit": "羽の量や保温効果の大きさは図だけで測定できない。",
+      "transfer": "手袋など、体を覆うものの働きを思い出して、足のつくりとの共通点を説明しよう。"
+    },
+    {
+      "id": "river-tail",
+      "speciesId": "giant-salamander",
+      "partId": "tail",
+      "title": "水中を移動する尾",
+      "context": "水中を移動するオオサンショウウオ。",
+      "predict": "尾を動かして進むとき、どのような形が役立ちそう？",
+      "limit": "尾の動き方、推進力や泳ぐ速さは静止画だけでは確かめられない。",
+      "transfer": "ゲンゴロウの脚と比べ、水を押して移動するという共通点を説明しよう。"
+    },
+    {
+      "id": "forest-floor",
+      "speciesId": "ryukyu-leaf-turtle",
+      "partId": "foot",
+      "title": "林床を歩く脚",
+      "context": "森林の林床で暮らすリュウキュウヤマガメ。",
+      "predict": "地面を歩く脚には、どんな特徴が見つかるかな？",
+      "limit": "指や爪の本数、歩行能力の違いは生成画像だけで判断しない。",
+      "transfer": "アマミノクロウサギの爪と見比べ、地面で使う部位の共通点と働きの違いを説明しよう。"
+    },
+    {
+      "id": "clinging",
+      "speciesId": "amami-ishikawa-frog",
+      "partId": "pad",
+      "title": "面に付く指先",
+      "context": "指先に吸盤があるアマミイシカワガエル。",
+      "predict": "指先が広がった形にはどんな働きがありそう？",
+      "limit": "どの面にどれくらい強く付けるかは、形の観察だけでは分からない。",
+      "transfer": "カナヘビのあしゆびと比べ、見える形と資料で分かった働きを分けて説明しよう。"
+    },
+    {
+      "id": "resting",
+      "speciesId": "bonin-flying-fox",
+      "partId": "foot",
+      "title": "枝につかまる足",
+      "context": "日中は木にぶら下がって休息するオガサワラオオコウモリ。",
+      "predict": "枝をつかむとき、足のどんな部分に注目するとよいかな？",
+      "limit": "足指の本数、爪の形、つかむ力は画像から断定できない。",
+      "transfer": "手で物をつかむ様子を思い出し、枝につかまる足との共通点を説明しよう。"
+    },
+    {
+      "id": "forest-food",
+      "speciesId": "bonin-pigeon",
+      "partId": "beak",
+      "title": "森で食べ物を取るくちばし",
+      "context": "木の実を主に食べる森林性のアカガシラカラスバト。",
+      "predict": "食物を取る部位はどこにあり、どんな形に見える？",
+      "limit": "食べられる木の実の種類や、くちばしの力は原画だけでは判断できない。",
+      "transfer": "ライチョウのくちばしと比べ、食物を取るという働きと見た目の違いを説明しよう。"
+    }
+  ]
+}
