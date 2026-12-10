@@ -31,7 +31,8 @@
     "source-kind text on thumbnails",
     "independent detail count on index cards",
     "preserve selected part when opening linked dedicated original",
-    "optional same-part comparison: native crop vs independent detail or whole image; not common scale"
+    "optional same-part comparison: native crop vs independent detail or whole image; not common scale",
+    "curated offline cross-species comparison themes; preview crop thumbnails, links to full species rooms, explicit nonuniform scale"
   ],
   "rollout": {
     "first": "sharp-diving-beetle",
