@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "species": 14,
+  "wholeViews": 14,
+  "nativeCropViews": 42,
+  "dedicatedViews": 8,
+  "parts": 58,
+  "missions": 28,
+  "quiz": 42,
+  "comparisonPairs": 8,
+  "habitatInquiries": 8,
+  "dedicatedNew": {
+    "speciesId": "japanese-ptarmigan",
+    "id": "ptarmigan-head-original",
+    "title": "冬羽の頭部・専用原画",
+    "file": "ptarmigan-head-original.png",
+    "sha256": "688ad16d2c35436c604d0e9871478257358e31eb1239a49108d95fb7b1d61112",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "origin": "gpt-images",
+    "upscaled": false,
+    "scienceReview": "pending",
+    "rightsReview": "pending",
+    "points": {
+      "eye": [
+        690,
+        353
+      ],
+      "beak": [
+        230,
+        465
+      ]
+    },
+    "source": "rdb",
+    "note": "冬羽の雄を想定した頭部の独立生成候補。くちばし先端の曲がり・頭部とくちばしの比率・黒い過眼線・眼上部の描写を専門資料と照合する。猛禽類のような形に見える可能性があり、種同定・実寸測定・実物写真として使用しない。",
+    "bytes": 2586692,
+    "placementPpi": 309
+  },
+  "rejectedOutputs": [
+    {
+      "id": "phase66-ptarmigan-plumage-infographic",
+      "intendedSpecies": [
+        "japanese-ptarmigan"
+      ],
+      "sha256": "1d294fcb54e6ffbcc019bb6c26b81283568e309cded8a984f099088a8155bc49",
+      "bytes": 3157883,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "冬羽・尾の独立原画ではなく誤った進捗・UI入り誌面",
+        "Phase66–69の完了、画像数、部位数などは実績ではなく使用不可"
+      ]
+    }
+  ],
+  "artifact": {
+    "file": "inochi_phase66_private_detail_candidates.zip",
+    "bytes": 12044154,
+    "sha256": "842ffb0438839949549859fda129638d9f26911856f51cbb5016472d7b481277",
+    "members": 6
+  },
+  "validation": {
+    "actualFiles": "All four static PNGs decoded, native dimensions 1536x1024, SHA-256 and ZIP CRC verified; previous three originals retained byte-for-byte; original bytes equal ZIP member.",
+    "collection": "Prior four dedicated originals and whole original ZIP unavailable; complete collection not rebuilt.",
+    "browser": "fixture regression configured; new CI and actual-art browser checks pending",
+    "review": "hooked beak appearance and mask morphology require independent review; candidate only"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}
