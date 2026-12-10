@@ -60,6 +60,6 @@ def render(archives,spec,first,registry,out):
     return {'mode':'draft-not-for-sale','releaseAllowed':False,'registeredDedicated':report['registeredDedicated'],'verifiedDedicated':report['verifiedDedicated'],'missingDedicated':report['missingDedicated'],'scienceReview':'pending','rightsReview':'pending','wholeOriginalsChecked':False,'completeCollectionBuildVerified':False,'bytes':out.stat().st_size,'sha256':sha(out.read_bytes())}
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--pack',action='append',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--spec',type=Path,default=HERE/'detail-collection-phase68.json');p.add_argument('--first',type=Path,default=HERE/'detail-atlas.json');p.add_argument('--registry',type=Path,default=HERE/'editorial-review.json')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--pack',action='append',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--spec',type=Path,default=HERE/'detail-collection-phase70.json');p.add_argument('--first',type=Path,default=HERE/'detail-atlas.json');p.add_argument('--registry',type=Path,default=HERE/'editorial-review.json')
     a=p.parse_args();load=lambda x:json.loads(x.read_text(encoding='utf-8'))
     print(json.dumps(render(a.pack,load(a.spec),load(a.first),load(a.registry),a.out),ensure_ascii=False,indent=2))

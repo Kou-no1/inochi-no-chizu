@@ -162,8 +162,8 @@ class DetailCollectionPhase57Test(DetailCollectionTest):
    with self.assertRaisesRegex(ValueError,'too many dedicated'):
     c.add_dedicated(d,v,root,used)
 
-class DetailCollectionPhase68Test(DetailCollectionTest):
- spec_name='detail-collection-phase68.json'
- counts=(14,56,9,58,28,42)
+class DetailCollectionPhase70Test(DetailCollectionTest):
+ spec_name='detail-collection-phase70.json'
+ counts=(14,56,10,58,28,42)
 
 if __name__=='__main__':unittest.main()
