@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "sourceArchiveSHA256": "3ea08d31a81ccd3f01b9ecb113cdc47d9a609b6cb4eefde391d282043a1a3fa1",
+  "priorArchiveSHA256": "45b88e1dcff708540aeb0642ce00e9fea705e53b4838ecb15bdfa893c922ed4a",
+  "artifact": {
+    "file": "inochi_phase58_detail_collection.zip",
+    "bytes": 72773833,
+    "sha256": "d8cbe482a7aa29508dfb5a12e2ba8eb07b76701f6433b61fd99cc6e77c9c02f2"
+  },
+  "species": 14,
+  "wholeViews": 14,
+  "nativeCropViews": 42,
+  "dedicatedViews": 3,
+  "parts": 58,
+  "missions": 28,
+  "quiz": 42,
+  "added": [
+    {
+      "id": "iriomote-cat",
+      "nativePpis": [
+        309,
+        385,
+        429,
+        525
+      ]
+    },
+    {
+      "id": "bonin-flying-fox",
+      "nativePpis": [
+        309,
+        406,
+        420,
+        402
+      ]
+    },
+    {
+      "id": "bonin-pigeon",
+      "nativePpis": [
+        309,
+        420,
+        543,
+        425
+      ]
+    },
+    {
+      "id": "kitadake-flower",
+      "nativePpis": [
+        309,
+        385,
+        499,
+        639
+      ]
+    },
+    {
+      "id": "tsukumo-pasque-flower",
+      "nativePpis": [
+        436,
+        420,
+        534,
+        499
+      ]
+    },
+    {
+      "id": "hanashinobu",
+      "nativePpis": [
+        437,
+        455,
+        614,
+        578
+      ]
+    }
+  ],
+  "dedicatedNew": {
+    "speciesId": "sharp-diving-beetle",
+    "id": "elytra-original",
+    "title": "上翅・専用原画",
+    "file": "elytra-original.png",
+    "sha256": "bb41cd3bf450196c068af7f059bfbd55a3a3bc39c0f092d79d2796c7c14f3143",
+    "nativePixels": [
+      1024,
+      1536
+    ],
+    "origin": "gpt-images",
+    "upscaled": false,
+    "scienceReview": "pending",
+    "rightsReview": "pending",
+    "points": {
+      "elytra": [
+        370,
+        700
+      ],
+      "margin": [
+        60,
+        620
+      ]
+    },
+    "source": "kyoto",
+    "note": "独立生成した上翅の拡大原画候補。中央の境目、黄色い側縁、表面の点刻を観察する。点刻の並び・色・形状・亜種差は専門審査前。実物の顕微鏡写真ではない。"
+  },
+  "dedicatedPlacementPpi": 464,
+  "validation": {
+    "actualFiles": "All 59 embedded image bytes/hashes verified, 56 native images compared against original RGB pixels and 3 dedicated PNGs against original bytes; ZIP CRC and member bytes; 7 unchanged previous HTML files",
+    "browser": "Chromium offline set_content; beetle and five new species passed all per-page assertions before overall run timed out. Hanashinobu was tested separately and passed, with no page errors or HTTP(S) requests in that separate run. The timed-out run did not reach its aggregate error/request assertion. Five widths (320/390/768/1024/1440) checked per tested page. Direct file navigation and physical devices not tested.",
+    "visual": "elytra desktop screenshot inspected",
+    "resolution": "PPI placement calculation, not measured print resolution"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}
