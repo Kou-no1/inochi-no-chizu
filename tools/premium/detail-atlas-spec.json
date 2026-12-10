@@ -30,7 +30,8 @@
     "quiz",
     "source-kind text on thumbnails",
     "independent detail count on index cards",
-    "preserve selected part when opening linked dedicated original"
+    "preserve selected part when opening linked dedicated original",
+    "optional same-part comparison: native crop vs independent detail or whole image; not common scale"
   ],
   "rollout": {
     "first": "sharp-diving-beetle",
@@ -40,7 +41,7 @@
       "species": 14,
       "wholeViews": 14,
       "nativeCropViews": 42,
-      "dedicatedOriginalCandidates": 5,
+      "dedicatedOriginalCandidates": 6,
       "parts": 58,
       "missions": 28,
       "quiz": 42,

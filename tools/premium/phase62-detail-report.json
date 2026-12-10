@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "species": 14,
+  "wholeViews": 14,
+  "nativeCropViews": 42,
+  "dedicatedViews": 6,
+  "parts": 58,
+  "missions": 28,
+  "quiz": 42,
+  "dedicatedNew": {
+    "speciesId": "amami-rabbit",
+    "id": "rabbit-fur-original",
+    "title": "体毛・専用原画",
+    "file": "rabbit-fur-original.png",
+    "sha256": "464a101c4aa3b12d699db628d0244667f1cd7f0c17d42dc9b9ca78a0b5237c25",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "origin": "gpt-images",
+    "upscaled": false,
+    "scienceReview": "pending",
+    "rightsReview": "pending",
+    "points": {
+      "fur": [
+        780,
+        520
+      ]
+    },
+    "source": "forest",
+    "note": "独立生成した黒褐色の体毛の拡大候補。毛並みと色の違いを観察する。実際の毛の密度・太さ・色・種固有の特徴は科学審査前で、実物写真や実寸測定には使用しない。",
+    "bytes": 4000109,
+    "placementPpi": 309
+  },
+  "artifact": {
+    "file": "inochi_phase62_rabbit_private_candidates.zip",
+    "bytes": 6925135,
+    "sha256": "cd1cdfcfed9e9c1f38c709eed688a3f41bf25a17126e8490559d3bc5891f2591",
+    "members": 4
+  },
+  "validation": {
+    "actualFiles": "New PNG decoded; static 1536x1024; original bytes SHA-256 checked; Phase61 paw original preserved; candidate ZIP CRC and both PNG byte equality checked. Previous complete private ZIP unavailable; complete collection not rebuilt.",
+    "browser": "new fixture tests authored; CI not yet verified",
+    "review": "draft candidate only; no common scale or species identification"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}
