@@ -11,5 +11,5 @@ class Phase61ReportTest(unittest.TestCase):
   v=new['dedicated'][-1];self.assertEqual(v['speciesId'],'amami-rabbit');self.assertEqual(v['id'],'rabbit-paw-original');self.assertEqual(v['nativePixels'],[1536,1024]);self.assertEqual(set(v['points']),{'claw'})
   self.assertEqual(v,{k:x for k,x in r['dedicatedNew'].items() if k not in ('bytes','placementPpi')});self.assertEqual(len({x['sha256'] for x in new['dedicated']}),5)
   blocked=blocked_master_digests();self.assertTrue(all(x['sha256'] not in blocked for x in new['dedicated']));self.assertTrue(all(x['sha256'] in blocked for x in r['rejectedOutputs']))
-  self.assertFalse(r['releaseAllowed']);self.assertTrue(all(x=='pending' for x in r['review'].values()));self.assertEqual(load('detail-atlas-spec.json')['rollout']['current']['dedicatedOriginalCandidates'],5)
+  self.assertFalse(r['releaseAllowed']);self.assertTrue(all(x=='pending' for x in r['review'].values()));self.assertEqual(r['dedicatedViews'],5);self.assertGreaterEqual(load('detail-atlas-spec.json')['rollout']['current']['dedicatedOriginalCandidates'],5)
 if __name__=='__main__':unittest.main()
