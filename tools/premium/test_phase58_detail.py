@@ -16,6 +16,6 @@ class Phase58ReportTest(unittest.TestCase):
   self.assertEqual(r['dedicatedNew']['nativePixels'],[1024,1536])
   self.assertEqual(len({x['sha256'] for x in s['dedicated']}),3)
   self.assertTrue(all(x['sha256'] not in blocked_master_digests() for x in s['dedicated']))
-  self.assertEqual(p['rollout']['current']['dedicatedOriginalCandidates'],3)
+  self.assertGreaterEqual(p['rollout']['current']['dedicatedOriginalCandidates'],3)
   self.assertFalse(r['releaseAllowed']);self.assertTrue(all(v=='pending' for v in r['review'].values()))
 if __name__=='__main__':unittest.main()

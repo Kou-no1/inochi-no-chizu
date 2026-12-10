@@ -36,11 +36,14 @@ class DetailCollectionTest(unittest.TestCase):
      browser=pw.chromium.launch(headless=True,args=['--no-sandbox'])
      try:
       ctx=browser.new_context(viewport={'width':1280,'height':900},offline=True);errors=[];external=[]
-      page=ctx.new_page();page.set_content(z.read('index.html').decode());expect(page.locator('.card')).to_have_count(self.counts[0]);page.close()
+      page=ctx.new_page();page.set_content(z.read('index.html').decode());expect(page.locator('.card')).to_have_count(self.counts[0]);
+      for row in r['items']:
+       expect(page.locator('.card[href="'+row['speciesId']+'.html"]')).to_contain_text('専用原画候補 '+str(len(row['dedicatedViews']))+'/3枚')
+      page.close()
       for row in r['items']:
        sid=row['speciesId'];page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda req:external.append(req.url) if req.url.startswith(('https:','http:')) else None)
        html=z.read(sid+'.html').decode();d=json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>',html,re.S).group(1))
-       page.set_content(html,wait_until='load');expect(page.locator('#tabs button')).to_have_count(len(d['views']));expect(page.locator('#parts button')).to_have_count(row['parts']);expect(page.locator('header a')).to_have_attribute('href','index.html')
+       page.set_content(html,wait_until='load');expect(page.locator('#tabs button')).to_have_count(len(d['views']));expect(page.locator('#tabs [data-kind="whole"]')).to_have_count(1);expect(page.locator('#tabs [data-kind="crop"]')).to_have_count(len(row['nativeViews'])-1);expect(page.locator('#tabs [data-kind="dedicated"]')).to_have_count(len(row['dedicatedViews']));expect(page.locator('#parts button')).to_have_count(row['parts']);expect(page.locator('header a')).to_have_attribute('href','index.html')
        for v in d['views']:
         raw=base64.b64decode(v['image'].split(',',1)[1]);x,y,w,h=v['box']
         if v.get('kind')=='dedicated-original':self.assertEqual(raw,dedicated[v['id']].read_bytes())
@@ -52,7 +55,9 @@ class DetailCollectionTest(unittest.TestCase):
          expect(page.locator('#meta')).to_contain_text('独立生成・未審査の専用原画');expect(page.locator('.spot')).to_have_count(len(v['points']));
          for pid in v['points']:
           label=next(p['label'] for p in d['parts'] if p['id']==pid)
-          page.get_by_role('button',name=label,exact=True).click();expect(page.locator('#description h3')).to_have_text(label)
+          page.locator('#parts button').filter(has_text=label).click();expect(page.locator('#description h3')).to_have_text(label)
+          page.locator('#description').get_by_role('button',name='専用拡大原画を見る：'+v['title'],exact=True).click();expect(page.locator('#description h3')).to_have_text(label)
+          expect(page.locator('#meta')).to_contain_text('独立生成・未審査の専用原画');page.locator('#plate').get_by_role('button',name=label,exact=True).click();expect(page.locator('#description h3')).to_have_text(label)
        for part in d['parts']:
         page.locator('#parts button').filter(has_text=part['label']).click();expect(page.locator('#description h3')).to_have_text(part['label'])
         page.get_by_role('button',name='くわしい',exact=True).click();expect(page.locator('#description')).to_contain_text(part['detail']);page.get_by_role('button',name='かんたん',exact=True).click()
@@ -97,8 +102,8 @@ class DetailCollectionPhase57Test(DetailCollectionTest):
    with self.assertRaisesRegex(ValueError,'too many dedicated'):
     c.add_dedicated(d,v,root,used)
 
-class DetailCollectionPhase58Test(DetailCollectionTest):
- spec_name='detail-collection-phase58.json'
- counts=(14,56,3,58,28,42)
+class DetailCollectionPhase59Test(DetailCollectionTest):
+ spec_name='detail-collection-phase59.json'
+ counts=(14,56,4,58,28,42)
 
 if __name__=='__main__':unittest.main()
