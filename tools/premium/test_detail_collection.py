@@ -58,6 +58,22 @@ class DetailCollectionTest(unittest.TestCase):
           page.locator('#parts button').filter(has_text=label).click();expect(page.locator('#description h3')).to_have_text(label)
           page.locator('#description').get_by_role('button',name='専用拡大原画を見る：'+v['title'],exact=True).click();expect(page.locator('#description h3')).to_have_text(label)
           expect(page.locator('#meta')).to_contain_text('独立生成・未審査の専用原画');page.locator('#plate').get_by_role('button',name=label,exact=True).click();expect(page.locator('#description h3')).to_have_text(label)
+       if row['dedicatedViews']:
+        page.locator('#compareToggle').click()
+        for v in [v for v in d['views'] if v.get('kind')=='dedicated-original']:
+         label=next(p['label'] for p in d['parts'] if p['id']==next(iter(v['points'])))
+         page.locator('#parts button').filter(has_text=label).click()
+         expect(page.locator('#comparePart')).to_contain_text(label)
+         choice=page.locator('#compareOptions').get_by_role('button',name=v['title'],exact=True)
+         choice.click()
+         expect(choice).to_have_attribute('aria-pressed','true')
+         expect(choice).to_be_focused()
+         expect(page.locator('#comparePair figure')).to_have_count(2)
+         expect(page.locator('#comparePair figure').last).to_contain_text('独立生成・未審査の専用原画')
+         self.assertEqual(page.locator('#comparePair figure img').last.get_attribute('src'),v['image'])
+         self.assertEqual(page.locator('#description h3').inner_text(),label)
+        page.locator('#compareToggle').click()
+        expect(page.locator('#compareBody')).to_be_hidden()
        for part in d['parts']:
         page.locator('#parts button').filter(has_text=part['label']).click();expect(page.locator('#description h3')).to_have_text(part['label'])
         page.get_by_role('button',name='くわしい',exact=True).click();expect(page.locator('#description')).to_contain_text(part['detail']);page.get_by_role('button',name='かんたん',exact=True).click()
@@ -102,8 +118,8 @@ class DetailCollectionPhase57Test(DetailCollectionTest):
    with self.assertRaisesRegex(ValueError,'too many dedicated'):
     c.add_dedicated(d,v,root,used)
 
-class DetailCollectionPhase61Test(DetailCollectionTest):
- spec_name='detail-collection-phase61.json'
- counts=(14,56,5,58,28,42)
+class DetailCollectionPhase62Test(DetailCollectionTest):
+ spec_name='detail-collection-phase62.json'
+ counts=(14,56,6,58,28,42)
 
 if __name__=='__main__':unittest.main()
