@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "species": 14,
+  "wholeViews": 14,
+  "nativeCropViews": 42,
+  "dedicatedViews": 7,
+  "parts": 58,
+  "missions": 28,
+  "quiz": 42,
+  "comparisonPairs": 8,
+  "habitatInquiries": 8,
+  "dedicatedNew": {
+    "speciesId": "japanese-ptarmigan",
+    "id": "ptarmigan-feet-original",
+    "title": "冬の足・羽毛・専用原画",
+    "file": "ptarmigan-feet-original.png",
+    "sha256": "27c35aa488aa3d58a9a61e568ced2dd02aebb902725d5dff475daaa4ec58ac8a",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "origin": "gpt-images",
+    "upscaled": false,
+    "scienceReview": "pending",
+    "rightsReview": "pending",
+    "points": {
+      "foot": [
+        1000,
+        725
+      ]
+    },
+    "source": "zoo",
+    "note": "足と指先を覆う羽毛の独立生成候補。足全体の比率、趾・爪の数と露出、羽毛の形状は独立科学審査前。哺乳類の足のように見える可能性があり、実物写真・種同定・実寸測定に使わない。",
+    "bytes": 2718325,
+    "placementPpi": 309
+  },
+  "artifact": {
+    "file": "inochi_phase65_private_detail_candidates.zip",
+    "bytes": 9567066,
+    "sha256": "7d5aa825674c40e0b9e3477d7057da82d495e7b07b2ad24d9a6d649f8c3f7621",
+    "members": 5
+  },
+  "validation": {
+    "actualFiles": "New static PNG decoded, native dimensions 1536x1024, SHA-256 verified, prior rabbit originals retained byte-for-byte, ZIP CRC and all three PNG byte equality checked.",
+    "collection": "Prior four dedicated originals and whole original ZIP unavailable; complete collection not rebuilt.",
+    "browser": "fixture regression configured; new CI and actual-art browser checks pending",
+    "review": "mammal-like foot shape is a specific morphology concern; candidate only"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}
