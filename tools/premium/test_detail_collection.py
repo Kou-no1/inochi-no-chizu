@@ -39,6 +39,26 @@ class DetailCollectionTest(unittest.TestCase):
       page=ctx.new_page();page.set_content(z.read('index.html').decode());expect(page.locator('.card')).to_have_count(self.counts[0]);
       for row in r['items']:
        expect(page.locator('.card[href="'+row['speciesId']+'.html"]')).to_contain_text('専用原画候補 '+str(len(row['dedicatedViews']))+'/3枚')
+      plan=spec.get('comparisonPairs',[])
+      self.assertEqual(r['comparisonPairs'],len(plan))
+      expect(page.locator('.compare-topic')).to_have_count(len(plan))
+      for topic in plan:
+       section=page.locator('#topic-'+topic['id'])
+       summary=section.locator('summary')
+       summary.focus();summary.press('Enter')
+       self.assertTrue(section.evaluate('(e)=>e.open'))
+       expect(section.locator('.compare-card')).to_have_count(2)
+       expect(section).to_contain_text(topic['question'])
+       for i,item in enumerate(topic['items']):
+        card=section.locator('.compare-card').nth(i)
+        expect(card.locator('a')).to_have_attribute('href',item['speciesId']+'.html')
+        expect(card).to_contain_text('原寸切り出しの縮小見本・未審査')
+        self.assertTrue(card.locator('img').get_attribute('src').startswith('data:image/jpeg;base64,'))
+       for w in (320,1280):
+        page.set_viewport_size({'width':w,'height':844})
+        self.assertTrue(page.evaluate('() => document.documentElement.scrollWidth<=innerWidth+2'),(topic['id'],w))
+       summary.press('Enter')
+       self.assertFalse(section.evaluate('(e)=>e.open'))
       page.close()
       for row in r['items']:
        sid=row['speciesId'];page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)));page.on('request',lambda req:external.append(req.url) if req.url.startswith(('https:','http:')) else None)
@@ -118,8 +138,8 @@ class DetailCollectionPhase57Test(DetailCollectionTest):
    with self.assertRaisesRegex(ValueError,'too many dedicated'):
     c.add_dedicated(d,v,root,used)
 
-class DetailCollectionPhase62Test(DetailCollectionTest):
- spec_name='detail-collection-phase62.json'
+class DetailCollectionPhase63Test(DetailCollectionTest):
+ spec_name='detail-collection-phase63.json'
  counts=(14,56,6,58,28,42)
 
 if __name__=='__main__':unittest.main()
