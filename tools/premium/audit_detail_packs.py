@@ -91,7 +91,7 @@ def audit(archives,spec,first,registry):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pack',type=Path,action='append',required=True)
-    parser.add_argument('--spec',type=Path,default=HERE/'detail-collection-phase66.json')
+    parser.add_argument('--spec',type=Path,default=HERE/'detail-collection-phase68.json')
     parser.add_argument('--first',type=Path,default=HERE/'detail-atlas.json')
     parser.add_argument('--registry',type=Path,default=HERE/'editorial-review.json')
     a=parser.parse_args()
