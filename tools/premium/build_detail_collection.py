@@ -22,7 +22,7 @@ def add_dedicated(d,v,folder,used):
  if [w,h]!=v['nativePixels'] or max(w,h)<1536 or atlas.ppi(w,h,126,84)<300:raise ValueError('dedicated detail resolution insufficient')
  points=v.get('points',{})
  if not points or not all(k in {p['id'] for p in d['parts']} and isinstance(q,list) and len(q)==2 and all(type(x) is int for x in q) and 0<=q[0]<w and 0<=q[1]<h for k,q in points.items()):raise ValueError('invalid dedicated hotspot coordinates')
- if len(d['views'])>=6:raise ValueError('too many detail views')
+ if sum(x.get('kind')=='dedicated-original' for x in d['views'])>=5 or len(d['views'])>=11:raise ValueError('too many dedicated detail views')
  used.add(digest);d['views'].append(dict(id=v['id'],title=v['title'],kind='dedicated-original',box=[0,0,w,h],points=points,note=v['note'],image='data:image/png;base64,'+base64.b64encode(raw).decode('ascii')))
  return dict(id=v['id'],kind='dedicated-original',nativePixels=[w,h],sha256=digest,placementPpi=atlas.ppi(w,h,126,84),scienceReview='pending',rightsReview='pending')
 def build(archive,spec,first,folder,template,out,registry=None):
@@ -63,4 +63,4 @@ def build(archive,spec,first,folder,template,out,registry=None):
   raise
  return report
 if __name__=='__main__':
- p=argparse.ArgumentParser(description=__doc__);p.add_argument('--archive',required=True,type=Path);p.add_argument('--dedicated-dir',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--spec',type=Path,default=HERE/'detail-collection-phase56.json');p.add_argument('--registry',type=Path,default=HERE/'editorial-review.json');a=p.parse_args();load=lambda path:json.loads(path.read_text(encoding='utf-8'));print(json.dumps(build(a.archive,load(a.spec),load(HERE/'detail-atlas.json'),a.dedicated_dir,HERE/'detail-atlas.html',a.out,load(a.registry)),ensure_ascii=False,indent=2))
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--archive',required=True,type=Path);p.add_argument('--dedicated-dir',required=True,type=Path);p.add_argument('--out',required=True,type=Path);p.add_argument('--spec',type=Path,default=HERE/'detail-collection-phase57.json');p.add_argument('--registry',type=Path,default=HERE/'editorial-review.json');a=p.parse_args();load=lambda path:json.loads(path.read_text(encoding='utf-8'));print(json.dumps(build(a.archive,load(a.spec),load(HERE/'detail-atlas.json'),a.dedicated_dir,HERE/'detail-atlas.html',a.out,load(a.registry)),ensure_ascii=False,indent=2))

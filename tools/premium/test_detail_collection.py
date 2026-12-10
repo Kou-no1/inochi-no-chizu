@@ -74,4 +74,27 @@ class DetailCollectionPhase56Test(DetailCollectionTest):
  spec_name='detail-collection-phase56.json'
  counts=(5,20,2,22,10,15)
 
+class DetailCollectionPhase57Test(DetailCollectionTest):
+ spec_name='detail-collection-phase57.json'
+ counts=(8,32,2,34,16,24)
+
+ def test_five_independent_details_can_coexist_with_provisional_crops(self):
+  with tempfile.TemporaryDirectory() as td:
+   root=Path(td)
+   a,spec,first,masters,existing=self.fixture(root)
+   d=copy.deepcopy(first)
+   used={d['masterSHA256']}
+   for i in range(5):
+    v=copy.deepcopy(spec['dedicated'][0])
+    v['id']='test-macro-'+str(i);v['file']=v['id']+'.png'
+    path=root/v['file'];Image.new('RGB',(1536,1024),(110+i*10,120,70)).save(path);v['sha256']=atlas.sha(path.read_bytes())
+    result=c.add_dedicated(d,v,root,used)
+    self.assertEqual(result['kind'],'dedicated-original')
+    if i==2:self.assertEqual(len(d['views']),7)
+   self.assertEqual(len(d['views']),9)
+   v['id']='test-macro-six';v['file']=v['id']+'.png'
+   path=root/v['file'];Image.new('RGB',(1536,1024),(181,122,70)).save(path);v['sha256']=atlas.sha(path.read_bytes())
+   with self.assertRaisesRegex(ValueError,'too many dedicated'):
+    c.add_dedicated(d,v,root,used)
+
 if __name__=='__main__':unittest.main()

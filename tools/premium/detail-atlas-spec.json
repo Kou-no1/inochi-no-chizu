@@ -34,13 +34,13 @@
     "production": "20 species, 20 whole + at least 60 detail views; dedicated detail art prioritized, crops count only as provisional views",
     "scope": "private prototype only; no publication or paid gating",
     "current": {
-      "species": 5,
-      "wholeViews": 5,
-      "nativeCropViews": 15,
+      "species": 8,
+      "wholeViews": 8,
+      "nativeCropViews": 24,
       "dedicatedOriginalCandidates": 2,
-      "parts": 22,
-      "missions": 10,
-      "quiz": 15,
+      "parts": 34,
+      "missions": 16,
+      "quiz": 24,
       "scienceReview": "pending",
       "rightsReview": "pending",
       "publication": "pending"
@@ -51,6 +51,9 @@
     "minimumPlacementPpi": 300,
     "independentCoordinates": true,
     "distinguishFromNativeCrop": true,
-    "retainRawBytes": true
-  }
+    "retainRawBytes": true,
+    "maximumPerSpecies": 5,
+    "provisionalCropViewsCanCoexist": true
+  },
+  "maximumCombinedViews": 11
 }
