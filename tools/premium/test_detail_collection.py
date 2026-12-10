@@ -21,7 +21,7 @@ class DetailCollectionTest(unittest.TestCase):
    z.writestr('manifest.json',json.dumps(dict(volume='vol01',publicationReview={'status':'pending'},items=rows)))
   dedicated={}
   for i,extra in enumerate(spec['dedicated']):
-   p=root/extra['file'];Image.new('RGB',(1536,1024),(125+i*10,100,55)).save(p);extra['sha256']=atlas.sha(p.read_bytes());dedicated[extra['id']]=p
+   p=root/extra['file'];Image.new('RGB',tuple(extra['nativePixels']),(125+i*10,100,55)).save(p);extra['sha256']=atlas.sha(p.read_bytes());dedicated[extra['id']]=p
   return a,spec,first,masters,dedicated
  def test_collection_and_offline_browser(self):
   with tempfile.TemporaryDirectory() as td:
@@ -96,5 +96,9 @@ class DetailCollectionPhase57Test(DetailCollectionTest):
    path=root/v['file'];Image.new('RGB',(1536,1024),(181,122,70)).save(path);v['sha256']=atlas.sha(path.read_bytes())
    with self.assertRaisesRegex(ValueError,'too many dedicated'):
     c.add_dedicated(d,v,root,used)
+
+class DetailCollectionPhase58Test(DetailCollectionTest):
+ spec_name='detail-collection-phase58.json'
+ counts=(14,56,3,58,28,42)
 
 if __name__=='__main__':unittest.main()
