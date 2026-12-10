@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "species": 14,
+  "wholeViews": 14,
+  "nativeCropViews": 42,
+  "dedicatedViews": 5,
+  "parts": 58,
+  "missions": 28,
+  "quiz": 42,
+  "dedicatedNew": {
+    "speciesId": "amami-rabbit",
+    "id": "rabbit-paw-original",
+    "title": "前脚・爪・専用原画",
+    "file": "rabbit-paw-original.png",
+    "sha256": "d8ed813565c5061cc20fe283d5c07ecc48c029d16b02e8551cf753844df13c2b",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "origin": "gpt-images",
+    "upscaled": false,
+    "scienceReview": "pending",
+    "rightsReview": "pending",
+    "points": {
+      "claw": [
+        395,
+        795
+      ]
+    },
+    "source": "awcc",
+    "note": "独立生成した前脚・爪の候補。見えている爪の形を観察する。指・爪の数、長さ、曲がり、毛並み、種固有の形態は独立審査前。実物写真・実寸測定には使用しない。",
+    "bytes": 3120713,
+    "placementPpi": 309
+  },
+  "rejectedOutputs": [
+    {
+      "id": "phase61-rabbit-fur-infographic",
+      "intendedSpecies": [
+        "amami-rabbit"
+      ],
+      "sha256": "2f22c3d890fd4117856488af20c5306214904650182fab0d011ba3a8139a2f05",
+      "bytes": 2507446,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "体毛の独立原画ではなく、誤った進捗・文字入り誌面",
+        "掲載の枚数・マージ・完了等の記述は実績ではなく、教材として使用不可"
+      ]
+    }
+  ],
+  "artifact": {
+    "file": "inochi_phase61_private_candidate.zip",
+    "bytes": 3045910,
+    "sha256": "737e52181b521a5bc89277180cf40261d045f7f51bac3e85f40d94529510e555",
+    "members": 3
+  },
+  "validation": {
+    "actualFiles": "PNG decoded; static 1536x1024; original bytes and SHA-256 verified; 309ppi placement calculation; candidate ZIP CRC and exact PNG byte equality checked. Previous complete private ZIP unavailable; complete collection not rebuilt.",
+    "review": "candidate only; not species identification or measurements",
+    "browser": "CI pending; no new actual-image browser run"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}
