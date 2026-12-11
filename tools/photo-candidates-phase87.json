@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-11",
+  "mode": "candidate-review-only",
+  "releaseAllowed": false,
+  "photos": [
+    {
+      "id": "amami-spiny-rat",
+      "scientific": "Tokudaia osimensis",
+      "file": "Tokudaia osimensis 2.jpg",
+      "author": "Totti",
+      "authorMatch": "Totti",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "剥製標本の参考写真",
+      "subject": "アマミトゲネズミ",
+      "reviewContext": "奄美野生生物保護センター展示の剥製と明記。",
+      "priority": "museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Tokudaia_osimensis_2.jpg",
+      "status": "pending-visual-review"
+    },
+    {
+      "id": "long-haired-rat",
+      "scientific": "Diplothrix legata",
+      "file": "Diplothrix legata - National Museum of Nature and Science, Tokyo - DSC06801.JPG",
+      "author": "Daderot",
+      "authorMatch": "Daderot",
+      "licenses": [
+        "CC0 1.0"
+      ],
+      "kind": "博物館標本の参考写真",
+      "subject": "ケナガネズミ",
+      "reviewContext": "国立科学博物館の展示、撮影許可とCC0の記載あり。",
+      "priority": "museum",
+      "source": "https://commons.wikimedia.org/wiki/File:Diplothrix_legata_-_National_Museum_of_Nature_and_Science%2C_Tokyo_-_DSC06801.JPG",
+      "status": "pending-visual-review"
+    },
+    {
+      "id": "okinawa-sword-tail-newt",
+      "scientific": "Cynops ensicauda popei",
+      "file": "Cynops ensicauda popei Atoa.jpg",
+      "author": "Totti",
+      "authorMatch": "Totti",
+      "licenses": [
+        "CC BY-SA 4.0"
+      ],
+      "kind": "飼育個体の参考写真",
+      "subject": "オキナワシリケンイモリ",
+      "reviewContext": "飼育展示個体と明記。亜種名も一致。",
+      "priority": "captive",
+      "source": "https://commons.wikimedia.org/wiki/File:Cynops_ensicauda_popei_Atoa.jpg",
+      "status": "pending-visual-review"
+    },
+    {
+      "id": "shinai-topmouth-gudgeon",
+      "scientific": "Pseudorasbora pumila",
+      "file": "Pseudorasbora pumila pumila.jpg",
+      "author": "Show ryu",
+      "authorMatch": "Show ryu",
+      "licenses": [
+        "CC BY-SA 3.0"
+      ],
+      "kind": "実物の参考写真",
+      "subject": "シナイモツゴ",
+      "priorChanges": "元画像はTogabiによる色調整あり",
+      "reviewContext": "和名・旧亜種名・作者・ライセンスを確認。撮影状況と位置情報の追加確認が必要。",
+      "priority": "review-only",
+      "source": "https://commons.wikimedia.org/wiki/File:Pseudorasbora_pumila_pumila.jpg",
+      "status": "pending-visual-review"
+    }
+  ],
+  "hold": [
+    {
+      "id": "ezo-stone-loach",
+      "reason": "候補写真の説明にピンボケの記載あり。より鮮明な写真を探す。"
+    }
+  ]
+}
