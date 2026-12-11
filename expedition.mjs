@@ -4,7 +4,7 @@ import {ranks} from "./model.mjs";
 import {stageArt} from "./stage-art.mjs";
 import {renderConservationLab} from "./conservation-lab.mjs";
 import {stageSpecs} from "./museum-model.mjs";
-import {habitatStageCards,renderDiscoveryCards,renderSeaExhibit,discoveryCard} from "./museum.mjs";
+import {habitatStageCards,renderDiscoveryCards,renderDiscoveryCardDetail,renderSeaExhibit,discoveryCard} from "./museum.mjs";
 import {conservationMissions,silhouetteQuestions} from "./expedition-data.mjs";
 import {regionSpecs,groupSpecs,expeditionScope,scopeEntries,discoveryProgress,progressBy,makeRun,featureOptions,habitatFeatureOptions,silhouetteOptions,readExpeditionState,writeExpeditionState,completeChallenge,achievementList,expeditionPath} from "./expedition-model.mjs";
 export {expeditionPath};
@@ -62,4 +62,4 @@ function challengeGame(main,type,ctx){
  const retry=main.querySelector("[data-exp-challenge-retry]");if(retry)retry.onclick=()=>{challenge.answer=null;challenge.message="";challengeGame(main,type,ctx);focus(main,"[data-exp-challenge-answer]");};
  const next=main.querySelector("[data-exp-challenge-next]");if(next)next.onclick=()=>{if(challenge.index+1>=rows.length)challenge.finished=true;else challenge.index++;challenge.answer=null;challenge.message="";challengeGame(main,type,ctx);focus(main,challenge.finished?"[data-exp-challenge-restart]":"[data-exp-challenge-answer]");};
 }
-export function renderExpedition(main,page,seed,ctx){if(page==="research"){renderConservationLab(main,seed,heading);return;}if(page==="cards"){renderDiscoveryCards(main,ctx);return;}if(page==="habitat"&&seed==="sea"){renderSeaExhibit(main,ctx.getDiscovered());return;}if(page==="coast"){discovery(main,expeditionScope("habitat","sea"),ctx);return;}if(page==="collection"){collection(main,ctx);return;}if(page==="mission"||page==="silhouette"){challengeGame(main,page,ctx);return;}const scope=expeditionScope(page,seed);if(scope){discovery(main,scope,ctx);return;}discoverHome(main,ctx);}
+export function renderExpedition(main,page,seed,ctx){if(page==="research"){renderConservationLab(main,seed,heading);return;}if(page==="cards"){renderDiscoveryCards(main,ctx);return;}if(page==="card"){renderDiscoveryCardDetail(main,seed,ctx);return;}if(page==="habitat"&&seed==="sea"){renderSeaExhibit(main,ctx.getDiscovered());return;}if(page==="coast"){discovery(main,expeditionScope("habitat","sea"),ctx);return;}if(page==="collection"){collection(main,ctx);return;}if(page==="mission"||page==="silhouette"){challengeGame(main,page,ctx);return;}const scope=expeditionScope(page,seed);if(scope){discovery(main,scope,ctx);return;}discoverHome(main,ctx);}

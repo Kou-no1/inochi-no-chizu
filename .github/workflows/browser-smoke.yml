@@ -88,4 +88,5 @@ jobs:
             habitat-expedition-mobile.png
             ecosystem-network-mobile.png
             conservation-lab-mobile.png
+            collection-display-mobile.png
           if-no-files-found: ignore
