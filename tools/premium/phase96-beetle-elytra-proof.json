@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "phase": 96,
+  "id": "sharp-diving-beetle-elytra-phase96",
+  "speciesId": "sharp-diving-beetle",
+  "scientific": "Dytiscus sharpi",
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "origin": "gpt-images",
+  "nativeOriginal": true,
+  "upscaled": false,
+  "replacesExistingHash": false,
+  "original": {
+    "file": "beetle-elytra-phase96-original.png",
+    "bytes": 2718155,
+    "sha256": "35d5bf912efb3653fb5e035526ad8b1051d13b692a5a75959a356fb21cb8b283",
+    "nativePixels": [
+      1024,
+      1536
+    ]
+  },
+  "previousMissingOriginal": {
+    "file": "elytra-original.png",
+    "sha256": "bb41cd3bf450196c068af7f059bfbd55a3a3bc39c0f092d79d2796c7c14f3143",
+    "status": "still-missing"
+  },
+  "crops": [
+    {
+      "id": "seam",
+      "label": "左右の境界",
+      "box": [
+        295,
+        390,
+        450,
+        440
+      ],
+      "nativePixels": [
+        450,
+        440
+      ],
+      "question": "左右の上翅の接する線を探す。",
+      "file": "beetle-elytra-phase96-seam-crop.png",
+      "bytes": 357598,
+      "sha256": "d9b0ce2293ae3103eaf943ec1cd0afe58f9dd3fd5a3952bee41259d94df53fe3"
+    },
+    {
+      "id": "margin",
+      "label": "黄色い側縁",
+      "box": [
+        18,
+        450,
+        455,
+        435
+      ],
+      "nativePixels": [
+        455,
+        435
+      ],
+      "question": "側縁の帯と暗色部の境を比べる。",
+      "file": "beetle-elytra-phase96-margin-crop.png",
+      "bytes": 340677,
+      "sha256": "0d014e730945df5ffd5b6da6bf79e9adc306bb24dc184e42d417fd64bcb9602e"
+    },
+    {
+      "id": "surface",
+      "label": "表面の質感",
+      "box": [
+        540,
+        430,
+        325,
+        440
+      ],
+      "nativePixels": [
+        325,
+        440
+      ],
+      "question": "小さな点のような描写を観察する。",
+      "file": "beetle-elytra-phase96-surface-crop.png",
+      "bytes": 263404,
+      "sha256": "3d75c7e55b1ddefbf8b1369211d8aba37c258a0594d25a3ccc50f9ddb557711d"
+    }
+  ],
+  "sources": [
+    {
+      "label": "京都府レッドデータブック2015（亜種の記述を含む）",
+      "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0013.html"
+    }
+  ],
+  "visualReview": {
+    "status": "revision-required",
+    "observations": "雄を想定した単独上翅図。左右の境界と黄色の側縁が見える。前胸背板後縁にも黄色線が再出現し、点刻の密度・側縁幅・上翅端・雌雄と亜種差の確認が残る。",
+    "pending": [
+      "前胸背板後縁の黄色線",
+      "点刻の分布・密度",
+      "側縁の幅と形",
+      "上翅端の形",
+      "雌雄・亜種差"
+    ]
+  },
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending",
+  "checks": {
+    "nativePng": "pass",
+    "cropPixelEquality": "3/3 pass",
+    "pdfPages": 1,
+    "pdfDimensionsMm": [
+      210,
+      297
+    ],
+    "pdfImages": 4,
+    "minEffectivePpi": 309.64,
+    "colorAndGrayRendered": true,
+    "physicalPrint": "pending"
+  },
+  "proof": {
+    "file": "inochi_phase96_beetle_elytra_review.pdf",
+    "bytes": 5373306,
+    "sha256": "4ff204f131021958cf545bd6fa293150c7d137783660da2991cbea731b13e3e5",
+    "placements": [
+      {
+        "pixels": [
+          1024,
+          1536
+        ],
+        "bboxPt": [
+          52.441,
+          172.913,
+          290.551,
+          530.079
+        ],
+        "effectivePpi": 309.64
+      },
+      {
+        "pixels": [
+          450,
+          440
+        ],
+        "bboxPt": [
+          354.814,
+          184.252,
+          438.887,
+          266.457
+        ],
+        "effectivePpi": 385.38
+      },
+      {
+        "pixels": [
+          455,
+          435
+        ],
+        "bboxPt": [
+          353.858,
+          314.646,
+          439.843,
+          396.85
+        ],
+        "effectivePpi": 381
+      },
+      {
+        "pixels": [
+          325,
+          440
+        ],
+        "bboxPt": [
+          366.491,
+          445.039,
+          427.21,
+          527.244
+        ],
+        "effectivePpi": 385.38
+      }
+    ]
+  }
+}
