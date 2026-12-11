@@ -19,11 +19,26 @@ class SampleReleaseTest(unittest.TestCase):
             self.assertIn(r["media"]["licenseUrl"],html)
         self.assertIn("84ページ版とは別教材",html)
         self.assertNotIn("https://note.com",html)
+        guide,guide_ids=sample.render_quick_guide(rows,codes)
+        self.assertEqual(guide_ids,("IC01-01-A","IC01-C02"))
+        self.assertEqual(guide.count('<span class="draft">制作試作・販売不可</span>'),2)
+        self.assertEqual(guide.count("data:image/webp;base64,"),2)
+        for term in ("準備 2分","観察 5分","交流 15分","見取りの観点","今日のゴール","公開URL・QRは未確認"):
+            self.assertIn(term,guide)
+        self.assertNotIn("https://note.com",guide)
     def test_real_sample_assets_and_video(self):
         with tempfile.TemporaryDirectory() as td:
             out=Path(td)/"draft"
             r=sample.build(out)
             self.assertEqual(r["samplePages"],4)
+            self.assertEqual(r["quickGuidePages"],2)
+            self.assertEqual(r["quickGuideWorksheetIds"],["IC01-01-A","IC01-C02"])
+            self.assertEqual(len(r["quickGuideImages"]),2)
+            self.assertTrue(all(i["ppi"]>=299 for i in r["quickGuideImages"]))
+            with fitz.open(out/"free-sample-use-guide-review.pdf") as pdf:self.assertEqual(len(pdf),2)
+            for i in (1,2):
+                for kind in ("color","gray"):
+                    with Image.open(out/f"guide-page-{i:02d}-{kind}.png") as im:im.verify()
             self.assertFalse(r["releaseAllowed"])
             self.assertFalse(r["artIncluded"])
             self.assertEqual(len(r["pdfImages"]),3)

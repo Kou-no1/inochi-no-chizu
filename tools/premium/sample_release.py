@@ -92,6 +92,57 @@ def render_document(rows,codes):
       '<p class="sample-small">この4ページは独立した無料見本の確認用試作です。制作中の84ページ版とは別教材であり、84ページ版に写真や未審査原画が含まれるという意味ではありません。公開・配布は未承認。</p>'+safety()
     pages=[page(body,i+1,"無料見本・確認用",worksheet_code=code) for i,(body,code) in enumerate(zip((p1,p2,p3,p4),(code_a,code_b,code_c,"")))]
     return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>いのちの地図 無料見本</title><style>'+CSS+EXTRA_CSS+'</style></head><body>'+''.join(pages)+'</body></html>',(code_a,code_b,code_c)
+GUIDE_CSS="""
+.quick-hero{display:grid;grid-template-columns:84mm minmax(0,1fr);gap:5mm;margin:2mm 0 3mm;align-items:start}
+.quick-hero .sample-photo img{width:84mm;max-width:100%}
+.quick-outcome{border:.3mm solid #52695c;padding:3mm;display:grid;gap:2mm}
+.quick-outcome h2{font-size:14pt}
+.quick-flow{display:grid;gap:2mm;margin:3mm 0}
+.quick-step{display:grid;grid-template-columns:28mm 1fr;gap:3mm;border:.25mm solid #9aab9f;padding:2.5mm;align-items:start}
+.quick-step strong{font-size:11pt;color:#244d3b}
+.quick-step p{font-size:10pt;margin:0}
+.quick-step b{font-size:10pt}
+.quick-check{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:3mm 0}
+.quick-check section{padding:3mm;border:.25mm solid #9aab9f}
+.quick-check p{font-size:9.5pt}
+.quick-example{margin:2mm 0;border-left:1mm solid #557564;padding:2mm 3mm;font-size:10pt}
+.quick-example h2{font-size:12pt}
+"""
+
+def render_quick_guide(rows,codes):
+    rail=rows[IDS[0]];fish=rows[IDS[1]];frog=rows[IDS[2]]
+    a,b,c=[rows[x]["entry"] for x in IDS]
+    code_a=codes[("observe",a["id"])];code_b=codes[("compare","water")]
+    def flow(items):
+        return '<div class="quick-flow">'+''.join('<section class="quick-step"><strong>'+esc(time)+'</strong><div><b>'+esc(title)+'</b><p>'+esc(body)+'</p></div></section>' for time,title,body in items)+'</div>'
+    def outcome(title,body):
+        return '<div class="quick-outcome"><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p></div>'
+    def example(title,body):
+        return '<section class="quick-example"><h2>'+esc(title)+'</h2><p>'+esc(body)+'</p></section>'
+    p1=head("FOR FAMILY / 15 MIN","おうちで写真観察","無料見本1ページから。親子で発見を言葉や絵にする活動です。")+         '<div class="quick-hero">'+photo(rail,84)+outcome("今日のゴール","写真で見つけた特徴を2つ、資料で確認できたことを1つ記録する。")+ '</div>'+         flow((("準備 2分","写真をひらく","無料見本の観察ページ、筆記用具を用意。紙だけでも始められます。"),("観察 5分","指さして発見する","「どこを見てそう思った？」と聞く。くちばし、脚、模様などに注目。"),("確認 5分","資料を読む","写真で見えたことと資料で確認したことを分ける。"),("振り返り 3分","自分の言葉で伝える","見つけた特徴を絵や言葉で記録し、次に調べたいことを話す。")))+         example("声かけの例","赤いところはどこ？ 写真だけで分からないことは何かな？ 答えを急がず、資料と見比べてみよう。")+         '<div class="quick-check"><section><h2>低学年・書くのが苦手な子</h2><p>指さし・口頭・絵で答えてよい。大人が記録を手伝う。</p></section><section><h2>アプリを使う場合</h2><p>学習室 → 紙の教材とつなぐ → '+esc(code_a)+'。公開URL・QRは未確認。</p></section></div>'+src([a])+safety()
+    p2=head("FOR CLASSROOM / 45 MIN","授業で比較・探究","無料見本2〜3ページと4ページの考え方の例を使う。時間・学年は目安。")+         '<div class="quick-hero">'+photo(fish,84)+outcome("今日のゴール","2種に共通する点と異なる点を資料から考え、守るための提案を根拠と一緒に書く。")+ '</div>'+         flow((("導入 8分","問いをもつ","魚とカエルの参考写真を示し、共通点と違いを予想する。"),("個人 12分","資料から確認","無料見本2ページに記録。事実と予想を分け、根拠を示す。"),("交流 15分","説明して考え直す","ペアで見比べる。3ページの提案を考え、資料に戻って理由を確かめる。"),("まとめ 10分","成果を残す","提案と確かめ方、次の問いを記録。4ページの考え方の例は最後に参照。")))+         example("発問の例","どちらにも水が関係するけれど、必要な環境は同じかな？ その理由が分かる資料はどこ？")+         '<div class="quick-check"><section><h2>見取りの観点</h2><p>比較・資料の根拠・提案の理由がつながっているか。記述・口頭の両方で確認。</p></section><section><h2>準備・アプリ連動</h2><p>見本2〜4ページ、筆記用具、必要に応じて投影。教材ID '+esc(code_b)+'。紙のみでも可。</p></section></div>'+src([b,c])+safety()
+    pages=[page(body,i+1,"無料見本・大人向け別冊") for i,body in enumerate((p1,p2))]
+    return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>いのちの地図 無料見本 活用ガイド</title><style>'+CSS+EXTRA_CSS+GUIDE_CSS+'</style></head><body>'+''.join(pages)+'</body></html>',(code_a,code_b)
+
+def inspect_quick_guide(path,codes):
+    check_pdf(path,2,210,297)
+    if path.stat().st_size>LIMIT:raise ValueError("guide PDF exceeds attachment budget")
+    rendered=[];images=[]
+    with fitz.open(path) as pdf:
+        for i,pg in enumerate(pdf):
+            txt=pg.get_text().replace(" ","").replace("\n","")
+            if "制作試作" not in txt or "販売不可" not in txt or codes[i] not in txt:
+                raise ValueError("guide identity or draft notice missing")
+            info=pg.get_image_info()
+            if len(info)!=1:raise ValueError("expected one licensed photo per guide page")
+            im=info[0];b=fitz.Rect(im["bbox"])
+            if b.is_empty or not pg.rect.contains(b):raise ValueError("guide image placement")
+            ppi=min(im["width"]*72/b.width,im["height"]*72/b.height)
+            if ppi<299:raise ValueError("actual guide image PPI below 300")
+            images.append({"page":i+1,"ppi":round(ppi,1),"pixels":[im["width"],im["height"]]})
+            rendered.append((pg.get_pixmap(matrix=fitz.Matrix(1.5,1.5),alpha=False).tobytes("png"),pg.get_pixmap(matrix=fitz.Matrix(1.5,1.5),colorspace=fitz.csGRAY,alpha=False).tobytes("png")))
+    return rendered,images
+
 def render_pdf(browser,target,html):
     p=browser.new_page(viewport={"width":math.ceil(210/25.4*96),"height":math.ceil(297/25.4*96)})
     try:
@@ -149,7 +200,7 @@ def render_assets(browser,dir,rendered,rows):
 def build(out,browser_path=None):
     out=Path(out).resolve()
     if out.is_relative_to(ROOT) or out.exists():raise ValueError("private new output directory required")
-    rows,codes=material();html,selected=render_document(rows,codes)
+    rows,codes=material();html,selected=render_document(rows,codes);guide_html,guide_ids=render_quick_guide(rows,codes)
     with tempfile.TemporaryDirectory(prefix="inochi-sample-") as td:
         tmp=Path(td);pdf=tmp/"free-sample-review.pdf"
         with sync_playwright() as pw:
@@ -158,10 +209,16 @@ def build(out,browser_path=None):
                 render_pdf(browser,pdf,html)
                 rendered,images=inspect_sample(pdf,selected)
                 assets=render_assets(browser,tmp,rendered,rows)
+                guide_pdf=tmp/"free-sample-use-guide-review.pdf"
+                render_pdf(browser,guide_pdf,guide_html)
+                guide_renders,guide_images=inspect_quick_guide(guide_pdf,guide_ids)
             finally:browser.close()
         photo_credits={sid:{k:r["media"][k] for k in ("author","source","license","licenseUrl","changes","kind","subject")} | {"nativePixels":[r["width"],r["height"]],"sha256":r["sha256"]} for sid,r in rows.items()}
         (tmp/"photo-credits.json").write_text(json.dumps(photo_credits,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         for i,raw in enumerate(rendered,1):(tmp/("sample-page-%02d.png"%i)).write_bytes(raw)
+        for i,(color,gray) in enumerate(guide_renders,1):
+            (tmp/("guide-page-%02d-color.png"%i)).write_bytes(color)
+            (tmp/("guide-page-%02d-gray.png"%i)).write_bytes(gray)
         # Silent 12-second preview made of the three real-page screenshots.
         ffmpeg=shutil.which("ffmpeg");ffprobe=shutil.which("ffprobe")
         if not ffmpeg or not ffprobe:raise ValueError("ffmpeg and ffprobe required for preview")
@@ -173,8 +230,8 @@ def build(out,browser_path=None):
         probe=json.loads(subprocess.run([ffprobe,"-v","error","-show_streams","-show_format","-of","json",str(video)],check=True,capture_output=True,text=True).stdout)
         streams=probe["streams"]
         if len(streams)!=1 or streams[0]["codec_type"]!="video" or (streams[0]["width"],streams[0]["height"])!=(720,1280) or abs(float(probe["format"]["duration"])-12)>0.25:raise ValueError("unexpected video spec")
-        (tmp/"note-sns-draft.md").write_text("# 未公開・販売不可／成人向け告知下書き\n\n生き物を知るだけで終わらず、写真と資料を見比べ、根拠をもとに自分の考えをまとめる。いのちの地図の探究学習パックを準備しています。\n\n4ページの無料見本は観察・比較・探究と大人向けの考え方の例。写真は出典付き参考写真です。制作中の84ページ版は別教材です。\n\n公開URL・価格・利用条件・科学と権利の確認、実機印刷、公開承認後に案内を確定します。\n\n候補タグ：#家庭学習 #小学校理科 #総合的な学習 #調べ学習 #生き物\n",encoding="utf-8")
-        report={"mode":"draft-not-for-sale","releaseAllowed":False,"samplePages":4,"separateFrom84PagePack":True,"worksheetIds":list(selected),"pdfImages":images,"artIncluded":False,"qrIncluded":False,"video":{"width":720,"height":1280,"durationSeconds":float(probe["format"]["duration"]),"audio":False},"review":{"visual":"pending","science":"pending","rights":"pending","publication":"pending"},"files":[{"file":p.name,"bytes":p.stat().st_size,"sha256":sha(p)} for p in sorted(tmp.iterdir()) if p.is_file()]}
+        (tmp/"note-sns-draft.md").write_text("# 未公開・販売不可／成人向け告知下書き\n\n生き物を知るだけで終わらず、写真と資料を見比べ、根拠をもとに自分の考えをまとめる。いのちの地図の探究学習パックを準備しています。\n\n4ページの無料見本は観察・比較・探究と大人向けの考え方の例。別冊2ページでは家庭15分と授業45分の活動手順を紹介します（時間は目安）。写真は出典付き参考写真です。制作中の84ページ版は別教材です。\n\n公開URL・価格・利用条件・科学と権利の確認、実機印刷、公開承認後に案内を確定します。\n\n候補タグ：#家庭学習 #小学校理科 #総合的な学習 #調べ学習 #生き物\n",encoding="utf-8")
+        report={"mode":"draft-not-for-sale","releaseAllowed":False,"samplePages":4,"quickGuidePages":2,"quickGuideWorksheetIds":list(guide_ids),"quickGuideImages":guide_images,"separateFrom84PagePack":True,"worksheetIds":list(selected),"pdfImages":images,"artIncluded":False,"qrIncluded":False,"video":{"width":720,"height":1280,"durationSeconds":float(probe["format"]["duration"]),"audio":False},"review":{"visual":"pending","science":"pending","rights":"pending","publication":"pending"},"files":[{"file":p.name,"bytes":p.stat().st_size,"sha256":sha(p)} for p in sorted(tmp.iterdir()) if p.is_file()]}
         (tmp/"sample-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         out.mkdir(parents=True,exist_ok=False)
         try:
