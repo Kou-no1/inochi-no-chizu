@@ -24,7 +24,8 @@ export function candidateInventory(){
  const photoPaths=JSON.parse(photos[1]),shellPaths=JSON.parse(shell[1]+"]").filter(x=>x!=="./");
  const paths=[...shellPaths,...photoPaths].map(localPath);
  if(new Set(paths).size!==paths.length)throw Error("duplicate runtime file");
- paths.push(".nojekyll");
+ // The service worker is a deployment entry point, not its own precache resource.
+ for(const path of ["sw.js",".nojekyll"])if(!paths.includes(path))paths.push(path);
  const files=new Set(paths);
  const all=[...species,...dangerEntries];
  if(new Set(all.map(e=>e.id)).size!==all.length)throw Error("duplicate catalog id");
@@ -46,7 +47,7 @@ export function candidateInventory(){
  if(actualPhotos.size!==expected.size||[...expected.keys()].some(x=>!actualPhotos.has(x)))throw Error("photo inventory mismatch");
  for(const v of Object.values(stages)){const path=localPath(v.path);if(!files.has(path)||expected.has(path))throw Error("stage inventory mismatch");expected.set(path,v);}
  if(premiumVolume.publicationApproved!==false||premiumVolume.releaseArticle!==null||publishedArticle()!==null)throw Error("sales must remain disabled for this candidate");
- for(const required of ["index.html","style.css","app.mjs","navigation.mjs","sw.js","manifest.webmanifest","icon.svg"])if(!files.has(required))throw Error("missing app entry");
+ for(const required of ["index.html","style.css","app.mjs","navigation.mjs","sw.js","manifest.webmanifest","icon.svg"])if(!files.has(required))throw Error("missing app entry: "+required);
  const report=[];
  for(const path of [...files].sort()){
   if(!allowed(path))throw Error("private path rejected");
