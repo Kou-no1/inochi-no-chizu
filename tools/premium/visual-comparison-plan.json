@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "releaseAllowed": false,
+  "pairs": [
+    {
+      "id": "body-cover",
+      "title": "毛と羽で体を覆う",
+      "question": "毛や羽の並び方、重なり方、色を見比べよう。体のつくりとくらしにどんな関係がありそう？",
+      "limit": "絵の色や毛の見た目だけで保温力を判断しない。",
+      "items": [
+        {
+          "artId": "rabbit-fur-original",
+          "partId": "fur"
+        },
+        {
+          "artId": "ptarmigan-plumage-original",
+          "partId": "feather"
+        }
+      ]
+    },
+    {
+      "id": "feet-and-claws",
+      "title": "足のつくりを比べよう",
+      "question": "爪や足を覆うものに注目し、見えた特徴を比べよう。それぞれのくらしとどんな関係がありそう？",
+      "limit": "図から爪の強さや寒さに対する効果の大きさは測れない。",
+      "items": [
+        {
+          "artId": "rabbit-paw-original",
+          "partId": "claw"
+        },
+        {
+          "artId": "ptarmigan-feet-original",
+          "partId": "foot"
+        }
+      ]
+    },
+    {
+      "id": "eyes-and-head",
+      "title": "周りを見る目",
+      "question": "頭に付く目の位置や形を見比べよう。違うつくりでも同じ働きをする部分はあるかな？",
+      "limit": "倍率は異なる。絵から視力や見える範囲を測ったり、絶対的な大きさを比べたりしない。",
+      "items": [
+        {
+          "artId": "head-original",
+          "partId": "eye"
+        },
+        {
+          "artId": "salamander-head-original",
+          "partId": "eye"
+        }
+      ]
+    },
+    {
+      "id": "mouth-and-beak",
+      "title": "食べ物を取り込むつくり",
+      "question": "口とくちばしの輪郭に注目し、見た目の違いと食べ物を取る働きについて考えよう。",
+      "limit": "絵だけで食べ物の種類、かむ力、食べ方の細部を決めない。",
+      "items": [
+        {
+          "artId": "salamander-head-original",
+          "partId": "mouth"
+        },
+        {
+          "artId": "ptarmigan-head-original",
+          "partId": "beak"
+        }
+      ]
+    }
+  ]
+}

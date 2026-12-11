@@ -48,8 +48,8 @@ def render(archives,spec,first,registry,out):
             continue
         cfg=species[row["speciesId"]]
         w,h=row["nativePixels"]
-        # Conservative PPI for a contained image in a 126 x 84 mm box.
-        ppi=min(w*25.4/126,h*25.4/84)
+        # Contain preserves aspect ratio; the limiting physical dimension determines PPI.
+        ppi=max(w*25.4/126,h*25.4/84)
         if ppi<300:
             raise ValueError("insufficient print resolution: "+name)
         parts={p["id"]:p for p in cfg["parts"]}
