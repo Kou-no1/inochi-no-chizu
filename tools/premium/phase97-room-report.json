@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "phase": 97,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "rooms": 3,
+  "views": 15,
+  "originals": 4,
+  "nativeCrops": 11,
+  "activeOriginalCandidates": 3,
+  "activeNativeCrops": 9,
+  "file": "inochi_phase97_beetle_review_room.html",
+  "bytes": 19159314,
+  "sha256": "3a2754d036eb2128120de77b14cbb56f6849fd876449dd94ba10e6e79540a0d8",
+  "archives": [
+    {
+      "phase": 94,
+      "sha256": "71c4d9982ed86122ccf4ed26a78a5b6fac50c6e55f8ce661ef25a1eab4259b09",
+      "reportSha256": "48731ad05dfd37835e636652c139ae8833bc547d6cd6cdd9b6df59b881c3f833"
+    },
+    {
+      "phase": 95,
+      "sha256": "ae773b76d46edcb016de29122a0a7fdb5d6d1a21f74c50f92dc43edc5b9ce2c3",
+      "reportSha256": "86ece63d8953c1d93602e128637c485d707820ccf25a72c74e19f914b65e473b"
+    },
+    {
+      "phase": 96,
+      "sha256": "2525d985e66024066da903b0a7d888732f4d072204c2897a1814f3f39b54ab8c",
+      "reportSha256": "682349afec5ecb33b9452bf3a951d3c919d9c7ffe3028ebefefda8f07575866f"
+    }
+  ],
+  "checks": {
+    "viewsLoaded": 15,
+    "nativePngHashes": 15,
+    "zoom": "1–4x pass",
+    "keyboard": "pass",
+    "notesExport": "pass",
+    "perRoomReset": "pass",
+    "compare": "pass",
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "networkRequests": 0,
+    "pageErrors": 0,
+    "testMode": "offline Chromium page.set_content; not file:// or real mobile"
+  },
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending"
+}
