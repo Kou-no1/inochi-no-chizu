@@ -247,3 +247,40 @@
  .habitat-choice-credit summary{padding:10px 0}
 }
 
+
+/* Phase 84: ecosystem relation lab */
+
+.eco-net-start{min-height:48px}
+.eco-net-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.eco-net-tile{min-width:0;overflow:hidden;padding:10px}
+.eco-net-case{display:grid;gap:9px;width:100%;min-height:48px;background:white;border:1px solid #9eb3a3;border-radius:12px;padding:8px;text-align:left}
+.eco-net-case>span{display:grid;gap:5px;min-width:0;overflow-wrap:anywhere}
+.eco-net-case .photo{aspect-ratio:4/3;border-radius:7px;overflow:hidden}
+.eco-net-case .photo img,.eco-net-consumer .photo img{object-fit:contain}
+.eco-net-case small{color:var(--muted)}
+.eco-net-lab{display:grid;gap:12px;max-width:900px;margin:auto;min-width:0}
+.eco-net-type{display:inline-block;padding:4px 10px;border:1px solid #849d8b;border-radius:8px;font-weight:800}
+.eco-net-flow{display:grid;gap:6px;border:1px solid #a6b9aa;background:#eef3ed;border-radius:14px;padding:12px;min-width:0}
+.eco-net-inputs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.eco-net-edge{display:grid;gap:4px;flex:1 1 150px;min-width:0;align-content:start}
+.eco-net-resource{display:grid;gap:5px;min-height:76px;border:2px solid #557c64;border-radius:10px;background:white;text-align:center;padding:9px;overflow-wrap:anywhere}
+.eco-net-resource small{font-size:.78rem;color:var(--muted)}
+.eco-net-reduced .eco-net-resource{background:#fff1dc;border:2px dashed #93652e}
+.eco-net-arrow{display:grid;text-align:center;justify-items:center;gap:2px;color:#2d5841;font-weight:700;font-size:.79rem}
+.eco-net-arrow span:last-child{font-size:1.45rem;line-height:1}
+.eco-net-reduced .eco-net-arrow{color:#795629}
+.eco-net-consumer{margin:0 auto;max-width:320px;width:100%;border:1px solid #a7b8aa;border-radius:12px;background:white;overflow:hidden;padding:9px;min-width:0}
+.eco-net-consumer .photo{aspect-ratio:4/3;border-radius:8px;overflow:hidden}
+.eco-net-consumer figcaption{display:grid;gap:3px;margin:8px 0;text-align:center;overflow-wrap:anywhere}
+.eco-net-consumer .credit{overflow-wrap:anywhere}
+.eco-net-control,.eco-net-quiz,.eco-net-evidence{display:grid;gap:9px;padding:12px;border:1px solid #bccdbd;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.eco-net-result{display:grid;gap:6px;border-left:4px solid #426b55;background:#eef3ed;padding:10px}
+.eco-net-answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.eco-net-answers button[aria-pressed=true]{border:2px solid #355f49;background:#e6efe5}
+.eco-net-lab button,.eco-net-lab a{min-height:48px}
+.eco-net-evidence a{display:flex;align-items:center;text-decoration:underline}
+.eco-net-lab :is(button,a):focus-visible,.eco-net-case:focus-visible{outline:3px solid #946920;outline-offset:2px}
+.contrast :is(.eco-net-resource,.eco-net-result,.eco-net-flow,.eco-net-type,.eco-net-case){background:white;color:#111;border-color:#111}
+.contrast .eco-net-arrow,.contrast .eco-net-resource small{color:#111}
+.contrast .eco-net-reduced .eco-net-resource{border:3px dashed #111}
+@media(max-width:670px){.eco-net-lab{padding:12px}.eco-net-flow{padding:8px}.eco-net-inputs{gap:5px}.eco-net-edge{flex-basis:110px}.eco-net-resource{padding:7px;font-size:.9rem}.eco-net-arrow{font-size:.72rem}.eco-net-control,.eco-net-quiz,.eco-net-evidence{padding:10px}.eco-net-gallery{grid-template-columns:1fr}}

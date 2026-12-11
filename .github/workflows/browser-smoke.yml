@@ -23,6 +23,7 @@ on:
       - 'body-diagrams.mjs'
       - 'observation-data.mjs'
       - 'media.mjs'
+      - 'ecosystem-network*.mjs'
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
@@ -39,6 +40,7 @@ on:
       - 'educator*.mjs'
       - 'app.mjs'
       - 'detail-learning.mjs'
+      - 'ecosystem-network*.mjs'
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
@@ -82,4 +84,5 @@ jobs:
             educator-mobile.png
             detail-learning-mobile.png
             habitat-expedition-mobile.png
+            ecosystem-network-mobile.png
           if-no-files-found: ignore
