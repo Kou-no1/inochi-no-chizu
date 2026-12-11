@@ -22,6 +22,10 @@ figcaption{font-size:8pt;margin:1mm 0}.caption{font-size:9pt}
 .sketch{height:20mm;border:0.2mm dashed #888;margin:1mm 0}
 .source{font-size:7.8pt;overflow-wrap:anywhere;border-top:0.2mm solid #888;padding-top:1mm}.source p{margin:0.5mm 0}
 footer{position:absolute;bottom:8mm;left:14mm;right:14mm;border-top:1px solid #555;padding-top:1mm;font-size:8pt;display:flex;justify-content:space-between;gap:2mm}
+.teacher-frame{width:84mm;height:56mm;display:flex;align-items:center;justify-content:center;margin:0 auto}
+.teacher-art{position:relative}.teacher-art img{width:100%;height:100%;display:block}
+.point{position:absolute;transform:translate(-50%,-50%);border:1.5px solid #111;border-radius:50%;width:5mm;height:5mm;display:grid;place-items:center;font-size:9pt;font-weight:bold;background:white;color:#111;line-height:1}
+.teacher-sheet .panel{margin:1.5mm 0}.teacher-sheet .panel h2:not(:first-child){margin-top:1.5mm}
 @media screen{body{background:#e5ece8}.sheet{margin:10px auto;box-shadow:0 2px 10px #0002}}
 @media print{html,body{color:#111}.sheet{margin:0}}
 """
@@ -74,12 +78,57 @@ def validate_plan(plan,expected,species):
         seen.add(rid);endpoints.add(key);result.append((row,resolved))
     return result
 
-def render(archives,spec,first,registry,plan,out):
+def validate_guides(guides,resolved):
+    if not isinstance(guides,dict) or guides.get("schema")!=1 or guides.get("releaseAllowed") is not False:
+        raise ValueError("private draft teacher guide required")
+    entries=guides.get("entries")
+    if not isinstance(entries,list) or len(entries)!=len(resolved):
+        raise ValueError("teacher guide coverage mismatch")
+    byid={row["id"]:row for row,_ in resolved};result={}
+    for entry in entries:
+        if not isinstance(entry,dict) or set(entry)!={"id","items","common","difference","reason","prompt","extension"}:
+            raise ValueError("invalid teacher guide fields")
+        rid=entry["id"]
+        if not isinstance(rid,str) or rid not in byid or rid in result or entry["items"]!=byid[rid]["items"]:
+            raise ValueError("teacher guide pair mismatch")
+        for key in ("common","difference","reason","prompt","extension"):
+            val=entry[key]
+            if not isinstance(val,str) or not val.strip() or len(val)>120:
+                raise ValueError("invalid teacher guide text")
+        result[rid]=entry
+    return result
+
+def teacher_picture(art,cfg,part,image,n,e):
+    w,h=art["nativePixels"];x,y=art["points"][part["id"]]
+    scale=min(84/w,56/h)
+    width=w*scale;height=h*scale
+    title=e(cfg["name"])+"｜"+e(part["label"])
+    return ('<section class="picture"><h3>'+str(n)+'　'+title+'</h3><figure>'
+            '<div class="teacher-frame"><div class="teacher-art" style="width:'+str(width)+'mm;height:'+str(height)+'mm">'
+            '<img alt="'+title+'" src="'+image+'" width="'+str(w)+'" height="'+str(h)+'">'
+            '<span class="point" aria-hidden="true" style="left:'+str(x/w*100)+'%;top:'+str(y/h*100)+'%">'+str(n)+'</span></div></div>'
+            '<figcaption>'+str(n)+'：'+e(part["label"])+'（候補座標・要照合）／生成原画・審査前</figcaption></figure>'
+            '<p class="caption">'+e(part["observe"])+'</p></section>')
+
+def teacher_body(row,guide,pictures,sources,e):
+    panels=(("共通点の例",guide["common"]),("相違点の例",guide["difference"]))
+    boxes=''.join('<section class="panel"><h2>'+e(label)+'</h2><p>'+e(value)+'</p></section>' for label,value in panels)
+    return ('<h1>'+e(row["title"])+'</h1><p class="intro">教師・保護者用｜解答は一例。生成画・番号位置・科学的記述は未審査。実物や資料で独立確認してから利用する。</p>'
+            '<div class="question">児童への問い：'+e(row["question"])+'</div><div class="grid">'+''.join(pictures)+'</div>'
+            '<div class="grid">'+boxes+'</div>'
+            '<section class="panel"><h2>資料を使った考察例</h2><p>'+e(guide["reason"])+'</p><h2>発問・深め方</h2><p>'+e(guide["prompt"])+'</p></section>'
+            '<section class="panel"><h2>見取りの観点</h2><p>① 観察した場所を説明できる　② 共通点・相違点を区別できる　③ 資料の根拠と予想を分けて書ける</p></section>'
+            '<section class="panel"><h2>追加の探究</h2><p>'+e(guide["extension"])+'</p><p>資料で確認できないこと：'+e(row["limit"])+'</p></section>'
+            '<section class="source"><h2>参考資料（該当箇所を事前確認）</h2>'+sources+'<p>希少種を捕獲・採取しない。詳しい生息地点を探さない。生成画で種を同定しない。</p></section>')
+
+def render(archives,spec,first,registry,plan,out,teacher_guides=None):
     out=Path(out).resolve()
     if out.exists() or out.is_relative_to(ROOT):
         raise ValueError("new private output required")
     expected,species,_=expected_inventory(spec,first,registry)
     resolved=validate_plan(plan,expected,species)
+    teacher=teacher_guides is not None
+    guides=validate_guides(teacher_guides,resolved) if teacher else {}
     report=audit(archives,spec,first,registry)
     verified={x["file"]:x for x in report["items"]};assets={}
     for archive in archives:
@@ -105,16 +154,22 @@ def render(archives,spec,first,registry,plan,out):
                 raise ValueError("insufficient print resolution")
             title=e(cfg["name"])+"｜"+e(part["label"])
             image="data:image/png;base64,"+base64.b64encode(assets[name]).decode("ascii")
-            pictures.append('<section class="picture"><h3>'+str(n)+'　'+title+'</h3><figure><img alt="'+title+'" src="'+image+'" width="'+str(w)+'" height="'+str(h)+'"><figcaption>生成原画・審査前／実寸ではない</figcaption></figure><p class="caption">'+e(part["observe"])+'</p><div class="sketch" aria-label="スケッチ欄"></div></section>')
+            if teacher:
+                pictures.append(teacher_picture(art,cfg,part,image,n,e))
+            else:
+                pictures.append('<section class="picture"><h3>'+str(n)+'　'+title+'</h3><figure><img alt="'+title+'" src="'+image+'" width="'+str(w)+'" height="'+str(h)+'"><figcaption>生成原画・審査前／実寸ではない</figcaption></figure><p class="caption">'+e(part["observe"])+'</p><div class="sketch" aria-label="スケッチ欄"></div></section>')
             for s in (source,art_source):
                 value=(cfg["name"],s["label"],s["url"])
                 if value not in refs:
                     refs.append(value)
             inventory.append({"artId":art["id"],"partId":part["id"],"sha256":sha(assets[name]),"ppi":round(ppi,2)})
         sources=''.join("<p>"+e(n)+"｜"+e(label)+"："+e(url)+"</p>" for n,label,url in refs)
-        pages.append('<section class="sheet"><header><span>まなびたね｜いのちの地図　比較ワーク</span><span class="draft">制作試作・販売不可</span></header><main><h1>'+e(row["title"])+'</h1><p class="intro">生成画は科学・権利審査前。画像の縮尺はそろえていません。資料で事実を確認しましょう。</p><p class="name">日付：　　　　　名前：</p><div class="question">'+e(row["question"])+'</div><div class="grid">'+''.join(pictures)+'</div><div class="grid"><section class="panel"><h2>共通するところ</h2><div class="line"></div><div class="line"></div></section><section class="panel"><h2>違うところ</h2><div class="line"></div><div class="line"></div></section></div><section class="panel"><h2>資料で確かめたこと・くらしとの関係</h2><p>資料名・根拠と自分の予想を分けて書く。</p><div class="line"></div><div class="line"></div></section><p class="intro">'+e(row["limit"])+'</p><section class="source"><h2>参考資料（大人と確認）</h2>'+sources+'<p>希少種を捕獲・採取しない。詳しい生息地点を探さない。生成画で種を同定しない。</p></section></main><footer><span>内部確認用｜科学・権利審査前</span><span>'+e(row["id"])+' / '+str(len(pages)+1)+'</span></footer></section>')
+        if teacher:
+            pages.append('<section class="sheet teacher-sheet"><header><span>まなびたね｜いのちの地図　教師用比較ガイド</span><span class="draft">制作試作・販売不可</span></header><main>'+teacher_body(row,guides[row["id"]],pictures,sources,e)+'</main><footer><span>内部確認用｜科学・権利審査前</span><span>'+e(row["id"])+' / '+str(len(pages)+1)+'</span></footer></section>')
+        else:
+            pages.append('<section class="sheet"><header><span>まなびたね｜いのちの地図　比較ワーク</span><span class="draft">制作試作・販売不可</span></header><main><h1>'+e(row["title"])+'</h1><p class="intro">生成画は科学・権利審査前。画像の縮尺はそろえていません。資料で事実を確認しましょう。</p><p class="name">日付：　　　　　名前：</p><div class="question">'+e(row["question"])+'</div><div class="grid">'+''.join(pictures)+'</div><div class="grid"><section class="panel"><h2>共通するところ</h2><div class="line"></div><div class="line"></div></section><section class="panel"><h2>違うところ</h2><div class="line"></div><div class="line"></div></section></div><section class="panel"><h2>資料で確かめたこと・くらしとの関係</h2><p>資料名・根拠と自分の予想を分けて書く。</p><div class="line"></div><div class="line"></div></section><p class="intro">'+e(row["limit"])+'</p><section class="source"><h2>参考資料（大人と確認）</h2>'+sources+'<p>希少種を捕獲・採取しない。詳しい生息地点を探さない。生成画で種を同定しない。</p></section></main><footer><span>内部確認用｜科学・権利審査前</span><span>'+e(row["id"])+' / '+str(len(pages)+1)+'</span></footer></section>')
         ready.append({"id":row["id"],"items":inventory})
-    result={"mode":"draft-not-for-sale","releaseAllowed":False,"pages":len(pages),"ready":ready,"missing":missing,"scienceReview":"pending","rightsReview":"pending","printReview":"pending"}
+    result={"mode":"draft-not-for-sale","releaseAllowed":False,"audience":"teacher" if teacher else "student","pages":len(pages),"ready":ready,"missing":missing,"scienceReview":"pending","rightsReview":"pending","printReview":"pending"}
     if not pages:
         result["outputCreated"]=False
         return result
@@ -133,5 +188,7 @@ if __name__=="__main__":
     p.add_argument("--first",type=Path,default=HERE/"detail-atlas.json")
     p.add_argument("--registry",type=Path,default=HERE/"editorial-review.json")
     p.add_argument("--plan",type=Path,default=HERE/"visual-comparison-plan.json")
+    p.add_argument("--teacher",action="store_true",help="separate private teacher guide")
+    p.add_argument("--guides",type=Path,default=HERE/"visual-comparison-teacher.json")
     a=p.parse_args();load=lambda path:json.loads(path.read_text(encoding="utf-8"))
-    print(json.dumps(render(a.pack,load(a.spec),load(a.first),load(a.registry),load(a.plan),a.out),ensure_ascii=False,indent=2))
+    print(json.dumps(render(a.pack,load(a.spec),load(a.first),load(a.registry),load(a.plan),a.out,teacher_guides=load(a.guides) if a.teacher else None),ensure_ascii=False,indent=2))
