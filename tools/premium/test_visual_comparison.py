@@ -6,6 +6,8 @@ from playwright.sync_api import sync_playwright
 from audit_detail_packs import expected_inventory,HERE
 from build_visual_comparison import render,validate_plan,validate_guides
 from build_visual_poster import build as build_poster
+from visual_learning_pack import assemble,ARCHIVE
+from learning_pack import verify_archive
 
 class VisualComparisonTest(unittest.TestCase):
     def test_real_plan(self):
@@ -72,6 +74,26 @@ class VisualComparisonTest(unittest.TestCase):
             poster=(po/"poster.html").read_text(encoding="utf-8")
             self.assertEqual([base64.b64decode(x) for x in re.findall(r'data:image/png;base64,([^"]+)',poster)],[raws["art-0.png"],raws["art-1.png"]])
             self.assertNotIn("共通の解答例",poster)
+            package=root/"visual-pack"
+            # Observation worksheets also require a note/detail on the fixture.
+            for cfg in configs:
+                cfg["parts"][0]["detail"]="確認"
+            vr=assemble([pack],spec,configs[0],registry,plan,guides,package)
+            self.assertEqual(vr["pages"],5)
+            self.assertEqual(vr["pageGroups"],{"observation":2,"comparison":1,"teacher":1,"poster":1})
+            self.assertFalse(vr["inventoryComplete"]);self.assertFalse(vr["releaseAllowed"])
+            self.assertEqual(vr["missingPairs"],r["missing"])
+            manifest=json.loads((package/"pack-manifest.json").read_text(encoding="utf-8"))
+            verify_archive(package/ARCHIVE,manifest)
+            with zipfile.ZipFile(package/ARCHIVE) as z:
+                self.assertIn("pdf/teacher.pdf",z.namelist())
+                self.assertEqual(len([x for x in z.namelist() if x.startswith("proof/")]),10)
+                self.assertFalse(any(x.endswith(".html") for x in z.namelist()))
+                qa=json.loads(z.read("qa/review-report.json"))
+                self.assertTrue(all(v=="pending" for v in qa["gates"].values()))
+            with self.assertRaisesRegex(ValueError,"new private output"):
+                assemble([pack],spec,configs[0],registry,plan,guides,package)
+            self.assertEqual(before,pack.read_bytes())
             absent=root/"no-poster"
             nr=build_poster([only],spec,configs[0],registry,plan,absent)
             self.assertFalse(nr["outputCreated"]);self.assertFalse(absent.exists())
