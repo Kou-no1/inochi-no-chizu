@@ -81,4 +81,5 @@ jobs:
             worksheet-mobile.png
             educator-mobile.png
             detail-learning-mobile.png
+            habitat-expedition-mobile.png
           if-no-files-found: ignore
