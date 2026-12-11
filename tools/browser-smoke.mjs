@@ -125,12 +125,42 @@ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.i
 await page.locator('.expedition-header [data-page="explore/cards"]').click();await page.locator(".museum-collect-card").first().waitFor();assert.equal(await page.locator(".museum-collect-card").count(),123);
 await page.locator('[data-collect-filter="status"][data-value="owned"]').click();assert.equal(await page.locator(".museum-collect-card").count(),1);assert.match(await page.locator(".museum-collect-card").innerText(),/ミヤコタナゴ/);
 await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/habitat/freshwater"]').first().click();await page.locator("[data-exp-answer]").first().waitFor();assert.match(await page.locator(".expedition-header h1").innerText(),/河川・湖沼/);
+await page.locator(".habitat-field").waitFor();
+assert.equal(await page.locator(".habitat-choice").count(),3);
+assert.match(await page.locator(".habitat-field").innerText(),/AI生成の環境イメージ/);
+const target=await page.evaluate(async()=>{
+ const {species}=await import("./data.mjs"),{makeRun,expeditionScope}=await import("./expedition-model.mjs");
+ const saved=JSON.parse(localStorage.getItem("inochi-no-chizu-v1")||"{}");
+ return makeRun(species,expeditionScope("habitat","freshwater"),saved.discovered||[])[0];
+});
+const beforeHabitat=await page.evaluate(()=>localStorage.getItem("inochi-no-chizu-v1"));
+await page.locator(".habitat-choice-credit summary").first().click();
+assert.equal(await page.locator(".habitat-choice-credit").first().getAttribute("open"),"");
+await page.locator('.habitat-choice[data-exp-answer]:not([data-exp-answer="'+target+'"])').first().click();
+await page.locator("[data-exp-retry]").waitFor();
+assert.equal(await page.evaluate(()=>localStorage.getItem("inochi-no-chizu-v1")),beforeHabitat);
+await page.locator("[data-exp-retry]").click();
+for(const width of [320,390,768,1440]){
+ await page.setViewportSize({width,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"habitat overflow at "+width);
+ assert.ok(await page.locator(".habitat-choice").evaluateAll(bs=>bs.every(b=>b.getBoundingClientRect().height>=48&&b.getBoundingClientRect().width>=48)),"habitat touch targets");
+ if(width===390){await page.locator(".habitat-field").scrollIntoViewIfNeeded();await page.screenshot({path:"habitat-expedition-mobile.png",animations:"disabled"});}
+}
+await page.setViewportSize({width:390,height:844});
+await page.locator('[data-exp-answer="'+target+'"]').focus();await page.keyboard.press("Enter");
+assert.match(await page.locator(".exp-reveal").innerText(),/発見図鑑に登録/);
+assert.ok(await page.evaluate(id=>JSON.parse(localStorage.getItem("inochi-no-chizu-v1")).discovered.includes(id),target));
+assert.equal(await page.locator('.exp-quiz [data-page="journal/'+target+'"]').count(),1);
+
 await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/habitat/sea"]').first().click();await page.locator(".sea-stage-banner").waitFor();assert.match(await page.locator(".sea-stage-banner").innerText(),/発見率には加算しません/);await page.locator('[data-page="explore/coast"]').click();await page.locator("[data-exp-answer]").first().waitFor();assert.match(await page.locator(".expedition-header h1").innerText(),/海・海岸/);
+assert.equal(await page.locator(".habitat-choice").count(),2);assert.match(await page.locator(".habitat-field").innerText(),/海・海岸/);
 await page.locator('nav [data-page="map"]').click();await page.locator(".museum-hero").waitFor();assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"museum mobile page horizontal overflow");
 await page.waitForFunction(()=>[...document.querySelectorAll(".museum-mosaic img")].every(img=>img.complete&&img.naturalWidth>0));await page.locator(".museum-stages .museum-stage").last().scrollIntoViewIfNeeded();await page.waitForFunction(()=>[...document.querySelectorAll(".museum-stages .museum-ai-landscape")].every(img=>img.complete&&img.naturalWidth===512));await page.screenshot({path:"museum-mobile.png",animations:"disabled"});
 await page.locator('nav [data-page="gallery"]').click();await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:60000});
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+await page.goto(root+"#explore/habitat/forest",{waitUntil:"domcontentloaded"});await page.locator(".habitat-choice").first().waitFor();await page.waitForFunction(()=>document.querySelector(".habitat-field-picture img")?.naturalWidth===512);assert.ok(await page.locator(".habitat-choice").count()>=2);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+
 await page.goto(root+"#detail/okinawa-rail",{waitUntil:"domcontentloaded"});await page.locator(".detail-learning-quiz").waitFor();await page.locator("[data-detail-answer='0']").click();assert.match(await page.locator(".detail-learning-feedback").innerText(),/正解/);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>{const img=document.querySelector(".gallery-card img");return img?.complete&&img.naturalWidth>0;});
 await page.locator('nav [data-page="map"]').click();await page.locator(".museum-stages .museum-stage").last().scrollIntoViewIfNeeded();await page.waitForFunction(()=>[...document.querySelectorAll(".museum-stages .museum-ai-landscape")].every(img=>img.complete&&img.naturalWidth===512));
