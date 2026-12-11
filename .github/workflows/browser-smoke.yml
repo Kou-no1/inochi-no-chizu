@@ -24,6 +24,7 @@ on:
       - 'observation-data.mjs'
       - 'media.mjs'
       - 'ecosystem-network*.mjs'
+      - 'conservation-lab*.mjs'
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
@@ -41,6 +42,7 @@ on:
       - 'app.mjs'
       - 'detail-learning.mjs'
       - 'ecosystem-network*.mjs'
+      - 'conservation-lab*.mjs'
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
@@ -85,4 +87,5 @@ jobs:
             detail-learning-mobile.png
             habitat-expedition-mobile.png
             ecosystem-network-mobile.png
+            conservation-lab-mobile.png
           if-no-files-found: ignore
