@@ -48,7 +48,7 @@ class SampleReleaseTest(unittest.TestCase):
             for f in r["files"]:
                 self.assertEqual(sample.sha(out/f["file"]),f["sha256"])
             with fitz.open(out/"free-sample-review.pdf") as pdf:self.assertEqual(len(pdf),4)
-            for name,size in (("note-header.png",(1280,670)),("product-contents.png",(1080,1350)),("short-01.png",(720,1280))):
+            for name,size in (("note-header.png",(1280,670)),("product-contents.png",(1080,1350)),("short-01.png",(720,1280)),("family-guide-promo.png",(1080,1350)),("classroom-guide-promo.png",(1080,1350))):
                 with Image.open(out/name) as im:self.assertEqual(im.size,size)
             self.assertTrue((out/"sample-preview-review.mp4").stat().st_size>1000)
             self.assertEqual(len(json.loads((out/"photo-credits.json").read_text())),3)

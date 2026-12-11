@@ -172,7 +172,7 @@ def inspect_sample(pdf_path,codes):
             rendered.append(pix.tobytes("png"))
     if sorted(x["page"] for x in images)!=[1,2,2]:raise ValueError("expected exactly three reference photos on pages 1 and 2")
     return rendered,images
-def render_assets(browser,dir,rendered,rows):
+def render_assets(browser,dir,rendered,rows,guide_renders):
     """Screenshots of actual generated pages; not mock app screens."""
     credits="写真：Daiju Azuma・Totti（CC BY-SA 4.0）、Mmsmr（CC0 1.0）。各写真の出典・変更履歴は見本PDFとphoto-credits.jsonに記載。"
     specs=[
@@ -180,11 +180,14 @@ def render_assets(browser,dir,rendered,rows):
       ("product-contents.png",1080,1350,1,"比べて考える、探究教材","制作中の84ページ版とは別の無料見本"),
       ("short-01.png",720,1280,0,"01 写真で発見","色・形・特徴を見つける"),
       ("short-02.png",720,1280,1,"02 2種を比較","森と水辺のつながりを考える"),
-      ("short-03.png",720,1280,2,"03 考えをまとめる","事実・考え・次の問いを記録")
+      ("short-03.png",720,1280,2,"03 考えをまとめる","事実・考え・次の問いを記録"),
+      ("family-guide-promo.png",1080,1350,4,"親子で15分の写真観察","準備・観察・資料・振り返り／時間は目安"),
+      ("classroom-guide-promo.png",1080,1350,5,"45分の比較・探究授業","発問・交流・成果物／時間は目安")
     ]
+    actual_pages=list(rendered)+[color for color,gray in guide_renders]
     for name,w,h,i,title,sub in specs:
         wide=w>h
-        img=base64.b64encode(rendered[i]).decode("ascii")
+        img=base64.b64encode(actual_pages[i]).decode("ascii")
         markup='<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:"Noto Sans CJK JP",sans-serif}body{background:#173d36;color:#fff8e8;padding:28px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px}header{font-size:18px;font-weight:700;letter-spacing:2px}main{min-height:0;display:grid;'+('grid-template-columns:1.1fr 1fr;' if wide else 'grid-template-rows:auto minmax(0,1fr);')+'gap:16px;align-items:center}h1{font-size:'+('54px' if wide else '42px')+';line-height:1.27;margin:0 0 14px}p{font-size:'+('24px' if wide else '23px')+';line-height:1.45;margin:0}figure{margin:0;min-height:0;height:100%;display:flex;align-items:center;justify-content:center}img{max-height:100%;max-width:100%;object-fit:contain;box-shadow:0 8px 30px #0005}footer{font-size:15px;color:#f3e4bc;border-top:1px solid #d0b983;padding-top:10px;line-height:1.4}.draft{font-weight:700;color:#ffde99}</style></head><body><header>まなびたね / いのちの地図</header><main><div><h1>'+esc(title)+'</h1><p>'+esc(sub)+'</p></div><figure><img src="data:image/png;base64,'+img+'" alt="生成済み無料見本PDFの実ページ"></figure></main><footer><div class="draft">制作試作・公開販売不可</div><div>'+esc(credits)+'</div></footer></body></html>'
         p=browser.new_page(viewport={"width":w,"height":h},device_scale_factor=1)
         try:
@@ -208,10 +211,10 @@ def build(out,browser_path=None):
             try:
                 render_pdf(browser,pdf,html)
                 rendered,images=inspect_sample(pdf,selected)
-                assets=render_assets(browser,tmp,rendered,rows)
                 guide_pdf=tmp/"free-sample-use-guide-review.pdf"
                 render_pdf(browser,guide_pdf,guide_html)
                 guide_renders,guide_images=inspect_quick_guide(guide_pdf,guide_ids)
+                assets=render_assets(browser,tmp,rendered,rows,guide_renders)
             finally:browser.close()
         photo_credits={sid:{k:r["media"][k] for k in ("author","source","license","licenseUrl","changes","kind","subject")} | {"nativePixels":[r["width"],r["height"]],"sha256":r["sha256"]} for sid,r in rows.items()}
         (tmp/"photo-credits.json").write_text(json.dumps(photo_credits,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

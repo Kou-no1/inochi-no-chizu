@@ -15,7 +15,7 @@ import learning_pack
 import sample_release
 from inquiry import ROOT, load_content, load_worksheet_links
 
-GROUPS={"student":46,"teacher":26,"classroom":12,"sample":4}
+GROUPS={"student":46,"teacher":26,"classroom":12,"sample":4,"sample-guide":2}
 def require_private(path):
     path=Path(path).resolve()
     if path.is_relative_to(ROOT):raise ValueError("review data must be outside public repository")
@@ -46,11 +46,15 @@ def load_pack(root):
 def load_sample(root):
     root=require_private(root)
     r=json.loads((root/"sample-report.json").read_text(encoding="utf-8"))
-    if r.get("mode")!="draft-not-for-sale" or r.get("releaseAllowed") is not False or r.get("samplePages")!=4 or r.get("separateFrom84PagePack") is not True or r.get("artIncluded") is not False or r.get("qrIncluded") is not False:raise ValueError("unexpected sample scope")
+    if r.get("mode")!="draft-not-for-sale" or r.get("releaseAllowed") is not False or r.get("samplePages")!=4 or r.get("quickGuidePages")!=2 or r.get("separateFrom84PagePack") is not True or r.get("artIncluded") is not False or r.get("qrIncluded") is not False:raise ValueError("unexpected sample scope")
     if any(v!="pending" for v in r.get("review",{}).values()):raise ValueError("unexpected review claim")
     expected={"free-sample-review.pdf","note-header.png","product-contents.png","short-01.png","short-02.png","short-03.png","sample-preview-review.mp4","photo-credits.json","note-sns-draft.md"}|{"sample-page-%02d.png"%n for n in range(1,5)}
+    expected|={"free-sample-use-guide-review.pdf","family-guide-promo.png","classroom-guide-promo.png"}|{"guide-page-%02d-%s.png"%(n,mode) for n in (1,2) for mode in ("color","gray")}
+    if r.get("quickGuideWorksheetIds")!=["IC01-01-A","IC01-C02"]:raise ValueError("sample guide IDs mismatch")
     if len(r["files"])!=len(expected) or {f["file"] for f in r["files"]}!=expected:raise ValueError("sample inventory mismatch")
     for f in r["files"]:checked_file(root,f)
+    guide=root/"free-sample-use-guide-review.pdf"
+    sample_release.inspect_quick_guide(guide,r["quickGuideWorksheetIds"])
     return root/"free-sample-review.pdf",r
 
 def expected_codes():
@@ -65,7 +69,7 @@ def expected_codes():
         student.append([code]);teacher.append([code]);classroom.extend([[code],[code]])
     classroom.append([])
     sample=[[ids[("observe","okinawa-rail")]],[ids[("compare","water")]],[ids[("inquire","miyako-bitterling")]],[]]
-    return {"student":student,"teacher":teacher,"classroom":classroom,"sample":sample},set(ids.values())
+    return {"student":student,"teacher":teacher,"classroom":classroom,"sample":sample,"sample-guide":[sample[0],sample[1]]},set(ids.values())
 
 def pdf_streams(archive,manifest,sample):
     groups={"student":[],"teacher":[],"classroom":[],"sample":[]}
@@ -88,6 +92,8 @@ def pdf_streams(archive,manifest,sample):
                 pos=end+1
             if pos!=GROUPS[group]+1:raise ValueError("incomplete group")
     yield "sample",1,4,sample.name,sample.read_bytes()
+    guide=sample.with_name("free-sample-use-guide-review.pdf")
+    yield "sample-guide",1,2,guide.name,guide.read_bytes()
 
 def render_pages(stage,archive,manifest,sample):
     expected,allcodes=expected_codes()
@@ -116,7 +122,7 @@ def render_pages(stage,archive,manifest,sample):
                         if im.getextrema()==(255,255) or im.getextrema()==((255,255),(255,255),(255,255)):raise ValueError("blank raster")
                     paths[mode]=dest.relative_to(stage).as_posix()
                 records.append({"group":group,"page":n,"sourcePdf":path,"worksheetIds":found,"textCharacters":len(txt),"images":len(p.get_image_info()),"dpi":144,"renders":paths,"visualReview":"pending","printReview":"pending"})
-    if len(records)!=88 or len({(r["group"],r["page"]) for r in records})!=88:raise ValueError("88 distinct pages required")
+    if len(records)!=sum(GROUPS.values()) or len({(r["group"],r["page"]) for r in records})!=sum(GROUPS.values()):raise ValueError("90 distinct pages required")
     return records
 def contact_sheets(stage,records):
     result=[]
@@ -147,7 +153,7 @@ def review(pack_root,sample_root,out):
         stage=Path(td)/"review";stage.mkdir()
         records=render_pages(stage,archive,manifest,sample)
         sheets=contact_sheets(stage,records)
-        report={"schema":1,"status":"draft-not-for-sale","releaseAllowed":False,"packSHA256":sha(archive),"sampleSHA256":sha(sample),"pages":len(records),"pageGroups":GROUPS,"renderCount":2*len(records),"contactSheets":sheets,"records":records,"checks":{"fileIntegrity":"passed","pageCount":"passed","worksheetIDs":"passed","renderedColorAndGray":"passed","humanVisualReview":"pending","physicalPrint":"pending","scienceReview":"pending","rightsReview":"pending","actualUsers":"pending","officialURLAndQR":"pending","publicationApproval":"pending"}}
+        report={"schema":1,"status":"draft-not-for-sale","releaseAllowed":False,"packSHA256":sha(archive),"sampleSHA256":sha(sample),"sampleGuideSHA256":sha(sample.with_name("free-sample-use-guide-review.pdf")),"pages":len(records),"pageGroups":GROUPS,"renderCount":2*len(records),"contactSheets":sheets,"records":records,"checks":{"fileIntegrity":"passed","pageCount":"passed","worksheetIDs":"passed","renderedColorAndGray":"passed","humanVisualReview":"pending","physicalPrint":"pending","scienceReview":"pending","rightsReview":"pending","actualUsers":"pending","officialURLAndQR":"pending","publicationApproval":"pending"}}
         (stage/"review-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         lines=["# 全ページ校正チェックシート","自動レンダリングは完了。目視・実機印刷・科学・権利審査・公開承認は未実施。","|ページ|文字・図の読みやすさ|余白・書き込み欄|出典・ID|白黒での識別|修正事項|","|---|---|---|---|---|---|"]
         for r in records:lines.append(f"|{r['group']} {r['page']:02d}|未確認|未確認|未確認|未確認||")

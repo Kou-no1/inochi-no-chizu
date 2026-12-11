@@ -11,10 +11,10 @@ class ReleaseReviewTest(unittest.TestCase):
             learning_pack.build_pack(pack)
             sample_release.build(sample)
             r=release_review.review(pack,sample,out)
-            self.assertEqual(r["pages"],88)
-            self.assertEqual(r["renderCount"],176)
-            self.assertEqual(r["pageGroups"],{"student":46,"teacher":26,"classroom":12,"sample":4})
-            self.assertEqual(len(r["contactSheets"]),32)
+            self.assertEqual(r["pages"],90)
+            self.assertEqual(r["renderCount"],180)
+            self.assertEqual(r["pageGroups"],{"student":46,"teacher":26,"classroom":12,"sample":4,"sample-guide":2})
+            self.assertEqual(len(r["contactSheets"]),34)
             self.assertFalse(r["releaseAllowed"])
             self.assertEqual(r["checks"]["humanVisualReview"],"pending")
             for rec in r["records"]:
@@ -24,6 +24,8 @@ class ReleaseReviewTest(unittest.TestCase):
             for rel in r["contactSheets"]:
                 with Image.open(out/rel) as im:self.assertEqual(im.size,(1020,1010))
             self.assertIn("sample 04",(out/"manual-review.md").read_text(encoding="utf-8"))
+            self.assertIn("sample-guide 02",(out/"manual-review.md").read_text(encoding="utf-8"))
+            self.assertEqual([x["worksheetIds"] for x in r["records"] if x["group"]=="sample-guide"],[["IC01-01-A"],["IC01-C02"]])
             with self.assertRaisesRegex(ValueError,"new review directory"):release_review.review(pack,sample,out)
             with self.assertRaisesRegex(ValueError,"outside public repository"):release_review.review(pack,sample,release_review.ROOT/"unsafe-review")
             (sample/"note-sns-draft.md").write_text("modified",encoding="utf-8")
