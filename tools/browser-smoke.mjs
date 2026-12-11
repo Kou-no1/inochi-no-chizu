@@ -5,7 +5,7 @@ const root=process.env.ATLAS_URL||"http://127.0.0.1:8000/";
 const browser=await chromium.launch({headless:true});
 try{
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:"allow"});
-const page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
+const page=await context.newPage(),errors=[];page.on("pageerror",e=>{errors.push(String(e));console.error("PAGE ERROR:",String(e));});
 await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();
 assert.equal(await page.locator(".museum-mosaic figure").count(),3);assert.equal(await page.locator(".museum-stages .museum-stage").count(),6);assert.equal(await page.locator(".museum-room").count(),6);
 assert.equal(await page.locator(".museum-stages .museum-ai-landscape").count(),6);

@@ -5,7 +5,7 @@ import {ranks} from "./model.mjs";
 import {stageArt} from "./stage-art.mjs";
 import {renderHomeGuide} from "./home-guide.mjs";
 import {groupSpecs,discoveryProgress} from "./expedition-model.mjs";
-import {stageRows,heroSpecimens,collectionRows,collectionShelves,collectionCardRecord,marineEntries,catalogReadiness} from "./museum-model.mjs";
+import {stageSpecs,stageRows,heroSpecimens,collectionRows,collectionShelves,collectionCardRecord,marineEntries,catalogReadiness} from "./museum-model.mjs";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const btn=(route,label,cls="secondary")=>'<button type="button" class="'+cls+'" data-page="'+esc(route)+'">'+esc(label)+'</button>';
 const meter=p=>'<div class="exp-progress" role="progressbar" aria-label="発見項目の達成率" aria-valuemin="0" aria-valuemax="'+Math.max(1,p.total)+'" aria-valuenow="'+p.found+'"><span style="width:'+p.percent+'%"></span></div>';
