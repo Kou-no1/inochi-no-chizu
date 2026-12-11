@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "phase": 95,
+  "id": "sharp-diving-beetle-swim-phase95",
+  "speciesId": "sharp-diving-beetle",
+  "scientific": "Dytiscus sharpi",
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "origin": "gpt-images",
+  "nativeOriginal": true,
+  "upscaled": false,
+  "replacesExistingHash": false,
+  "original": {
+    "file": "beetle-swim-phase95-original.png",
+    "sha256": "b67ead68bbb4c33ea869c97c7a945f0e494e5c1734c3b9f817b336de3d965522",
+    "bytes": 2266515,
+    "nativePixels": [
+      1536,
+      1024
+    ]
+  },
+  "previousMissingOriginal": {
+    "file": "swim-original.png",
+    "sha256": "71764ff3a2b271b2b70435469633589ed82ad2791c7102db3f50b8d04bdefea3",
+    "status": "still-missing"
+  },
+  "crops": [
+    {
+      "id": "joint",
+      "label": "関節の候補",
+      "file": "beetle-swim-phase95-joint-crop.png",
+      "box": [
+        340,
+        160,
+        500,
+        380
+      ],
+      "nativePixels": [
+        500,
+        380
+      ],
+      "bytes": 331554,
+      "sha256": "97bf48b374a0340238a367d4f36d9bcb8a70eda402892b3f640fdaf89e0744c8",
+      "question": "曲がる位置・脚の幅"
+    },
+    {
+      "id": "setae",
+      "label": "遊泳毛の候補",
+      "file": "beetle-swim-phase95-setae-crop.png",
+      "box": [
+        630,
+        320,
+        540,
+        450
+      ],
+      "nativePixels": [
+        540,
+        450
+      ],
+      "bytes": 446460,
+      "sha256": "b7f6f4fa9965eb4a64b43301cfc37808f4b260d1043e722f9f502299738f5ebf",
+      "question": "毛の向き・広がり"
+    },
+    {
+      "id": "tarsus",
+      "label": "脚先の候補",
+      "file": "beetle-swim-phase95-tarsus-crop.png",
+      "box": [
+        1010,
+        500,
+        526,
+        380
+      ],
+      "nativePixels": [
+        526,
+        380
+      ],
+      "bytes": 355517,
+      "sha256": "58fb41d1d78cf1b86e7f4e49c5b9ced643da6a4445f178c366de7ae546e4769c",
+      "question": "節の境目・先端の形"
+    }
+  ],
+  "sources": [
+    {
+      "label": "三重県総合博物館・ゲンゴロウ類一般の後脚の働き",
+      "url": "https://www.bunka.pref.mie.lg.jp/MieMu/82915046602.htm"
+    },
+    {
+      "label": "足立区生物園・ゲンゴロウ類一般の毛のある後脚",
+      "url": "https://seibutuen.jp/exhibition/ikimono/predaceousdivingbeetle.html"
+    },
+    {
+      "label": "京都府レッドデータブック2015・シャープゲンゴロウモドキ（亜種の記述）",
+      "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0013.html"
+    }
+  ],
+  "visualReview": {
+    "status": "revision-required",
+    "observations": "毛の並んだ脚の候補を描けたが、付け根・関節構造、跗節の形と数、遊泳毛の分布、爪が一つに見える描写が資料から独立確認できていない。実物の形態を断定せず、一般的な働きの資料と区別する。",
+    "pending": [
+      "付け根と関節",
+      "跗節の数と形",
+      "遊泳毛の分布と向き",
+      "先端の爪の数と形",
+      "種・亜種固有の差"
+    ]
+  },
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending",
+  "checks": {
+    "nativePng": "pass",
+    "cropPixelEquality": "3/3 pass",
+    "pdfPages": 1,
+    "pdfDimensionsMm": [
+      210,
+      297
+    ],
+    "pdfImages": 4,
+    "minEffectivePpi": 309.64,
+    "colorAndGrayRendered": true,
+    "physicalPrint": "pending"
+  },
+  "proof": {
+    "file": "inochi_phase95_beetle_swimming_review.pdf",
+    "bytes": 4513134,
+    "sha256": "80d5d6ce26f3fd1ab973b0819e14c2fb56c6ada3385e03120a52a5b14b67d260",
+    "placements": [
+      {
+        "pixels": [
+          1536,
+          1024
+        ],
+        "effectivePpi": 309.64,
+        "bboxPt": [
+          119.055,
+          136.063,
+          476.221,
+          374.173
+        ]
+      },
+      {
+        "pixels": [
+          500,
+          380
+        ],
+        "effectivePpi": 332.83,
+        "bboxPt": [
+          67.808,
+          430.866,
+          175.972,
+          513.071
+        ]
+      },
+      {
+        "pixels": [
+          540,
+          450
+        ],
+        "effectivePpi": 394.14,
+        "bboxPt": [
+          248.315,
+          430.866,
+          346.961,
+          513.071
+        ]
+      },
+      {
+        "pixels": [
+          526,
+          380
+        ],
+        "effectivePpi": 332.83,
+        "bboxPt": [
+          416.491,
+          430.866,
+          530.28,
+          513.071
+        ]
+      }
+    ]
+  }
+}
