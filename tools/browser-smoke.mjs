@@ -140,6 +140,25 @@ await page.locator('[data-exp-answer]:not([data-exp-answer="miyako-bitterling"])
 await page.locator('[data-exp-answer="miyako-bitterling"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/発見図鑑に登録/);await page.locator(".fresh-card .collect-new").waitFor();
 assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-no-chizu-v1")).discovered.includes("miyako-bitterling")));
 await page.locator("[data-exp-next]").click();await page.locator("[data-exp-answer]").first().waitFor();await page.locator('.expedition-header [data-page="explore/collection"]').click();await page.locator(".exp-badges").waitFor();assert.ok((await page.locator(".exp-badge.earned").count())>=1);
+const beforeResearch=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+await page.locator('.expedition-header [data-page="explore/research"]').click();await page.locator(".research-case").first().waitFor();assert.equal(await page.locator(".research-case").count(),5);
+await page.locator('.research-case[data-page="explore/research/mussel-fish"]').click();await page.locator(".research-lab").waitFor();
+assert.equal(await page.locator("[data-research-review]").isDisabled(),true);
+await page.locator('[data-research-action="fish"]').focus();await page.keyboard.press("Enter");
+await page.locator('[data-research-action="poster"]').click();assert.equal(await page.locator('[data-research-action="mussels"]').isDisabled(),true);
+await page.locator("[data-research-review]").click();assert.match(await page.locator(".research-result").first().innerText(),/もう一つの観点/);
+await page.locator('[data-research-action="poster"]').click();assert.equal(await page.locator("[data-research-evidence]").count(),0);
+await page.locator('[data-research-action="mussels"]').click();await page.locator("[data-research-review]").click();assert.match(await page.locator(".research-result").first().innerText(),/二つの大切な観点/);
+await page.locator('[data-research-evidence="appearance"]').click();assert.match(await page.locator(".research-result").last().innerText(),/資料を見直そう/);
+await page.locator('[data-research-evidence="evidence"]').click();await page.locator(".research-finish").waitFor();assert.equal(await page.locator('.research-finish [data-page="journal/miyako-bitterling"]').count(),1);
+for(const width of [320,390,768,1440]){
+ await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"research overflow at "+width);
+ assert.ok(await page.locator(".research-lab button").evaluateAll(bs=>bs.every(b=>b.getBoundingClientRect().height>=48&&b.getBoundingClientRect().width>=48)),"research touch targets");
+ if(width===390){await page.locator(".research-step").nth(1).scrollIntoViewIfNeeded();await page.screenshot({path:"conservation-lab-mobile.png",animations:"disabled"});}
+}
+await page.setViewportSize({width:390,height:844});
+await page.locator("[data-research-reset]").click();assert.equal(await page.locator("[data-research-review]").isDisabled(),true);assert.equal(await page.locator("[data-research-evidence]").count(),0);
+assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),beforeResearch);
 await page.locator('.expedition-header [data-page="explore/mission"]').click();await page.locator('[data-exp-challenge-answer="0"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/正解/);
 await page.locator('.expedition-header [data-page="explore/silhouette"]').click();await page.locator(".exp-silhouette svg").waitFor();await page.locator('[data-exp-challenge-answer="0"]').click();assert.match(await page.locator(".exp-reveal").innerText(),/正解/);
 const exp=await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-expedition-v1")));assert.deepEqual(exp.missions,["rail-forest"]);assert.deepEqual(exp.silhouettes,["mammal"]);
@@ -181,6 +200,8 @@ await page.waitForFunction(()=>[...document.querySelectorAll(".museum-mosaic img
 await page.locator('nav [data-page="gallery"]').click();await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:60000});
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+await page.goto(root+"#explore/research/rail-forest",{waitUntil:"domcontentloaded"});await page.locator(".research-lab").waitFor();await page.waitForFunction(()=>document.querySelector(".research-scene img")?.naturalWidth===512);await page.locator('[data-research-action="forest"]').click();await page.locator('[data-research-action="road"]').click();await page.locator("[data-research-review]").click();assert.match(await page.locator(".research-result").first().innerText(),/二つの大切な観点/);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+
 await page.goto(root+"#study/network/island-bat",{waitUntil:"domcontentloaded"});await page.locator(".eco-net-lab").waitFor();await page.locator('[data-net-resource="fruit"]').click();assert.match(await page.locator(".eco-net-result").innerText(),/果実を食べる機会/);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
 
 await page.goto(root+"#explore/habitat/forest",{waitUntil:"domcontentloaded"});await page.locator(".habitat-choice").first().waitFor();await page.waitForFunction(()=>document.querySelector(".habitat-field-picture img")?.naturalWidth===512);assert.ok(await page.locator(".habitat-choice").count()>=2);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();

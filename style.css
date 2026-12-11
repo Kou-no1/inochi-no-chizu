@@ -284,3 +284,35 @@
 .contrast .eco-net-arrow,.contrast .eco-net-resource small{color:#111}
 .contrast .eco-net-reduced .eco-net-resource{border:3px dashed #111}
 @media(max-width:670px){.eco-net-lab{padding:12px}.eco-net-flow{padding:8px}.eco-net-inputs{gap:5px}.eco-net-edge{flex-basis:110px}.eco-net-resource{padding:7px;font-size:.9rem}.eco-net-arrow{font-size:.72rem}.eco-net-control,.eco-net-quiz,.eco-net-evidence{padding:10px}.eco-net-gallery{grid-template-columns:1fr}}
+
+/* Phase 85: conservation research lab */
+
+.research-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.research-card{min-width:0;overflow:hidden;padding:10px}
+.research-case{display:grid;width:100%;padding:0;border:1px solid #a0b5a5;border-radius:12px;overflow:hidden;background:white;color:var(--ink);text-align:left}
+.research-scene{position:relative;min-width:0;background:#284c44;overflow:hidden}
+.research-scene img{display:block;width:100%;height:100%;aspect-ratio:16/9;max-height:240px;object-fit:cover}
+.research-scene>span{position:absolute;bottom:8px;left:8px;background:#17342e;color:white;border-radius:6px;padding:4px 8px;font-size:.75rem}
+.research-case-copy{display:grid;grid-template-columns:minmax(0,95px) minmax(0,1fr);align-items:center;gap:9px;padding:9px;min-height:96px}
+.research-case-copy>span{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.research-case-copy .photo{aspect-ratio:4/3;border-radius:8px}
+.research-case-copy .photo img,.research-hero figure .photo img{object-fit:contain}
+.research-card .credit{overflow-wrap:anywhere}
+.research-lab{display:grid;gap:12px;max-width:900px;margin:auto;min-width:0}
+.research-hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:start}
+.research-hero figure{margin:0;min-width:0;border:1px solid #a0b5a5;padding:8px;border-radius:10px;background:white;overflow-wrap:anywhere}
+.research-hero figure .photo{aspect-ratio:4/3;max-height:220px}
+.research-hero figcaption{font-size:.85rem}
+.research-hero .research-scene{border-radius:10px}
+.research-step{display:grid;gap:9px;border:1px solid #b1c4b3;border-radius:12px;padding:12px;min-width:0;overflow-wrap:anywhere}
+.research-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:8px}
+.research-option{display:grid;gap:5px;text-align:left;border:2px solid #9aaf9b;background:white;color:var(--ink);border-radius:10px;min-height:76px;padding:10px;overflow-wrap:anywhere}
+.research-option[aria-pressed=true]{border:3px solid #28534a;background:#e3f1e6}
+.research-option:disabled{opacity:.65}
+.research-result,.research-finish{display:grid;gap:6px;border-left:4px solid #426b55;background:#edf3ed;padding:10px;overflow-wrap:anywhere}
+.research-lab button,.research-lab a{min-height:48px}
+.research-lab a{display:flex;align-items:center;text-decoration:underline}
+.research-lab :is(button,a):focus-visible,.research-case:focus-visible{outline:3px solid #946920;outline-offset:2px}
+.contrast :is(.research-case,.research-option,.research-result,.research-finish){background:white;color:#111;border-color:#111}
+.contrast .research-option[aria-pressed=true]{border:4px double #111}
+@media(max-width:670px){.research-gallery,.research-hero,.research-options{grid-template-columns:1fr}.research-lab,.research-step{padding:10px}.research-hero .research-scene img{height:135px}.research-option{min-height:64px}}
