@@ -30,6 +30,7 @@ on:
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
+      - 'tools/build-public-candidate.mjs'
       - '.github/workflows/browser-smoke.yml'
   pull_request:
     paths:
@@ -50,6 +51,7 @@ on:
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
+      - 'tools/build-public-candidate.mjs'
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -68,7 +70,8 @@ jobs:
         run: sudo apt-get update -o Acquire::Retries=3
       - run: npx playwright install --with-deps chromium
       - run: |
-          python3 -m http.server 8000 > /tmp/atlas-server.log 2>&1 &
+          node tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-rc"
+          python3 -m http.server 8000 --directory "$RUNNER_TEMP/inochi-rc/site" > /tmp/atlas-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
@@ -95,3 +98,11 @@ jobs:
             collection-display-mobile.png
             navigation-mobile.png
           if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: inochi-public-preview-v0200
+          path: ${{ runner.temp }}/inochi-rc/
+          retention-days: 7
+          include-hidden-files: true
