@@ -4,7 +4,7 @@ from PIL import Image
 import fitz
 from playwright.sync_api import sync_playwright
 from audit_detail_packs import expected_inventory,HERE
-from build_visual_comparison import render,validate_plan
+from build_visual_comparison import render,validate_plan,validate_guides
 
 class VisualComparisonTest(unittest.TestCase):
     def test_real_plan(self):
@@ -13,6 +13,7 @@ class VisualComparisonTest(unittest.TestCase):
         expected,species,_=expected_inventory(spec,first,registry)
         rows=validate_plan(load("visual-comparison-plan.json"),expected,species)
         self.assertEqual(len(rows),4)
+        self.assertEqual(len(validate_guides(load("visual-comparison-teacher.json"),rows)),4)
     def test_private_comparison(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td);entries=[];configs=[];raws={}
@@ -40,6 +41,19 @@ class VisualComparisonTest(unittest.TestCase):
             text=out.read_text(encoding="utf-8")
             self.assertEqual([base64.b64decode(x) for x in re.findall(r'data:image/png;base64,([^"]+)',text)],[raws["art-0.png"],raws["art-1.png"]])
             self.assertNotIn("試験種2",text)
+            guides=dict(schema=1,releaseAllowed=False,entries=[dict(id=row["id"],items=row["items"],common="共通の解答例",difference="相違点の解答例",reason="根拠の例",prompt="発問の例",extension="追加の探究") for row in plan["pairs"]])
+            teacher=root/"teacher.html"
+            tr=render([pack],spec,configs[0],registry,plan,teacher,teacher_guides=guides)
+            self.assertEqual(tr["audience"],"teacher")
+            self.assertEqual(r["ready"],tr["ready"])
+            self.assertEqual(r["missing"],tr["missing"])
+            tt=teacher.read_text(encoding="utf-8")
+            self.assertEqual([base64.b64decode(x) for x in re.findall(r'data:image/png;base64,([^"]+)',tt)],[raws["art-0.png"],raws["art-1.png"]])
+            self.assertIn("共通の解答例",tt)
+            self.assertNotIn("共通の解答例",text)
+            badguide=copy.deepcopy(guides);badguide["entries"][0]["items"].reverse()
+            with self.assertRaisesRegex(ValueError,"guide pair mismatch"):
+                render([pack],spec,configs[0],registry,plan,root/"badguide.html",teacher_guides=badguide)
             only=pack_for("one.zip",entries[:1]);none=root/"none.html"
             result=render([only],spec,configs[0],registry,plan,none)
             self.assertFalse(result["outputCreated"]);self.assertFalse(none.exists())
@@ -61,6 +75,15 @@ class VisualComparisonTest(unittest.TestCase):
                         self.assertEqual(len(d),1)
                         self.assertAlmostEqual(d[0].rect.width,210*72/25.4,delta=2)
                         self.assertAlmostEqual(d[0].rect.height,297*72/25.4,delta=2)
+                        self.assertGreaterEqual(len(d[0].get_images()),2)
+                        self.assertGreater(d[0].get_pixmap(colorspace=fitz.csGRAY).width,500)
+                    p.goto(teacher.as_uri());p.evaluate("document.fonts.ready")
+                    self.assertEqual(p.locator(".teacher-sheet .point").count(),2)
+                    self.assertTrue(p.evaluate("() => document.querySelector('main').getBoundingClientRect().bottom < document.querySelector('footer').getBoundingClientRect().top"))
+                    self.assertEqual(requests,[])
+                    tp=root/"teacher.pdf";p.pdf(path=str(tp),print_background=True,prefer_css_page_size=True)
+                    with fitz.open(tp) as d:
+                        self.assertEqual(len(d),1)
                         self.assertGreaterEqual(len(d[0].get_images()),2)
                         self.assertGreater(d[0].get_pixmap(colorspace=fitz.csGRAY).width,500)
                 finally:b.close()
