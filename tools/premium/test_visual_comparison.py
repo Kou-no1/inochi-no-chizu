@@ -5,6 +5,7 @@ import fitz
 from playwright.sync_api import sync_playwright
 from audit_detail_packs import expected_inventory,HERE
 from build_visual_comparison import render,validate_plan,validate_guides
+from build_visual_poster import build as build_poster
 
 class VisualComparisonTest(unittest.TestCase):
     def test_real_plan(self):
@@ -57,6 +58,25 @@ class VisualComparisonTest(unittest.TestCase):
             only=pack_for("one.zip",entries[:1]);none=root/"none.html"
             result=render([only],spec,configs[0],registry,plan,none)
             self.assertFalse(result["outputCreated"]);self.assertFalse(none.exists())
+            po=root/"poster-proof"
+            pr=build_poster([pack],spec,configs[0],registry,plan,po)
+            self.assertEqual(pr["pages"],1)
+            self.assertEqual(pr["pdfSizeMm"],[297,420])
+            self.assertGreaterEqual(pr["actualPdfMinPpi"],299.9)
+            self.assertEqual(pr["physicalPrintReview"],"pending")
+            self.assertFalse(pr["releaseAllowed"])
+            self.assertEqual(pr["missing"],r["missing"])
+            self.assertEqual(len(pr["proofs"]),2)
+            self.assertTrue(all((po/x["file"]).is_file() for x in pr["proofs"]))
+            self.assertTrue((po/"poster-report.json").is_file())
+            poster=(po/"poster.html").read_text(encoding="utf-8")
+            self.assertEqual([base64.b64decode(x) for x in re.findall(r'data:image/png;base64,([^"]+)',poster)],[raws["art-0.png"],raws["art-1.png"]])
+            self.assertNotIn("共通の解答例",poster)
+            absent=root/"no-poster"
+            nr=build_poster([only],spec,configs[0],registry,plan,absent)
+            self.assertFalse(nr["outputCreated"]);self.assertFalse(absent.exists())
+            with self.assertRaisesRegex(ValueError,"teacher and poster modes"):
+                render([pack],spec,configs[0],registry,plan,root/"mixed.html",teacher_guides=guides,poster=True)
             bad=copy.deepcopy(plan);bad["pairs"][0]["items"][0]["partId"]="unknown"
             with self.assertRaisesRegex(ValueError,"requested observation part"):render([pack],spec,configs[0],registry,bad,root/"bad.html")
             with sync_playwright() as pw:
