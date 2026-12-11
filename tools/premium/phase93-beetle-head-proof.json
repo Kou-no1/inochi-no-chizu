@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "phase": 93,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "id": "sharp-diving-beetle-head-phase93",
+  "speciesId": "sharp-diving-beetle",
+  "scientific": "Dytiscus sharpi",
+  "origin": "gpt-images",
+  "nativeOriginal": true,
+  "upscaled": false,
+  "replacesExistingHash": false,
+  "original": {
+    "file": "beetle-head-phase93-original.png",
+    "sha256": "7bcdcc28613795b16d17a92a1042d96b2d2f125fcdd9a7d8359ce7b0b4f2ff02",
+    "bytes": 2802554,
+    "nativePixels": [
+      1536,
+      1024
+    ]
+  },
+  "previousMissingOriginal": {
+    "file": "head-original.png",
+    "sha256": "3f9970390d6f546087577e5e704396b19a8e3e246db0d2d7ef5fbcde70dc168f",
+    "status": "still-missing"
+  },
+  "crops": [
+    {
+      "id": "antenna",
+      "label": "触角",
+      "box": [
+        0,
+        38,
+        620,
+        282
+      ],
+      "nativePixels": [
+        620,
+        282
+      ],
+      "question": "節の数・付け根・左右の形",
+      "file": "beetle-head-phase93-antenna-crop.png",
+      "sha256": "443a7d762618b586e409928e028a9798111559aa906eb2bfc875c18eef9b08b3",
+      "bytes": 205806
+    },
+    {
+      "id": "eye",
+      "label": "複眼",
+      "box": [
+        320,
+        206,
+        480,
+        350
+      ],
+      "nativePixels": [
+        480,
+        350
+      ],
+      "question": "眼の輪郭・表面・頭部との比率",
+      "file": "beetle-head-phase93-eye-crop.png",
+      "sha256": "7e441fafa1be62fe1ef4452a0c85c0cb4334962a84b3f484392707989bea45df",
+      "bytes": 347062
+    },
+    {
+      "id": "pronotum",
+      "label": "前胸背板",
+      "box": [
+        125,
+        495,
+        570,
+        445
+      ],
+      "nativePixels": [
+        570,
+        445
+      ],
+      "question": "黄色の側縁と境界の形",
+      "file": "beetle-head-phase93-pronotum-crop.png",
+      "sha256": "d1984e9826a12525c44dc9673d070a7fc8fee2ec54514b3edcac29c61d25f079",
+      "bytes": 519496
+    }
+  ],
+  "sources": [
+    {
+      "label": "京都府レッドデータブック2015・形態（亜種の記述を含む）",
+      "url": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0013.html"
+    }
+  ],
+  "visualReview": {
+    "status": "revision-required",
+    "observations": "複眼・触角・前胸背板が見える。資料では前胸背板の側縁が黄色とされるが、原画には後縁にも黄色線があり再照合・修正が必要。触角節数、口器、複眼の相対寸法、頭部三角紋、亜種差を独立審査する。"
+  },
+  "checks": {
+    "nativePng": "pass",
+    "cropPixelEquality": "3/3 pass",
+    "pdfPages": 1,
+    "pdfDimensionsMm": [
+      210,
+      297
+    ],
+    "pdfImages": 4,
+    "minEffectivePpi": 306.55,
+    "colorAndGrayRendered": true,
+    "physicalPrint": "pending"
+  },
+  "proof": {
+    "file": "inochi_phase93_beetle_head_review.pdf",
+    "sha256": "4d487245472ab6a700917a814ac3226554699ff863661854d63925d88bd949ca",
+    "bytes": 5201455
+  },
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending"
+}
