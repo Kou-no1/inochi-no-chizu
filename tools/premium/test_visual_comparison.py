@@ -1,0 +1,68 @@
+import base64,copy,hashlib,io,json,re,tempfile,unittest,zipfile
+from pathlib import Path
+from PIL import Image
+import fitz
+from playwright.sync_api import sync_playwright
+from audit_detail_packs import expected_inventory,HERE
+from build_visual_comparison import render,validate_plan
+
+class VisualComparisonTest(unittest.TestCase):
+    def test_real_plan(self):
+        load=lambda n:json.loads((HERE/n).read_text(encoding="utf-8"))
+        spec=load("detail-collection-phase70.json");first=load("detail-atlas.json");registry=load("editorial-review.json")
+        expected,species,_=expected_inventory(spec,first,registry)
+        rows=validate_plan(load("visual-comparison-plan.json"),expected,species)
+        self.assertEqual(len(rows),4)
+    def test_private_comparison(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);entries=[];configs=[];raws={}
+            for i,color in enumerate(((80,130,200),(180,130,90),(90,100,140))):
+                sid="species-"+str(i);aid="art-"+str(i)
+                buf=io.BytesIO();Image.new("RGB",(1536,1024),color).save(buf,format="PNG");raw=buf.getvalue()
+                entry=dict(id=aid,speciesId=sid,title="目",file=aid+".png",sha256=hashlib.sha256(raw).hexdigest(),nativePixels=[1536,1024],origin="gpt-images",upscaled=False,scienceReview="pending",rightsReview="pending",points={"eye":[500,300]},source="s")
+                cfg=dict(speciesId=sid,name="試験種"+str(i),masterSHA256=str(i+1)*64,parts=[dict(id="eye",label="目",observe="位置を探す",source="s")],sources=[dict(id="s",label="資料",url="https://example.org/reference")])
+                entries.append(entry);configs.append(cfg);raws[entry["file"]]=raw
+            spec=dict(schema=1,releaseAllowed=False,configs=configs[1:],dedicated=entries);registry=dict(volume="vol01",drafts=[],revisionTrials=[])
+            def pair(i,j):
+                return dict(id="pair-"+str(j),title="目の比較",question="どこに目が付く？",limit="実寸ではない。",items=[dict(artId="art-"+str(k),partId="eye") for k in (i,j)])
+            plan=dict(schema=1,releaseAllowed=False,pairs=[pair(0,1),pair(0,2)])
+            def pack_for(name,selected):
+                pack=root/name;manifest=dict(schema=1,mode="draft-not-for-sale",releaseAllowed=False,items=[{k:e[k] for k in ("file","sha256","nativePixels","origin","upscaled","scienceReview","rightsReview")}|{"bytes":len(raws[e["file"]])} for e in selected])
+                with zipfile.ZipFile(pack,"w") as z:
+                    for e in selected:z.writestr(e["file"],raws[e["file"]])
+                    z.writestr("candidate-manifest.json",json.dumps(manifest))
+                return pack
+            pack=pack_for("pack.zip",entries[:2]);before=pack.read_bytes();out=root/"compare.html"
+            r=render([pack],spec,configs[0],registry,plan,out)
+            self.assertEqual(r["pages"],1);self.assertEqual(r["missing"],[{"id":"pair-2","missing":["art-2.png"]}])
+            self.assertFalse(r["releaseAllowed"]);self.assertEqual(r["printReview"],"pending")
+            self.assertEqual(before,pack.read_bytes())
+            text=out.read_text(encoding="utf-8")
+            self.assertEqual([base64.b64decode(x) for x in re.findall(r'data:image/png;base64,([^"]+)',text)],[raws["art-0.png"],raws["art-1.png"]])
+            self.assertNotIn("試験種2",text)
+            only=pack_for("one.zip",entries[:1]);none=root/"none.html"
+            result=render([only],spec,configs[0],registry,plan,none)
+            self.assertFalse(result["outputCreated"]);self.assertFalse(none.exists())
+            bad=copy.deepcopy(plan);bad["pairs"][0]["items"][0]["partId"]="unknown"
+            with self.assertRaisesRegex(ValueError,"requested observation part"):render([pack],spec,configs[0],registry,bad,root/"bad.html")
+            with sync_playwright() as pw:
+                b=pw.chromium.launch(headless=True,args=["--no-sandbox"])
+                try:
+                    p=b.new_page(offline=True,viewport={"width":794,"height":1123})
+                    requests=[];p.on("request",lambda req:requests.append(req.url) if req.url.startswith(("http:","https:")) else None)
+                    p.goto(out.as_uri());p.evaluate("document.fonts.ready")
+                    p.emulate_media(media="print")
+                    self.assertEqual(p.locator("img").count(),2)
+                    self.assertTrue(p.evaluate("() => Array.from(document.images).every(i=>i.naturalWidth===1536 && i.naturalHeight===1024)"))
+                    self.assertTrue(p.evaluate("() => document.querySelector('main').getBoundingClientRect().bottom < document.querySelector('footer').getBoundingClientRect().top"))
+                    self.assertEqual(requests,[])
+                    pdf=root/"compare.pdf";p.pdf(path=str(pdf),print_background=True,prefer_css_page_size=True)
+                    with fitz.open(pdf) as d:
+                        self.assertEqual(len(d),1)
+                        self.assertAlmostEqual(d[0].rect.width,210*72/25.4,delta=2)
+                        self.assertAlmostEqual(d[0].rect.height,297*72/25.4,delta=2)
+                        self.assertGreaterEqual(len(d[0].get_images()),2)
+                        self.assertGreater(d[0].get_pixmap(colorspace=fitz.csGRAY).width,500)
+                finally:b.close()
+
+if __name__=="__main__":unittest.main()
