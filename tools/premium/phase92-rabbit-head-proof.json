@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "phase": 92,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "id": "amami-rabbit-head-phase92",
+  "speciesId": "amami-rabbit",
+  "scientific": "Pentalagus furnessi",
+  "origin": "gpt-images",
+  "nativeOriginal": true,
+  "upscaled": false,
+  "replacesExistingHash": false,
+  "original": {
+    "file": "rabbit-head-phase92-original.png",
+    "sha256": "8ef474f224d39449bf26df56f931d355b83ec348393e01354f1dc5839b430472",
+    "bytes": 3091427,
+    "nativePixels": [
+      1536,
+      1024
+    ]
+  },
+  "previousMissingOriginal": {
+    "file": "rabbit-head-original.png",
+    "sha256": "1458e6c6525fd349de93797770499263f549ddd19c77202d553130039af1a7ae",
+    "status": "still-missing"
+  },
+  "crops": [
+    {
+      "id": "ear",
+      "label": "耳",
+      "file": "rabbit-head-phase92-ear-crop.png",
+      "box": [
+        535,
+        8,
+        540,
+        350
+      ],
+      "nativePixels": [
+        540,
+        350
+      ],
+      "sha256": "bb6e85de36bee6aa3713e1c739b9437f88df993ca4316bb9993b92d2133bb909",
+      "bytes": 373677,
+      "question": "耳介の長さ・丸み・付け根"
+    },
+    {
+      "id": "eye",
+      "label": "眼",
+      "file": "rabbit-head-phase92-eye-crop.png",
+      "box": [
+        430,
+        285,
+        400,
+        360
+      ],
+      "nativePixels": [
+        400,
+        360
+      ],
+      "sha256": "b7ef6f77302dc190b8493a4b151b1271deb643be6b84d0c03ab31a798e94fcc5",
+      "bytes": 329371,
+      "question": "眼の大きさと頭部の比率"
+    },
+    {
+      "id": "muzzle",
+      "label": "鼻先",
+      "file": "rabbit-head-phase92-muzzle-crop.png",
+      "box": [
+        92,
+        475,
+        400,
+        365
+      ],
+      "nativePixels": [
+        400,
+        365
+      ],
+      "sha256": "d5782a6ddfcfddf80d42199ad67b6b5ae8321d400b6d67c8d73c11a09af637dd",
+      "bytes": 275826,
+      "question": "鼻面の長さ・輪郭"
+    }
+  ],
+  "sources": [
+    {
+      "label": "九州森林管理局：アマミノクロウサギ（形態）",
+      "url": "https://www.rinya.maff.go.jp/kyusyu/keikaku/hogorin/kisyousyu/amaminokurousagi.html"
+    },
+    {
+      "label": "奄美野生生物保護センター：奄美群島の動物",
+      "url": "https://kyushu.env.go.jp/okinawa/awcc/animal.html"
+    }
+  ],
+  "visualReview": {
+    "status": "initial-review-only",
+    "observations": "耳・眼・鼻先を含む単独頭部図。耳介の長さ、眼と鼻面の比率、毛色は資料と独立照合が必要。"
+  },
+  "checks": {
+    "nativePng": "pass",
+    "cropPixelEquality": "3/3 pass",
+    "pdfPages": 1,
+    "pdfDimensionsMm": [
+      210,
+      297
+    ],
+    "pdfImages": 4,
+    "minEffectivePpi": 309.64,
+    "colorAndGrayRendered": true,
+    "physicalPrint": "pending"
+  },
+  "proof": {
+    "file": "inochi_phase92_rabbit_head_review.pdf",
+    "bytes": 5205286,
+    "sha256": "3af20c13507717526d4785213458669eaa4ddb6a4271eba0de36b1e49bd70603"
+  },
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending"
+}
