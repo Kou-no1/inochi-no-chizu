@@ -127,16 +127,19 @@ POSTER_CSS="""
 .poster-sheet header{font-size:12pt;padding-bottom:3mm}
 .poster-sheet h1{font-size:34pt;margin:5mm 0 3mm}
 .poster-sheet .intro{font-size:12pt;line-height:1.5}
-.poster-sheet .question{font-size:17pt;padding:4mm;margin:4mm 0}
-.poster-sheet .grid{gap:5mm}
+.poster-sheet .question{font-size:20pt;padding:4mm;margin:5mm 0}
+.poster-sheet .grid{gap:5mm;margin:7mm 0}
 .poster-sheet .picture{padding:2mm}
 .poster-sheet .picture h3{font-size:16pt;line-height:1.35;min-height:17mm}
 .poster-sheet .picture img{width:126mm;height:84mm}
-.poster-sheet .caption{font-size:13pt;margin:2mm 0;line-height:1.5}
+.poster-sheet .caption{font-size:16pt;margin:2mm 0;line-height:1.5}
 .poster-sheet figcaption{font-size:10pt}
 .poster-sheet .panel{padding:4mm;margin:4mm 0}
 .poster-sheet .panel h2{font-size:19pt;margin-bottom:2mm}
-.poster-sheet .panel p{font-size:14pt;line-height:1.5}
+.poster-sheet .panel p{font-size:16pt;line-height:1.6}
+.poster-sheet .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5mm;margin:4mm 0}
+.poster-sheet .three>div{border-top:.5mm solid #55695d;padding:3mm 0;overflow-wrap:anywhere}
+.poster-sheet .three h3{font-size:18pt;margin:0 0 2mm}
 .poster-sheet .source{font-size:10pt;line-height:1.4}
 .poster-sheet .source h2{font-size:13pt}
 .poster-sheet footer{font-size:10pt;bottom:10mm}
@@ -146,7 +149,7 @@ def poster_body(row,pictures,sources,e):
     return ('<h1>'+e(row["title"])+'</h1><p class="intro">生成原画・科学／権利審査前｜2枚の縮尺は統一していません。全身図ではなく部位の比較です。</p>'
             '<div class="question">'+e(row["question"])+'</div><div class="grid">'+''.join(pictures)+'</div>'
             '<div class="grid"><section class="panel"><h2>共通するところ</h2><p>どちらにもあるつくりや働きは何だろう？</p></section><section class="panel"><h2>違うところ</h2><p>形や位置、覆われ方の違いを言葉にしよう。</p></section></div>'
-            '<section class="panel"><h2>観察 → 根拠 → 考察</h2><p>絵から気づいたことと、資料で確かめた事実を分け、体のつくりとくらしの関係を考えよう。</p></section>'
+            '<section class="panel"><h2>観察 → 根拠 → 考察</h2><div class="three"><div><h3>01 観察</h3><p>見えた形や模様を、言葉や絵で表す。</p></div><div><h3>02 根拠</h3><p>資料を開き、確かめたことを記録する。</p></div><div><h3>03 考察</h3><p>体のつくりとくらしの関係を考える。</p></div></div></section>'
             '<p class="intro">'+e(row["limit"])+'</p><section class="source"><h2>参考資料（大人と確認）</h2>'+sources+'<p>希少種を捕獲・採取しない。詳しい生息地点を探さない。生成画で種を同定しない。</p></section>')
 
 def render(archives,spec,first,registry,plan,out,teacher_guides=None,poster=False):
