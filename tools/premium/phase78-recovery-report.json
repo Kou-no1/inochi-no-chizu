@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "sourcePreview": {
+    "file": "inochi_phase70_original_review.html",
+    "bytes": 24240996,
+    "sha256": "cf0677d6f6527c679c9194e312b4ab80d34b9653d69ea3234d75861784178ae5"
+  },
+  "archive": {
+    "file": "inochi_phase78_recovered_detail_candidates.zip",
+    "bytes": 17594569,
+    "sha256": "412e69d747f0fd2e9a94003ae3e4e0ebe73293f5c59b25b90cd50d28497ca44a"
+  },
+  "registeredDedicated": 10,
+  "recoveredDedicated": 6,
+  "items": [
+    {
+      "file": "rabbit-paw-original.png",
+      "sha256": "d8ed813565c5061cc20fe283d5c07ecc48c029d16b02e8551cf753844df13c2b",
+      "bytes": 3120713,
+      "nativePixels": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "rabbit-fur-original.png",
+      "sha256": "464a101c4aa3b12d699db628d0244667f1cd7f0c17d42dc9b9ca78a0b5237c25",
+      "bytes": 4000109,
+      "nativePixels": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "ptarmigan-feet-original.png",
+      "sha256": "27c35aa488aa3d58a9a61e568ced2dd02aebb902725d5dff475daaa4ec58ac8a",
+      "bytes": 2718325,
+      "nativePixels": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "ptarmigan-head-original.png",
+      "sha256": "688ad16d2c35436c604d0e9871478257358e31eb1239a49108d95fb7b1d61112",
+      "bytes": 2586692,
+      "nativePixels": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "ptarmigan-plumage-original.png",
+      "sha256": "9ee95811e8a6d417fa1359aa563c9394a491d056fb700db4ff05546b4cddd71e",
+      "bytes": 2710488,
+      "nativePixels": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "file": "salamander-head-original.png",
+      "sha256": "39f737f80e1ab2f4a56a254fd301bbae65329d4646d1e7f89d81d55e1edb6e5f",
+      "bytes": 3035711,
+      "nativePixels": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "missingDedicated": [
+    "elytra-original.png",
+    "head-original.png",
+    "rabbit-head-original.png",
+    "swim-original.png"
+  ],
+  "potentialVisualPack": {
+    "observation": 6,
+    "comparison": 3,
+    "teacher": 3,
+    "poster": 3,
+    "total": 15,
+    "generated": false
+  },
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "wholeOriginalsChecked": false,
+  "checks": {
+    "previewHash": "pass",
+    "nativePngHashAndDimensions": "6/6 pass",
+    "pngDecode": "6/6 pass",
+    "zipCrc": "pass",
+    "zipMemberByteEquality": "6/6 pass",
+    "actualRepositoryPackBuild": "not run",
+    "newGeneratedArt": 0
+  }
+}
