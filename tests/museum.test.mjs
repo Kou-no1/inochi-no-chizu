@@ -44,3 +44,14 @@ test("collection shelves count only original discovery records and overlap witho
  assert.equal(collectionCardRecord(species,[],"miyako-bitterling").owned,false);
  assert.equal(collectionCardRecord(species,found,"unknown"),null);
 });
+
+import {renderDiscoveryCards} from "../museum.mjs";
+test("collection shelf renders its result header without missing imports",()=>{
+ const results={innerHTML:""},search={oninput:null};
+ const main={innerHTML:"",querySelector(selector){return selector==="#collect-results"?results:selector==="#collect-search"?search:null;},querySelectorAll(){return [];}};
+ renderDiscoveryCards(main,{getDiscovered:()=>["miyako-bitterling"]});
+ assert.match(main.innerHTML,/すみか別の展示棚/);
+ assert.match(results.innerHTML,/すべての展示棚/);
+ assert.match(results.innerHTML,/ミヤコタナゴ/);
+ assert.equal((results.innerHTML.match(/class="museum-collect-card /g)||[]).length,123);
+});
