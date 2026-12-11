@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'app.mjs'
+      - 'detail-learning.mjs'
       - 'gallery*.mjs'
       - 'museum*.mjs'
       - 'home-guide.mjs'
@@ -37,6 +38,7 @@ on:
       - 'worksheet*.mjs'
       - 'educator*.mjs'
       - 'app.mjs'
+      - 'detail-learning.mjs'
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
@@ -78,4 +80,5 @@ jobs:
             journal-mobile.png
             worksheet-mobile.png
             educator-mobile.png
+            detail-learning-mobile.png
           if-no-files-found: ignore

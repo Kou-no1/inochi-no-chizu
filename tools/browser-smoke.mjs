@@ -25,6 +25,30 @@ assert.equal(await page.locator("main [data-page='premium']").count(),0);
 await page.locator("[data-sample-answer='1']").click();assert.equal(await page.locator(".sample-completion").isVisible(),false);
 await page.locator("[data-sample-retry]").click();await page.locator("[data-sample-answer='0']").click();assert.equal(await page.locator(".sample-completion").isVisible(),true);
 await page.locator(".sample-completion [data-open]").click();await page.locator(".detail-info").waitFor();assert.match(await page.locator(".detail-info h1").innerText(),/ミヤコタナゴ/);
+const beforeDetail=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+await page.locator("[data-jump-detail-learning]").focus();await page.keyboard.press("Enter");
+assert.equal(await page.evaluate(()=>document.activeElement.id),"detail-learning");
+assert.equal(await page.locator(".detail-learning-step").count(),3);
+assert.match(await page.locator(".detail-learning-quiz h3").innerText(),/卵/);
+await page.locator(".detail-learning-hint summary").click();assert.equal(await page.locator(".detail-learning-hint").getAttribute("open"),"");
+await page.locator("[data-detail-answer='1']").click();assert.match(await page.locator(".detail-learning-feedback").innerText(),/もう一度/);
+await page.locator("[data-detail-answer='0']").focus();await page.keyboard.press("Enter");
+assert.match(await page.locator(".detail-learning-feedback").innerText(),/正解！/);
+assert.equal(await page.locator("[data-detail-answer='0']").getAttribute("aria-pressed"),"true");
+assert.equal(await page.locator("[data-detail-answer='1']").getAttribute("aria-disabled"),"true");
+for(const width of [320,375,390,768,1024,1440]){
+ await page.setViewportSize({width,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"detail overflow at "+width);
+ assert.ok(await page.locator(".detail-learning button").evaluateAll(bs=>bs.every(b=>b.getBoundingClientRect().height>=48&&b.getBoundingClientRect().width>=48)),"detail touch target at "+width);
+ if(width===390){await page.locator(".detail-learning").scrollIntoViewIfNeeded();await page.screenshot({path:"detail-learning-mobile.png",animations:"disabled"});}
+}
+await page.setViewportSize({width:1280,height:900});
+assert.equal(await page.locator(".detail-learning [data-page='premium']").count(),0);
+await page.locator(".detail-learning [data-page='journal/miyako-bitterling']").click();await page.locator("#journal-form").waitFor();
+await page.goBack();await page.locator(".detail-learning-quiz").waitFor();
+assert.equal(await page.locator(".detail-learning-feedback").innerText(),"");
+assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),beforeDetail);
+
 await page.locator(".back").click();await page.locator(".sample-observe").waitFor();await page.locator(".sample-intro [data-page='map']").click();await page.locator(".home-learning-hero").waitFor();
 await page.locator(".home-course-start").click();await page.locator(".course-lesson").waitFor();
 assert.match(await page.locator(".course-head h1").innerText(),/魚と貝/);
@@ -107,6 +131,7 @@ await page.waitForFunction(()=>[...document.querySelectorAll(".museum-mosaic img
 await page.locator('nav [data-page="gallery"]').click();await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:60000});
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+await page.goto(root+"#detail/okinawa-rail",{waitUntil:"domcontentloaded"});await page.locator(".detail-learning-quiz").waitFor();await page.locator("[data-detail-answer='0']").click();assert.match(await page.locator(".detail-learning-feedback").innerText(),/正解/);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>{const img=document.querySelector(".gallery-card img");return img?.complete&&img.naturalWidth>0;});
 await page.locator('nav [data-page="map"]').click();await page.locator(".museum-stages .museum-stage").last().scrollIntoViewIfNeeded();await page.waitForFunction(()=>[...document.querySelectorAll(".museum-stages .museum-ai-landscape")].every(img=>img.complete&&img.naturalWidth===512));
 await page.locator(".premium-entrance [data-page='premium']").click();await page.locator(".premium-hero [data-page='premium/sample']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator(".sample-choice").count(),3);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"offline sample mobile overflow");await page.locator('nav [data-page="map"]').click();await page.locator("[data-home-action='observe']").click();await page.locator(".sample-observe").waitFor();await page.waitForFunction(()=>document.querySelector(".sample-picture img")?.naturalWidth>0);assert.equal(await page.locator("main [data-page='premium']").count(),0);await page.locator(".sample-intro [data-page='map']").click();await page.locator(".home-course-start").click();await page.locator(".course-catalog").waitFor();await page.locator(".course-catalog-button[data-page='course/5']").click();await page.locator(".course-lesson").waitFor();await page.locator("[data-course-answer='0']").click();assert.match(await page.locator(".course-progress").innerText(),/1 \/ 3/);

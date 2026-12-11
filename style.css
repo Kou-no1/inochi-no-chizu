@@ -177,3 +177,33 @@
 .contrast .educator-choice,.contrast .educator-specimens article{background:white;color:#111;border:2px solid #111}.contrast .educator-choice[aria-pressed=true]{background:#111;color:white}
 @media(max-width:670px){.educator-lesson-list,.educator-specimens{grid-template-columns:1fr}.educator-sheet{padding:4mm}.educator-actions .inline-actions button{flex:1 1 100%}}
 @media print{body.print-educator>.top,body.print-educator>footer,body.print-educator>.skip,body.print-educator>dialog,body.print-educator #main>:not(.educator-sheet){display:none!important}body.print-educator #main{display:block!important;width:auto;max-width:none;min-height:0;margin:0;padding:0}body.print-educator .educator-sheet{width:190mm;max-width:100%;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}body.print-educator .educator-sheet footer{display:block}}
+
+/* Phase 82: species-level guided observation */
+.detail-top .photo img{object-fit:contain}
+.detail-start{min-height:52px;text-align:center;font-weight:800}
+.detail-learning{margin:20px 0;display:grid;gap:14px;scroll-margin-top:150px;min-width:0}
+.detail-learning>header{display:grid;gap:5px;min-width:0}
+.detail-learning h2{font-size:clamp(1.4rem,3vw,2rem)}
+.detail-learning-steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr);gap:10px;align-items:start}
+.detail-learning-step{min-width:0;display:grid;gap:9px;background:#f7faf5;color:var(--ink);border:1px solid #a9bcae;border-radius:12px;padding:14px;overflow-wrap:anywhere}
+.detail-step-number{font-weight:800;letter-spacing:.08em;color:#28534a;font-size:.82rem}
+.detail-learning-step h3{font-size:1.05rem}
+.detail-learning-source{min-height:48px;display:flex;align-items:center;color:#1e4e43;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+.detail-learning-quiz,.detail-no-question{display:grid;gap:8px;min-width:0}
+.detail-question-kind{font-size:.8rem;font-weight:800;color:#365e50}
+.detail-learning-hint{background:white;border:1px solid #a9bcae;border-radius:8px;padding:0 10px;min-width:0}
+.detail-learning-hint summary{min-height:48px;cursor:pointer;display:list-item;padding:10px 0;font-weight:700}
+.detail-learning-hint p{padding:0 0 10px}
+.detail-learning-answers,.detail-learning-actions{display:grid;gap:8px;min-width:0}
+.detail-learning-answers button{min-height:48px;text-align:left;border:1px solid #869e8e;border-radius:9px;background:white;padding:10px 12px;overflow-wrap:anywhere}
+.detail-learning-answers button.detail-answer-right{border:2px solid #28534a;background:#e1f1e5;color:#193b2b;font-weight:800}
+.detail-learning-answers button.detail-answer-retry{border:2px dashed #875524;background:#fff4df;color:#60380f}
+.detail-learning-actions button{min-height:48px;text-align:left;overflow-wrap:anywhere}
+.detail-learning-feedback:not(:empty){background:white;border:1px solid #a9bcae;padding:10px;border-radius:8px}
+.detail-learning :is(button,summary,a):focus-visible,.detail-learning:focus-visible{outline:3px solid #946920;outline-offset:3px}
+.contrast .detail-learning-step,.contrast .detail-learning-hint,.contrast .detail-learning-feedback{background:white;color:#111;border:2px solid #111}
+.contrast .detail-learning-source,.contrast .detail-step-number,.contrast .detail-question-kind{color:#111}
+.contrast .detail-learning-answers button.detail-answer-right,.contrast .detail-learning-answers button.detail-answer-retry{background:white;color:#111;border:3px solid #111}
+@media(max-width:900px){.detail-learning-steps{grid-template-columns:1fr}.detail-learning{scroll-margin-top:120px}}
+@media(max-width:670px){.detail-learning{padding:12px}.detail-learning-step{padding:11px}.detail-learning{scroll-margin-top:20px}}
+
