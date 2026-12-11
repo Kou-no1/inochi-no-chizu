@@ -106,6 +106,28 @@ assert.deepEqual(saved.favorites,["okinawa-rail"]);assert.deepEqual(saved.comple
 await page.setViewportSize({width:390,height:844});await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator(".gallery-card").first().waitFor();await page.locator("[data-gfavorites]").click();assert.equal(await page.locator(".gallery-card").count(),1);
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"mobile page horizontal overflow");
 await page.locator('nav [data-page="study"]').click();await page.locator(".eco-lesson").first().waitFor();assert.equal(await page.locator(".eco-lesson").count(),7);
+const beforeNetwork=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+await page.locator(".eco-net-start").click();await page.locator(".eco-net-case").first().waitFor();assert.equal(await page.locator(".eco-net-case").count(),7);
+await page.locator('.eco-net-case[data-page="study/network/tidal-cat"]').click();await page.locator(".eco-net-lab").waitFor();
+assert.equal(await page.locator("[data-net-resource]").count(),3);
+await page.locator('[data-net-resource="frogs"]').focus();await page.keyboard.press("Enter");assert.match(await page.locator(".eco-net-result").innerText(),/カエルを餌にできる機会/);
+assert.equal(await page.locator('[data-net-resource="frogs"]').getAttribute("aria-pressed"),"true");
+await page.locator("[data-net-reset]").click();assert.equal(await page.locator('.eco-net-resource[aria-pressed="true"]').count(),0);
+await page.locator('[data-net-relation="habitat"]').click();assert.match(await page.locator(".eco-net-feedback").innerText(),/もう一度/);
+await page.locator('[data-net-relation="food"]').click();assert.match(await page.locator(".eco-net-feedback").innerText(),/正解/);
+for(const width of [320,390,768,1440]){
+ await page.setViewportSize({width,height:844});
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"network overflow at "+width);
+ assert.ok(await page.locator(".eco-net-lab button").evaluateAll(bs=>bs.every(b=>b.getBoundingClientRect().height>=48&&b.getBoundingClientRect().width>=48)),"network touch target");
+ if(width===390){await page.locator(".eco-net-flow").scrollIntoViewIfNeeded();await page.screenshot({path:"ecosystem-network-mobile.png",animations:"disabled"});}
+}
+await page.setViewportSize({width:390,height:844});
+await page.locator('.eco-net-lab [data-page="study/network"]').click();await page.locator('.eco-net-case[data-page="study/network/mussel-fish"]').click();await page.locator(".eco-net-lab").waitFor();
+await page.locator('[data-net-resource="mussels"]').click();assert.match(await page.locator(".eco-net-result").innerText(),/卵が育つ場所/);
+await page.locator('[data-net-relation="food"]').click();assert.match(await page.locator(".eco-net-feedback").innerText(),/もう一度/);
+await page.locator('[data-net-relation="breeding"]').click();assert.match(await page.locator(".eco-net-feedback").innerText(),/正解/);
+assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),beforeNetwork);
+
 await page.locator('[data-page="study/body"]').click();await page.locator(".body-diagram").waitFor();await page.locator('[data-body-diagram="fish"]').click();await page.locator('[data-body-part="gill"]').click();assert.match(await page.locator(".body-lab .eco-challenge").innerText(),/酸素/);
 await page.locator('[data-page="study/sheet"]').click();await page.locator("#worksheet-preview").waitFor();
 await page.locator("#study-search").fill("みやこたなご");await page.locator('[data-study-id="miyako-bitterling"]').click();assert.match(await page.locator("#worksheet-preview").innerText(),/ミヤコタナゴ/);
@@ -159,6 +181,8 @@ await page.waitForFunction(()=>[...document.querySelectorAll(".museum-mosaic img
 await page.locator('nav [data-page="gallery"]').click();await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:60000});
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+await page.goto(root+"#study/network/island-bat",{waitUntil:"domcontentloaded"});await page.locator(".eco-net-lab").waitFor();await page.locator('[data-net-resource="fruit"]').click();assert.match(await page.locator(".eco-net-result").innerText(),/果実を食べる機会/);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+
 await page.goto(root+"#explore/habitat/forest",{waitUntil:"domcontentloaded"});await page.locator(".habitat-choice").first().waitFor();await page.waitForFunction(()=>document.querySelector(".habitat-field-picture img")?.naturalWidth===512);assert.ok(await page.locator(".habitat-choice").count()>=2);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
 
 await page.goto(root+"#detail/okinawa-rail",{waitUntil:"domcontentloaded"});await page.locator(".detail-learning-quiz").waitFor();await page.locator("[data-detail-answer='0']").click();assert.match(await page.locator(".detail-learning-feedback").innerText(),/正解/);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
