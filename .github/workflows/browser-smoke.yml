@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'app.mjs'
+      - 'navigation.mjs'
+      - 'index.html'
       - 'detail-learning.mjs'
       - 'gallery*.mjs'
       - 'museum*.mjs'
@@ -40,6 +42,8 @@ on:
       - 'worksheet*.mjs'
       - 'educator*.mjs'
       - 'app.mjs'
+      - 'navigation.mjs'
+      - 'index.html'
       - 'detail-learning.mjs'
       - 'ecosystem-network*.mjs'
       - 'conservation-lab*.mjs'
@@ -89,4 +93,5 @@ jobs:
             ecosystem-network-mobile.png
             conservation-lab-mobile.png
             collection-display-mobile.png
+            navigation-mobile.png
           if-no-files-found: ignore

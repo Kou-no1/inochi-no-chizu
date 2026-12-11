@@ -355,3 +355,30 @@
 .contrast .collection-shelf[aria-pressed=true]{border:4px double #111}
 @media(max-width:670px){.collection-display{grid-template-columns:1fr;gap:10px;padding:12px}.collection-shelves{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.collection-shelf-copy{padding:7px}.collect-card-actions{padding:6px}.collection-display-actions{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.fresh-card{animation:none}}
+
+/* Phase 88: all destinations visible without horizontal scrolling */
+.top-inner{flex-wrap:wrap;gap:6px 12px}
+.top-inner .brand{order:0;min-width:0}
+.top-inner #settings{order:2;min-height:48px;flex-shrink:0}
+body #nav{order:1;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));flex:1 1 0;min-width:0;width:auto;gap:4px;margin:0;overflow:visible}
+body #nav button{min-width:0;min-height:48px;white-space:normal;overflow-wrap:anywhere;line-height:1.3;padding:8px 4px;font-size:.87rem;text-align:center;border:1px solid transparent;background:#f0f3ed;border-radius:9px}
+body #nav button[aria-current=page]{background:var(--forest);color:white;border-color:var(--forest);font-weight:800}
+body #nav button:focus-visible{outline:3px solid #946920;outline-offset:1px}
+.nav-location{order:3;flex:1 0 100%;min-width:0;margin:0;color:var(--muted);font-size:.8rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.contrast #nav button{background:white;color:#111;border:1px solid #111}
+.contrast #nav button[aria-current=page]{background:#111;color:white;border:2px solid #111}
+@media(max-width:1199px){
+ body .top{position:static}
+ .top-inner{gap:7px 10px;padding:10px 14px}
+ .top-inner #settings{order:1;margin-left:auto}
+ body #nav{order:2;width:100%;flex:1 0 100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+}
+@media(max-width:520px){
+ body #nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body #nav button{font-size:.94rem;min-height:48px}
+ .top-inner .brand{gap:6px;font-size:1.05rem;white-space:normal}
+ .top-inner .brand img{width:34px;height:34px}
+ .top-inner .brand small{font-size:.53rem}
+ .top-inner #settings{padding:8px 10px;font-size:.82rem}
+}
+@media print{.nav-location{display:none!important}}

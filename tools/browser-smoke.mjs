@@ -7,6 +7,28 @@ try{
 const context=await browser.newContext({viewport:{width:1280,height:900},serviceWorkers:"allow"});
 const page=await context.newPage(),errors=[];page.on("pageerror",e=>{errors.push(String(e));console.error("PAGE ERROR:",String(e));});
 await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();
+const navBefore=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+assert.equal(await page.locator("#nav button").count(),9);
+assert.equal(await page.locator('#nav [aria-current="page"]').getAttribute("data-page"),"map");
+for(const width of [320,390,768,1024,1440]){
+ await page.setViewportSize({width,height:844});
+ assert.ok(await page.locator("#nav").evaluate(el=>el.scrollWidth<=el.clientWidth+2),"navigation overflow "+width);
+ assert.ok(await page.locator("#nav button").evaluateAll(bs=>bs.every(b=>{const r=b.getBoundingClientRect();return r.width>=48&&r.height>=48&&r.left>=0&&r.right<=innerWidth+1;})),"navigation touch target "+width);
+ if(width<=1024)assert.equal(await page.locator(".top").evaluate(el=>getComputedStyle(el).position),"static");
+ if(width===390){await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:"navigation-mobile.png",animations:"disabled"});}
+}
+await page.setViewportSize({width:390,height:844});
+await page.locator('#nav [data-page="study"]').focus();await page.keyboard.press("Enter");await page.locator(".eco-lesson").first().waitFor();
+await page.locator(".eco-net-start").click();await page.locator(".eco-net-case").first().waitFor();
+assert.equal(await page.locator('#nav [aria-current="page"]').getAttribute("data-page"),"study");
+assert.match(await page.locator("#nav-location").innerText(),/つながり実験室/);
+await page.goto(root+"#journal/miyako-bitterling",{waitUntil:"domcontentloaded"});await page.locator("#journal-form").waitFor();
+assert.equal(await page.locator('#nav [aria-current="page"]').getAttribute("data-page"),"notes");
+assert.match(await page.locator("#nav-location").innerText(),/探究手帳/);
+await page.locator('#nav [data-page="map"]').click();await page.locator(".museum-hero").waitFor();
+assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),navBefore);
+await page.setViewportSize({width:1280,height:900});
+
 assert.equal(await page.locator(".museum-mosaic figure").count(),3);assert.equal(await page.locator(".museum-stages .museum-stage").count(),6);assert.equal(await page.locator(".museum-room").count(),6);
 assert.equal(await page.locator(".museum-stages .museum-ai-landscape").count(),6);
 await page.locator(".museum-stages .museum-stage").last().scrollIntoViewIfNeeded();await page.waitForFunction(()=>[...document.querySelectorAll(".museum-stages .museum-ai-landscape")].every(img=>img.complete&&img.naturalWidth===512&&img.naturalHeight===512));assert.equal(await page.locator(".museum-stages .stage-ai-label").count(),6);await page.locator(".museum-hero").scrollIntoViewIfNeeded();
