@@ -12,6 +12,8 @@ test("candidate is a closed runtime inventory without private drafts or sales",(
  assert.equal(r.files.filter(x=>x.path.startsWith("assets/photos/")).length,154);
  assert.equal(r.files.filter(x=>x.path.startsWith("assets/stages/")).length,6);
  assert.ok(r.files.some(x=>x.path==="navigation.mjs"));
+ assert.equal(r.files.filter(x=>x.path==="sw.js").length,1);
+ assert.equal(r.files.filter(x=>x.path===".nojekyll").length,1);
  assert.ok(r.files.every(x=>!/^(docs|tools|tests|\.github)\//.test(x.path)&&!/\.(pdf|zip|png|md|py)$/.test(x.path)));
 });
 test("preview build copies only verified files, writes manifest outside served site, and refuses overwrites",()=>{
@@ -23,6 +25,7 @@ test("preview build copies only verified files, writes manifest outside served s
   for(const f of r.files)assert.equal(createHash("sha256").update(readFileSync(resolve(site,f.path))).digest("hex"),f.sha256);
   assert.equal(existsSync(resolve(site,"candidate-manifest.json")),false);
   assert.equal(existsSync(resolve(site,"tools")),false);
+  assert.equal(existsSync(resolve(site,"sw.js")),true);
   assert.throws(()=>buildCandidate(out),/new directory/);
   assert.throws(()=>buildCandidate(resolve(process.cwd(),"unsafe-preview")),/new directory/);
  }finally{rmSync(tmp,{recursive:true,force:true});}
