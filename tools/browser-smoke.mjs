@@ -165,6 +165,24 @@ const exp=await page.evaluate(()=>JSON.parse(localStorage.getItem("inochi-expedi
 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),"expedition mobile page horizontal overflow");
 await page.locator('.expedition-header [data-page="explore/cards"]').click();await page.locator(".museum-collect-card").first().waitFor();assert.equal(await page.locator(".museum-collect-card").count(),123);
 await page.locator('[data-collect-filter="status"][data-value="owned"]').click();assert.equal(await page.locator(".museum-collect-card").count(),1);assert.match(await page.locator(".museum-collect-card").innerText(),/ミヤコタナゴ/);
+const beforeCollection=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+assert.equal(await page.locator(".collection-shelf").count(),7);
+await page.locator('[data-collect-filter="habitat"][data-value="海・海岸"]').click();assert.equal(await page.locator(".museum-collect-card").count(),0);
+await page.locator('[data-collect-filter="habitat"][data-value="河川・湖沼"]').focus();await page.keyboard.press("Enter");assert.equal(await page.locator(".museum-collect-card").count(),1);
+assert.equal(await page.locator('.collection-result-header [data-page="explore/habitat/freshwater"]').count(),1);
+await page.locator(".collect-show").click();await page.locator(".collection-display").waitFor();assert.match(await page.locator(".collection-display-copy h2").innerText(),/ミヤコタナゴ/);
+assert.equal(await page.locator('.collection-display-actions [data-page="journal/miyako-bitterling"]').count(),1);
+for(const width of [320,390,768,1440]){
+ await page.setViewportSize({width,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"collection detail overflow "+width);
+ assert.ok(await page.locator(".collection-display button,.collection-display-head button").evaluateAll(bs=>bs.every(b=>b.getBoundingClientRect().height>=48&&b.getBoundingClientRect().width>=48)),"collection target size");
+ if(width===390){await page.locator(".collection-display").scrollIntoViewIfNeeded();await page.screenshot({path:"collection-display-mobile.png",animations:"disabled"});}
+}
+await page.setViewportSize({width:390,height:844});
+await page.locator('.collection-display-head [data-page="explore/cards"]').click();await page.locator(".museum-collect-card").first().waitFor();assert.equal(await page.locator('[data-collect-filter="habitat"][data-value="河川・湖沼"]').getAttribute("aria-pressed"),"true");
+await page.goto(root+"#explore/card/okinawa-rail",{waitUntil:"domcontentloaded"});await page.locator(".collection-locked").waitFor();assert.equal(await page.locator(".collection-display-photo").count(),0);
+await page.goto(root+"#explore/card/invalid",{waitUntil:"domcontentloaded"});await page.locator(".collection-locked").waitFor();
+assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),beforeCollection);
+
 await page.locator('nav [data-page="explore"]').click();await page.locator('[data-page="explore/habitat/freshwater"]').first().click();await page.locator("[data-exp-answer]").first().waitFor();assert.match(await page.locator(".expedition-header h1").innerText(),/河川・湖沼/);
 await page.locator(".habitat-field").waitFor();
 assert.equal(await page.locator(".habitat-choice").count(),3);
@@ -200,6 +218,8 @@ await page.waitForFunction(()=>[...document.querySelectorAll(".museum-mosaic img
 await page.locator('nav [data-page="gallery"]').click();await page.locator("#gallery-results .gallery-card").first().waitFor();
 await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),{},{timeout:60000});
 await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+await page.goto(root+"#explore/card/miyako-bitterling",{waitUntil:"domcontentloaded"});await page.locator(".collection-display").waitFor();await page.waitForFunction(()=>document.querySelector(".collection-display-photo img")?.naturalWidth>0);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
+
 await page.goto(root+"#explore/research/rail-forest",{waitUntil:"domcontentloaded"});await page.locator(".research-lab").waitFor();await page.waitForFunction(()=>document.querySelector(".research-scene img")?.naturalWidth===512);await page.locator('[data-research-action="forest"]').click();await page.locator('[data-research-action="road"]').click();await page.locator("[data-research-review]").click();assert.match(await page.locator(".research-result").first().innerText(),/二つの大切な観点/);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();
 
 await page.goto(root+"#study/network/island-bat",{waitUntil:"domcontentloaded"});await page.locator(".eco-net-lab").waitFor();await page.locator('[data-net-resource="fruit"]').click();assert.match(await page.locator(".eco-net-result").innerText(),/果実を食べる機会/);await page.goto(root+"#gallery",{waitUntil:"domcontentloaded"});await page.locator("#gallery-results .gallery-card").first().waitFor();

@@ -13,5 +13,12 @@ export function marineEntries(danger){return danger.filter(e=>e.kind==="animal"&
 export function stageRows(species,danger,discovered){return stageSpecs.map(s=>({...s,progress:discoveryProgress(scopeEntries(species,expeditionScope("habitat",s.id)),discovered),special:s.id==="sea",exhibitCount:s.id==="sea"?marineEntries(danger).length:0}));}
 export const heroIds=["okinawa-rail","japanese-ptarmigan","amami-ishikawa-frog"];
 export function heroSpecimens(entries){return heroIds.map(id=>entries.find(e=>e.id===id&&hasPhoto(e))).filter(Boolean);}
-export function collectionRows(entries,discovered,{status="all",group="all",query=""}={}){const found=new Set(discovered||[]),q=normalize(query);return entries.map((entry,index)=>({entry,owned:found.has(entry.id),number:index+1})).filter(r=>(status==="all"||(status==="owned"&&r.owned)||(status==="missing"&&!r.owned))&&(group==="all"||r.entry.group===group)&&(!q||normalize([r.entry.name,r.entry.scientific,r.entry.previousScientific,r.entry.group].join(" ")).includes(q)));}
+export function collectionRows(entries,discovered,{status="all",group="all",query="",habitat="all"}={}){const found=new Set(discovered||[]),q=normalize(query);return entries.map((entry,index)=>({entry,owned:found.has(entry.id),number:index+1})).filter(r=>(status==="all"||(status==="owned"&&r.owned)||(status==="missing"&&!r.owned))&&(group==="all"||r.entry.group===group)&&(habitat==="all"||r.entry.habitats.includes(habitat))&&(!q||normalize([r.entry.name,r.entry.scientific,r.entry.previousScientific,r.entry.group].join(" ")).includes(q)));}
+export function collectionShelves(entries,discovered){
+ return habitatSpecs.map(([id,name])=>({id,name,...discoveryProgress(scopeEntries(entries,expeditionScope("habitat",id)),discovered)}));
+}
+export function collectionCardRecord(entries,discovered,id){
+ const index=entries.findIndex(e=>e.id===id);if(index<0)return null;
+ return {entry:entries[index],number:index+1,owned:new Set(discovered||[]).has(id)};
+}
 export function catalogReadiness(species,danger){const all=[...species,...danger],photos=all.filter(hasPhoto).length;return {total:all.length,photos,missing:all.length-photos,local:all.filter(hasLocalPhoto).length,endemic:species.length,danger:danger.length,target:200,remaining:Math.max(0,200-all.length),habitats:habitatSpecs.map(([id,name])=>({id,name,count:species.filter(s=>s.habitats.includes(name)).length})),groups:groupSpecs.map(([id,name])=>({id,name,count:species.filter(s=>s.group===name).length}))};}

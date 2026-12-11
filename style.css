@@ -316,3 +316,42 @@
 .contrast :is(.research-case,.research-option,.research-result,.research-finish){background:white;color:#111;border-color:#111}
 .contrast .research-option[aria-pressed=true]{border:4px double #111}
 @media(max-width:670px){.research-gallery,.research-hero,.research-options{grid-template-columns:1fr}.research-lab,.research-step{padding:10px}.research-hero .research-scene img{height:135px}.research-option{min-height:64px}}
+
+/* Phase 86: collection museum shelves and specimen display */
+
+.collection-shelf-section{display:grid;gap:8px;min-width:0}
+.collection-shelves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:9px}
+.collection-shelf{display:grid;gap:0;min-width:0;min-height:48px;overflow:hidden;border:2px solid #a4b8aa;border-radius:12px;padding:0;background:white;color:var(--ink);text-align:left}
+.collection-shelf[aria-pressed=true]{border:3px solid #28534a;background:#e8f1e8}
+.collection-shelf-all{align-content:center;padding:12px;gap:5px}
+.collection-shelf-art{position:relative;min-width:0;overflow:hidden}
+.collection-shelf-art img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover}
+.collection-shelf-art small{position:absolute;bottom:5px;left:5px;font-size:.61rem;background:#17342e;color:white;padding:3px 5px;border-radius:4px}
+.collection-shelf-copy{display:grid;gap:4px;padding:9px;min-width:0;overflow-wrap:anywhere}
+.collection-shelf-copy small{font-size:.78rem}
+.collection-shelf-copy strong{font-size:1rem}
+.collection-result-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 8px;min-width:0}
+.collection-result-header button,.collection-controls button,.collect-card-actions button{min-height:48px}
+.collect-photo .photo img,.collection-display-photo .photo img{object-fit:contain}
+.collect-habitats{display:flex;flex-wrap:wrap;gap:4px}
+.collect-habitats span{padding:3px 6px;border:1px solid #afc1b1;border-radius:6px;font-size:.72rem;overflow-wrap:anywhere}
+.collect-card-actions{display:grid;gap:6px;padding:6px 10px 10px;margin-top:auto}
+.collect-card-actions button{margin:0;min-width:0;overflow-wrap:anywhere}
+.collection-display-head{display:grid;gap:8px}
+.collection-display-head button{justify-self:start;min-height:48px}
+.collection-display{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;max-width:1050px;margin:auto;min-width:0}
+.collection-display-photo{margin:0;min-width:0;border:2px solid #a3baaa;border-radius:13px;overflow:hidden;background:white}
+.collection-display-photo .photo{aspect-ratio:4/3}
+.collection-display-photo figcaption,.collection-display-photo>.credit{padding:8px 10px;overflow-wrap:anywhere}
+.collection-display-copy,.collection-display-facts,.collection-display-actions,.collection-more,.collection-locked{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+.collection-display-copy h2{font-size:clamp(1.5rem,4vw,2.6rem);line-height:1.25}
+.collection-display-facts p{display:grid;gap:4px;border:1px solid #c2d0c3;padding:10px;border-radius:8px}
+.collection-display-facts span{font-size:.91rem}
+.collection-display-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+.collection-display-actions button,.collection-locked button,.collection-display-photo button{min-height:48px}
+.collection-more{margin:16px auto;max-width:1050px}
+.collection-shelf:focus-visible,.collect-card-actions button:focus-visible,.collection-display button:focus-visible{outline:3px solid #946920;outline-offset:2px}
+.contrast :is(.collection-shelf,.collection-display-photo,.collection-display-facts p,.collect-habitats span){background:white;color:#111;border-color:#111}
+.contrast .collection-shelf[aria-pressed=true]{border:4px double #111}
+@media(max-width:670px){.collection-display{grid-template-columns:1fr;gap:10px;padding:12px}.collection-shelves{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.collection-shelf-copy{padding:7px}.collect-card-actions{padding:6px}.collection-display-actions{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.fresh-card{animation:none}}
