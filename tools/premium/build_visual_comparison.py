@@ -121,13 +121,44 @@ def teacher_body(row,guide,pictures,sources,e):
             '<section class="panel"><h2>追加の探究</h2><p>'+e(guide["extension"])+'</p><p>資料で確認できないこと：'+e(row["limit"])+'</p></section>'
             '<section class="source"><h2>参考資料（該当箇所を事前確認）</h2>'+sources+'<p>希少種を捕獲・採取しない。詳しい生息地点を探さない。生成画で種を同定しない。</p></section>')
 
-def render(archives,spec,first,registry,plan,out,teacher_guides=None):
+POSTER_CSS="""
+@page{size:A3 portrait;margin:0}
+.sheet.poster-sheet{width:297mm;height:420mm;padding:16mm 14mm}
+.poster-sheet header{font-size:12pt;padding-bottom:3mm}
+.poster-sheet h1{font-size:34pt;margin:5mm 0 3mm}
+.poster-sheet .intro{font-size:12pt;line-height:1.5}
+.poster-sheet .question{font-size:17pt;padding:4mm;margin:4mm 0}
+.poster-sheet .grid{gap:5mm}
+.poster-sheet .picture{padding:2mm}
+.poster-sheet .picture h3{font-size:16pt;line-height:1.35;min-height:17mm}
+.poster-sheet .picture img{width:126mm;height:84mm}
+.poster-sheet .caption{font-size:13pt;margin:2mm 0;line-height:1.5}
+.poster-sheet figcaption{font-size:10pt}
+.poster-sheet .panel{padding:4mm;margin:4mm 0}
+.poster-sheet .panel h2{font-size:19pt;margin-bottom:2mm}
+.poster-sheet .panel p{font-size:14pt;line-height:1.5}
+.poster-sheet .source{font-size:10pt;line-height:1.4}
+.poster-sheet .source h2{font-size:13pt}
+.poster-sheet footer{font-size:10pt;bottom:10mm}
+"""
+
+def poster_body(row,pictures,sources,e):
+    return ('<h1>'+e(row["title"])+'</h1><p class="intro">生成原画・科学／権利審査前｜2枚の縮尺は統一していません。全身図ではなく部位の比較です。</p>'
+            '<div class="question">'+e(row["question"])+'</div><div class="grid">'+''.join(pictures)+'</div>'
+            '<div class="grid"><section class="panel"><h2>共通するところ</h2><p>どちらにもあるつくりや働きは何だろう？</p></section><section class="panel"><h2>違うところ</h2><p>形や位置、覆われ方の違いを言葉にしよう。</p></section></div>'
+            '<section class="panel"><h2>観察 → 根拠 → 考察</h2><p>絵から気づいたことと、資料で確かめた事実を分け、体のつくりとくらしの関係を考えよう。</p></section>'
+            '<p class="intro">'+e(row["limit"])+'</p><section class="source"><h2>参考資料（大人と確認）</h2>'+sources+'<p>希少種を捕獲・採取しない。詳しい生息地点を探さない。生成画で種を同定しない。</p></section>')
+
+def render(archives,spec,first,registry,plan,out,teacher_guides=None,poster=False):
     out=Path(out).resolve()
     if out.exists() or out.is_relative_to(ROOT):
         raise ValueError("new private output required")
     expected,species,_=expected_inventory(spec,first,registry)
     resolved=validate_plan(plan,expected,species)
     teacher=teacher_guides is not None
+    if teacher and poster:
+        raise ValueError("teacher and poster modes are separate")
+    box_w,box_h=(126,84) if poster else (84,56)
     guides=validate_guides(teacher_guides,resolved) if teacher else {}
     report=audit(archives,spec,first,registry)
     verified={x["file"]:x for x in report["items"]};assets={}
@@ -149,13 +180,15 @@ def render(archives,spec,first,registry,plan,out,teacher_guides=None):
         pictures=[];refs=[];inventory=[]
         for n,(art,cfg,part,source,art_source) in enumerate(items,1):
             name=art["file"];w,h=art["nativePixels"]
-            ppi=max(w*25.4/84,h*25.4/56)
+            ppi=max(w*25.4/box_w,h*25.4/box_h)
             if ppi<300:
                 raise ValueError("insufficient print resolution")
             title=e(cfg["name"])+"｜"+e(part["label"])
             image="data:image/png;base64,"+base64.b64encode(assets[name]).decode("ascii")
             if teacher:
                 pictures.append(teacher_picture(art,cfg,part,image,n,e))
+            elif poster:
+                pictures.append('<section class="picture"><h3>'+str(n)+'　'+title+'</h3><figure><img alt="'+title+'" src="'+image+'" width="'+str(w)+'" height="'+str(h)+'"><figcaption>生成原画・審査前／実寸ではない</figcaption></figure><p class="caption">'+e(part["observe"])+'</p></section>')
             else:
                 pictures.append('<section class="picture"><h3>'+str(n)+'　'+title+'</h3><figure><img alt="'+title+'" src="'+image+'" width="'+str(w)+'" height="'+str(h)+'"><figcaption>生成原画・審査前／実寸ではない</figcaption></figure><p class="caption">'+e(part["observe"])+'</p><div class="sketch" aria-label="スケッチ欄"></div></section>')
             for s in (source,art_source):
@@ -164,16 +197,18 @@ def render(archives,spec,first,registry,plan,out,teacher_guides=None):
                     refs.append(value)
             inventory.append({"artId":art["id"],"partId":part["id"],"sha256":sha(assets[name]),"ppi":round(ppi,2)})
         sources=''.join("<p>"+e(n)+"｜"+e(label)+"："+e(url)+"</p>" for n,label,url in refs)
-        if teacher:
+        if poster:
+            pages.append('<section class="sheet poster-sheet"><header><span>まなびたね｜いのちの地図　A3比較ポスター</span><span class="draft">制作試作・販売不可</span></header><main>'+poster_body(row,pictures,sources,e)+'</main><footer><span>内部確認用｜科学・権利審査前</span><span>'+e(row["id"])+' / '+str(len(pages)+1)+'</span></footer></section>')
+        elif teacher:
             pages.append('<section class="sheet teacher-sheet"><header><span>まなびたね｜いのちの地図　教師用比較ガイド</span><span class="draft">制作試作・販売不可</span></header><main>'+teacher_body(row,guides[row["id"]],pictures,sources,e)+'</main><footer><span>内部確認用｜科学・権利審査前</span><span>'+e(row["id"])+' / '+str(len(pages)+1)+'</span></footer></section>')
         else:
             pages.append('<section class="sheet"><header><span>まなびたね｜いのちの地図　比較ワーク</span><span class="draft">制作試作・販売不可</span></header><main><h1>'+e(row["title"])+'</h1><p class="intro">生成画は科学・権利審査前。画像の縮尺はそろえていません。資料で事実を確認しましょう。</p><p class="name">日付：　　　　　名前：</p><div class="question">'+e(row["question"])+'</div><div class="grid">'+''.join(pictures)+'</div><div class="grid"><section class="panel"><h2>共通するところ</h2><div class="line"></div><div class="line"></div></section><section class="panel"><h2>違うところ</h2><div class="line"></div><div class="line"></div></section></div><section class="panel"><h2>資料で確かめたこと・くらしとの関係</h2><p>資料名・根拠と自分の予想を分けて書く。</p><div class="line"></div><div class="line"></div></section><p class="intro">'+e(row["limit"])+'</p><section class="source"><h2>参考資料（大人と確認）</h2>'+sources+'<p>希少種を捕獲・採取しない。詳しい生息地点を探さない。生成画で種を同定しない。</p></section></main><footer><span>内部確認用｜科学・権利審査前</span><span>'+e(row["id"])+' / '+str(len(pages)+1)+'</span></footer></section>')
         ready.append({"id":row["id"],"items":inventory})
-    result={"mode":"draft-not-for-sale","releaseAllowed":False,"audience":"teacher" if teacher else "student","pages":len(pages),"ready":ready,"missing":missing,"scienceReview":"pending","rightsReview":"pending","printReview":"pending"}
+    result={"mode":"draft-not-for-sale","releaseAllowed":False,"audience":"teacher" if teacher else "poster" if poster else "student","pages":len(pages),"ready":ready,"missing":missing,"scienceReview":"pending","rightsReview":"pending","printReview":"pending"}
     if not pages:
         result["outputCreated"]=False
         return result
-    page='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; connect-src \'none\'; base-uri \'none\'"><title>いのちの地図｜比較ワーク制作試作</title><style>'+CSS+'</style></head><body>'+''.join(pages)+'</body></html>'
+    page='<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; connect-src \'none\'; base-uri \'none\'"><title>いのちの地図｜比較ワーク制作試作</title><style>'+CSS+(POSTER_CSS if poster else '')+'</style></head><body>'+''.join(pages)+'</body></html>'
     out.parent.mkdir(parents=True,exist_ok=True)
     with out.open("x",encoding="utf-8") as f:
         f.write(page)
@@ -188,7 +223,9 @@ if __name__=="__main__":
     p.add_argument("--first",type=Path,default=HERE/"detail-atlas.json")
     p.add_argument("--registry",type=Path,default=HERE/"editorial-review.json")
     p.add_argument("--plan",type=Path,default=HERE/"visual-comparison-plan.json")
-    p.add_argument("--teacher",action="store_true",help="separate private teacher guide")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--teacher",action="store_true",help="separate private teacher guide")
+    mode.add_argument("--poster",action="store_true",help="private A3 comparison poster HTML")
     p.add_argument("--guides",type=Path,default=HERE/"visual-comparison-teacher.json")
     a=p.parse_args();load=lambda path:json.loads(path.read_text(encoding="utf-8"))
-    print(json.dumps(render(a.pack,load(a.spec),load(a.first),load(a.registry),load(a.plan),a.out,teacher_guides=load(a.guides) if a.teacher else None),ensure_ascii=False,indent=2))
+    print(json.dumps(render(a.pack,load(a.spec),load(a.first),load(a.registry),load(a.plan),a.out,teacher_guides=load(a.guides) if a.teacher else None,poster=a.poster),ensure_ascii=False,indent=2))
