@@ -32,6 +32,28 @@ try{
  await page.locator('[data-answer="1"]').click();assert.match(await page.locator(".feedback").innerText(),/合っています/);
  await page.setViewportSize({width:390,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
  await page.screenshot({path:"phase106-preview-screenshots/evidence-quiz.png",fullPage:true});
+
+ await page.locator('[data-mode="world"]').click();assert.equal(await page.locator("[data-world-region]").count(),9);assert.equal(await page.locator(".world-evidence").count(),10);
+ await page.locator('[data-world-region="north-america"]').click();assert.equal(await page.locator(".world-evidence").count(),3);
+ await page.locator('[data-world-era="historical"]').click();assert.equal(await page.locator(".world-evidence").count(),1);
+ assert.match(await page.locator(".world-evidence h3").innerText(),/リョコウバト/);
+ await page.locator('[data-world-era="palaeontological"]').click();assert.equal(await page.locator(".world-evidence").count(),2);
+ await page.locator('[data-world-region="japan"]').click();assert.equal(await page.locator(".world-evidence").count(),0);
+ assert.match(await page.locator(".world-results").innerText(),/実際に生息しなかったことを意味しません/);
+ await page.locator('[data-world-mission="bone-place"]').click();await page.locator('[data-world-answer="0"]').click();
+ assert.match(await page.locator(".world-mission .feedback").innerText(),/もう一度/);
+ await page.locator('[data-world-answer="2"]').click();assert.match(await page.locator(".world-mission .feedback").innerText(),/合っています/);
+ await page.locator("[data-world-investigate]").click();assert.equal(await page.locator('[data-world-region="north-pacific"]').getAttribute("aria-pressed"),"true");
+ assert.match(await page.locator(".world-evidence .evidence-tag").innerText(),/標本収集/);
+ await page.locator(".world-evidence details summary").click();assert.match(await page.locator(".world-evidence details").innerText(),/1882年/);
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"world overflow "+width);
+  for(const button of await page.locator("[data-world-region]").all()){const box=await button.boundingBox();assert.ok(box.width>=48&&box.height>=48);}
+  if(width===390||width===1440)await page.screenshot({path:"phase106-preview-screenshots/world-"+width+".png",fullPage:true});
+ }
+ await page.locator(".world-evidence [data-record-entry]").click();assert.match(await page.locator("#content article h2").innerText(),/ステラーカイギュウ/);
+ console.log("PASS: region and era intersection, empty evidence, mission retry, collection distinction, gallery handoff and four widths.");
  assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)])),before);
  assert.deepEqual(errors,[]);console.log("PASS: eight taxa, separated historical/palaeontological timeline, media gates, evidence quiz, four widths, no atlas writes.");
 }finally{await browser.close();}
