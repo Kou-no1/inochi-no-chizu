@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "phase": 99,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "source": {
+    "phase": 98,
+    "sha256": "7d2be9fd5e4c40f5663bc15927baaff6596a4e322378a7fb4f5ea6a6877fa7d4",
+    "bytes": 48825662
+  },
+  "species": [
+    {
+      "id": "sharp-diving-beetle",
+      "name": "シャープゲンゴロウモドキ",
+      "scientific": "Dytiscus sharpi",
+      "rooms": 3
+    },
+    {
+      "id": "amami-rabbit",
+      "name": "アマミノクロウサギ",
+      "scientific": "Pentalagus furnessi",
+      "rooms": 3
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "name": "ライチョウ",
+      "scientific": "Lagopus muta japonica",
+      "rooms": 3
+    },
+    {
+      "id": "giant-salamander",
+      "name": "オオサンショウウオ",
+      "scientific": "Andrias japonicus",
+      "rooms": 1
+    }
+  ],
+  "rooms": 10,
+  "views": 25,
+  "originals": 11,
+  "nativeCrops": 14,
+  "themes": 5,
+  "historicalViews": 2,
+  "validation": {
+    "cropPixelsVerified": 14,
+    "legacySourceUrlsUnwrapped": 1
+  },
+  "file": "inochi_phase99_comparison_review_lab.html",
+  "bytes": 48861794,
+  "sha256": "776b2621ca5f982e92aeac7e4221a69e38fd2353121af348f024bbe416af755a",
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending",
+  "checks": {
+    "buildTestsPassed": 9,
+    "javascriptSyntax": "passed",
+    "browserTests": "implemented; execute in existing CI with synthetic images",
+    "browserTestCases": 4,
+    "realImageBrowser": "not run; runtime browser unavailable",
+    "physicalDevice": "not tested"
+  },
+  "baseCommit": "8a51ba471c39eeb30a2cb85921779de09bffd46e",
+  "mainBefore": "ad7d970f43fb28ba816b2081b518757e0828ee1b"
+}
