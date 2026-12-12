@@ -161,8 +161,10 @@ export async function verifyPhotoComparison(page,context,root){
  assert.deepEqual(JSON.parse(stable[key]).pairs,JSON.parse(originalStorage[key]).pairs);
  await mkdir("phase105-print-preview",{recursive:true});const manifest=[];
  async function recordPdf(filename,buffer,code,kind){
-  assert.ok(buffer.length>1000);assert.equal((buffer.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1,filename+" must print on one A4 page");
   await writeFile("phase105-print-preview/"+filename,buffer);
+  const pages=(buffer.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length;
+  console.log("PRINT_PROOF",JSON.stringify({filename,pages,bytes:buffer.length}));
+  assert.ok(buffer.length>1000);assert.equal(pages,1,filename+" must print on one A4 page");
   manifest.push({file:filename,code,kind,pages:1,bytes:buffer.length,sha256:createHash("sha256").update(buffer).digest("hex")});
  }
  for(const code of comparisonSheetCodes){
