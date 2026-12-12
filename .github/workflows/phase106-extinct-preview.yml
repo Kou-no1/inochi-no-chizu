@@ -7,6 +7,7 @@ on:
       - 'tests/phase110a-reconstruction-studio.test.mjs'
       - 'tests/phase110b-reconstruction-print.test.mjs'
       - 'tests/phase110c-learning-pack.test.mjs'
+      - 'tests/phase110e-art-production-jobs.test.mjs'
       - '.github/workflows/phase106-extinct-preview.yml'
   workflow_dispatch:
 permissions:
@@ -21,6 +22,8 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/phase106-extinct-preview.test.mjs
+      - run: node --test tests/phase110e-art-production-jobs.test.mjs
+      - run: node tools/extinct-preview/export-art-jobs.mjs --out "$RUNNER_TEMP/phase110e-art-jobs"
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: sudo apt-get update -o Acquire::Retries=3 && sudo apt-get install -y fonts-noto-cjk poppler-utils
       - run: npx playwright install --with-deps chromium
@@ -70,5 +73,13 @@ jobs:
         with:
           name: phase110c-learning-pack-proofs
           path: phase110c-learning-pack-proofs/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase110e-art-jobs
+          path: ${{ runner.temp }}/phase110e-art-jobs/
           retention-days: 7
           if-no-files-found: ignore
