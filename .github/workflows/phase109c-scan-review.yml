@@ -1,0 +1,44 @@
+name: Phase109c 3D review proofs
+on:
+  pull_request:
+    paths:
+      - 'tools/extinct-preview/scan-*.mjs'
+      - 'tools/extinct-preview/scan-review.html'
+      - 'tests/phase109c-scan-candidate.test.mjs'
+      - '.github/workflows/phase109c-scan-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review:
+    strategy:
+      fail-fast: false
+      matrix:
+        proof: [synthetic, museum]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/phase109c-scan-candidate.test.mjs
+      - run: npm install --no-save --no-package-lock playwright@1.51.1 three@0.180.0
+      - run: npx playwright install --with-deps chromium
+      - name: Retrieve and verify exact museum candidate (review only)
+        if: matrix.proof == 'museum'
+        run: |
+          target="$RUNNER_TEMP/usnm-v8570.glb"
+          curl --fail --location --silent --show-error --max-time 60 --max-filesize 12582912 --retry 1 --output "$target" 'https://3d-api.si.edu/content/document/3d_package:19a0e367-a669-499b-b8c6-6809e5c4a249/resources/Smilodon_fatalis_-Leidy-150k-4096_std.glb'
+          test "$(wc -c < "$target")" = 6045060
+          echo "4b0c2cb8ca242ee0ff30500f7741d6fef516070c1351850b472b589965c83aec  $target" | sha256sum -c -
+          echo "SCAN_REAL_GLB=$target" >> "$GITHUB_ENV"
+      - run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/scan-review-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/tools/extinct-preview/scan-review.html >/dev/null && break; sleep 1; done
+          node tools/extinct-preview/scan-smoke.mjs
+      - name: Remove review asset
+        if: always()
+        run: rm -f "$RUNNER_TEMP/usnm-v8570.glb"
