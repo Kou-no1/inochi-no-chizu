@@ -5,8 +5,9 @@ import {worldLandMeta,worldLandPaths,worldMapMarkers,mapNumber} from "./world-ma
 import {sizeLessons,sizeLesson,sizeAnswer} from "./size-lab.mjs";
 import {anatomyLessons,anatomyLesson,anatomyAnswer} from "./anatomy-lab.mjs";
 import {collectionKinds,collectionRecords,collectionFor,collectionRecord,collectionMissions,collectionAnswer} from "./specimen-collection.mjs";
+import {researchCases,researchCase,emptyResearchState,revealResearchRecord,setResearchAnswer,setResearchNote,researchFeedback,researchProgress,researchReport,RESEARCH_NOTE_LIMIT} from "./research-missions.mjs";
 const root=document.querySelector("#content"),modes=[...document.querySelectorAll("[data-mode]")];
-const state={mode:"gallery",id:extinctEntries[0].id,selected:new Set(extinctEntries.map(x=>x.id)),answers:new Map(),worldRegion:"all",worldEra:"all",worldMission:worldMissions[0].id,worldAnswers:new Map(),sizeId:sizeLessons[0].id,sizeAnswers:new Map(),anatomyId:anatomyLessons[0].id,anatomyViewed:new Map(),anatomyAnswers:new Map(),specimenKind:"all",specimenTaxon:"all",specimenViewed:new Set(),specimenMission:collectionMissions[0].id,specimenAnswers:new Map()};
+const state={mode:"gallery",id:extinctEntries[0].id,selected:new Set(extinctEntries.map(x=>x.id)),answers:new Map(),worldRegion:"all",worldEra:"all",worldMission:worldMissions[0].id,worldAnswers:new Map(),sizeId:sizeLessons[0].id,sizeAnswers:new Map(),anatomyId:anatomyLessons[0].id,anatomyViewed:new Map(),anatomyAnswers:new Map(),specimenKind:"all",specimenTaxon:"all",specimenViewed:new Set(),specimenMission:collectionMissions[0].id,specimenAnswers:new Map(),researchId:researchCases[0].id,researchStates:new Map()};
 const escape=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const e=escape,entry=id=>extinctEntries.find(x=>x.id===id);
 const sourceLink=(row,id)=>{const s=row.sources.find(x=>x.id===id);return s?'<a href="'+e(s.url)+'" target="_blank" rel="noopener noreferrer">'+e(s.institution)+'</a>':"";};
@@ -69,12 +70,27 @@ function specimenLab(){
  const cards=rows.map(r=>'<article class="panel specimen-card"><span class="evidence-tag">'+e(r.kindLabel)+'</span><h3>'+e(r.title)+'</h3><strong>'+e(r.taxon.name)+'</strong><p class="scientific">'+e(r.taxon.scientific)+'</p><dl class="specimen-meta"><div><dt>所蔵・資料掲載機関</dt><dd>'+e(r.institutionName)+'</dd></div><div><dt>'+e(r.identifierLabel)+'</dt><dd>'+e(r.identifier??"未確認")+'</dd></div>'+(r.relatedIdentifier?'<div><dt>関連番号</dt><dd>'+e(r.relatedIdentifier)+'</dd></div>':"")+'<div><dt>'+e(r.timeLabel||"資料の収集時期")+'</dt><dd>'+e(r.time?.label||"今回は未確認")+'</dd></div></dl><p>'+e(r.description)+'</p><div class="specimen-limit"><strong>この資料で断定できないこと</strong><p>'+e(r.limit)+'</p></div><p class="muted">画像未採用：'+e(r.rights)+'</p>'+source(r)+'<button type="button" data-specimen-view="'+e(r.id)+'" aria-pressed="'+state.specimenViewed.has(r.id)+'">'+(state.specimenViewed.has(r.id)?"✓ 資料を読んだ（取り消す）":"資料を読んだ")+'</button><button type="button" data-specimen-extinct="'+e(r.taxonId)+'">生き物の展示資料へ</button></article>').join("");
  return '<section class="panel specimen-intro"><span class="eyebrow">FOSSIL &amp; COLLECTION LAB</span><h2>化石・標本研究室</h2><p>博物館の資料台帳を調べて、残された証拠から何が分かるか考えよう。</p><p class="notice">これは収蔵・展示資料の索引です。実物を発見・所有する機能ではありません。標本・化石の写真や複製画像は未採用。画像の利用条件と科学的審査は別途確認します。</p><p class="specimen-progress" role="status">資料を読んだ数 '+state.specimenViewed.size+' / '+collectionRecords.length+'</p><h3>資料の種類を選ぶ</h3><div class="specimen-filters" role="group" aria-label="資料の種類">'+btn("data-specimen-kind","all","すべて",state.specimenKind==="all")+Object.entries(collectionKinds).map(([id,label])=>btn("data-specimen-kind",id,label,state.specimenKind===id)).join("")+'</div><h3>生き物を選ぶ</h3><div class="specimen-filters" role="group" aria-label="分類群">'+btn("data-specimen-taxon","all","全分類群",state.specimenTaxon==="all")+extinctEntries.map(x=>btn("data-specimen-taxon",x.id,x.name,state.specimenTaxon===x.id)).join("")+'</div></section><section class="specimen-results"><h2>資料カード</h2><p class="specimen-count" role="status">'+rows.length+'件の資料（個体数ではありません）</p><div class="specimen-grid">'+(cards||'<p class="panel">この条件の資料はまだ登録されていません。資料が存在しないという意味ではありません。</p>')+'</div></section><section class="panel specimen-mission"><span class="eyebrow">COLLECTION MISSION</span><h2>標本の記録を読み解こう</h2><div class="specimen-filters" role="group" aria-label="資料ミッション">'+collectionMissions.map((x,i)=>btn("data-specimen-mission",x.id,"MISSION "+(i+1),x.id===m.id)).join("")+'</div><h3>'+e(m.prompt)+'</h3><div class="choices" role="group" aria-label="答え">'+m.choices.map((c,i)=>btn("data-specimen-answer",String(i),c,i===choice)).join("")+'</div><div class="feedback" role="status">'+(feedback?'<strong>'+(feedback.correct?"資料の読み方が合っています。":"もう一度考えてみよう。")+'</strong><p>'+e(feedback.explanation)+'</p>'+source(feedback.record):"自分の考えを選んでみよう。")+'</div><button type="button" data-specimen-investigate>根拠となる資料を調べる</button><p class="muted">読んだ数は自己チェックで、回答はページ内のみ。既存学習記録への加算や標本の採取・売買は行いません。</p></section>';
 }
+function currentResearch(){return state.researchStates.get(state.researchId)||emptyResearchState();}
+function researchLab(){
+ const c=researchCase(state.researchId),s=currentResearch(),p=researchProgress(c.id,s),report=researchReport(c.id,s);
+ const btn=(attr,id,label,selected)=>'<button type="button" '+attr+'="'+e(id)+'" aria-pressed="'+selected+'">'+e(label)+'</button>';
+ const source=r=>'<a href="'+e(r.url)+'" target="_blank" rel="noopener noreferrer">'+e(r.institutionName)+' の原資料を開く</a>';
+ const cards=c.evidence.map((r,i)=>{
+  const opened=s.revealed.includes(r.id);
+  return '<article class="research-tray'+(opened?" opened":"")+'"><div class="research-tray-head"><span class="eyebrow">資料トレイ '+(i+1)+'</span><span class="evidence-tag">'+(opened?"確認済み":"未確認")+'</span></div>'+(opened?'<h3>'+e(r.title)+'</h3><strong>'+e(r.taxon.name)+'</strong><p>'+e(r.kindLabel)+'</p><p>'+e(r.identifierLabel)+'： '+e(r.identifier??"未確認")+'</p><p>'+e(r.timeLabel||"収集時期")+'： '+e(r.time?.label||"今回は未確認")+'</p><p>'+e(r.description)+'</p>'+(r.relatedIdentifier?'<p>関連番号： '+e(r.relatedIdentifier)+'</p>':"")+'<div class="specimen-limit"><strong>資料の限界</strong><p>'+e(r.limit)+'</p></div><p class="muted">'+e(r.rights)+'</p>'+source(r):'<p>ラベルを開いて、博物館の資料を確認しよう。</p>')+'<button type="button" data-research-reveal="'+e(r.id)+'" aria-expanded="'+opened+'"'+(opened?' aria-disabled="true"':'')+'>'+(opened?"✓ 資料確認済み":"資料ラベルを開く")+'</button></article>';
+ }).join("");
+ const questions=p.revealed===p.totalRecords?c.questions.map((q,i)=>{
+  const a=s.answers[q.id]||{},feedback=researchFeedback(c.id,s,q.id);
+  return '<article class="panel research-question"><span class="eyebrow">QUESTION '+(i+1)+'</span><h3>'+e(q.prompt)+'</h3><h4>根拠にする資料を選ぶ</h4><div class="research-evidence-options" role="group" aria-label="問題'+(i+1)+'の根拠">'+c.evidence.map(r=>'<button type="button" data-research-evidence="'+e(r.id)+'" data-research-question="'+e(q.id)+'" aria-pressed="'+(a.evidenceId===r.id)+'">'+e(r.title)+'</button>').join("")+'</div><h4>資料から言える説明を選ぶ</h4><div class="choices" role="group" aria-label="問題'+(i+1)+'の説明">'+q.choices.map((label,n)=>'<button type="button" data-research-choice="'+n+'" data-research-question="'+e(q.id)+'" aria-pressed="'+(a.choice===n)+'">'+e(label)+'</button>').join("")+'</div><div class="feedback" role="status">'+(feedback?'<strong>'+(feedback.correct?"根拠と説明が合っています。":"もう一度確かめよう。")+'</strong><p>'+(feedback.evidenceCorrect?"根拠の選び方：合っている":"根拠の選び方：資料を再確認")+'</p><p>'+(feedback.choiceCorrect?"説明の選び方：合っている":"説明の選び方：再確認")+'</p><p>'+e(feedback.explanation)+'</p>'+source(feedback.record):"根拠と説明の両方を選ぼう。")+'</div></article>';
+ }).join(""):'<p class="notice">2枚の資料ラベルを開くと、根拠を選ぶ問題に進めます。</p>';
+ return '<section class="panel research-intro"><span class="eyebrow">POST-EXCAVATION / RESEARCH SIMULATION</span><h2>化石研究ミッション</h2><p>研究員になって、発掘後の資料整理を模擬体験しよう。ラベルを開き、資料を読み、根拠と説明をつなげる。</p><p class="notice">実在する資料台帳をもとにした学習用シミュレーションです。発掘地点や実物の画像を再現したものではなく、標本を採取・所有する体験ではありません。</p><div class="research-cases" role="group" aria-label="研究テーマ">'+researchCases.map((x,i)=>'<button type="button" data-research-case="'+e(x.id)+'" aria-pressed="'+(x.id===c.id)+'"><span class="eyebrow">CASE '+(i+1)+'</span><strong>'+e(x.title)+'</strong><small>'+e(x.theme)+'</small></button>').join("")+'</div><div class="research-progress" role="status"><span>資料 '+p.revealed+' / '+p.totalRecords+'</span><span>根拠と説明 '+p.correct+' / '+p.totalQuestions+'</span><span>研究報告 '+(p.ready?"作成可能":"確認中")+'</span></div></section><section class="panel"><span class="eyebrow">STEP 1</span><h2>資料を取り出して調べる</h2><div class="research-trays">'+cards+'</div></section><section class="research-questions"><span class="eyebrow">STEP 2</span><h2>根拠を選んで説明する</h2>'+questions+'</section><section class="panel research-note"><span class="eyebrow">STEP 3</span><h2>研究報告をまとめる</h2><label for="research-note">'+e(c.notePrompt)+'（任意・自動採点なし）</label><textarea id="research-note" maxlength="'+RESEARCH_NOTE_LIMIT+'" rows="4" placeholder="自分の考えや、次に調べたいことを書こう。">'+e(s.note)+'</textarea><p class="muted research-note-count">'+s.note.length+' / '+RESEARCH_NOTE_LIMIT+'文字</p><p class="muted">2問の根拠と説明が合うと研究報告を作成できます。メモは画面内で保持し、ページを閉じる前に必要に応じて保存してください。</p>'+(report?'<details class="research-report"><summary>研究報告の内容を確認する</summary><pre>'+e(report)+'</pre></details>':"")+'<button type="button" data-research-download'+(report?"":" disabled")+'>研究報告をテキストで保存</button><p class="muted">保存はこのボタンを押したときだけ。外部送信・自動保存・既存の学習記録への加算は行いません。</p><button type="button" data-research-collection>化石・標本の資料索引へ</button></section>';
+}
 let mapScrollLeft=0;
 function render(focus=false){
  const previous=root.querySelector(".world-map-scroll");
  if(previous)mapScrollLeft=previous.scrollLeft;
  modes.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)));
- root.innerHTML=state.mode==="gallery"?gallery():state.mode==="timeline"?timeline():state.mode==="world"?worldExplorer():state.mode==="size"?sizeLab():state.mode==="anatomy"?anatomyLab():state.mode==="specimen"?specimenLab():quiz();
+ root.innerHTML=state.mode==="gallery"?gallery():state.mode==="timeline"?timeline():state.mode==="world"?worldExplorer():state.mode==="size"?sizeLab():state.mode==="anatomy"?anatomyLab():state.mode==="specimen"?specimenLab():state.mode==="research"?researchLab():quiz();
  const next=root.querySelector(".world-map-scroll");if(next)next.scrollLeft=mapScrollLeft;
  if(focus)root.focus({preventScroll:true});
 }
@@ -86,8 +102,25 @@ function revealWorldMarker(regionId){
 }
 modes.forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.mode;render(true);}));
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!root.contains(b))return;const {entry:id,filter,recordEntry,answer}=b.dataset;
- const {worldEra,worldRegion,worldMission,worldAnswer,worldMap:mapRegion,sizeLesson:lessonId,sizeAnswer:answerId,sizeExtinct,anatomyLesson:anatomyId,anatomyPart,anatomyAnswer:anatomyChoice,anatomyExtinct,anatomySize,specimenKind,specimenTaxon,specimenView,specimenMission,specimenAnswer:specimenChoice,specimenExtinct}=b.dataset;
+ const {worldEra,worldRegion,worldMission,worldAnswer,worldMap:mapRegion,sizeLesson:lessonId,sizeAnswer:answerId,sizeExtinct,anatomyLesson:anatomyId,anatomyPart,anatomyAnswer:anatomyChoice,anatomyExtinct,anatomySize,specimenKind,specimenTaxon,specimenView,specimenMission,specimenAnswer:specimenChoice,specimenExtinct,researchCase:researchId,researchReveal,researchEvidence,researchQuestion,researchChoice}=b.dataset;
  const focusWorld=(attr,value)=>{render();[...root.querySelectorAll("["+attr+"]")].find(x=>x.getAttribute(attr)===value)?.focus({preventScroll:true});};
+ if(researchId&&researchCase(researchId)){state.researchId=researchId;focusWorld("data-research-case",researchId);return;}
+ if(researchReveal&&researchCase(state.researchId).records.includes(researchReveal)){
+  state.researchStates.set(state.researchId,revealResearchRecord(state.researchId,currentResearch(),researchReveal));focusWorld("data-research-reveal",researchReveal);return;
+ }
+ if(researchQuestion&&(researchEvidence||researchChoice!==undefined)){
+  const patch=researchEvidence?{evidenceId:researchEvidence}:{choice:Number(researchChoice)};
+  state.researchStates.set(state.researchId,setResearchAnswer(state.researchId,currentResearch(),researchQuestion,patch));
+  render();
+  const attr=researchEvidence?"researchEvidence":"researchChoice",value=researchEvidence||researchChoice;
+  [...root.querySelectorAll("[data-research-question]")].find(x=>x.dataset.researchQuestion===researchQuestion&&x.dataset[attr]===value)?.focus({preventScroll:true});return;
+ }
+ if(b.hasAttribute("data-research-download")){
+  const report=researchReport(state.researchId,currentResearch());if(!report)return;
+  const url=URL.createObjectURL(new Blob([report],{type:"text/plain;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="inochi-research-"+state.researchId+".txt";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+ }
+ if(b.hasAttribute("data-research-collection")){state.mode="specimen";render(true);return;}
  if(specimenKind&&(specimenKind==="all"||Object.hasOwn(collectionKinds,specimenKind))){state.specimenKind=specimenKind;focusWorld("data-specimen-kind",specimenKind);return;}
  if(specimenTaxon&&(specimenTaxon==="all"||entry(specimenTaxon))){state.specimenTaxon=specimenTaxon;focusWorld("data-specimen-taxon",specimenTaxon);return;}
  if(specimenView&&collectionRecord(specimenView)){if(state.specimenViewed.has(specimenView))state.specimenViewed.delete(specimenView);else state.specimenViewed.add(specimenView);focusWorld("data-specimen-view",specimenView);return;}
@@ -120,5 +153,12 @@ root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!r
  if(answer!==undefined){const n=Number(answer);if(evidenceAnswer(state.id,n)){state.answers.set(state.id,n);render();root.querySelector('[data-answer="'+n+'"]')?.focus({preventScroll:true});}return;}
  if(b.hasAttribute("data-open-quiz")){state.mode="quiz";render(true);}
  if(b.hasAttribute("data-open-entry")){state.mode="gallery";render(true);}
+});
+root.addEventListener("input",ev=>{
+ if(ev.target.id!=="research-note"||state.mode!=="research")return;
+ const s=setResearchNote(state.researchId,currentResearch(),ev.target.value);
+ state.researchStates.set(state.researchId,s);
+ root.querySelector(".research-note-count").textContent=s.note.length+" / "+RESEARCH_NOTE_LIMIT+"文字";
+ const pre=root.querySelector(".research-report pre");if(pre)pre.textContent=researchReport(state.researchId,s);
 });
 render();
