@@ -3,8 +3,9 @@ import {mediaReviewFor} from "./media-briefs.mjs";
 import {worldRegions,eraFilters,evidenceKindLabels,worldEvidenceFor,worldRegionCounts,worldRecordSummary,worldMissions,worldMissionAnswer} from "./world-explorer.mjs";
 import {worldLandMeta,worldLandPaths,worldMapMarkers,mapNumber} from "./world-map-model.mjs";
 import {sizeLessons,sizeLesson,sizeAnswer} from "./size-lab.mjs";
+import {anatomyLessons,anatomyLesson,anatomyAnswer} from "./anatomy-lab.mjs";
 const root=document.querySelector("#content"),modes=[...document.querySelectorAll("[data-mode]")];
-const state={mode:"gallery",id:extinctEntries[0].id,selected:new Set(extinctEntries.map(x=>x.id)),answers:new Map(),worldRegion:"all",worldEra:"all",worldMission:worldMissions[0].id,worldAnswers:new Map(),sizeId:sizeLessons[0].id,sizeAnswers:new Map()};
+const state={mode:"gallery",id:extinctEntries[0].id,selected:new Set(extinctEntries.map(x=>x.id)),answers:new Map(),worldRegion:"all",worldEra:"all",worldMission:worldMissions[0].id,worldAnswers:new Map(),sizeId:sizeLessons[0].id,sizeAnswers:new Map(),anatomyId:anatomyLessons[0].id,anatomyViewed:new Map(),anatomyAnswers:new Map()};
 const escape=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const e=escape,entry=id=>extinctEntries.find(x=>x.id===id);
 const sourceLink=(row,id)=>{const s=row.sources.find(x=>x.id===id);return s?'<a href="'+e(s.url)+'" target="_blank" rel="noopener noreferrer">'+e(s.institution)+'</a>':"";};
@@ -53,12 +54,19 @@ function sizeLab(){
  }).join("");
  return '<section class="panel size-intro"><span class="eyebrow">SIZE &amp; EVIDENCE LAB</span><h2>大きさを資料で比べよう</h2><p>絶滅動物の推定値と、現生動物の資料を同じ測定項目・同じ目盛りで見比べよう。</p><p class="notice">資料の記載範囲・研究の推定平均・個体記録は異なる種類の数値です。実寸の動物画像ではなく数値の図です。</p><div class="size-lessons" role="group" aria-label="比較テーマ">'+buttons+'</div></section><section class="panel size-chart"><h2>'+e(lesson.title)+'</h2><p>'+e(lesson.metricInfo.definition)+'</p><p class="size-unit">共通の目盛り（'+e(lesson.metricInfo.unit)+'）</p>'+axis+'<div class="size-rows">'+rows+'</div><div class="size-legend"><span><b class="legend-range estimate"></b> 推定範囲</span><span><b class="legend-range"></b> 資料記載範囲</span><span><b class="legend-point mean"></b> 推定平均</span><span><b class="legend-point"></b> 個体記録</span></div><p class="muted">帯は資料の下端から上端まで、点は平均または個体記録を表す。帯は0からの棒ではありません。選択テーマごとに目盛りを切り替えます。</p></section><section class="panel size-mission"><span class="eyebrow">MEASUREMENT MISSION</span><h2>この数字から何が言える？</h2><p>'+e(lesson.question)+'</p><div class="choices" role="group" aria-label="数値の読み方">'+lesson.choices.map((c,i)=>'<button type="button" data-size-answer="'+i+'" aria-pressed="'+(i===choice)+'">'+e(c)+'</button>').join("")+'</div><div class="feedback" role="status">'+(feedback?'<strong>'+(feedback.correct?"資料の読み方が合っています。":"もう一度考えてみよう。")+'</strong><p>'+e(feedback.explanation)+'</p>':"数字の種類に注目して答えを選ぼう。")+'</div><p class="muted">体の大きさが似ていても、近縁・同じ生活・同じ能力を意味しない。回答はページ内だけに保持します。</p><button type="button" data-size-extinct="'+e(lesson.rows.find(r=>r.taxon.status==="extinct-exhibit").taxon.id)+'">絶滅動物の展示資料に戻る</button></section>';
 }
+function anatomyLab(){
+ const l=anatomyLesson(state.anatomyId),viewed=state.anatomyViewed.get(l.id)||new Set(),choice=state.anatomyAnswers.get(l.id),feedback=anatomyAnswer(l.id,choice);
+ const source=r=>'<a href="'+e(r.url)+'" target="_blank" rel="noopener noreferrer">'+e(r.institution)+'：'+e(r.title)+'</a>';
+ const buttons=anatomyLessons.map(t=>'<button type="button" data-anatomy-lesson="'+e(t.id)+'" aria-pressed="'+(t.id===l.id)+'"><strong>'+e(t.title)+'</strong><small>'+e(t.theme)+'</small></button>').join("");
+ const cards=l.parts.map((p,i)=>'<article class="anatomy-part"><div class="anatomy-heading"><div><span class="eyebrow">PART '+(i+1)+'</span><h3>'+e(p.label)+'</h3></div><span class="evidence-tag">'+e(p.kindLabel)+'</span></div><div class="anatomy-pair"><div><span class="eyebrow">絶滅展示</span><strong>'+e(l.extinct.name)+'</strong><p>'+e(p.left)+'</p></div><div><span class="eyebrow">現生比較</span><strong>'+e(l.living.name)+'</strong><p>'+e(p.right)+'</p></div></div><div class="anatomy-evidence"><h4>資料から考えられること</h4><p>'+e(p.takeaway)+'</p><h4>資料の限界</h4><p>'+e(p.limit)+'</p><ul class="sources">'+p.references.map(r=>'<li>'+source(r)+'</li>').join("")+'</ul></div><button type="button" data-anatomy-part="'+e(p.id)+'" aria-pressed="'+viewed.has(p.id)+'">'+(viewed.has(p.id)?"✓ 読んだ（取り消す）":"資料を読んだ")+'</button></article>').join("");
+ return '<section class="panel anatomy-intro"><span class="eyebrow">BODY &amp; EVOLUTION LAB</span><h2>体の構造と進化を比べよう</h2><p>絶滅した生き物と現在の生き物について、資料のどんな証拠から考えられるか調べよう。</p><p class="notice">標本・研究・図鑑の資料を読んで比べる試作です。標本画像や復元画は未採用。実物を観察したという記録にはならず、系統や暮らしを見た目だけで断定しません。</p><div class="anatomy-lessons" role="group" aria-label="体の比較テーマ">'+buttons+'</div></section><section class="panel anatomy-study"><h2>'+e(l.title)+'</h2><p>'+e(l.theme)+'</p><p class="anatomy-progress" role="status">資料を読んだ項目 '+viewed.size+' / '+l.parts.length+'</p><p class="muted">チェックは自分で読んだ項目の目印です。正答数・実物の発見数ではありません。</p><div class="anatomy-parts">'+cards+'</div></section><section class="panel anatomy-mission"><span class="eyebrow">EVOLUTION MISSION</span><h2>どんな証拠が必要？</h2><p>'+e(l.question.prompt)+'</p><div class="choices" role="group" aria-label="証拠の答え">'+l.question.choices.map((c,i)=>'<button type="button" data-anatomy-answer="'+i+'" aria-pressed="'+(choice===i)+'">'+e(c)+'</button>').join("")+'</div><div class="feedback" role="status">'+(feedback?'<strong>'+(feedback.correct?"資料の読み方が合っています。":"もう一度考えてみよう。")+'</strong><p>'+e(feedback.explanation)+'</p><ul class="sources">'+feedback.references.map(r=>'<li>'+source(r)+'</li>').join("")+'</ul>':"自分の考えを選んでみよう。")+'</div><button type="button" data-anatomy-extinct="'+e(l.extinctId)+'">絶滅動物の展示資料へ</button>'+(l.sizeId?'<button type="button" data-anatomy-size="'+e(l.sizeId)+'">大きさ比較研究室へ</button>':"")+'<p class="muted">チェックと回答はこのページ内だけで保持します。既存の学習記録には加算しません。</p></section>';
+}
 let mapScrollLeft=0;
 function render(focus=false){
  const previous=root.querySelector(".world-map-scroll");
  if(previous)mapScrollLeft=previous.scrollLeft;
  modes.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)));
- root.innerHTML=state.mode==="gallery"?gallery():state.mode==="timeline"?timeline():state.mode==="world"?worldExplorer():state.mode==="size"?sizeLab():quiz();
+ root.innerHTML=state.mode==="gallery"?gallery():state.mode==="timeline"?timeline():state.mode==="world"?worldExplorer():state.mode==="size"?sizeLab():state.mode==="anatomy"?anatomyLab():quiz();
  const next=root.querySelector(".world-map-scroll");if(next)next.scrollLeft=mapScrollLeft;
  if(focus)root.focus({preventScroll:true});
 }
@@ -70,8 +78,17 @@ function revealWorldMarker(regionId){
 }
 modes.forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.mode;render(true);}));
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!root.contains(b))return;const {entry:id,filter,recordEntry,answer}=b.dataset;
- const {worldEra,worldRegion,worldMission,worldAnswer,worldMap:mapRegion,sizeLesson:lessonId,sizeAnswer:answerId,sizeExtinct}=b.dataset;
+ const {worldEra,worldRegion,worldMission,worldAnswer,worldMap:mapRegion,sizeLesson:lessonId,sizeAnswer:answerId,sizeExtinct,anatomyLesson:anatomyId,anatomyPart,anatomyAnswer:anatomyChoice,anatomyExtinct,anatomySize}=b.dataset;
  const focusWorld=(attr,value)=>{render();[...root.querySelectorAll("["+attr+"]")].find(x=>x.getAttribute(attr)===value)?.focus({preventScroll:true});};
+ if(anatomyId&&anatomyLesson(anatomyId)){state.anatomyId=anatomyId;focusWorld("data-anatomy-lesson",anatomyId);return;}
+ if(anatomyPart&&anatomyLesson(state.anatomyId).parts.some(p=>p.id===anatomyPart)){
+  const viewed=state.anatomyViewed.get(state.anatomyId)||new Set();
+  if(viewed.has(anatomyPart))viewed.delete(anatomyPart);else viewed.add(anatomyPart);
+  state.anatomyViewed.set(state.anatomyId,viewed);focusWorld("data-anatomy-part",anatomyPart);return;
+ }
+ if(anatomyChoice!==undefined){const n=Number(anatomyChoice);if(anatomyAnswer(state.anatomyId,n)){state.anatomyAnswers.set(state.anatomyId,n);focusWorld("data-anatomy-answer",anatomyChoice);}return;}
+ if(anatomyExtinct&&entry(anatomyExtinct)){state.id=anatomyExtinct;state.mode="gallery";render(true);return;}
+ if(anatomySize&&sizeLesson(anatomySize)){state.sizeId=anatomySize;state.mode="size";render(true);return;}
  if(lessonId&&sizeLesson(lessonId)){state.sizeId=lessonId;focusWorld("data-size-lesson",lessonId);return;}
  if(answerId!==undefined){const n=Number(answerId);if(sizeAnswer(state.sizeId,n)){state.sizeAnswers.set(state.sizeId,n);focusWorld("data-size-answer",answerId);}return;}
  if(sizeExtinct&&entry(sizeExtinct)){state.id=sizeExtinct;state.mode="gallery";render(true);return;}
