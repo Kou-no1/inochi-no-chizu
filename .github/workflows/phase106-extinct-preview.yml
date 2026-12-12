@@ -6,6 +6,7 @@ on:
       - 'tests/phase106-extinct-preview.test.mjs'
       - 'tests/phase110a-reconstruction-studio.test.mjs'
       - 'tests/phase110b-reconstruction-print.test.mjs'
+      - 'tests/phase110c-learning-pack.test.mjs'
       - '.github/workflows/phase106-extinct-preview.yml'
   workflow_dispatch:
 permissions:
@@ -13,7 +14,7 @@ permissions:
 jobs:
   preview:
     runs-on: ubuntu-24.04
-    timeout-minutes: 6
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,6 +32,13 @@ jobs:
           node tools/extinct-preview/smoke.mjs
           node tools/extinct-preview/reconstruction-smoke.mjs
           node tools/extinct-preview/reconstruction-print-smoke.mjs
+          node tools/extinct-preview/learning-pack-smoke.mjs
+          for proof in phase110c-learning-pack-proofs/*.pdf; do
+            pdfinfo "$proof" > "${proof%.pdf}-info.txt"
+            pdftoppm -r 120 -png "$proof" "${proof%.pdf}-color"
+            pdftoppm -r 120 -gray -png "$proof" "${proof%.pdf}-gray"
+          done
+
           for proof in phase110b-print-proofs/*.pdf; do
             pdfinfo "$proof" > "${proof%.pdf}-info.txt"
             pdftoppm -r 120 -png "$proof" "${proof%.pdf}-color"
@@ -50,5 +58,13 @@ jobs:
         with:
           name: phase110b-technical-print-proofs
           path: phase110b-print-proofs/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase110c-learning-pack-proofs
+          path: phase110c-learning-pack-proofs/
           retention-days: 7
           if-no-files-found: ignore
