@@ -12,6 +12,7 @@ test("service worker precaches only card images; zoom fetches, explicit save, in
  const lifecycle=async k=>{let task;handlers[k]({waitUntil(p){task=p;}});await task;};
  await lifecycle("install");assert.ok(installRequests.length>0);assert.ok(installRequests.every(r=>new URL(r.url).searchParams.get("__inochi_shell")===source.match(/const CACHE="([^"]+)";/)[1]));await lifecycle("activate");
  const message=async(type,ps)=>{let task;const out=[];handlers.message({data:{type,paths:ps},ports:[{postMessage:m=>out.push(m)}],waitUntil(p){task=p;}});await task;return JSON.parse(JSON.stringify(out));};
+ const version=(await message("SHELL_VERSION"))[0];assert.deepEqual(version,{type:"shell-version",cache:source.match(/const CACHE="([^"]+)";/)[1],complete:true});
  const before=(await message("PHOTO_STATUS"))[0];assert.equal(before.cards.length,paths.length/2);assert.equal(before.zooms.length,0);
  const zoom=paths.find(p=>p.endsWith("-zoom.webp")),card=paths.find(p=>p.endsWith("-card.webp"));
  const get=async p=>{let task;handlers.fetch({request:{url:normalize(p),method:"GET"},respondWith(p){task=p;}});return task?await task:null;};
@@ -60,4 +61,18 @@ test("failed version-qualified install never calls skipWaiting or deletes the pr
  let task;handlers.install({waitUntil(p){task=p;}});
  await assert.rejects(task,/shell fetch failed/);
  assert.equal(skipped,false);assert.equal(stores.get(prior).get("sentinel"),"old");
+});
+
+test("install refuses an incomplete canonical shell even when every network fetch succeeds",async()=>{
+ const scope="https://example.test/atlas/",current=source.match(/const CACHE="([^"]+)";/)[1],prior="inochi-no-chizu-shell-v20-"+current.split("-").at(-1);
+ const normalize=x=>new URL(typeof x==="string"?x:x.url,scope).href,stores=new Map([[prior,new Map([["sentinel","old"]])]]),handlers={};
+ let skipped=false;
+ const caches={async open(n){if(!stores.has(n))stores.set(n,new Map());const m=stores.get(n);return {async put(p,r){if(!normalize(p).endsWith("/compare.mjs"))m.set(normalize(p),r);},async match(p){return m.get(normalize(p));}};},async keys(){return [...stores.keys()];},async delete(n){return stores.delete(n);}};
+ const self={registration:{scope},addEventListener(k,f){handlers[k]=f;},skipWaiting:async()=>{skipped=true;},clients:{claim:async()=>{}}};
+ vm.runInNewContext(source,{self,caches,URL,Response:{error:()=>({ok:false})},fetch:async()=>({ok:true,type:"basic"})});
+ let task;handlers.install({waitUntil(p){task=p;}});
+ await assert.rejects(task,/canonical shell incomplete/);
+ assert.equal(skipped,false);assert.equal(stores.get(prior).get("sentinel"),"old");
+ let reply;handlers.message({data:{type:"SHELL_VERSION"},ports:[{postMessage(m){reply=m;}}],waitUntil(p){task=p;}});await task;
+ assert.equal(reply.cache,current);assert.equal(reply.complete,false);
 });
