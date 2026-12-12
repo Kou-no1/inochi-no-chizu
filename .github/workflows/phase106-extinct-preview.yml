@@ -33,6 +33,10 @@ jobs:
           node tools/extinct-preview/reconstruction-smoke.mjs
           node tools/extinct-preview/reconstruction-print-smoke.mjs
           node tools/extinct-preview/learning-pack-smoke.mjs
+          pdfunite phase110c-learning-pack-proofs/case-{1,2,3,4,5}-student.pdf phase110c-learning-pack-proofs/student-five-sheets.pdf
+          pdfunite phase110c-learning-pack-proofs/case-{1,2,3,4,5}-teacher.pdf phase110c-learning-pack-proofs/teacher-five-sheets.pdf
+          python3 tools/extinct-preview/check-print-margins.py phase110c-learning-pack-proofs/*.pdf phase110b-print-proofs/*.pdf
+
           for proof in phase110c-learning-pack-proofs/*.pdf; do
             pdfinfo "$proof" > "${proof%.pdf}-info.txt"
             pdftoppm -r 120 -png "$proof" "${proof%.pdf}-color"
