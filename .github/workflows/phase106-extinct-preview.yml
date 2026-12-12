@@ -5,6 +5,7 @@ on:
       - 'tools/extinct-preview/**'
       - 'tests/phase106-extinct-preview.test.mjs'
       - 'tests/phase110a-reconstruction-studio.test.mjs'
+      - 'tests/phase110b-reconstruction-print.test.mjs'
       - '.github/workflows/phase106-extinct-preview.yml'
   workflow_dispatch:
 permissions:
@@ -20,7 +21,7 @@ jobs:
           node-version: '22'
       - run: node --test tests/phase106-extinct-preview.test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1
-      - run: sudo apt-get update -o Acquire::Retries=3 && sudo apt-get install -y fonts-noto-cjk
+      - run: sudo apt-get update -o Acquire::Retries=3 && sudo apt-get install -y fonts-noto-cjk poppler-utils
       - run: npx playwright install --with-deps chromium
       - run: |
           python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/extinct-preview-server.log 2>&1 &
@@ -29,10 +30,25 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/tools/extinct-preview/ >/dev/null && break; sleep 1; done
           node tools/extinct-preview/smoke.mjs
           node tools/extinct-preview/reconstruction-smoke.mjs
+          node tools/extinct-preview/reconstruction-print-smoke.mjs
+          for proof in phase110b-print-proofs/*.pdf; do
+            pdfinfo "$proof" > "${proof%.pdf}-info.txt"
+            pdftoppm -r 120 -png "$proof" "${proof%.pdf}-color"
+            pdftoppm -r 120 -gray -png "$proof" "${proof%.pdf}-gray"
+          done
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: phase106-preview-screenshots
           path: phase106-preview-screenshots/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase110b-technical-print-proofs
+          path: phase110b-print-proofs/
           retention-days: 7
           if-no-files-found: ignore
