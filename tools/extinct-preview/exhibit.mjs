@@ -2,8 +2,9 @@ import {extinctEntries,recordTimeline,palaeoTimeline,recordDateLabel,evidenceAns
 import {mediaReviewFor} from "./media-briefs.mjs";
 import {worldRegions,eraFilters,evidenceKindLabels,worldEvidenceFor,worldRegionCounts,worldRecordSummary,worldMissions,worldMissionAnswer} from "./world-explorer.mjs";
 import {worldLandMeta,worldLandPaths,worldMapMarkers,mapNumber} from "./world-map-model.mjs";
+import {sizeLessons,sizeLesson,sizeAnswer} from "./size-lab.mjs";
 const root=document.querySelector("#content"),modes=[...document.querySelectorAll("[data-mode]")];
-const state={mode:"gallery",id:extinctEntries[0].id,selected:new Set(extinctEntries.map(x=>x.id)),answers:new Map(),worldRegion:"all",worldEra:"all",worldMission:worldMissions[0].id,worldAnswers:new Map()};
+const state={mode:"gallery",id:extinctEntries[0].id,selected:new Set(extinctEntries.map(x=>x.id)),answers:new Map(),worldRegion:"all",worldEra:"all",worldMission:worldMissions[0].id,worldAnswers:new Map(),sizeId:sizeLessons[0].id,sizeAnswers:new Map()};
 const escape=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const e=escape,entry=id=>extinctEntries.find(x=>x.id===id);
 const sourceLink=(row,id)=>{const s=row.sources.find(x=>x.id===id);return s?'<a href="'+e(s.url)+'" target="_blank" rel="noopener noreferrer">'+e(s.institution)+'</a>':"";};
@@ -41,12 +42,23 @@ function worldExplorer(){
  counts.map(x=>btn("data-world-region",x.id,mapNumber(x.id)+"　"+x.label,x.id===state.worldRegion,x.count+"分類群 · "+x.subtitle)).join("")+'</div><p class="muted">同じ分類群が複数地域に現れるため、地域ごとの数を足しても図鑑の総数にはなりません。</p></section><section class="world-results"><h2>3　資料から見つけよう</h2><p role="status" aria-live="polite" class="world-count">'+e(region?.label||"全地域")+' ／ '+distinct+'分類群・'+rows.length+'件の地域資料</p><div class="world-evidence-grid">'+(results||'<p class="panel">この条件の登録資料はまだありません。実際に生息しなかったことを意味しません。</p>')+'</div></section><section class="panel world-mission"><span class="eyebrow">RESEARCH MISSION</span><h2>4　証拠を読み解くミッション</h2><p>地域と年代、標本と生存記録を取り違えないように考えよう。</p><div class="world-era" role="group" aria-label="探検ミッション">'+worldMissions.map((m,i)=>btn("data-world-mission",m.id,"MISSION "+(i+1),m.id===mission.id,entry(m.entryId).name)).join("")+'</div><h3>'+e(mission.prompt)+'</h3><div class="choices" role="group" aria-label="ミッションの答え">'+mission.choices.map((x,i)=>btn("data-world-answer",String(i),x,i===choice)).join("")+'</div><div class="feedback" role="status">'+(feedback?'<strong>'+(feedback.correct?"証拠の読み方が合っています。":"もう一度考えてみよう。")+'</strong><p>'+e(feedback.explanation)+'</p>'+link(feedback.source):"自分の考えを選んでみよう。")+'</div><button type="button" data-world-investigate>関連する地域資料を調べる</button><p class="muted">この探検の回答はページ内だけで保持し、既存の発見数・学習記録には加算しません。</p><div class="world-conservation"><h3>5　今のいのちを守るために</h3><p>昔の記録だけで現在の生き物の状況を決めず、現在の資料で確かめよう。生き物を捕獲・採取せず、すみかを守るための方法を考えよう。</p><a class="button" href="../../index.html#protect">現生種の保全展示へ</a></div></section>';
 }
 
+function sizeLab(){
+ const lesson=sizeLesson(state.sizeId),choice=state.sizeAnswers.get(lesson.id),feedback=sizeAnswer(lesson.id,choice);
+ const buttons=sizeLessons.map(l=>'<button type="button" data-size-lesson="'+e(l.id)+'" aria-pressed="'+(l.id===lesson.id)+'">'+e(l.title)+'</button>').join("");
+ const axis='<div class="size-axis" aria-hidden="true">'+lesson.ticks.map((t,i)=>'<span style="left:'+(i*25)+'%">'+e(t.label)+'</span>').join("")+'</div>';
+ const rows=lesson.rows.map(r=>{
+  const marker=r.range?'<span class="size-range '+e(r.kind)+'" style="left:'+r.start+'%;width:'+(r.end-r.start)+'%"></span>':'<span class="size-point '+e(r.kind)+'" style="left:'+r.start+'%"></span>';
+  const grid='<div class="size-grid" aria-hidden="true">'+lesson.ticks.map((t,i)=>'<i style="left:'+(i*25)+'%"></i>').join("")+'</div>';
+  return '<article class="size-row"><div class="size-label"><div><strong>'+e(r.taxon.name)+'</strong><p class="scientific">'+e(r.taxon.scientific)+'</p></div><span class="evidence-tag">'+(r.taxon.status==="extinct-exhibit"?"絶滅展示":"現生比較")+'</span></div><div class="size-number"><strong>'+e(r.label)+'</strong><span>'+e(r.kindLabel)+'</span></div><div class="size-track" role="img" aria-label="'+e(r.taxon.name+"："+r.label+"、"+r.kindLabel)+'">'+grid+marker+'</div><p class="size-original">'+e(r.original)+'</p><p class="muted">'+e(r.scope)+'</p><a class="size-source" href="'+e(r.source.url)+'" target="_blank" rel="noopener noreferrer">'+e(r.source.institution)+'：'+e(r.source.title)+'</a></article>';
+ }).join("");
+ return '<section class="panel size-intro"><span class="eyebrow">SIZE &amp; EVIDENCE LAB</span><h2>大きさを資料で比べよう</h2><p>絶滅動物の推定値と、現生動物の資料を同じ測定項目・同じ目盛りで見比べよう。</p><p class="notice">資料の記載範囲・研究の推定平均・個体記録は異なる種類の数値です。実寸の動物画像ではなく数値の図です。</p><div class="size-lessons" role="group" aria-label="比較テーマ">'+buttons+'</div></section><section class="panel size-chart"><h2>'+e(lesson.title)+'</h2><p>'+e(lesson.metricInfo.definition)+'</p><p class="size-unit">共通の目盛り（'+e(lesson.metricInfo.unit)+'）</p>'+axis+'<div class="size-rows">'+rows+'</div><div class="size-legend"><span><b class="legend-range estimate"></b> 推定範囲</span><span><b class="legend-range"></b> 資料記載範囲</span><span><b class="legend-point mean"></b> 推定平均</span><span><b class="legend-point"></b> 個体記録</span></div><p class="muted">帯は資料の下端から上端まで、点は平均または個体記録を表す。帯は0からの棒ではありません。選択テーマごとに目盛りを切り替えます。</p></section><section class="panel size-mission"><span class="eyebrow">MEASUREMENT MISSION</span><h2>この数字から何が言える？</h2><p>'+e(lesson.question)+'</p><div class="choices" role="group" aria-label="数値の読み方">'+lesson.choices.map((c,i)=>'<button type="button" data-size-answer="'+i+'" aria-pressed="'+(i===choice)+'">'+e(c)+'</button>').join("")+'</div><div class="feedback" role="status">'+(feedback?'<strong>'+(feedback.correct?"資料の読み方が合っています。":"もう一度考えてみよう。")+'</strong><p>'+e(feedback.explanation)+'</p>':"数字の種類に注目して答えを選ぼう。")+'</div><p class="muted">体の大きさが似ていても、近縁・同じ生活・同じ能力を意味しない。回答はページ内だけに保持します。</p><button type="button" data-size-extinct="'+e(lesson.rows.find(r=>r.taxon.status==="extinct-exhibit").taxon.id)+'">絶滅動物の展示資料に戻る</button></section>';
+}
 let mapScrollLeft=0;
 function render(focus=false){
  const previous=root.querySelector(".world-map-scroll");
  if(previous)mapScrollLeft=previous.scrollLeft;
  modes.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)));
- root.innerHTML=state.mode==="gallery"?gallery():state.mode==="timeline"?timeline():state.mode==="world"?worldExplorer():quiz();
+ root.innerHTML=state.mode==="gallery"?gallery():state.mode==="timeline"?timeline():state.mode==="world"?worldExplorer():state.mode==="size"?sizeLab():quiz();
  const next=root.querySelector(".world-map-scroll");if(next)next.scrollLeft=mapScrollLeft;
  if(focus)root.focus({preventScroll:true});
 }
@@ -58,8 +70,11 @@ function revealWorldMarker(regionId){
 }
 modes.forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.mode;render(true);}));
 root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!root.contains(b))return;const {entry:id,filter,recordEntry,answer}=b.dataset;
- const {worldEra,worldRegion,worldMission,worldAnswer,worldMap:mapRegion}=b.dataset;
+ const {worldEra,worldRegion,worldMission,worldAnswer,worldMap:mapRegion,sizeLesson:lessonId,sizeAnswer:answerId,sizeExtinct}=b.dataset;
  const focusWorld=(attr,value)=>{render();[...root.querySelectorAll("["+attr+"]")].find(x=>x.getAttribute(attr)===value)?.focus({preventScroll:true});};
+ if(lessonId&&sizeLesson(lessonId)){state.sizeId=lessonId;focusWorld("data-size-lesson",lessonId);return;}
+ if(answerId!==undefined){const n=Number(answerId);if(sizeAnswer(state.sizeId,n)){state.sizeAnswers.set(state.sizeId,n);focusWorld("data-size-answer",answerId);}return;}
+ if(sizeExtinct&&entry(sizeExtinct)){state.id=sizeExtinct;state.mode="gallery";render(true);return;}
  if(worldEra&&eraFilters.some(x=>x.id===worldEra)){state.worldEra=worldEra;focusWorld("data-world-era",worldEra);return;}
  if(mapRegion&&worldRegions.some(x=>x.id===mapRegion)){state.worldRegion=mapRegion;focusWorld("data-world-map",mapRegion);revealWorldMarker(mapRegion);return;}
  if(worldRegion&&(worldRegion==="all"||worldRegions.some(x=>x.id===worldRegion))){state.worldRegion=worldRegion;focusWorld("data-world-region",worldRegion);revealWorldMarker(worldRegion);return;}
