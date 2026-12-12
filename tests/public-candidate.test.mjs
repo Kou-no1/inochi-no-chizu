@@ -12,6 +12,8 @@ test("candidate is a closed runtime inventory without private drafts or sales",(
  assert.equal(r.files.filter(x=>x.path.startsWith("assets/photos/")).length,154);
  assert.equal(r.files.filter(x=>x.path.startsWith("assets/stages/")).length,6);
  assert.ok(r.files.some(x=>x.path==="navigation.mjs"));
+ assert.ok(r.files.some(x=>x.path==="photo-comparison.mjs"));
+ assert.ok(r.files.some(x=>x.path==="photo-comparison-model.mjs"));
  assert.equal(r.files.filter(x=>x.path==="sw.js").length,1);
  assert.equal(r.files.filter(x=>x.path===".nojekyll").length,1);
  assert.ok(r.files.every(x=>!/^(docs|tools|tests|\.github)\//.test(x.path)&&!/\.(pdf|zip|png|md|py)$/.test(x.path)));

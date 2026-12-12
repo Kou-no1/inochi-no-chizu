@@ -1,3 +1,4 @@
+import {verifyPhotoComparison} from "./photo-comparison-smoke.mjs";
 import {chromium} from "playwright";
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
@@ -297,6 +298,7 @@ await page.setViewportSize({width:1280,height:900});const educatorPdf=await page
 await page.emulateMedia({media:"screen"});await page.locator(".educator-actions [data-page='worksheet/IC01-C01']").click();await page.locator(".worksheet-linked").waitFor();
 assert.equal(await page.locator("body").evaluate(e=>e.classList.contains("print-educator")),false);
 assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),bridgeBefore);
+await verifyPhotoComparison(page,context,root);
 assert.equal(errors.length,0,errors.join("\n"));await context.close();
 console.log("PASS: museum desktop/mobile layout, all six GPT Images WebP landscapes online/offline, habitat stages, discovery cards, gallery, study, expedition, persistent records, offline thumbnail.");
 }finally{await browser.close();}

@@ -19,5 +19,6 @@ test("navigation labels reflect subroutes and reject unknown labels",()=>{
  assert.match(navLocation("explore/research/mussel-fish"),/保護研究員ラボ/);
  assert.match(navLocation("study/network/mussel-fish"),/つながり実験室/);
  assert.equal(navLocation("observe"),"写真観察");
+ assert.match(navLocation("compare/observe"),/写真を並べて観察/);
  assert.equal(navLocation("constructor"),"ホーム・地図");
 });

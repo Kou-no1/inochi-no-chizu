@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'app.mjs'
+      - 'compare*.mjs'
+      - 'photo-comparison*.mjs'
       - 'navigation.mjs'
       - 'index.html'
       - 'detail-learning.mjs'
@@ -30,6 +32,7 @@ on:
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
+      - 'tools/photo-comparison-smoke.mjs'
       - 'tools/build-public-candidate.mjs'
       - '.github/workflows/browser-smoke.yml'
   pull_request:
@@ -43,6 +46,8 @@ on:
       - 'worksheet*.mjs'
       - 'educator*.mjs'
       - 'app.mjs'
+      - 'compare*.mjs'
+      - 'photo-comparison*.mjs'
       - 'navigation.mjs'
       - 'index.html'
       - 'detail-learning.mjs'
@@ -51,6 +56,7 @@ on:
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
+      - 'tools/photo-comparison-smoke.mjs'
       - 'tools/build-public-candidate.mjs'
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
@@ -97,12 +103,14 @@ jobs:
             conservation-lab-mobile.png
             collection-display-mobile.png
             navigation-mobile.png
+            photo-comparison-desktop.png
+            photo-comparison-mobile.png
           if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: inochi-public-preview-v0200
+          name: inochi-public-preview-v0210
           path: ${{ runner.temp }}/inochi-rc/
           retention-days: 7
           include-hidden-files: true
