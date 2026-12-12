@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
-import {mkdir} from "node:fs/promises";
+import {mkdir,readFile} from "node:fs/promises";
 const root=process.env.EXTINCT_PREVIEW_URL||"http://127.0.0.1:8000/tools/extinct-preview/";
 const browser=await chromium.launch({headless:true});
 try{
@@ -167,6 +167,52 @@ try{
  await page.locator('[data-specimen-view="smilodon-cast"]').click();assert.match(await page.locator(".specimen-progress").innerText(),/0 \/ 10/);
  await page.locator("[data-specimen-extinct]").click();assert.match(await page.locator("#content article h2").innerText(),/スミロドン/);
  console.log("PASS: ten collection records, category/taxon filters, catalogue identifiers, replica and rights labels, reversible study checks, mission handoff, four widths.");
+
+ await page.locator('[data-mode="research"]').click();
+ assert.equal(await page.locator("[data-research-case]").count(),5);
+ assert.match(await page.locator(".research-progress").innerText(),/資料 0 \/ 2/);
+ assert.equal(await page.locator(".research-question").count(),0);
+ assert.equal(await page.locator("[data-research-download]").isDisabled(),true);
+ await page.locator('[data-research-reveal="dodo-original"]').click();
+ assert.match(await page.locator(".research-progress").innerText(),/資料 1 \/ 2/);
+ assert.equal(await page.locator(".research-question").count(),0);
+ await page.locator('[data-research-reveal="dodo-casts"]').click();
+ assert.equal(await page.locator(".research-question").count(),2);
+ await page.locator('[data-research-question="dna"][data-research-evidence="dodo-casts"]').click();
+ await page.locator('[data-research-question="dna"][data-research-choice="1"]').click();
+ assert.match(await page.locator(".research-question").first().locator(".feedback").innerText(),/もう一度/);
+ await page.locator('[data-research-question="dna"][data-research-evidence="dodo-original"]').click();
+ assert.match(await page.locator(".research-progress").innerText(),/根拠と説明 1 \/ 2/);
+ await page.locator('[data-research-question="copy"][data-research-evidence="dodo-casts"]').click();
+ await page.locator('[data-research-question="copy"][data-research-choice="0"]').click();
+ assert.match(await page.locator(".research-progress").innerText(),/研究報告 作成可能/);
+ assert.equal(await page.locator("[data-research-download]").isEnabled(),true);
+ await page.locator("#research-note").fill("原標本と複製の違い <研究>\n次の問い");
+ await page.locator(".research-report summary").click();
+ assert.match(await page.locator(".research-report pre").innerText(),/<研究>/);
+ assert.equal(await page.locator(".research-report pre script").count(),0);
+ const [download]=await Promise.all([page.waitForEvent("download"),page.locator("[data-research-download]").click()]);
+ assert.equal(download.suggestedFilename(),"inochi-research-dodo-original-copy.txt");
+ const report=await readFile(await download.path(),"utf8");
+ assert.ok(report.includes("原標本と複製の違い <研究>")&&report.includes("https://www.oumnh.ox.ac.uk/flight-dodo")&&report.includes("実物の採取・発掘・標本同定を行った報告ではありません"));
+ await page.locator('[data-research-case="smilodon-fossil-copy"]').click();
+ assert.equal(await page.locator("#research-note").inputValue(),"");assert.match(await page.locator(".research-progress").innerText(),/資料 0 \/ 2/);
+ await page.locator('[data-research-case="dodo-original-copy"]').click();
+ assert.equal(await page.locator("#research-note").inputValue(),"原標本と複製の違い <研究>\n次の問い");
+ assert.equal(await page.locator("[data-research-download]").isEnabled(),true);
+ await page.locator('[data-research-question="copy"][data-research-choice="2"]').click();
+ assert.equal(await page.locator("[data-research-download]").isDisabled(),true);
+ await page.locator('[data-research-question="copy"][data-research-choice="0"]').click();
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"research overflow "+width);
+  for(const button of await page.locator("[data-research-case],[data-research-reveal],[data-research-evidence]").all()){const box=await button.boundingBox();assert.ok(box.width>=48&&box.height>=48);}
+  if(width===390||width===1440)await page.screenshot({path:"phase106-preview-screenshots/research-"+width+".png",fullPage:true});
+ }
+ await page.locator('[data-research-case="collection-dates"]').focus();await page.keyboard.press("Enter");
+ assert.equal(await page.locator('[data-research-case="collection-dates"]').evaluate(el=>el===document.activeElement),true);
+ await page.locator("[data-research-collection]").click();assert.match(await page.locator(".specimen-intro h2").innerText(),/化石・標本研究室/);
+ console.log("PASS: staged catalogue research, evidence and explanation, reversible completion, per-case notes, downloaded report, keyboard and four widths.");
  assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)])),before);
  assert.deepEqual(errors,[]);console.log("PASS: eight taxa, separated historical/palaeontological timeline, media gates, evidence quiz, four widths, no atlas writes.");
 }finally{await browser.close();}

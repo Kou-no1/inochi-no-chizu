@@ -98,3 +98,27 @@
 .specimen-limit{border-left:3px solid #e7c887;background:#102233;padding:10px;display:grid;gap:5px}
 .specimen-card button{min-height:48px}
 @media(max-width:480px){.specimen-filters button{flex-basis:116px;padding:9px}.specimen-meta>div{grid-template-columns:1fr;gap:3px}}
+
+/* Phase109b — staged catalogue research simulation, not excavation imagery. */
+.research-cases,.research-trays,.research-evidence-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.research-cases button{display:grid;gap:4px;min-height:92px;overflow-wrap:anywhere;text-align:left}
+.research-cases small{font-size:.88rem;line-height:1.5;font-weight:500}
+.research-progress{display:flex;flex-wrap:wrap;gap:8px;color:#f0cd8b;font-weight:750}
+.research-progress span{border:1px solid #647485;border-radius:8px;background:#102233;padding:8px 12px}
+.research-tray{display:grid;gap:8px;align-content:start;min-width:0;padding:14px;border:1px dashed #a6b3bf;border-radius:10px;background:#102233;overflow-wrap:anywhere}
+.research-tray.opened{border-style:solid;background:#162e40}
+.research-tray-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.research-tray h3{font-size:1.13rem}
+.research-tray button,.research-evidence-options button,.research-note button{min-height:48px}
+.research-tray button[aria-disabled=true]{opacity:.75;cursor:default}
+.research-questions{display:grid;gap:12px;min-width:0}
+.research-question{gap:10px;min-width:0}
+.research-question h4{margin:4px 0;font-size:1rem;color:#d8e3e9}
+.research-question .feedback{overflow-wrap:anywhere}
+.research-note{min-width:0}
+.research-note label{font-weight:700;line-height:1.5}
+.research-note textarea{width:100%;min-width:0;min-height:120px;resize:vertical;border:1px solid #8293a1;border-radius:8px;padding:12px;background:#102233;color:#fff;font:inherit;line-height:1.6}
+.research-report{border:1px solid #647485;border-radius:8px;padding:12px;background:#102233;min-width:0}
+.research-report summary{cursor:pointer;padding:8px 0;min-height:48px;font-weight:700}
+.research-report pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.9rem;line-height:1.6;margin:6px 0}
+@media(max-width:560px){.research-cases,.research-trays,.research-evidence-options{grid-template-columns:1fr}.research-tray{padding:12px}.research-progress span{padding:7px 9px;font-size:.9rem}}
