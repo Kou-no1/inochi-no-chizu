@@ -78,6 +78,29 @@ try{
  }
  await page.locator(".world-evidence [data-record-entry]").click();assert.match(await page.locator("#content article h2").innerText(),/ステラーカイギュウ/);
  console.log("PASS: region and era intersection, empty evidence, mission retry, collection distinction, gallery handoff and four widths.");
+
+ await page.locator('[data-mode="size"]').click();assert.equal(await page.locator("[data-size-lesson]").count(),4);
+ assert.match(await page.locator(".size-unit").innerText(),/cm/);
+ assert.equal(await page.locator(".size-range").count(),2);
+ assert.equal(await page.locator(".size-point").count(),0);
+ await page.locator('[data-size-answer="0"]').click();assert.match(await page.locator(".size-mission .feedback").innerText(),/もう一度/);
+ await page.locator('[data-size-answer="1"]').click();assert.match(await page.locator(".size-mission .feedback").innerText(),/合っています/);
+ await page.locator('[data-size-lesson="elephant-mass"]').click();assert.match(await page.locator(".size-unit").innerText(),/kg/);
+ assert.match(await page.locator(".size-number").first().innerText(),/4,000〜6,000/);
+ await page.locator('[data-size-lesson="cat-mass"]').click();assert.equal(await page.locator(".size-range").count(),1);assert.equal(await page.locator(".size-point.individual").count(),2);
+ await page.locator('[data-size-lesson="thylacine-mass"]').click();assert.equal(await page.locator(".size-point.estimated-mean").count(),3);assert.equal(await page.locator(".size-range").count(),1);
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"size lab overflow "+width);
+  for(const button of await page.locator("[data-size-lesson]").all()){const box=await button.boundingBox();assert.ok(box.width>=48&&box.height>=48);}
+  if(width===390||width===1440)await page.screenshot({path:"phase106-preview-screenshots/size-lab-"+width+".png",fullPage:true});
+ }
+ await page.locator('[data-size-lesson="elephant-height"]').focus();await page.keyboard.press("Enter");
+ assert.equal(await page.locator('[data-size-lesson="elephant-height"]').getAttribute("aria-pressed"),"true");
+ assert.equal(await page.locator('[data-size-lesson="elephant-height"]').evaluate(el=>el===document.activeElement),true);
+ assert.match(await page.locator(".size-mission .feedback").innerText(),/合っています/);
+ await page.locator("[data-size-extinct]").click();assert.match(await page.locator("#content article h2").innerText(),/マンモス/);
+ console.log("PASS: four numeric comparisons, units and evidence types, keyboard, retry, four widths, gallery handoff.");
  assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)])),before);
  assert.deepEqual(errors,[]);console.log("PASS: eight taxa, separated historical/palaeontological timeline, media gates, evidence quiz, four widths, no atlas writes.");
 }finally{await browser.close();}
