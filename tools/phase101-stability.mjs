@@ -149,7 +149,18 @@ async function upgrade(){
   },{zoomPath,missingPath});
   serving=candidate;
   await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()});
-  await page.waitForFunction(async old=>{const names=await caches.keys();return window.phase101ControllerChanged&&navigator.serviceWorker.controller?.state==="activated"&&names.some(k=>/^inochi-no-chizu-shell-v23-[a-f0-9]{12}$/.test(k))&&!names.includes(old.shell);},old,{timeout:60000});
+  await page.waitForFunction(async old=>{
+   const reg=await navigator.serviceWorker.getRegistration(),controller=navigator.serviceWorker.controller;
+   if(!window.phase101ControllerChanged||controller?.state!=="activated"||!reg||reg.installing||reg.waiting||reg.active!==controller)return false;
+   const status=await new Promise(resolve=>{
+    const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(null);},1000);
+    channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};
+    try{controller.postMessage({type:"SHELL_VERSION"},[channel.port2]);}catch{clearTimeout(timer);channel.port1.close();resolve(null);}
+   });
+   if(status?.type!=="shell-version"||!/^inochi-no-chizu-shell-v23-[a-f0-9]{12}$/.test(status.cache)||status.complete!==true)return false;
+   const names=await caches.keys();
+   return navigator.serviceWorker.controller===controller&&names.includes(status.cache)&&!names.includes(old.shell);
+  },old,{timeout:60000});
   const after=await page.evaluate(async({old,zoomPath})=>{
    const names=await caches.keys(),z=await caches.open(old.zoom),r=await z.match(new URL(zoomPath,location.href).href);
    return {names,bytes:r?(await r.arrayBuffer()).byteLength:0,samePage:window.phase101PageToken==="same-page"&&performance.timeOrigin===old.timeOrigin};
