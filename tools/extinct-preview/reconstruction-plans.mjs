@@ -88,8 +88,9 @@ export function printResolution(width,height){
  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>8192||height>8192||width*height>MAX_ART_PIXELS)throw Error("対応する画像寸法を超えています。");
  // Fitting without cropping; effective PPI at the actual contained print size.
  const ppi=Math.floor(Math.max(width/ART_FRAME_MM.width,height/ART_FRAME_MM.height)*25.4);
- const orientation=width>=height;
- return {width,height,ppi,meetsTarget:ppi>=TARGET_PPI&&orientation,orientation,frame:ART_FRAME_MM,warning:"計算上のPPI。元画像の細部・形態の正確さ・印刷品質を保証しません。"};
+ const orientation=width>=height,aspect=width/height,aspectFit=aspect>=1.35&&aspect<=1.65;
+ const scale=Math.min(ART_FRAME_MM.width/width,ART_FRAME_MM.height/height);
+ return {width,height,ppi,meetsTarget:ppi>=TARGET_PPI&&aspectFit,orientation,aspectFit,frame:ART_FRAME_MM,printWidthMm:Math.round(width*scale*10)/10,printHeightMm:Math.round(height*scale*10)/10,warning:"計算上のPPI。元画像の細部・形態の正確さ・印刷品質を保証しません。"};
 }
 const text=x=>typeof x==="string"&&x.trim().length>0;
 export function makeArtReviewPacket(id,{file,checks={},notes="",generation="",sourceSize="",upscale=""}={}){
