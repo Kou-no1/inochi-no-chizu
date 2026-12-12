@@ -1,0 +1,7 @@
+# Phase 103A — PWA更新時の旧モジュール混入対策（開発候補）
+
+Phase101再検証 48940078676：Android相当2件成功、WebKit iPhone/iPad相当2件（origin unavailable / fresh navigation）成功。WebKitのcontext-offline reloadは初回内部エラーから未再検証。旧v20→v21更新の後、compare.mjsの取得SHA-256がv21の b67f65d0b38aca85c25649fbc8c962af5f56e54057f65c92b410041e8e5318d7 ではなく、実際のv20ソース d0fef44f3da4e43089af8bca40c69cfdbf52cbc3f2f35b12e9018c476e7577a5 と一致。キャッシュ名やcontrollerchangeだけでは新モジュールの配信を保証できない。原因の断定はしない。
+
+修正候補 v0.22.0: インストール時のシェル取得を版付きURL（__inochi_shell）・cache:reload・同一オリジン・リダイレクト拒否にする。8件単位、正規のURLで保存し全件終了後にだけskipWaiting。失敗時は既存workerを維持。拡大用写真キャッシュの写真ダイジェストは維持する。テストは旧v20→v22、既存7キー、正規キャッシュとworker応答のSHA-256、実際の取得要求と版、オフライン再訪、復帰、端末操作を検査。未保存拡大写真の一覧画像への切替も維持。公開配信ビルダーとCI成果物の版を更新。合成テストで旧キャッシュの保全と失敗時skipWaitingなしを追加。
+
+本番v0.21.0、main、写真77項目、学習記録、販売状態は未変更。実機・新CI・v21→v22実ファイル更新・物理印刷・公開採用は未完了。この修正で旧モジュール問題が解消するかは新CIで確認する。Phase103本来のバックアップ・移行実装はまだ着手していない。
