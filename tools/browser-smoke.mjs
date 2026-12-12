@@ -269,6 +269,16 @@ assert.ok(backup.records.find(r=>r.key==="inochi-inquiry-journal-v1").raw.includ
 const beforePreview=await page.evaluate(()=>localStorage.getItem("inochi-inquiry-journal-v1"));
 await page.locator("#backup-file").setInputFiles({name:"backup.json",mimeType:"application/json",buffer:Buffer.from(raw)});
 await page.waitForFunction(()=>document.querySelector(".backup-preview").textContent.includes("この端末の記録は変更していません"));
+const beforeTransfer=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+const [v2Download]=await Promise.all([page.waitForEvent("download"),page.locator("[data-transfer-download]").click()]);
+const v2Raw=await readFile(await v2Download.path(),"utf8"),v2=JSON.parse(v2Raw);
+assert.equal(v2.schemaVersion,2);assert.equal(v2.records.length,8);assert.ok(v2.records.some(r=>r.key==="inochi-photo-comparison-v1"));
+await page.locator("#transfer-file").setInputFiles({name:"legacy.json",mimeType:"application/json",buffer:Buffer.from(raw)});
+await page.waitForFunction(()=>document.querySelector("[data-transfer-preview]").textContent.includes("この端末の記録は変更していません"));
+const [candidateDownload]=await Promise.all([page.waitForEvent("download"),page.locator("[data-transfer-candidate]").click()]);
+const transferCandidate=JSON.parse(await readFile(await candidateDownload.path(),"utf8"));
+assert.deepEqual(transferCandidate.records,v2.records);
+assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),beforeTransfer);
 await page.locator("#backup-file").setInputFiles({name:"invalid.json",mimeType:"application/json",buffer:Buffer.from('{"schemaVersion":999}')});
 await page.waitForFunction(()=>document.querySelector(".backup-preview").textContent.includes("対応するバックアップ形式ではない"));
 assert.equal(await page.evaluate(()=>localStorage.getItem("inochi-inquiry-journal-v1")),beforePreview);

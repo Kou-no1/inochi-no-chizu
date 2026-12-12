@@ -33,7 +33,7 @@ export function candidateInventory(){
  const index=JSON.parse(indexBytes),stages=JSON.parse(load("assets/stage-art-index.json"));
  if(JSON.stringify(index)!==JSON.stringify(localMedia)||JSON.stringify(stages)!==JSON.stringify(stageArt))throw Error("runtime media ledger mismatch");
  const photoDigest=sha(indexBytes).slice(0,12);
- if(!sw.includes('const CACHE="inochi-no-chizu-shell-v22-'+photoDigest+'";'))throw Error("shell version and photo digest mismatch");
+ if(!sw.includes('const CACHE="inochi-no-chizu-shell-v23-'+photoDigest+'";'))throw Error("shell version and photo digest mismatch");
  const expected=new Map();
  for(const [id,m] of Object.entries(index)){
   if(!all.some(e=>e.id===id)||m.status!=="licensed-reference"||m.local!==true||!m.author||!m.source||!m.licenseUrl)throw Error("unregistered photo");
@@ -63,7 +63,7 @@ export function candidateInventory(){
   }
   report.push({path,bytes:bytes.length,sha256:digest});
  }
- return {schema:1,mode:"preview-only",publicationApproved:false,productSalesEnabled:false,version:"0.22.0",catalog:{total:all.length,endemic:species.length,danger:dangerEntries.length,photos:Object.keys(index).length,environmentArt:Object.keys(stages).length},files:report,totalBytes:report.reduce((n,r)=>n+r.bytes,0)};
+ return {schema:1,mode:"preview-only",publicationApproved:false,productSalesEnabled:false,version:"0.23.0",catalog:{total:all.length,endemic:species.length,danger:dangerEntries.length,photos:Object.keys(index).length,environmentArt:Object.keys(stages).length},files:report,totalBytes:report.reduce((n,r)=>n+r.bytes,0)};
 }
 export function buildCandidate(output){
  const out=resolve(output),parent=realpathSync(dirname(out));

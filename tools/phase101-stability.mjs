@@ -15,7 +15,7 @@ const load=async dir=>{
 };
 const baseline=await load(baselinePath),candidate=await load(candidatePath);
 assert.equal(baseline.manifest.version,"0.20.0");
-assert.equal(candidate.manifest.version,"0.22.0");
+assert.equal(candidate.manifest.version,"0.23.0");
 assert.equal(candidate.manifest.catalog.photos,77);
 const mime={".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".webp":"image/webp",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
 let serving=candidate,requests=[],originUnavailable=false,blockedRequests=0;
@@ -149,7 +149,7 @@ async function upgrade(){
   },{zoomPath,missingPath});
   serving=candidate;
   await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()});
-  await page.waitForFunction(async old=>{const names=await caches.keys();return window.phase101ControllerChanged&&navigator.serviceWorker.controller?.state==="activated"&&names.some(k=>/^inochi-no-chizu-shell-v22-[a-f0-9]{12}$/.test(k))&&!names.includes(old.shell);},old,{timeout:60000});
+  await page.waitForFunction(async old=>{const names=await caches.keys();return window.phase101ControllerChanged&&navigator.serviceWorker.controller?.state==="activated"&&names.some(k=>/^inochi-no-chizu-shell-v23-[a-f0-9]{12}$/.test(k))&&!names.includes(old.shell);},old,{timeout:60000});
   const after=await page.evaluate(async({old,zoomPath})=>{
    const names=await caches.keys(),z=await caches.open(old.zoom),r=await z.match(new URL(zoomPath,location.href).href);
    return {names,bytes:r?(await r.arrayBuffer()).byteLength:0,samePage:window.phase101PageToken==="same-page"&&performance.timeOrigin===old.timeOrigin};
@@ -160,19 +160,23 @@ async function upgrade(){
   // Cache names alone do not prove that the page is controlled by the new worker.
   const expected=candidate.manifest.files.find(f=>f.path==="compare.mjs").sha256;
   const cached=await page.evaluate(async()=>{
-   const name=(await caches.keys()).find(k=>/^inochi-no-chizu-shell-v22-[a-f0-9]{12}$/.test(k));
+   const name=(await caches.keys()).find(k=>/^inochi-no-chizu-shell-v23-[a-f0-9]{12}$/.test(k));
    const response=await (await caches.open(name)).match(new URL("./compare.mjs",location.href).href);
-   if(!response)throw Error("canonical cached module missing");
+   if(!response){console.warn("Missing canonical module",name);return null;}
    return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await response.arrayBuffer())),x=>x.toString(16).padStart(2,"0")).join("");
   });
-  console.log("CACHE_DIAGNOSTIC",JSON.stringify({expected,cached,baseline:baseline.manifest.files.find(f=>f.path==="compare.mjs").sha256,requests:requests.filter(r=>r.path==="compare.mjs")}));
-  assert.equal(cached,expected,"new canonical cache must contain v22 comparison module");
-  assert.ok(requests.some(r=>r.path==="compare.mjs"&&r.version==="0.22.0"&&r.qualified),"new comparison module must be fetched from origin");
+  const inventory=await page.evaluate(async()=>{
+   const names=await caches.keys(),out={};for(const name of names.filter(n=>n.startsWith("inochi-no-chizu-shell-"))){out[name]=(await (await caches.open(name)).keys()).map(r=>r.url);}
+   return {out,controller:navigator.serviceWorker.controller?.scriptURL,scope:(await navigator.serviceWorker.ready).scope};
+  });
+  console.log("CACHE_DIAGNOSTIC",JSON.stringify({expected,cached,baseline:baseline.manifest.files.find(f=>f.path==="compare.mjs").sha256,requests:requests.filter(r=>r.path==="compare.mjs"),inventory}));
+  assert.equal(cached,expected,"new canonical cache must contain v23 comparison module");
+  assert.ok(requests.some(r=>r.path==="compare.mjs"&&r.version==="0.23.0"&&r.qualified),"new comparison module must be fetched from origin");
   const actual=await page.evaluate(async()=>{
    const r=await fetch("./compare.mjs",{cache:"no-store"});if(!r.ok)throw Error("comparison module unavailable");
    return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await r.arrayBuffer())),x=>x.toString(16).padStart(2,"0")).join("");
   });
-  assert.equal(actual,expected,"active worker must serve v22 comparison module");
+  assert.equal(actual,expected,"active worker must serve v23 comparison module");
   await ctx.setOffline(true);
   // A new document, same browser profile and origin, avoids retaining the old
   // document's v20 ES module graph when following a same-document hash route.
@@ -191,7 +195,7 @@ async function upgrade(){
   assert.deepEqual(await snapshot(page),before);
   assert.equal(errors.length,0,errors.join("\n"));
   await page.screenshot({path:resolve(out,"upgrade-online.png"),animations:"disabled"});
-  return {name:"actual-v20-to-v22",status:"pass",originalKeysPreserved:7,savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,activeModuleDigestVerified:true,canonicalCacheDigestVerified:true,offlineNavigation:"new-document-same-origin",missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
+  return {name:"actual-v20-to-v23",status:"pass",originalKeysPreserved:7,savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,activeModuleDigestVerified:true,canonicalCacheDigestVerified:true,offlineNavigation:"new-document-same-origin",missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
  }finally{await ctx.close();serving=candidate;}
 }
 const phone={name:"android-phone-emulated",options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}};
@@ -205,7 +209,7 @@ async function run(name,fn){
  catch(e){failed=true;report.results.push({name,status:"fail",error:reportError(e)});console.error("FAIL",name,reportError(e));}
 }
 try{
- if(engine==="chromium")await run("actual-v20-to-v22",upgrade);
+ if(engine==="chromium")await run("actual-v20-to-v23",upgrade);
  for(const profile of profiles)await run(profile.name,()=>mobile(profile));
  if(engine==="chromium")await run("android-phone-emulated-no-locks",()=>mobile(phone,{noLocks:true}));
 }finally{
