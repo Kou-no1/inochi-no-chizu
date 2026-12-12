@@ -6,7 +6,8 @@ import {chromium,webkit} from "playwright";
 import {backupKeys,makeJournalRecord} from "../journal-model.mjs";
 import {PHOTO_COMPARISON_KEY} from "../photo-comparison-model.mjs";
 
-const [engine,baselinePath,candidatePath,output]=process.argv.slice(2);
+const [engine,baselinePath,candidatePath,output,mode]=process.argv.slice(2);
+assert.ok(mode===undefined||(mode==="upgrade-only"&&engine==="chromium"),"invalid stability test mode");
 assert.ok(["chromium","webkit"].includes(engine)&&baselinePath&&candidatePath&&output,"Usage: node tools/phase101-stability.mjs chromium|webkit BASELINE_DIR CANDIDATE_DIR OUTPUT_DIR");
 const out=resolve(output);await mkdir(out,{recursive:true});
 const load=async dir=>{
@@ -14,7 +15,8 @@ const load=async dir=>{
  return {dir:resolve(dir,"site"),manifest,paths:new Set(manifest.files.map(f=>f.path))};
 };
 const baseline=await load(baselinePath),candidate=await load(candidatePath);
-assert.equal(baseline.manifest.version,"0.20.0");
+assert.ok(["0.20.0","0.21.0"].includes(baseline.manifest.version),"unsupported baseline");
+const baselineVersion=baseline.manifest.version,baselineShell=baselineVersion==="0.21.0"?"v21":"v20",upgradeName="actual-"+baselineShell+"-to-v23";
 assert.equal(candidate.manifest.version,"0.23.0");
 assert.equal(candidate.manifest.catalog.photos,77);
 const mime={".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".webp":"image/webp",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
@@ -131,11 +133,18 @@ async function upgrade(){
   await page.reload({waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();await controlled(page);
   const before=await snapshot(page);
   assert.ok(keys.every(k=>typeof before[k]==="string"),"all seven records seeded");
+  const priorMemo="公開版から引き継ぐ写真観察メモ";
+  if(baselineVersion==="0.21.0"){
+   await compare(page);await memo(page).fill(priorMemo);await saved(page);
+  }
+  const priorPhotoRaw=await page.evaluate(k=>localStorage.getItem(k),PHOTO_COMPARISON_KEY);
+  if(baselineVersion==="0.21.0"){assert.ok(priorPhotoRaw?.includes(priorMemo),"published comparison record must be saved before upgrade");}
+  else assert.equal(priorPhotoRaw,null);
   const zoomPath="./assets/photos/amami-rabbit-zoom.webp",missingPath="./assets/photos/japanese-ptarmigan-zoom.webp";
-  const old=await page.evaluate(async({zoomPath,missingPath})=>{
+  const old=await page.evaluate(async({zoomPath,missingPath,baselineShell})=>{
    const r=await fetch(zoomPath);if(!r.ok)throw Error("old zoom failed");
    await r.arrayBuffer();
-   const all=await caches.keys(),shell=all.find(k=>/^inochi-no-chizu-shell-v20-[a-f0-9]{12}$/.test(k)),zoom=all.find(k=>/^inochi-no-chizu-shell-v19-[a-f0-9]{12}-zoom$/.test(k));
+   const all=await caches.keys(),shell=all.find(k=>new RegExp("^inochi-no-chizu-shell-"+baselineShell+"-[a-f0-9]{12}$").test(k)),zoom=all.find(k=>/^inochi-no-chizu-shell-v19-[a-f0-9]{12}-zoom$/.test(k));
    if(!shell||!zoom)throw Error("old caches missing");
    const z=await caches.open(zoom),saved=await z.match(new URL(zoomPath,location.href).href);
    if(!saved)throw Error("old zoom not cached");
@@ -146,7 +155,7 @@ async function upgrade(){
    window.phase101ControllerChanged=false;
    navigator.serviceWorker.addEventListener("controllerchange",()=>{window.phase101ControllerChanged=navigator.serviceWorker.controller!==window.phase101Controller;});
    return {shell,zoom,bytes:(await saved.arrayBuffer()).byteLength,timeOrigin:performance.timeOrigin};
-  },{zoomPath,missingPath});
+  },{zoomPath,missingPath,baselineShell});
   serving=candidate;
   await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()});
   // Await the boolean in Node on each attempt. Do not use a truthy Promise
@@ -181,6 +190,7 @@ async function upgrade(){
   assert.ok(after.samePage,"worker update must not reload active page");
   assert.equal(after.bytes,old.bytes);assert.ok(after.names.includes(old.zoom));assert.ok(after.names.includes("phase101-unrelated-cache"));
   assert.deepEqual(await snapshot(page),before,"old records changed during worker update");
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),PHOTO_COMPARISON_KEY),priorPhotoRaw,"existing photo comparison raw record changed during update");
   // Cache names alone do not prove that the page is controlled by the new worker.
   const expected=candidate.manifest.files.find(f=>f.path==="compare.mjs").sha256;
   const cached=await page.evaluate(async()=>{
@@ -209,6 +219,8 @@ async function upgrade(){
   assert.equal(await page.locator(image("left")).getAttribute("data-photo-variant"),"zoom");
   assert.equal(await page.locator(image("right")).getAttribute("data-photo-variant"),"card");
   assert.match(await page.locator("#photo-compare-right-resolution").innerText(),/一覧用画像/);
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),PHOTO_COMPARISON_KEY),priorPhotoRaw,"existing photo comparison raw record changed on offline navigation");
+  if(baselineVersion==="0.21.0")assert.equal(await memo(page).inputValue(),priorMemo,"published comparison memo must survive offline update");
   await memo(page).fill("更新後もオフラインで残す記録");await saved(page);
   await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
   assert.equal(await memo(page).inputValue(),"更新後もオフラインで残す記録");
@@ -219,7 +231,7 @@ async function upgrade(){
   assert.deepEqual(await snapshot(page),before);
   assert.equal(errors.length,0,errors.join("\n"));
   await page.screenshot({path:resolve(out,"upgrade-online.png"),animations:"disabled"});
-  return {name:"actual-v20-to-v23",status:"pass",originalKeysPreserved:7,savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,activeModuleDigestVerified:true,canonicalCacheDigestVerified:true,offlineNavigation:"new-document-same-origin",missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
+  return {name:upgradeName,status:"pass",originalKeysPreserved:7,previousPhotoComparisonPreserved:baselineVersion==="0.21.0",savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,activeModuleDigestVerified:true,canonicalCacheDigestVerified:true,offlineNavigation:"new-document-same-origin",missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
  }finally{await ctx.close();serving=candidate;}
 }
 const phone={name:"android-phone-emulated",options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}};
@@ -233,9 +245,11 @@ async function run(name,fn){
  catch(e){failed=true;report.results.push({name,status:"fail",error:reportError(e)});console.error("FAIL",name,reportError(e));}
 }
 try{
- if(engine==="chromium")await run("actual-v20-to-v23",upgrade);
- for(const profile of profiles)await run(profile.name,()=>mobile(profile));
- if(engine==="chromium")await run("android-phone-emulated-no-locks",()=>mobile(phone,{noLocks:true}));
+ if(engine==="chromium")await run(upgradeName,upgrade);
+ if(mode!=="upgrade-only"){
+  for(const profile of profiles)await run(profile.name,()=>mobile(profile));
+  if(engine==="chromium")await run("android-phone-emulated-no-locks",()=>mobile(phone,{noLocks:true}));
+ }
 }finally{
  await browser.close();await new Promise(r=>server.close(r));
  await writeFile(resolve(out,"stability-"+engine+".json"),JSON.stringify(report,null,2)+"\n");
