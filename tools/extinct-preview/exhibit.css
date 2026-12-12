@@ -83,3 +83,18 @@
 .anatomy-evidence .sources,.anatomy-mission .sources{font-size:.9rem;margin:4px 0;overflow-wrap:anywhere}
 .anatomy-part>button{min-height:48px;justify-self:start}
 @media(max-width:560px){.anatomy-pair,.anatomy-lessons{grid-template-columns:1fr}.anatomy-part{padding:10px}.anatomy-pair>div{padding:10px}.anatomy-part>button{width:100%}}
+
+/* Phase109a: catalogue labels and source-based study, not simulated specimens. */
+.specimen-filters{display:flex;flex-wrap:wrap;gap:8px}
+.specimen-filters button{flex:1 1 140px;min-width:0;min-height:48px;overflow-wrap:anywhere}
+.specimen-progress,.specimen-count{font-weight:750;color:#f0cd8b}
+.specimen-results{display:grid;gap:10px;min-width:0}
+.specimen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}
+.specimen-card{min-width:0;overflow-wrap:anywhere;align-content:start}
+.specimen-card .evidence-tag{justify-self:start}
+.specimen-meta{display:grid;gap:6px;margin:0;border-top:1px solid #647485;padding-top:8px}
+.specimen-meta>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px;border-bottom:1px solid #647485;padding:6px 0}
+.specimen-meta dt{font-size:.88rem;color:#c1d0d9}.specimen-meta dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.specimen-limit{border-left:3px solid #e7c887;background:#102233;padding:10px;display:grid;gap:5px}
+.specimen-card button{min-height:48px}
+@media(max-width:480px){.specimen-filters button{flex-basis:116px;padding:9px}.specimen-meta>div{grid-template-columns:1fr;gap:3px}}
