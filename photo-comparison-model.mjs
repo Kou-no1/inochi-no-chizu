@@ -239,8 +239,7 @@ export function comparisonSheetForCode(code){
  const frame=COMPARISON_SHEET_FRAME_MM;
  const photos=plan.photos.map(p=>{
   const conservativePpi=Math.floor(Math.min(p.zoom.width/frame.width,p.zoom.height/frame.height)*25.4);
-  require(conservativePpi>=300,"印刷用写真の解像度を確認してください。");
   return {...p,conservativePpi};
  });
- return {...plan,photos,targets:observationTargets(plan),frame,printReview:"candidate-only"};
+ return {...plan,photos,targets:observationTargets(plan),frame,printEligible:photos.every(p=>p.conservativePpi>=300),printReview:"candidate-only"};
 }
