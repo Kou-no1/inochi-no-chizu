@@ -211,6 +211,29 @@ async function upgrade(){
    return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await r.arrayBuffer())),x=>x.toString(16).padStart(2,"0")).join("");
   });
   assert.equal(actual,expected,"active worker must serve v23 comparison module");
+  // Check every canonical precache entry against the built candidate, not
+  // just the comparison module. Zoom assets are intentionally demand-cached.
+  const shellFiles=candidate.manifest.files.filter(f=>f.path!=="sw.js"&&f.path!==".nojekyll"&&!f.path.endsWith("-zoom.webp"));
+  const indexFile=shellFiles.find(f=>f.path==="index.html");
+  const expectedShell=[...shellFiles,{...indexFile,path:"./"}];
+  const checked=await page.evaluate(async({cacheName,files})=>{
+   const cache=await caches.open(cacheName),out=[];
+   for(let i=0;i<files.length;i+=8){
+    out.push(...await Promise.all(files.slice(i,i+8).map(async f=>{
+     const response=await cache.match(new URL(f.path,location.href).href);
+     if(!response?.ok)return {path:f.path,ok:false,reason:"missing"};
+     const bytes=await response.arrayBuffer();
+     const sha256=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");
+     return {path:f.path,ok:sha256===f.sha256&&bytes.byteLength===f.bytes,sha256,bytes:bytes.byteLength};
+    })));
+   }
+   return out;
+  },{cacheName:lastStatus.status.cache,files:expectedShell});
+  const mismatches=checked.filter(r=>!r.ok);
+  assert.deepEqual(mismatches,[],"canonical shell differs from the candidate manifest");
+  assert.equal(checked.length,expectedShell.length);
+  console.log("CANONICAL_SHELL_PROOF",JSON.stringify({baseline:baselineVersion,verifiedFiles:checked.length,mismatches}));
+
   await ctx.setOffline(true);
   // A new document, same browser profile and origin, avoids retaining the old
   // document's v20 ES module graph when following a same-document hash route.
@@ -231,7 +254,7 @@ async function upgrade(){
   assert.deepEqual(await snapshot(page),before);
   assert.equal(errors.length,0,errors.join("\n"));
   await page.screenshot({path:resolve(out,"upgrade-online.png"),animations:"disabled"});
-  return {name:upgradeName,status:"pass",originalKeysPreserved:7,previousPhotoComparisonPreserved:baselineVersion==="0.21.0",savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,activeModuleDigestVerified:true,canonicalCacheDigestVerified:true,offlineNavigation:"new-document-same-origin",missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
+  return {name:upgradeName,status:"pass",originalKeysPreserved:7,previousPhotoComparisonPreserved:baselineVersion==="0.21.0",savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,activeModuleDigestVerified:true,canonicalCacheDigestVerified:true,canonicalShellFilesVerified:checked.length,offlineNavigation:"new-document-same-origin",missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
  }finally{await ctx.close();serving=candidate;}
 }
 const phone={name:"android-phone-emulated",options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}};
