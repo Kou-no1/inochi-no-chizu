@@ -1,0 +1,25 @@
+import {extinctEntries,recordTimeline,evidenceAnswer} from "./extinct-data.mjs";
+const root=document.querySelector("#content"),modes=[...document.querySelectorAll("[data-mode]")];
+const state={mode:"gallery",id:extinctEntries[0].id,selected:new Set(extinctEntries.map(x=>x.id)),answers:new Map()};
+const escape=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const e=escape,entry=id=>extinctEntries.find(x=>x.id===id);
+const sourceLink=(row,id)=>{const s=row.sources.find(x=>x.id===id);return s?'<a href="'+e(s.url)+'" target="_blank" rel="noopener noreferrer">'+e(s.institution)+'</a>':"";};
+const evidenceLabels={specimen:"標本", "historical-art":"当時の絵・記述","historical-photo":"記録写真"};
+function chooser(){return '<div class="cards" role="group" aria-label="調べる生き物">'+extinctEntries.map(x=>'<button type="button" data-entry="'+e(x.id)+'" aria-pressed="'+(x.id===state.id)+'"><strong>'+e(x.name)+'</strong><span class="scientific">'+e(x.scientific)+'</span><small>'+e(x.region)+'</small></button>').join("")+'</div>';}
+function gallery(){
+ const x=entry(state.id);
+ return '<h2>4つの生き物を調べる</h2>'+chooser()+'<article class="panel"><p class="eyebrow">資料で調べる / 歴史時代の絶滅</p><h2>'+e(x.name)+'</h2><p class="scientific">'+e(x.scientific)+'</p><p>'+e(x.summary)+'</p><p class="muted">'+e(x.region)+'。博物館資料で絶滅と説明される分類群。評価機関の原典は独立確認待ち。</p><h3>残された証拠</h3><div class="evidence">'+x.evidence.map(r=>'<div class="record"><span class="evidence-tag">'+e(evidenceLabels[r.kind])+'</span><p>'+e(r.text)+'</p>'+sourceLink(x,r.source)+'</div>').join("")+'</div><h3>記録と年代</h3>'+x.records.map(r=>'<div class="record"><span class="year">'+e(r.year)+'年</span><p>'+e(r.label)+'</p>'+sourceLink(x,r.source)+'</div>').join("")+'<h3>絶滅に関係したこと</h3>'+x.factors.map(r=>'<div class="record"><span class="evidence-tag">'+e(r.certainty)+'</span><p>'+e(r.text)+'</p>'+sourceLink(x,r.source)+'</div>').join("")+'<p class="notice">'+e(x.uncertainty)+'</p><button type="button" data-open-quiz>この生き物の証拠クイズへ</button><details><summary>資料をすべて見る</summary><ul class="sources">'+x.sources.map(s=>'<li><a href="'+e(s.url)+'" target="_blank" rel="noopener noreferrer">'+e(s.institution)+'：'+e(s.title)+'</a></li>').join("")+'</ul></details></article>';
+}
+function timeline(){const rows=recordTimeline([...state.selected]);return '<section class="panel"><h2>残された記録の年表</h2><p>年の順に記録を並べたものです。絶滅年のランキングではありません。目撃、標本、最後の飼育個体、評価の時期は別々に考えます。</p><div class="timeline-filter" role="group" aria-label="年表に表示する生き物">'+extinctEntries.map(x=>'<button type="button" data-filter="'+e(x.id)+'" aria-pressed="'+state.selected.has(x.id)+'">'+e(x.name)+'</button>').join("")+'</div></section><div class="timeline">'+(rows.length?rows.map(r=>'<div class="record"><span class="year">'+e(r.year)+'年</span><strong>'+e(r.name)+'</strong><p>'+e(r.label)+'</p>'+sourceLink(entry(r.entryId),r.source)+'<button type="button" data-record-entry="'+e(r.entryId)+'">この生き物を調べる</button></div>').join(""):'<p class="panel">表示する生き物を選ぼう。</p>')+'</div>';}
+function quiz(){const x=entry(state.id),answer=state.answers.get(x.id),feedback=answer===undefined?null:evidenceAnswer(x.id,answer);return '<h2>証拠のミッション</h2>'+chooser()+'<section class="panel question"><h3>'+e(x.name)+'の記録を考えよう</h3><p>'+e(x.question.prompt)+'</p><div class="choices" role="group" aria-label="答えを選ぶ">'+x.question.choices.map((c,i)=>'<button type="button" data-answer="'+i+'" aria-pressed="'+(i===answer)+'">'+e(c)+'</button>').join("")+'</div><div class="feedback" role="status" aria-live="polite">'+(feedback?'<strong>'+(feedback.correct?"資料の読み方が合っています。":"もう一度考えてみよう。")+'</strong><p>'+e(feedback.explanation)+'</p>'+sourceLink(x,x.question.source):"選んだ理由も考えてみよう。")+'</div><button type="button" data-open-entry>記録に戻って確かめる</button><p class="muted">このクイズは資料の読み方を確認するものです。学習記録への加算はありません。</p></section>';}
+function render(focus=false){modes.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)));root.innerHTML=state.mode==="gallery"?gallery():state.mode==="timeline"?timeline():quiz();if(focus)root.focus({preventScroll:true});}
+modes.forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.mode;render(true);}));
+root.addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b||!root.contains(b))return;const {entry:id,filter,recordEntry,answer}=b.dataset;
+ if(id&&entry(id)){state.id=id;render();root.querySelector('[data-entry="'+id+'"]')?.focus({preventScroll:true});return;}
+ if(filter&&entry(filter)){if(state.selected.has(filter))state.selected.delete(filter);else state.selected.add(filter);render();root.querySelector('[data-filter="'+filter+'"]')?.focus({preventScroll:true});return;}
+ if(recordEntry&&entry(recordEntry)){state.id=recordEntry;state.mode="gallery";render(true);return;}
+ if(answer!==undefined){const n=Number(answer);if(evidenceAnswer(state.id,n)){state.answers.set(state.id,n);render();root.querySelector('[data-answer="'+n+'"]')?.focus({preventScroll:true});}return;}
+ if(b.hasAttribute("data-open-quiz")){state.mode="quiz";render(true);}
+ if(b.hasAttribute("data-open-entry")){state.mode="gallery";render(true);}
+});
+render();
