@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {readFile,mkdir,writeFile} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {comparisonSheetCodes,comparisonSheetForCode} from "../photo-comparison-model.mjs";
+import {teacherGuideHtml} from "./premium/phase105-teacher-guide.mjs";
 
 // Run against the real, filtered distribution and its registered WebP photos.
 export async function verifyPhotoComparison(page,context,root){
@@ -143,6 +146,61 @@ export async function verifyPhotoComparison(page,context,root){
  assert.ok(guidedBefore);
  console.log("PASS: guided four themes, three stages, swap and free pair, memo headings, four viewport widths.");
 
+
+ // Phase104b/c and 105: real image / paper code / print sample acceptance.
+ const originalStorage=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+ const aCheck=page.locator('[data-observe-photo="amami-rabbit"][data-observe-target="target-1"][data-observe-choice="visible"]');
+ await aCheck.click();assert.equal(await aCheck.getAttribute("aria-pressed"),"true");
+ await page.locator("#photo-compare-swap").click();assert.equal(await aCheck.getAttribute("aria-pressed"),"true");
+ await page.locator("#photo-compare-observation-save").click();await saved();
+ assert.match(await page.locator("#photo-compare-memo").inputValue(),/【写真での観察チェック】/);
+ assert.ok((await page.locator("#photo-compare-memo").inputValue()).startsWith(current));
+ await page.locator("#photo-compare-swap").click();await page.locator("#photo-compare-memo").fill(current);await saved();
+ assert.equal(await page.locator("#photo-compare-inquiry-sheet").getAttribute("href"),"#worksheet/IC02-P01");
+ const stable=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+ assert.deepEqual(JSON.parse(stable[key]).pairs,JSON.parse(originalStorage[key]).pairs);
+ await mkdir("phase105-print-preview",{recursive:true});const manifest=[];
+ async function recordPdf(filename,buffer,code,kind){
+  assert.ok(buffer.length>1000);assert.equal((buffer.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1,filename+" must print on one A4 page");
+  await writeFile("phase105-print-preview/"+filename,buffer);
+  manifest.push({file:filename,code,kind,pages:1,bytes:buffer.length,sha256:createHash("sha256").update(buffer).digest("hex")});
+ }
+ for(const code of comparisonSheetCodes){
+  const plan=comparisonSheetForCode(code);
+  await page.goto(root+"#worksheet",{waitUntil:"domcontentloaded"});
+  await page.locator("#worksheet-code").fill(code.toLowerCase());
+  await page.locator("#worksheet-code-form button").click();
+  await page.locator(".comparison-sheet").waitFor();
+  await page.waitForFunction(()=>!document.querySelector("[data-comparison-print]")?.disabled);
+  assert.equal(await page.locator(".comparison-sheet-image").count(),2);assert.equal(await page.locator(".comparison-sheet-stages section").count(),3);
+  assert.ok(plan.printEligible);
+  await page.setViewportSize({width:390,height:900});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"worksheet mobile overflow "+code);
+  await page.locator("[data-sheet-answer='0']").fill("写真で見えたことを記録した。");
+  assert.equal(await page.locator("[data-sheet-writing='0']").innerText(),"写真で見えたことを記録した。");
+  await page.setViewportSize({width:1280,height:900});await page.emulateMedia({media:"print"});
+  assert.equal(await page.locator(".comparison-sheet-tools").isVisible(),false);
+  assert.equal(await page.locator(".comparison-sheet").isVisible(),true);
+  await recordPdf(code+"-filled-proof.pdf",await page.pdf({format:"A4",preferCSSPageSize:true,printBackground:true}),code,"filled-proof");
+  await page.emulateMedia({media:"screen"});await page.locator("[data-sheet-answer='0']").fill("");
+  await page.emulateMedia({media:"print"});
+  await recordPdf(code+"-worksheet.pdf",await page.pdf({format:"A4",preferCSSPageSize:true,printBackground:true}),code,"free-worksheet");
+  await page.emulateMedia({media:"screen"});
+  const guidePage=await context.newPage();
+  try{
+   await guidePage.setContent(teacherGuideHtml(code));await guidePage.evaluate(()=>document.fonts.ready);
+   await recordPdf(code+"-teacher-guide.pdf",await guidePage.pdf({format:"A4",preferCSSPageSize:true,printBackground:true}),code,"private-teacher-sample");
+   await writeFile("phase105-print-preview/"+code+"-teacher-guide.html",teacherGuideHtml(code));
+  }finally{await guidePage.close();}
+  await page.locator('.comparison-sheet-tools [data-page="compare/observe/'+code+'"]').click();
+  await page.locator("#photo-comparison").waitFor();await ready();
+  assert.ok((await page.locator("#photo-compare-inquiry-code").innerText()).includes(code));
+  assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),stable,"paper lookup and print must not alter saved learning records");
+ }
+ await writeFile("phase105-print-preview/manifest.json",JSON.stringify({publicationApproved:false,productSalesEnabled:false,status:"private-print-proof",files:manifest},null,2));
+ await page.goto(root+"#compare/observe",{waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready();
+ assert.equal(await page.locator("#photo-compare-memo").inputValue(),current);
+ console.log("PASS: paper IDs, species-bound observation checks, four free sheets, four teacher samples, four filled proofs, unchanged storage.");
  await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready();
  assert.equal(await page.locator("#photo-compare-memo").inputValue(),current);
  assert.deepEqual(await page.evaluate(k=>Object.fromEntries(Object.keys(localStorage).filter(x=>x!==k).sort().map(x=>[x,localStorage.getItem(x)])),key),existing,"other learning records unchanged");
