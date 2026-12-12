@@ -35,3 +35,31 @@
 .world-map-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:.88rem;color:#cdd9e2}
 .world-map-credit{font-size:.84rem;color:#c1d0d9;overflow-wrap:anywhere}
 @media(forced-colors:active){.world-map-marker{forced-color-adjust:auto}.world-map-marker[aria-pressed=true]{border:3px double Highlight}}
+
+/* Phase108a — numeric plots, never unreviewed animal silhouettes. */
+.size-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.size-lessons button{min-height:64px;overflow-wrap:anywhere}
+.size-chart{gap:12px}.size-unit{font-weight:700;color:#e7c887}
+.size-axis{position:relative;height:26px;margin:0 16px;color:#d6e2e9;font-size:.85rem;font-variant-numeric:tabular-nums}
+.size-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.size-axis span:first-child{transform:none}.size-axis span:last-child{transform:translateX(-100%)}
+.size-rows{display:grid;gap:12px;min-width:0}
+.size-row{border:1px solid #8293a1;border-radius:10px;padding:12px 16px;display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+.size-label{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:start;gap:6px}
+.size-label>div{min-width:0}.size-label strong{font-size:1.12rem}
+.size-number{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.size-number strong{font-size:1.45rem;color:#f0cd8b;font-variant-numeric:tabular-nums}
+.size-number span{font-size:.9rem;color:#d6e2e9}
+.size-track{position:relative;height:38px;border-top:1px solid #8798a4;border-bottom:1px solid #8798a4;background:#102233;margin:2px 0}
+.size-grid{position:absolute;inset:0;pointer-events:none}.size-grid i{position:absolute;top:0;bottom:0;border-left:1px solid #6b8091}
+.size-range{position:absolute;top:7px;bottom:7px;min-width:2px;border:2px solid #dcebd8;background:#739b8c}
+.size-range.estimated-range,.legend-range.estimate{border:2px dashed #f7db9a;background:repeating-linear-gradient(135deg,#a47a42 0px,#a47a42 5px,#694f32 5px,#694f32 10px)}
+.size-point{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#dcebd8;border:2px solid #102233;outline:1px solid #dcebd8;transform:translate(-50%,-50%)}
+.size-point.estimated-mean,.legend-point.mean{border-radius:1px;background:#f7db9a;outline-color:#f7db9a;transform:translate(-50%,-50%) rotate(45deg)}
+.size-original,.size-source{font-size:.89rem}
+.size-legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.88rem}
+.size-legend span{display:inline-flex;gap:6px;align-items:center}
+.legend-range{display:inline-block;width:28px;height:14px;border:2px solid #dcebd8;background:#739b8c}
+.legend-point{display:inline-block;width:12px;height:12px;border-radius:50%;background:#dcebd8;border:1px solid #102233;outline:1px solid #dcebd8}
+.legend-point.mean{transform:rotate(45deg)}
+@media(max-width:480px){.size-lessons{grid-template-columns:1fr}.size-row{padding:10px 12px}.size-axis{margin:0 12px;font-size:.75rem}.size-number strong{font-size:1.3rem}}
