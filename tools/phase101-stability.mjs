@@ -18,10 +18,11 @@ assert.equal(baseline.manifest.version,"0.20.0");
 assert.equal(candidate.manifest.version,"0.21.0");
 assert.equal(candidate.manifest.catalog.photos,77);
 const mime={".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".webp":"image/webp",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
-let serving=candidate,requests=[];
+let serving=candidate,requests=[],originUnavailable=false,blockedRequests=0;
 const server=createServer(async(req,res)=>{
  try{
-  const url=new URL(req.url,"http://127.0.0.1"),path=url.pathname==="/"?"index.html":decodeURIComponent(url.pathname.slice(1));
+  if(originUnavailable){blockedRequests++;req.socket.destroy();return;}
+ const url=new URL(req.url,"http://127.0.0.1"),path=url.pathname==="/"?"index.html":decodeURIComponent(url.pathname.slice(1));
   const build=serving;
   if(req.method!=="GET"||!build.paths.has(path)){res.writeHead(404).end();return;}
   const bytes=await readFile(resolve(build.dir,path));
@@ -62,7 +63,7 @@ async function mobile(profile,{noLocks=false}={}){
  if(noLocks)await ctx.addInitScript(()=>Object.defineProperty(navigator,"locks",{value:undefined,configurable:true}));
  try{
   serving=candidate;
-  const page=await ctx.newPage(),errors=monitor(page);
+  let page=await ctx.newPage();const errors=monitor(page);
   await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();await controlled(page);
   const before=await snapshot(page),start=requests.length;
   await compare(page);
@@ -90,19 +91,35 @@ async function mobile(profile,{noLocks=false}={}){
   else{assert.match(await page.locator("#photo-compare-storage").innerText(),/JSON/);assert.equal(await page.evaluate(k=>localStorage.getItem(k),PHOTO_COMPARISON_KEY),null);}
   const {raw,doc}=await exportNotes(page);assert.ok(doc.pairs.some(p=>p.memo===note));
   await page.screenshot({path:resolve(out,profile.name+(noLocks?"-no-locks":"")+".png"),animations:"disabled"});
-  await ctx.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
+  const offlineMethod=engine==="webkit"?"origin-unavailable-fresh-navigation":"context-offline-reload";
+  if(engine==="webkit"){
+   // The previous Linux WebKit run threw an internal error on context-offline
+   // reload. Test real cache navigation independently of that emulation API.
+   await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
+   if(supportsLocks)assert.equal(await memo(page).inputValue(),note);
+   originUnavailable=true;
+   const blockedBefore=blockedRequests;
+   assert.equal(await page.evaluate(async()=>{try{await fetch("./phase101-network-probe",{cache:"no-store"});return true;}catch{return false;}}),false,"origin probe must fail");
+   assert.ok(blockedRequests>blockedBefore,"probe must reach the blocked origin");
+   const responseStart=requests.length;
+   await page.close();page=await ctx.newPage();page.on("pageerror",e=>errors.push(String(e)));
+   await compare(page);await controlled(page);
+   assert.equal(requests.length,responseStart,"no successful origin response during cached revisit");
+  }else{
+   await ctx.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
+  }
   if(supportsLocks)assert.equal(await memo(page).inputValue(),note);
   else{assert.equal(await memo(page).inputValue(),"");await importNotes(page,raw);assert.equal(await memo(page).inputValue(),note);assert.equal(await page.evaluate(k=>localStorage.getItem(k),PHOTO_COMPARISON_KEY),null);}
   assert.deepEqual(await snapshot(page),before,"existing seven keys changed");
   assert.equal(errors.length,0,errors.join("\n"));
-  return {name:profile.name+(noLocks?"-no-locks":""),status:"pass",supportsLocks,initialComparisonResponseBytes:initialTransfer,viewport:profile.options.viewport,touch:true,offline:true,notes:"JSON export verified; "+(supportsLocks?"reload persistence":"no local write, JSON recovery verified")};
- }finally{await ctx.close();}
+  return {name:profile.name+(noLocks?"-no-locks":""),status:"pass",supportsLocks,initialComparisonResponseBytes:initialTransfer,viewport:profile.options.viewport,touch:true,offline:true,offlineMethod,nativeWebKitOfflineReload:engine==="webkit"?"not-retested; prior internal error":null,notes:"JSON export verified; "+(supportsLocks?"reload persistence":"no local write, JSON recovery verified")};
+ }finally{originUnavailable=false;await ctx.close();}
 }
 async function upgrade(){
  serving=baseline;
  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,acceptDownloads:true});
  try{
-  const page=await ctx.newPage(),errors=monitor(page);
+  let page=await ctx.newPage();const errors=monitor(page);
   await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();await controlled(page);
   const record=makeJournalRecord("miyako-bitterling",{fact:"水辺を調べた",thought:"環境を守りたい",question:"貝について知りたい"},{id:"phase101-test",createdAt:"2026-12-12T00:00:00.000Z"});
   const fixtures=[
@@ -125,11 +142,14 @@ async function upgrade(){
    await z.delete(new URL(missingPath,location.href).href);
    await (await caches.open("phase101-unrelated-cache")).put(new URL("./test-only",location.href).href,new Response("unrelated"));
    window.phase101PageToken="same-page";
+   window.phase101Controller=navigator.serviceWorker.controller;
+   window.phase101ControllerChanged=false;
+   navigator.serviceWorker.addEventListener("controllerchange",()=>{window.phase101ControllerChanged=navigator.serviceWorker.controller!==window.phase101Controller;});
    return {shell,zoom,bytes:(await saved.arrayBuffer()).byteLength,timeOrigin:performance.timeOrigin};
   },{zoomPath,missingPath});
   serving=candidate;
   await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()});
-  await page.waitForFunction(async old=>{const names=await caches.keys();return names.some(k=>/^inochi-no-chizu-shell-v21-[a-f0-9]{12}$/.test(k))&&!names.includes(old.shell);},old,{timeout:60000});
+  await page.waitForFunction(async old=>{const names=await caches.keys();return window.phase101ControllerChanged&&navigator.serviceWorker.controller?.state==="activated"&&names.some(k=>/^inochi-no-chizu-shell-v21-[a-f0-9]{12}$/.test(k))&&!names.includes(old.shell);},old,{timeout:60000});
   const after=await page.evaluate(async({old,zoomPath})=>{
    const names=await caches.keys(),z=await caches.open(old.zoom),r=await z.match(new URL(zoomPath,location.href).href);
    return {names,bytes:r?(await r.arrayBuffer()).byteLength:0,samePage:window.phase101PageToken==="same-page"&&performance.timeOrigin===old.timeOrigin};
@@ -137,7 +157,18 @@ async function upgrade(){
   assert.ok(after.samePage,"worker update must not reload active page");
   assert.equal(after.bytes,old.bytes);assert.ok(after.names.includes(old.zoom));assert.ok(after.names.includes("phase101-unrelated-cache"));
   assert.deepEqual(await snapshot(page),before,"old records changed during worker update");
-  await ctx.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();await compare(page);
+  // Cache names alone do not prove that the page is controlled by the new worker.
+  const expected=candidate.manifest.files.find(f=>f.path==="compare.mjs").sha256;
+  const actual=await page.evaluate(async()=>{
+   const r=await fetch("./compare.mjs",{cache:"no-store"});if(!r.ok)throw Error("comparison module unavailable");
+   return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",await r.arrayBuffer())),x=>x.toString(16).padStart(2,"0")).join("");
+  });
+  assert.equal(actual,expected,"active worker must serve v21 comparison module");
+  await ctx.setOffline(true);
+  // A new document, same browser profile and origin, avoids retaining the old
+  // document's v20 ES module graph when following a same-document hash route.
+  await page.close();page=await ctx.newPage();page.on("pageerror",e=>errors.push(String(e)));
+  await compare(page);await controlled(page);
   assert.equal(await page.locator(image("left")).getAttribute("data-photo-variant"),"zoom");
   assert.equal(await page.locator(image("right")).getAttribute("data-photo-variant"),"card");
   assert.match(await page.locator("#photo-compare-right-resolution").innerText(),/一覧用画像/);
@@ -151,7 +182,7 @@ async function upgrade(){
   assert.deepEqual(await snapshot(page),before);
   assert.equal(errors.length,0,errors.join("\n"));
   await page.screenshot({path:resolve(out,"upgrade-online.png"),animations:"disabled"});
-  return {name:"actual-v20-to-v21",status:"pass",originalKeysPreserved:7,savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
+  return {name:"actual-v20-to-v21",status:"pass",originalKeysPreserved:7,savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,activeModuleDigestVerified:true,offlineNavigation:"new-document-same-origin",missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
  }finally{await ctx.close();serving=candidate;}
 }
 const phone={name:"android-phone-emulated",options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}};
