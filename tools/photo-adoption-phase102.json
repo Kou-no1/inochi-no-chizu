@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "phase": 102,
+  "mode": "editorial-review-only",
+  "releaseAllowed": false,
+  "sourceArchiveSha256": "9ade2ec9827031996d96fcfd87d01ba78bb21907ecf7b8a4a1fd2c3f9be77759",
+  "currentPublicPhotos": 77,
+  "reviewedItems": 3,
+  "items": [
+    {
+      "id": "amami-spiny-rat",
+      "scientific": "Tokudaia osimensis",
+      "cardSha256": "84f38742cc59443b7d064735f03b88cba087bfe3536b0fc39f50a273f762cd36",
+      "zoomSha256": "469a82eab6de086c110604e460a99f65eccea13922132f85c6c5fa958a09a6b5",
+      "context": "保護センターの展示標本。",
+      "author": "Totti",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tokudaia%20osimensis%202.jpg",
+      "visible": [
+        "体毛の色と見える毛の向き",
+        "耳・ひげ",
+        "尾の見える範囲"
+      ],
+      "notVisible": [
+        "腹側とラベルの裏",
+        "すべての脚・趾",
+        "生きた個体の姿勢と色"
+      ],
+      "prompt": "ケナガネズミと見える体毛や耳の形を比べる。標本の状態や撮影方向が異なることを記録する。",
+      "checks": {
+        "independentIdentification": "pending",
+        "rightsFinal": "pending",
+        "locationFinal": "pending",
+        "educationalUse": "pending",
+        "publicationApproval": "pending"
+      },
+      "releaseAllowed": false
+    },
+    {
+      "id": "long-haired-rat",
+      "scientific": "Diplothrix legata",
+      "cardSha256": "307d750417ad2241ec2b77c0fffa9d988570ee75cc6d2fdddd66eb3a3d11eb49",
+      "zoomSha256": "e46db4de1f52216df97b9d1d849a7e4ee46e100b3ada6dc633f3c0f77c0ce9dc",
+      "context": "国立科学博物館の展示標本。",
+      "author": "Daderot",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Diplothrix%20legata%20-%20National%20Museum%20of%20Nature%20and%20Science%2C%20Tokyo%20-%20DSC06801.JPG",
+      "visible": [
+        "体毛の長さの見え方",
+        "頭部・耳",
+        "横から見える脚と尾"
+      ],
+      "notVisible": [
+        "実際の毛の長さの測定",
+        "生体の動きや色",
+        "隠れた趾・腹側"
+      ],
+      "prompt": "アマミトゲネズミと体毛・耳・尾を比較する。写真の見かけの大きさを実寸として比較しない。",
+      "checks": {
+        "independentIdentification": "pending",
+        "rightsFinal": "pending",
+        "locationFinal": "pending",
+        "educationalUse": "pending",
+        "publicationApproval": "pending"
+      },
+      "releaseAllowed": false
+    },
+    {
+      "id": "okinawa-sword-tail-newt",
+      "scientific": "Cynops ensicauda popei",
+      "cardSha256": "6c6929e31cc21e190bda6866529a8413b14861e42d8928dff0833e52644b6440",
+      "zoomSha256": "f457e901ae83825fce96cacbe0f08150031105428b49f0642be0d809f705aa30",
+      "context": "飼育展示個体。",
+      "author": "Totti",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cynops%20ensicauda%20popei%20Atoa.jpg",
+      "visible": [
+        "横から見える体の輪郭",
+        "尾の形",
+        "写真に見える体表"
+      ],
+      "notVisible": [
+        "腹側全体",
+        "趾の正確な数",
+        "亜種の識別形質と野生での行動"
+      ],
+      "prompt": "水辺の生き物の写真と、体の輪郭や尾の形を比べる。写真だけで泳ぎ方や触り心地を判断しない。",
+      "checks": {
+        "independentIdentification": "pending",
+        "rightsFinal": "pending",
+        "locationFinal": "pending",
+        "educationalUse": "pending",
+        "publicationApproval": "pending"
+      },
+      "releaseAllowed": false
+    }
+  ]
+}

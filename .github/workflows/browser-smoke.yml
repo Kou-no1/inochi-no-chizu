@@ -110,7 +110,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: inochi-public-preview-v0210
+          name: inochi-public-preview-v0230
           path: ${{ runner.temp }}/inochi-rc/
           retention-days: 7
           include-hidden-files: true

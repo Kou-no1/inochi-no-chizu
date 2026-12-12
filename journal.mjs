@@ -1,3 +1,4 @@
+import {TRANSFER_LIMIT,snapshotTransfer,inspectTransfer,planTransfer,destinationMatches,extractComparisonBackup} from "./backup-transfer-model.mjs";
 import {species} from "./data.mjs";
 import {hasPhoto,renderPhoto,renderCredit,wirePhotos,zoomButton} from "./media.mjs";
 import {JOURNAL_KEY,MAX_RECORDS,MAX_FIELD,BACKUP_LIMIT,readJournal,makeJournalRecord,appendJournal,removeJournalRecord,journalText,snapshotBackup,inspectBackup,backupKeys} from "./journal-model.mjs";
@@ -50,7 +51,7 @@ export function renderJournal(main,speciesId,storage){
 }
 export function renderBackup(main,storage){
  main.innerHTML=head("学習記録のバックアップ","端末内の学習記録を、別の場所に保管できるJSONファイルにまとめます。")+
- '<section class="panel journal-backup"><h2>記録をファイルに保存する</h2><p>この操作は読み取り専用です。保存済みの記録を書き換えません。</p><ul>'+backupKeys.map(([,label])=>'<li>'+esc(label)+'</li>').join("")+'</ul><p class="notice">ファイルには手書きのノート内容も含まれます。家族・先生など信頼できる人と管理し、不特定多数に公開しないでください。ダウンロード画像、未保存の入力、端末間の同期データは含みません。</p><button class="primary" type="button" data-backup-download>JSONバックアップを保存する</button><p class="backup-status" role="status"></p></section><section class="panel journal-backup"><h2>保存したファイルを確認する</h2><p>バックアップの形式と項目を確認するだけです。復元・上書きは行いません。</p><label for="backup-file">JSONバックアップを選択（8MBまで）</label><input type="file" id="backup-file" accept=".json,application/json"><div class="backup-preview" role="status"></div></section>'+btn("journal","探究手帳へ戻る");
+ '<section class="panel journal-backup"><h2>記録をファイルに保存する</h2><p>この操作は読み取り専用です。保存済みの記録を書き換えません。</p><ul>'+backupKeys.map(([,label])=>'<li>'+esc(label)+'</li>').join("")+'</ul><p class="notice">ファイルには手書きのノート内容も含まれます。家族・先生など信頼できる人と管理し、不特定多数に公開しないでください。ダウンロード画像、未保存の入力、端末間の同期データは含みません。</p><button class="primary" type="button" data-backup-download>JSONバックアップを保存する</button><p class="backup-status" role="status"></p></section><section class="panel journal-backup"><h2>保存したファイルを確認する</h2><p>旧7種類・新8種類のJSONを読み取り専用で確認します。以前の写真についての観察メモも確認できます。復元・上書きは行いません。</p><label for="backup-file">JSONバックアップを選択（8MBまで）</label><input type="file" id="backup-file" accept=".json,application/json"><div class="backup-preview" role="status"></div></section><section class="panel journal-backup" id="transfer-panel"><h2>新版：8種類の記録を持ち出す</h2><p>従来7種類に写真比較メモを追加。壊れた記録も元の文字列を保管します。</p><button class="primary" type="button" data-transfer-download>8種類のJSONを保存</button><p data-transfer-status role="status"></p><h3>別の端末からの移行を確認する</h3><p>旧7種類・新8種類のJSONに対応。空いている項目だけを統合候補ファイルへ追加します。異なる内容は端末側を保持し、入力ファイルも残してください。端末への復元は未提供です。</p><label for="transfer-file">移行元JSON（8MBまで）</label><input type="file" id="transfer-file" accept=".json,application/json"><div class="backup-rows" data-transfer-preview role="status"></div><div class="inline-actions"><button class="secondary" type="button" data-transfer-candidate disabled>統合候補JSONを保存</button><button class="secondary" type="button" data-transfer-original disabled>移行元JSONをそのまま保存</button></div></section>'+btn("journal","探究手帳へ戻る");
  const status=main.querySelector(".backup-status"),file=main.querySelector("#backup-file"),preview=main.querySelector(".backup-preview");
  main.querySelector("[data-backup-download]").addEventListener("click",()=>{
   try{
@@ -64,9 +65,53 @@ export function renderBackup(main,storage){
   const selected=file.files?.[0];preview.textContent="";if(!selected)return;
   try{
    if(selected.size>BACKUP_LIMIT)throw Error("too large");
-   const report=inspectBackup(await selected.text());
-   if(file.files?.[0]!==selected)return;
-   preview.innerHTML='<p><strong>形式確認：'+esc(fmt(report.createdAt))+'</strong></p><p>'+report.stored+'種類の保存記録。'+report.warnings+'件は形式・版の確認が必要です。</p><div class="backup-rows">'+report.rows.map(r=>'<div><strong>'+esc(r.label)+'</strong><span>'+esc(r.state)+' / '+r.bytes+' bytes</span></div>').join("")+'</div><p>この端末の記録は変更していません。復元機能は未提供です。</p>';
-  }catch{if(file.files?.[0]===selected)preview.textContent="対応するバックアップ形式ではないか、容量が上限を超えています。端末の記録は変更していません。";}
+   const raw=await selected.text(),report=inspectTransfer(raw);
+   if(file.files?.[0]!==selected||!preview.isConnected)return;
+   const labels={valid:"現行形式を確認",invalid:"形式・版の確認が必要",absent:"未保存","not-in-format":"旧形式の対象外"};
+   preview.innerHTML='<p><strong>形式確認：v'+report.schemaVersion+' / '+esc(fmt(report.createdAt))+'</strong></p><div class="backup-rows">'+report.rows.map(r=>'<div><strong>'+esc(r.label)+'</strong><span>'+esc(labels[r.status])+' / '+r.bytes+' bytes</span></div>').join("")+'</div><p>この端末の記録は変更していません。復元機能は未提供です。</p>';
+   if(report.schemaVersion===1){
+    const message=document.createElement("p");message.textContent="旧版のため写真比較メモは含まれていません。別途保存した比較JSONがあれば保管してください。";preview.append(message);
+   }else{
+    const comparisonRaw=extractComparisonBackup(raw);
+    if(comparisonRaw!==null){
+     const details=document.createElement("details"),heading=document.createElement("summary");
+     heading.textContent="写真比較メモを見る（"+report.comparison.notes.length+"組）";details.append(heading);
+     const message=document.createElement("p");
+     message.textContent=report.comparison.status==="historical"?"現在の写真台帳とは一致しません。保存時の情報を読み取り専用で表示します。写真・出典・記述内容の正確性は再確認されていません。":report.comparison.status==="unreadable"?"この版ではメモの形式を確認できません。元の比較JSONを取り出して保管できます。":"保存時の観察メモです。記述の科学的正確性は判定していません。";
+     details.append(message);
+     for(const note of report.comparison.notes){
+      const article=document.createElement("article"),title=document.createElement("h3"),memo=document.createElement("p");
+      title.textContent=note.names.join(" と ");memo.textContent=note.memo;
+      article.className="panel journal-record";article.append(title,memo);details.append(article);
+     }
+     preview.append(details);
+     const recover=document.createElement("button");recover.type="button";recover.className="secondary";recover.textContent="元の比較メモJSONを取り出す";
+     recover.addEventListener("click",()=>{if(file.files?.[0]===selected)downloadText(comparisonRaw,"inochi-photo-comparison-recovered.json","application/json");});
+     preview.append(recover);
+    }
+   }
+  }catch{if(file.files?.[0]===selected&&preview.isConnected)preview.textContent="対応するバックアップ形式ではないか、容量が上限を超えています。端末の記録は変更していません。";}
  });
+
+ const transfer=main.querySelector("#transfer-panel"),tf=transfer.querySelector("#transfer-file"),ts=transfer.querySelector("[data-transfer-status]"),tp=transfer.querySelector("[data-transfer-preview]"),tc=transfer.querySelector("[data-transfer-candidate]"),to=transfer.querySelector("[data-transfer-original]");
+ let plan=null,request=0;
+ const actionLabels={"source-not-in-format":"旧形式の対象外・端末側を保持","source-empty":"移行元に記録なし・端末側を保持","source-review":"移行元の形式を要確認","destination-review":"端末側の形式を要確認・保持","add-to-candidate":"統合候補へ追加（端末は未変更）","identical":"同じ記録","conflict-keep-destination":"異なる記録・端末側を保持"};
+ transfer.querySelector("[data-transfer-download]").addEventListener("click",()=>{
+  try{const raw=snapshotTransfer(storage,new Date().toISOString()),r=inspectTransfer(raw);downloadText(raw,"inochi-learning-backup-v2.json","application/json");ts.textContent="8種類のバックアップを作成しました。要確認 "+r.rows.filter(x=>x.status==="invalid").length+"項目。端末の記録は変更していません。";}
+  catch{ts.textContent="バックアップを作成できません。容量・端末設定を確認してください。";}
+ });
+ tf.addEventListener("change",async()=>{
+  const token=++request,f=tf.files?.[0];plan=null;tc.disabled=to.disabled=true;tp.textContent="";ts.textContent="";if(!f)return;
+  try{
+   if(f.size>TRANSFER_LIMIT)throw Error("容量");
+   const incoming=await f.text();if(token!==request||!transfer.isConnected)return;
+   const date=new Date().toISOString(),current=snapshotTransfer(storage,date);
+   plan=planTransfer(current,incoming,date);
+   tp.innerHTML='<p>移行元 v'+plan.sourceVersion+'：追加候補 '+plan.additions+'項目、競合 '+plan.conflicts+'項目、要確認 '+plan.review+'項目。</p>'+plan.rows.map(r=>'<div><strong>'+esc(r.label)+'</strong><span>'+esc(actionLabels[r.action]||"端末側を保持")+'</span></div>').join("")+'<p>この端末の記録は変更していません。元ファイルは保管してください。</p>';
+   tc.disabled=to.disabled=false;
+  }catch{if(token===request&&transfer.isConnected){plan=null;tc.disabled=to.disabled=true;tp.textContent="対応する移行元形式ではないか、容量・保存設定に問題があります。端末は未変更です。";}}
+ });
+ tc.addEventListener("click",()=>{try{if(!plan||!destinationMatches(storage,plan))throw Error("changed");downloadText(plan.candidateText,"inochi-learning-transfer-candidate-v2.json","application/json");ts.textContent="統合候補ファイルを作成しました。端末への復元はまだ行っていません。";}catch{tc.disabled=true;ts.textContent="端末側の記録が変化したか読み込めません。移行元を選び直してください。";}});
+ to.addEventListener("click",()=>{if(plan)downloadText(plan.sourceText,"inochi-learning-transfer-source-original.json","application/json");});
+
 }
