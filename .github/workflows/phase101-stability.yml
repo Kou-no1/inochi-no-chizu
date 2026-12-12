@@ -12,7 +12,7 @@ permissions:
 jobs:
   device-emulation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
@@ -23,6 +23,11 @@ jobs:
         with:
           ref: 4d2151471235fb92c3e997751b41c627ae42abc0
           path: baseline-v20
+      - uses: actions/checkout@v4
+        if: matrix.engine == 'chromium'
+        with:
+          ref: 7e2847176adb118c29d33bf824e5bcb715b0aa35
+          path: baseline-v21
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -33,6 +38,11 @@ jobs:
           node baseline-v20/tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-v20"
           node tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-v23"
           node tools/phase101-stability.mjs "${{ matrix.engine }}" "$RUNNER_TEMP/inochi-v20" "$RUNNER_TEMP/inochi-v23" "$RUNNER_TEMP/inochi-stability"
+      - name: Upgrade the current published v0.21 with an existing comparison memo
+        if: matrix.engine == 'chromium'
+        run: |
+          node baseline-v21/tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-v21"
+          node tools/phase101-stability.mjs chromium "$RUNNER_TEMP/inochi-v21" "$RUNNER_TEMP/inochi-v23" "$RUNNER_TEMP/inochi-stability/v21" upgrade-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
