@@ -28,7 +28,7 @@ function wireComparisonSheet(main){
  for(const img of imgs){img.addEventListener("load",refresh);img.addEventListener("error",refresh);}
  refresh();
  for(const input of main.querySelectorAll("[data-sheet-answer]"))input.addEventListener("input",()=>{sheet.querySelector('[data-sheet-writing="'+input.dataset.sheetAnswer+'"]').textContent=input.value;});
- button.addEventListener("click",()=>{if(!button.disabled){document.body.classList.add("print-comparison-sheet");window.print();}});
+ button.addEventListener("click",()=>{if(!button.disabled)window.print();});
 }
 
 export function renderWorksheet(main,code){
