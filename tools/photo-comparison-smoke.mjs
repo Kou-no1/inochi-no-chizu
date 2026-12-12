@@ -125,8 +125,8 @@ export async function verifyPhotoComparison(page,context,root){
  await page.locator("#photo-compare-inquiry-write").click();
  assert.equal(await page.locator("#photo-compare-memo").inputValue(),headed);
  await page.locator("#photo-compare-choose-left").click();
- await page.locator("#photo-compare-search").fill("シャープ");
- await page.locator('[data-photo-pick="sharp-diving-beetle"]').click();
+ await page.locator("#photo-compare-search").fill("ヤンバルクイナ");
+ await page.locator('[data-photo-pick="okinawa-rail"]').click();
  assert.equal(await page.locator("#photo-compare-inquiry-code").innerText(),"自由観察");
  assert.equal(await page.locator('[data-inquiry-step="observe"]').getAttribute("aria-pressed"),"true");
  assert.equal(await page.locator("#photo-compare-memo").inputValue(),"");
