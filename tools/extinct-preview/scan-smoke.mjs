@@ -16,12 +16,12 @@ try{
  assert.equal(await page.locator("#scan-status").innerText(),"ファイル未選択");
  assert.equal(await page.locator("#scan-stage canvas").count(),0);
  await page.locator("#scan-input").setInputFiles({name:"fake.glb",mimeType:"model/gltf-binary",buffer:Buffer.from("not a model")});
- await page.waitForFunction(()=>document.querySelector("#scan-status").textContent.includes("表示できません"));
+ await page.locator("#scan-status").filter({hasText:"表示できません"}).waitFor({state:"visible"});
  assert.equal(await page.locator("#scan-stage canvas").count(),0);
  assert.equal(await page.locator('[data-scan-control="left"]').isDisabled(),true);
  if(process.env.SCAN_REAL_GLB){
   await page.locator("#scan-input").setInputFiles(process.env.SCAN_REAL_GLB);
-  await page.waitForFunction(()=>/形状確認用に表示中|表示できません/.test(document.querySelector("#scan-status").textContent),{},{timeout:60000});
+  await page.locator("#scan-status").filter({hasText:/形状確認用に表示中|表示できません/}).waitFor({state:"visible",timeout:60000});
   const result=await page.locator("#scan-status").innerText();
   assert.match(result,/形状確認用に表示中/,result);
   assert.match(await page.locator("#scan-proof").innerText(),/4b0c2cb8ca242ee0ff30500f7741d6fef516070c1351850b472b589965c83aec/);
