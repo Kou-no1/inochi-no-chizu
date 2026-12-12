@@ -122,3 +122,23 @@
 .research-report summary{cursor:pointer;padding:8px 0;min-height:48px;font-weight:700}
 .research-report pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.9rem;line-height:1.6;margin:6px 0}
 @media(max-width:560px){.research-cases,.research-trays,.research-evidence-options{grid-template-columns:1fr}.research-tray{padding:12px}.research-progress span{padding:7px 9px;font-size:.9rem}}
+
+/* Phase109c: museum reference and local-only shape review. */
+.scan-reference{display:grid;gap:12px;min-width:0;border:1px solid #8293a1;border-radius:10px;padding:14px;background:#102233;overflow-wrap:anywhere}
+.scan-reference-id{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scan-reference-id strong{color:#f0cd8b;font-size:1.35rem}
+.scan-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.scan-links a{min-height:48px;display:inline-flex;align-items:center}
+.scan-review .panel{min-width:0;overflow-wrap:anywhere}
+.scan-review h1{font-size:clamp(1.65rem,4vw,2.5rem)}
+.scan-review label{font-weight:700}
+.scan-review input[type=file]{width:100%;max-width:100%;font:inherit;color:#fff;padding:10px;border:1px solid #8293a1;border-radius:8px}
+.scan-stage{position:relative;display:grid;place-items:center;width:100%;height:clamp(260px,55vw,480px);min-width:0;overflow:hidden;border:1px solid #8293a1;border-radius:10px;background:#102233}
+.scan-stage>p{padding:18px;text-align:center;color:#c1d0d9}
+.scan-stage-inner{width:100%;height:100%;min-width:0;min-height:0}
+.scan-stage-inner canvas{display:block;width:100%;height:100%;touch-action:none}
+.scan-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.scan-controls button{min-height:48px;overflow-wrap:anywhere}
+.scan-controls button:disabled{opacity:.5;cursor:not-allowed}
+.scan-proof{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:.84rem;line-height:1.5;margin:0;padding:10px;background:#102233;border-radius:8px}
+@media(max-width:560px){.scan-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.scan-reference{padding:12px}.scan-review input[type=file]{font-size:.9rem}}
