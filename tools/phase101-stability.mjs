@@ -1,0 +1,175 @@
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {readFile,writeFile,mkdir} from "node:fs/promises";
+import {resolve,extname} from "node:path";
+import {chromium,webkit} from "playwright";
+import {backupKeys,makeJournalRecord} from "../journal-model.mjs";
+import {PHOTO_COMPARISON_KEY} from "../photo-comparison-model.mjs";
+
+const [engine,baselinePath,candidatePath,output]=process.argv.slice(2);
+assert.ok(["chromium","webkit"].includes(engine)&&baselinePath&&candidatePath&&output,"Usage: node tools/phase101-stability.mjs chromium|webkit BASELINE_DIR CANDIDATE_DIR OUTPUT_DIR");
+const out=resolve(output);await mkdir(out,{recursive:true});
+const load=async dir=>{
+ const manifest=JSON.parse(await readFile(resolve(dir,"candidate-manifest.json"),"utf8"));
+ return {dir:resolve(dir,"site"),manifest,paths:new Set(manifest.files.map(f=>f.path))};
+};
+const baseline=await load(baselinePath),candidate=await load(candidatePath);
+assert.equal(baseline.manifest.version,"0.20.0");
+assert.equal(candidate.manifest.version,"0.21.0");
+assert.equal(candidate.manifest.catalog.photos,77);
+const mime={".html":"text/html; charset=utf-8",".mjs":"text/javascript; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".webp":"image/webp",".svg":"image/svg+xml",".webmanifest":"application/manifest+json"};
+let serving=candidate,requests=[];
+const server=createServer(async(req,res)=>{
+ try{
+  const url=new URL(req.url,"http://127.0.0.1"),path=url.pathname==="/"?"index.html":decodeURIComponent(url.pathname.slice(1));
+  const build=serving;
+  if(req.method!=="GET"||!build.paths.has(path)){res.writeHead(404).end();return;}
+  const bytes=await readFile(resolve(build.dir,path));
+  requests.push({path,bytes:bytes.length,version:build.manifest.version});
+  res.writeHead(200,{"Content-Type":mime[extname(path)]||"application/octet-stream","Cache-Control":"no-store","Content-Length":bytes.length}).end(bytes);
+ }catch{res.writeHead(500).end();}
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const root="http://127.0.0.1:"+server.address().port+"/";
+const keys=backupKeys.map(([k])=>k);
+const report={schema:1,mode:"isolated-local-test",engine,baseline:baseline.manifest.version,candidate:candidate.manifest.version,deviceEmulationOnly:true,productionChanged:false,results:[]};
+const browser=await (engine==="webkit"?webkit:chromium).launch({headless:true});
+const snapshot=page=>page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),keys);
+const ready=page=>page.waitForFunction(()=>["left","right"].every(s=>{const im=document.getElementById("photo-compare-"+s+"-image");return im?.complete&&im.naturalWidth>0;}),null,{timeout:30000});
+const compare=async page=>{await page.goto(root+"#compare/observe",{waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);};
+const controlled=page=>page.waitForFunction(()=>Boolean(navigator.serviceWorker?.controller),null,{timeout:60000});
+const saved=page=>page.waitForFunction(()=>document.querySelector("#photo-compare-status")?.textContent.includes("この端末に保存しました。"),null,{timeout:20000});
+const memo=page=>page.locator("#photo-compare-memo");
+const stage=side=>"#photo-compare-"+side+"-stage";
+const image=side=>"#photo-compare-"+side+"-image";
+const reportError=e=>String(e?.stack||e);
+async function exportNotes(page){
+ const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#photo-compare-export").click()]);
+ const file=await download.path();assert.ok(file,"download did not complete");
+ const raw=await readFile(file,"utf8"),doc=JSON.parse(raw);
+ assert.equal(doc.format,"inochi-photo-comparison");assert.equal(doc.dataset.length,77);assert.ok(!raw.includes("data:image/"));
+ return {raw,doc};
+}
+async function importNotes(page,raw){
+ await page.locator("#photo-compare-import-file").setInputFiles({name:"phase101-notes.json",mimeType:"application/json",buffer:Buffer.from(raw)});
+ await page.waitForFunction(()=>document.querySelector("#photo-compare-status")?.textContent.includes("メモを読み込みました"),null,{timeout:20000});
+}
+function monitor(page){
+ const errors=[];page.on("pageerror",e=>errors.push(String(e)));return errors;
+}
+async function mobile(profile,{noLocks=false}={}){
+ const ctx=await browser.newContext({...profile.options,acceptDownloads:true});
+ if(noLocks)await ctx.addInitScript(()=>Object.defineProperty(navigator,"locks",{value:undefined,configurable:true}));
+ try{
+  serving=candidate;
+  const page=await ctx.newPage(),errors=monitor(page);
+  await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();await controlled(page);
+  const before=await snapshot(page),start=requests.length;
+  await compare(page);
+  const initialTransfer=requests.slice(start).reduce((sum,r)=>sum+r.bytes,0);
+  assert.ok(initialTransfer<=2_000_000,"comparison additional HTTP response bytes exceed 2 MB: "+initialTransfer);
+  const a=await page.locator(image("left")).boundingBox();
+  await page.locator('#photo-compare-left-zoom [data-photo-zoom="4"]').tap();
+  const b=await page.locator(image("left")).boundingBox();
+  assert.ok(b.width>a.width*3.5,"4x image width");
+  assert.ok(await page.locator(stage("left")).evaluate(el=>el.scrollWidth>el.clientWidth),"zoom should scroll horizontally");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"whole page must not overflow");
+  for(const id of ["choose-left","choose-right","swap","link","export"]){
+   const box=await page.locator("#photo-compare-"+id).boundingBox();assert.ok(box.width>=48&&box.height>=48,id+" touch area");
+  }
+  await page.locator("#photo-compare-choose-right").tap();await page.locator("#photo-compare-picker[open]").waitFor();
+  await page.locator("#photo-compare-search").fill("ライチョウ");
+  assert.equal(await page.locator("#photo-compare-picker [data-photo-pick]").count(),1);
+  await page.locator("#photo-compare-picker-close").tap();
+  assert.equal(await page.locator("#photo-compare-picker").evaluate(el=>el.open),false);
+  const note="Phase101・"+profile.name+(noLocks?"・保存非対応":"")+" の観察メモ";
+  await memo(page).fill(note);await page.locator("#photo-compare-swap").tap();
+  assert.equal(await memo(page).inputValue(),note);
+  const supportsLocks=await page.evaluate(()=>typeof navigator.locks?.request==="function");
+  if(supportsLocks)await saved(page);
+  else{assert.match(await page.locator("#photo-compare-storage").innerText(),/JSON/);assert.equal(await page.evaluate(k=>localStorage.getItem(k),PHOTO_COMPARISON_KEY),null);}
+  const {raw,doc}=await exportNotes(page);assert.ok(doc.pairs.some(p=>p.memo===note));
+  await page.screenshot({path:resolve(out,profile.name+(noLocks?"-no-locks":"")+".png"),animations:"disabled"});
+  await ctx.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
+  if(supportsLocks)assert.equal(await memo(page).inputValue(),note);
+  else{assert.equal(await memo(page).inputValue(),"");await importNotes(page,raw);assert.equal(await memo(page).inputValue(),note);assert.equal(await page.evaluate(k=>localStorage.getItem(k),PHOTO_COMPARISON_KEY),null);}
+  assert.deepEqual(await snapshot(page),before,"existing seven keys changed");
+  assert.equal(errors.length,0,errors.join("\n"));
+  return {name:profile.name+(noLocks?"-no-locks":""),status:"pass",supportsLocks,initialComparisonResponseBytes:initialTransfer,viewport:profile.options.viewport,touch:true,offline:true,notes:"JSON export verified; "+(supportsLocks?"reload persistence":"no local write, JSON recovery verified")};
+ }finally{await ctx.close();}
+}
+async function upgrade(){
+ serving=baseline;
+ const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,acceptDownloads:true});
+ try{
+  const page=await ctx.newPage(),errors=monitor(page);
+  await page.goto(root,{waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();await controlled(page);
+  const record=makeJournalRecord("miyako-bitterling",{fact:"水辺を調べた",thought:"環境を守りたい",question:"貝について知りたい"},{id:"phase101-test",createdAt:"2026-12-12T00:00:00.000Z"});
+  const fixtures=[
+   {discovered:["miyako-bitterling"],notes:{"miyako-bitterling":"旧版の記録"},level:"standard",contrast:false},
+   {favorites:["miyako-bitterling"],completed:[]},{missions:["rail-forest"],silhouettes:[]},{passed:[]},
+   {schemaVersion:1,grade:""},{schemaVersion:1,completed:{}},{schemaVersion:1,records:[record]}
+  ];
+  await page.evaluate(({keys,fixtures})=>keys.forEach((k,i)=>localStorage.setItem(k,JSON.stringify(fixtures[i]))),{keys,fixtures});
+  await page.reload({waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();await controlled(page);
+  const before=await snapshot(page);
+  assert.ok(keys.every(k=>typeof before[k]==="string"),"all seven records seeded");
+  const zoomPath="./assets/photos/amami-rabbit-zoom.webp",missingPath="./assets/photos/japanese-ptarmigan-zoom.webp";
+  const old=await page.evaluate(async({zoomPath,missingPath})=>{
+   const r=await fetch(zoomPath);if(!r.ok)throw Error("old zoom failed");
+   await r.arrayBuffer();
+   const all=await caches.keys(),shell=all.find(k=>/^inochi-no-chizu-shell-v20-[a-f0-9]{12}$/.test(k)),zoom=all.find(k=>/^inochi-no-chizu-shell-v19-[a-f0-9]{12}-zoom$/.test(k));
+   if(!shell||!zoom)throw Error("old caches missing");
+   const z=await caches.open(zoom),saved=await z.match(new URL(zoomPath,location.href).href);
+   if(!saved)throw Error("old zoom not cached");
+   await z.delete(new URL(missingPath,location.href).href);
+   await (await caches.open("phase101-unrelated-cache")).put(new URL("./test-only",location.href).href,new Response("unrelated"));
+   window.phase101PageToken="same-page";
+   return {shell,zoom,bytes:(await saved.arrayBuffer()).byteLength,timeOrigin:performance.timeOrigin};
+  },{zoomPath,missingPath});
+  serving=candidate;
+  await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()});
+  await page.waitForFunction(async old=>{const names=await caches.keys();return names.some(k=>/^inochi-no-chizu-shell-v21-[a-f0-9]{12}$/.test(k))&&!names.includes(old.shell);},old,{timeout:60000});
+  const after=await page.evaluate(async({old,zoomPath})=>{
+   const names=await caches.keys(),z=await caches.open(old.zoom),r=await z.match(new URL(zoomPath,location.href).href);
+   return {names,bytes:r?(await r.arrayBuffer()).byteLength:0,samePage:window.phase101PageToken==="same-page"&&performance.timeOrigin===old.timeOrigin};
+  },{old,zoomPath});
+  assert.ok(after.samePage,"worker update must not reload active page");
+  assert.equal(after.bytes,old.bytes);assert.ok(after.names.includes(old.zoom));assert.ok(after.names.includes("phase101-unrelated-cache"));
+  assert.deepEqual(await snapshot(page),before,"old records changed during worker update");
+  await ctx.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator(".museum-hero").waitFor();await compare(page);
+  assert.equal(await page.locator(image("left")).getAttribute("data-photo-variant"),"zoom");
+  assert.equal(await page.locator(image("right")).getAttribute("data-photo-variant"),"card");
+  assert.match(await page.locator("#photo-compare-right-resolution").innerText(),/一覧用画像/);
+  await memo(page).fill("更新後もオフラインで残す記録");await saved(page);
+  await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
+  assert.equal(await memo(page).inputValue(),"更新後もオフラインで残す記録");
+  assert.deepEqual(await snapshot(page),before,"seven original records after offline comparison");
+  await ctx.setOffline(false);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
+  assert.equal(await page.locator(image("right")).getAttribute("data-photo-variant"),"zoom");
+  assert.equal(await memo(page).inputValue(),"更新後もオフラインで残す記録");
+  assert.deepEqual(await snapshot(page),before);
+  assert.equal(errors.length,0,errors.join("\n"));
+  await page.screenshot({path:resolve(out,"upgrade-online.png"),animations:"disabled"});
+  return {name:"actual-v20-to-v21",status:"pass",originalKeysPreserved:7,savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
+ }finally{await ctx.close();serving=candidate;}
+}
+const phone={name:"android-phone-emulated",options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}};
+const profiles=engine==="webkit"?[
+ {name:"iphone-emulated",options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:3}},
+ {name:"ipad-emulated",options:{viewport:{width:810,height:1080},isMobile:true,hasTouch:true,deviceScaleFactor:2}}
+]:[phone];
+let failed=false;
+async function run(name,fn){
+ try{const row=await fn();report.results.push(row);console.log("PASS",JSON.stringify(row));}
+ catch(e){failed=true;report.results.push({name,status:"fail",error:reportError(e)});console.error("FAIL",name,reportError(e));}
+}
+try{
+ if(engine==="chromium")await run("actual-v20-to-v21",upgrade);
+ for(const profile of profiles)await run(profile.name,()=>mobile(profile));
+ if(engine==="chromium")await run("android-phone-emulated-no-locks",()=>mobile(phone,{noLocks:true}));
+}finally{
+ await browser.close();await new Promise(r=>server.close(r));
+ await writeFile(resolve(out,"stability-"+engine+".json"),JSON.stringify(report,null,2)+"\n");
+}
+if(failed)process.exitCode=1;
