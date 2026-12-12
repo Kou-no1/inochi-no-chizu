@@ -2,6 +2,7 @@
 """Private draft-only, art-independent inquiry workbook for the Vol.01 editorial plan."""
 import argparse
 import json
+import re
 import math
 import shutil
 import tempfile
@@ -118,10 +119,54 @@ a{color:#314d43;text-decoration:underline}
 def field(label,n=2,small=False):
     return '<section class="field'+(' small' if small else '')+'"><h3>'+esc(label)+'</h3>'+('<div class="line"></div>'*n)+'</section>'
 
-def page(body,number,kind,extra=""):
+def load_worksheet_links(rows,cross,path=None):
+    """Use the exact same stable IDs as the free app; no URL or QR is assumed."""
+    path=Path(path) if path is not None else ROOT/"worksheet-links.mjs"
+    raw=path.read_text(encoding="utf-8").strip()
+    prefix="export const worksheetLinks = "
+    if not raw.startswith(prefix) or not raw.endswith(";"):
+        raise ValueError("invalid worksheet link module")
+    data=json.loads(raw[len(prefix):-1])
+    if not isinstance(data,list) or len(data)!=45:
+        raise ValueError("45 student worksheet links required")
+    seen=set()
+    expected={}
+    for r in rows:
+        sid=r["entry"]["id"]
+        expected[("observe",sid)]=[sid]
+        expected[("inquire",sid)]=[sid]
+    for c in cross:
+        expected[("compare",c["id"])]=c["ids"]
+    result={}
+    for r in data:
+        if not isinstance(r,dict):
+            raise ValueError("invalid worksheet link")
+        code=r.get("id")
+        ids=r.get("speciesIds")
+        kind=r.get("kind")
+        if not isinstance(code,str) or not re.fullmatch(r"IC01-(?:[0-9]{2}-[AB]|C[0-9]{2})",code) or code in seen:
+            raise ValueError("invalid or duplicate worksheet ID")
+        if not isinstance(ids,list) or not ids or not all(isinstance(x,str) for x in ids):
+            raise ValueError("invalid worksheet species")
+        key=(kind,r.get("crossId") if kind=="compare" else ids[0])
+        if key not in expected or expected[key]!=ids or key in result:
+            raise ValueError("worksheet content mismatch")
+        if (kind=="observe" and not code.endswith("-A")) or (kind=="inquire" and not code.endswith("-B")) or (kind=="compare" and not code.startswith("IC01-C")):
+            raise ValueError("worksheet ID kind mismatch")
+        seen.add(code)
+        result[key]=code
+    if set(result)!=set(expected):
+        raise ValueError("incomplete worksheet links")
+    for r in rows:
+        sid=r["entry"]["id"]
+        if result[("observe",sid)][:-1]!=result[("inquire",sid)][:-1]:
+            raise ValueError("worksheet pair mismatch")
+    return result
+
+def page(body,number,kind,extra="",worksheet_code=""):
     return ('<section class="page '+extra+'"><header class="header"><span>まなびたね｜いのちの地図　'+esc(kind)+'</span>'
             '<span class="draft">制作試作・販売不可</span></header><main>'+body+'</main>'
-            '<footer class="footer"><span>INOCHI NO CHIZU / INQUIRY WORKBOOK / VOL.01</span><span>'+str(number).zfill(2)+'</span></footer></section>')
+            '<footer class="footer"><span>INOCHI NO CHIZU / VOL.01</span><span class="worksheet-id">'+esc(worksheet_code)+'</span><span>'+str(number).zfill(2)+'</span></footer></section>')
 
 def src(entries):
     lines=[]
@@ -151,7 +196,7 @@ def student_cover():
             +name_line()+'<div class="steps"><section class="step"><h2>01　観察する</h2><p>無料図鑑や信頼できる資料で、生き物の特徴を調べる。スケッチや言葉で記録しよう。</p></section>'
             '<section class="step"><h2>02　根拠を集める</h2><p>確かめた事実と、自分の予想を分ける。資料名・発行年・ページなどを記録しよう。</p></section>'
             '<section class="step"><h2>03　守る方法を考える</h2><p>自然と人の暮らしの両方を考え、提案とその理由を書こう。分からないことは追加の問いにしよう。</p></section></div>'
-            '<p class="cover-note">基本20種×2ページ、教科横断5テーマ。絶滅危惧の区分は資料の評価年を確認し、個体数や危険性の順位と混同しない。絵や写真だけで種を同定しない。</p>'+safety())
+            '<p class="cover-note">教材IDは各ページ下部にあります。アプリの学習室で「紙の教材とつなぐ」を選んで入力すると、対応する図鑑や探究手帳を開けます。紙だけでも学習できます。</p><p class="cover-note">基本20種×2ページ、教科横断5テーマ。絶滅危惧の区分は資料の評価年を確認し、個体数や危険性の順位と混同しない。絵や写真だけで種を同定しない。</p>'+safety())
 
 def student_observe(e,t):
     return (heading(e,t["theme"]+"｜観察と資料調べ","STEP 01 / BASIC")+name_line()+question(t["observe"])
@@ -199,18 +244,21 @@ def teacher_cross(c,entries):
 def document(rows,cross,teacher=False):
     kind="教師・保護者用" if teacher else "児童・生徒用"
     pages=[]
-    def add(body,extra=""): pages.append(page(body,len(pages)+1,kind,extra))
+    codes=load_worksheet_links(rows,cross)
+    def add(body,extra="",worksheet_code=""): pages.append(page(body,len(pages)+1,kind,extra,worksheet_code))
     add(teacher_cover() if teacher else student_cover(),"cover")
     known={r["entry"]["id"]:r["entry"] for r in rows}
     for r in rows:
         e,t=r["entry"],r["topic"]
-        if teacher: add(teacher_species(e,t))
+        a=codes[("observe",e["id"])]
+        b=codes[("inquire",e["id"])]
+        if teacher: add(teacher_species(e,t),worksheet_code=a+" / "+b)
         else:
-            add(student_observe(e,t))
-            add(student_inquire(e,t))
+            add(student_observe(e,t),worksheet_code=a)
+            add(student_inquire(e,t),worksheet_code=b)
     for c in cross:
         entries=[known[sid] for sid in c["ids"]]
-        add(teacher_cross(c,entries) if teacher else student_cross(c,entries))
+        add(teacher_cross(c,entries) if teacher else student_cross(c,entries),worksheet_code=codes[("compare",c["id"])])
     return ('<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>いのちの地図 探究学習</title><style>'+CSS+'</style></head><body>'+''.join(pages)+'</body></html>',len(pages))
 
 def build(out,catalog_path=None,plan_path=None,topics_path=None,browser_path=None):
@@ -249,7 +297,7 @@ def build(out,catalog_path=None,plan_path=None,topics_path=None,browser_path=Non
                     for part,count in split_pdf(target,n,210,297):
                         files.append({"file":part.name,"pages":count,"bytes":part.stat().st_size,"sha256":sha(part)})
             finally: browser.close()
-        report={"mode":"draft-not-for-sale","volume":"vol01","species":len(rows),"crossCurricular":len(cross),"studentPages":1+2*len(rows)+len(cross),"teacherPages":1+len(rows)+len(cross),"artIncluded":False,"files":files}
+        report={"mode":"draft-not-for-sale","volume":"vol01","species":len(rows),"crossCurricular":len(cross),"studentPages":1+2*len(rows)+len(cross),"teacherPages":1+len(rows)+len(cross),"artIncluded":False,"worksheetLinks":45,"qrIncluded":False,"files":files}
         (temp/"inquiry-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         out.mkdir(parents=True,exist_ok=False)
         try:

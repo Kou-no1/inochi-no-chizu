@@ -1,0 +1,497 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "volume": "vol01",
+  "date": "2026-12-09",
+  "scope": "14 private native PNG files and 28 exact native crops; placement PPI calculations, not PDF measurements",
+  "missingPrivateMasters": [
+    "okinawa-rail",
+    "coastal-violet"
+  ],
+  "publicationReview": "pending",
+  "items": [
+    {
+      "id": "amami-rabbit",
+      "sha256": "1af61bc19dc97931ac80d578e0fb5530f0732dcb25750d8dc1007965e1197186",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2993873,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        420,
+        383
+      ],
+      "observationBoxes": [
+        [
+          100,
+          20,
+          620,
+          480
+        ],
+        [
+          180,
+          630,
+          650,
+          380
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "iriomote-cat",
+      "sha256": "b657994d77e3be6d27f4b2c934d44b0c5d0090ff7a25bf988be075213c5cfa1d",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2851817,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        385,
+        429
+      ],
+      "observationBoxes": [
+        [
+          70,
+          20,
+          600,
+          440
+        ],
+        [
+          550,
+          140,
+          700,
+          490
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "sha256": "67430fe1d9c92112f2e692361aeb1681ae8806199a13ec2405291c5e5ac4f6d3",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2366073,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        350,
+        413
+      ],
+      "observationBoxes": [
+        [
+          850,
+          0,
+          560,
+          400
+        ],
+        [
+          480,
+          630,
+          700,
+          394
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "giant-salamander",
+      "sha256": "962d0f8dfa8e816e0438f9a5d634aeb4adb89a403f3724c234115b304cb96b3f",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "bytes": 2695865,
+      "atlasPpi": 357,
+      "largePosterPpi": 176,
+      "studyPosterPpi": 357,
+      "cardPpi": 577,
+      "observationPpis": [
+        437,
+        502
+      ],
+      "observationBoxes": [
+        [
+          0,
+          340,
+          720,
+          500
+        ],
+        [
+          515,
+          150,
+          850,
+          450
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "ryukyu-leaf-turtle",
+      "sha256": "6de0408a807ae22e605b801f0b3fea59e04d7c87c842b62938e636c65cc47a2f",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "bytes": 2875564,
+      "atlasPpi": 357,
+      "largePosterPpi": 176,
+      "studyPosterPpi": 357,
+      "cardPpi": 577,
+      "observationPpis": [
+        413,
+        481
+      ],
+      "observationBoxes": [
+        [
+          0,
+          150,
+          700,
+          420
+        ],
+        [
+          900,
+          0,
+          780,
+          550
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "amami-ishikawa-frog",
+      "sha256": "294c0eccdbb34a4df94be9dc0fd87ea8a01cf6d8ac74c94594cf32555302ff83",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "bytes": 2821400,
+      "atlasPpi": 357,
+      "largePosterPpi": 176,
+      "studyPosterPpi": 357,
+      "cardPpi": 577,
+      "observationPpis": [
+        420,
+        385
+      ],
+      "observationBoxes": [
+        [
+          160,
+          20,
+          650,
+          480
+        ],
+        [
+          920,
+          440,
+          640,
+          440
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "bonin-flying-fox",
+      "sha256": "b2500d2ee1a03f4736ad388fb62bc42f306d00b1699e74e93ba5214981a33839",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2285190,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        406,
+        420
+      ],
+      "observationBoxes": [
+        [
+          440,
+          560,
+          620,
+          464
+        ],
+        [
+          430,
+          180,
+          590,
+          480
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "miyako-grass-lizard",
+      "sha256": "a0f8ed0f8c9b6a660231d8a56280fd89cf0b8132067db164dc8d8483d6c6d12c",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "bytes": 2210234,
+      "atlasPpi": 357,
+      "largePosterPpi": 176,
+      "studyPosterPpi": 357,
+      "cardPpi": 577,
+      "observationPpis": [
+        401,
+        413
+      ],
+      "observationBoxes": [
+        [
+          20,
+          0,
+          680,
+          450
+        ],
+        [
+          550,
+          120,
+          700,
+          430
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "kitadake-flower",
+      "sha256": "74eeb16bba31c1795b87178de152c6d8464714c4b0a493cdeae4fd448f95df72",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2551453,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        385,
+        499
+      ],
+      "observationBoxes": [
+        [
+          400,
+          5,
+          560,
+          440
+        ],
+        [
+          730,
+          430,
+          680,
+          570
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "bonin-pigeon",
+      "sha256": "a700d30818abc8671ffe315ff6d3ea8e34bd4571d50a9eb406a021c58b89f654",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2527580,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        420,
+        425
+      ],
+      "observationBoxes": [
+        [
+          190,
+          0,
+          640,
+          480
+        ],
+        [
+          300,
+          590,
+          720,
+          434
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "tsukumo-pasque-flower",
+      "sha256": "58e0ac25c6db793fbd501862399f2038d1140971dd1087b4f57528ab0c0fa1d2",
+      "nativePixels": [
+        1091,
+        1442
+      ],
+      "bytes": 2814968,
+      "atlasPpi": 436,
+      "largePosterPpi": 215,
+      "studyPosterPpi": 436,
+      "cardPpi": 704,
+      "observationPpis": [
+        420,
+        534
+      ],
+      "observationBoxes": [
+        [
+          240,
+          0,
+          670,
+          480
+        ],
+        [
+          530,
+          770,
+          555,
+          610
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "hanashinobu",
+      "sha256": "99ba49cef86d719e22b236a91963ae6fc2100c7bf40d016a4105d088d53e6cd0",
+      "nativePixels": [
+        1086,
+        1448
+      ],
+      "bytes": 2496176,
+      "atlasPpi": 437,
+      "largePosterPpi": 216,
+      "studyPosterPpi": 437,
+      "cardPpi": 707,
+      "observationPpis": [
+        455,
+        614
+      ],
+      "observationBoxes": [
+        [
+          240,
+          0,
+          570,
+          520
+        ],
+        [
+          20,
+          885,
+          1040,
+          480
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "bonin-melastome",
+      "sha256": "f4d3a427bf0bbf9ee8cfba4c5103a74f3fa795f2554399286eeb05740a41183d",
+      "nativePixels": [
+        1091,
+        1442
+      ],
+      "bytes": 2511675,
+      "atlasPpi": 436,
+      "largePosterPpi": 215,
+      "studyPosterPpi": 436,
+      "cardPpi": 704,
+      "observationPpis": [
+        477,
+        350
+      ],
+      "observationBoxes": [
+        [
+          365,
+          20,
+          610,
+          545
+        ],
+        [
+          490,
+          510,
+          580,
+          400
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "sharp-diving-beetle",
+      "sha256": "5e4de56095dcfd36b8709e652a803bf0754fb68cdd4b4ef78dd264642d2e6cfc",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "bytes": 2678443,
+      "atlasPpi": 309,
+      "largePosterPpi": 152,
+      "studyPosterPpi": 309,
+      "cardPpi": 500,
+      "observationPpis": [
+        472,
+        401
+      ],
+      "observationBoxes": [
+        [
+          220,
+          375,
+          660,
+          540
+        ],
+        [
+          830,
+          300,
+          680,
+          400
+        ]
+      ],
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    }
+  ],
+  "archive": {
+    "file": "inochi_phase53_private_production.zip",
+    "bytes": 51705115,
+    "sha256": "3ea08d31a81ccd3f01b9ecb113cdc47d9a609b6cb4eefde391d282043a1a3fa1",
+    "verifiedMasters": 14,
+    "verifiedCrops": 28,
+    "crcPassed": true
+  },
+  "audit": {
+    "registeredDrafts": 16,
+    "verifiedMasters": 14,
+    "verifiedCrops": 28,
+    "missingPrivateMasters": [
+      "coastal-violet",
+      "okinawa-rail"
+    ],
+    "blockedTrialCount": 24,
+    "releaseAllowed": false,
+    "scope": "Phase51 source archive hash verified; every original and crop compared against recorded hashes, dimensions and native RGB pixels; scientific review pending"
+  },
+  "releaseAllowed": false
+}

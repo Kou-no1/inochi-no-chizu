@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "reviewDate": "2026-12-12",
+  "mode": "editorial-review-only",
+  "releaseAllowed": false,
+  "artifactId": 16520336593,
+  "archiveSHA256": "9ade2ec9827031996d96fcfd87d01ba78bb21907ecf7b8a4a1fd2c3f9be77759",
+  "reviewedItems": 3,
+  "verifiedWebPFiles": 6,
+  "checks": {
+    "archiveDigest": "pass",
+    "zipCRC": "pass",
+    "mediaHashes": "pass",
+    "dimensions": "pass",
+    "metadataRemoval": "pass",
+    "initialVisualReview": "completed",
+    "independentIdentification": "pending",
+    "rightsFinal": "pending",
+    "locationFinal": "pending",
+    "publicationApproval": "pending"
+  },
+  "items": [
+    {
+      "id": "amami-spiny-rat",
+      "name": "アマミトゲネズミ",
+      "scientific": "Tokudaia osimensis",
+      "author": "Totti",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tokudaia%20osimensis%202.jpg",
+      "observations": "標本ラベルの和名・学名が一致。体毛・耳・ひげ・尾が見える。ラベルが体の下部を隠すため、腹側や全脚の観察には使わない。",
+      "context": "保護センターの展示標本。",
+      "variants": {
+        "card": {
+          "path": "./assets/photos/amami-spiny-rat-card.webp",
+          "width": 640,
+          "height": 356,
+          "bytes": 65774,
+          "sha256": "84f38742cc59443b7d064735f03b88cba087bfe3536b0fc39f50a273f762cd36"
+        },
+        "zoom": {
+          "path": "./assets/photos/amami-spiny-rat-zoom.webp",
+          "width": 1280,
+          "height": 711,
+          "bytes": 267158,
+          "sha256": "469a82eab6de086c110604e460a99f65eccea13922132f85c6c5fa958a09a6b5"
+        }
+      },
+      "visualCheck": "initial-review-completed",
+      "independentIdentification": "pending",
+      "rightsFinal": "pending",
+      "locationFinal": "pending",
+      "publicationApproval": "pending",
+      "releaseAllowed": false
+    },
+    {
+      "id": "long-haired-rat",
+      "name": "ケナガネズミ",
+      "scientific": "Diplothrix legata",
+      "author": "Daderot",
+      "license": "CC0 1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Diplothrix%20legata%20-%20National%20Museum%20of%20Nature%20and%20Science%2C%20Tokyo%20-%20DSC06801.JPG",
+      "observations": "展示ラベルの和名・学名が一致。体毛・頭・耳・脚・尾を横から観察できる。標本から生体の姿勢や色を断定しない。",
+      "context": "国立科学博物館の展示標本。",
+      "variants": {
+        "card": {
+          "path": "./assets/photos/long-haired-rat-card.webp",
+          "width": 640,
+          "height": 427,
+          "bytes": 38372,
+          "sha256": "307d750417ad2241ec2b77c0fffa9d988570ee75cc6d2fdddd66eb3a3d11eb49"
+        },
+        "zoom": {
+          "path": "./assets/photos/long-haired-rat-zoom.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 163034,
+          "sha256": "e46db4de1f52216df97b9d1d849a7e4ee46e100b3ada6dc633f3c0f77c0ce9dc"
+        }
+      },
+      "visualCheck": "initial-review-completed",
+      "independentIdentification": "pending",
+      "rightsFinal": "pending",
+      "locationFinal": "pending",
+      "publicationApproval": "pending",
+      "releaseAllowed": false
+    },
+    {
+      "id": "okinawa-sword-tail-newt",
+      "name": "オキナワシリケンイモリ",
+      "scientific": "Cynops ensicauda popei",
+      "author": "Totti",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cynops%20ensicauda%20popei%20Atoa.jpg",
+      "observations": "横向き全身・尾・体表を観察できる。腹側全体・趾数・亜種識別形質は確認できない。亜種名は作品説明に基づく。",
+      "context": "飼育展示個体。",
+      "variants": {
+        "card": {
+          "path": "./assets/photos/okinawa-sword-tail-newt-card.webp",
+          "width": 640,
+          "height": 272,
+          "bytes": 66916,
+          "sha256": "6c6929e31cc21e190bda6866529a8413b14861e42d8928dff0833e52644b6440"
+        },
+        "zoom": {
+          "path": "./assets/photos/okinawa-sword-tail-newt-zoom.webp",
+          "width": 1280,
+          "height": 543,
+          "bytes": 236028,
+          "sha256": "f457e901ae83825fce96cacbe0f08150031105428b49f0642be0d809f705aa30"
+        }
+      },
+      "visualCheck": "initial-review-completed",
+      "independentIdentification": "pending",
+      "rightsFinal": "pending",
+      "locationFinal": "pending",
+      "publicationApproval": "pending",
+      "releaseAllowed": false
+    }
+  ]
+}

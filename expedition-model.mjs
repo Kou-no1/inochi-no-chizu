@@ -16,6 +16,12 @@ export function progressBy(entries,discovered,type){const specs=type==="region"?
 export function expeditionPath(region="",prefecture=""){if(prefectureByCode(prefecture))return "explore/pref/"+prefecture;const r=regionSpecs.find(x=>x[1]===region);return r?"explore/region/"+r[0]:"explore/all";}
 export function makeRun(entries,scope,discovered,limit=5){const pool=scopeEntries(entries,scope),known=new Set(discovered||[]);return [...pool.filter(e=>!known.has(e.id)),...pool.filter(e=>known.has(e.id))].slice(0,limit).map(e=>e.id);}
 export function featureOptions(entries,answer,index=0){const different=entries.filter(e=>e.id!==answer.id),noOverlap=e=>!e.regions.some(r=>answer.regions.includes(r));const preferred=different.filter(e=>e.group===answer.group&&noOverlap(e));const fallback=different.filter(e=>e.group!==answer.group);const rest=different.filter(e=>!preferred.includes(e)&&!fallback.includes(e));const pool=[...preferred,...fallback,...rest],offset=pool.length?index%pool.length:0;const rotated=pool.slice(offset).concat(pool.slice(0,offset));const options=[answer,...rotated.slice(0,2)];const shift=index%options.length;return options.slice(shift).concat(options.slice(0,shift));}
+export function habitatFeatureOptions(entries,scope,answer,index=0){
+ if(scope?.type!=="habitat")return [];
+ const pool=scopeEntries(entries,scope);
+ if(!pool.some(e=>e.id===answer?.id))return [];
+ return featureOptions(pool,answer,index);
+}
 export function silhouetteOptions(q,index){const labels=silhouetteQuestions.map(x=>x.group).filter(x=>x!==q.group);const o=[q.group,labels[index%labels.length],labels[(index+1)%labels.length]];const k=index%o.length;return o.slice(k).concat(o.slice(0,k));}
 export const expeditionKey="inochi-expedition-v1";
 const knownIds=(rows)=>new Set(rows.map(r=>r.id));

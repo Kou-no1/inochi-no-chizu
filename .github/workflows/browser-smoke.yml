@@ -4,9 +4,19 @@ on:
     branches: [main]
     paths:
       - 'app.mjs'
+      - 'compare*.mjs'
+      - 'photo-comparison*.mjs'
+      - 'navigation.mjs'
+      - 'index.html'
+      - 'detail-learning.mjs'
       - 'gallery*.mjs'
       - 'museum*.mjs'
       - 'home-guide.mjs'
+      - 'course-model.mjs'
+      - 'learning-course.mjs'
+      - 'journal*.mjs'
+      - 'worksheet*.mjs'
+      - 'educator*.mjs'
       - 'premium*.mjs'
       - 'stage-art.mjs'
       - 'assets/stages/**'
@@ -17,19 +27,37 @@ on:
       - 'body-diagrams.mjs'
       - 'observation-data.mjs'
       - 'media.mjs'
+      - 'ecosystem-network*.mjs'
+      - 'conservation-lab*.mjs'
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
+      - 'tools/photo-comparison-smoke.mjs'
+      - 'tools/build-public-candidate.mjs'
       - '.github/workflows/browser-smoke.yml'
   pull_request:
     paths:
       - 'premium*.mjs'
       - 'museum*.mjs'
       - 'home-guide.mjs'
+      - 'course-model.mjs'
+      - 'learning-course.mjs'
+      - 'journal*.mjs'
+      - 'worksheet*.mjs'
+      - 'educator*.mjs'
       - 'app.mjs'
+      - 'compare*.mjs'
+      - 'photo-comparison*.mjs'
+      - 'navigation.mjs'
+      - 'index.html'
+      - 'detail-learning.mjs'
+      - 'ecosystem-network*.mjs'
+      - 'conservation-lab*.mjs'
       - 'sw.js'
       - 'style.css'
       - 'tools/browser-smoke.mjs'
+      - 'tools/photo-comparison-smoke.mjs'
+      - 'tools/build-public-candidate.mjs'
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -44,9 +72,12 @@ jobs:
         with:
           node-version: '22'
       - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - name: Refresh Ubuntu package indexes
+        run: sudo apt-get update -o Acquire::Retries=3
       - run: npx playwright install --with-deps chromium
       - run: |
-          python3 -m http.server 8000 > /tmp/atlas-server.log 2>&1 &
+          node tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-rc"
+          python3 -m http.server 8000 --directory "$RUNNER_TEMP/inochi-rc/site" > /tmp/atlas-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
@@ -61,4 +92,25 @@ jobs:
             museum-mobile.png
             home-purpose-desktop.png
             home-purpose-mobile.png
+            course-desktop.png
+            course-mobile.png
+            journal-mobile.png
+            worksheet-mobile.png
+            educator-mobile.png
+            detail-learning-mobile.png
+            habitat-expedition-mobile.png
+            ecosystem-network-mobile.png
+            conservation-lab-mobile.png
+            collection-display-mobile.png
+            navigation-mobile.png
+            photo-comparison-desktop.png
+            photo-comparison-mobile.png
           if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: inochi-public-preview-v0210
+          path: ${{ runner.temp }}/inochi-rc/
+          retention-days: 7
+          include-hidden-files: true

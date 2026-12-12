@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "volume": "vol01",
+  "status": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "minimumWholeViews": 1,
+  "minimumDetailViews": 3,
+  "maximumDetailViews": 5,
+  "detailAssetKinds": [
+    "native-crop",
+    "dedicated-original"
+  ],
+  "target": "dedicated-original: native long edge >=1536px; never upscale to claim additional detail; scientific and rights review for each separate image",
+  "minimumPlacementPpi": 300,
+  "partFields": [
+    "label",
+    "where",
+    "simple",
+    "detail",
+    "meaning",
+    "observe",
+    "source"
+  ],
+  "ui": [
+    "thumbnail buttons",
+    "part hotspots and equivalent list",
+    "1–4x scrollable zoom",
+    "simple/detailed",
+    "missions",
+    "quiz",
+    "source-kind text on thumbnails",
+    "independent detail count on index cards",
+    "preserve selected part when opening linked dedicated original",
+    "optional same-part comparison: native crop vs independent detail or whole image; not common scale",
+    "curated offline cross-species comparison themes; preview crop thumbnails, links to full species rooms, explicit nonuniform scale",
+    "eight habitat-and-form inquiry activities: predict, observe, reveal cited evidence, transfer; no score or persistence"
+  ],
+  "rollout": {
+    "first": "sharp-diving-beetle",
+    "production": "20 species, 20 whole + at least 60 detail views; dedicated detail art prioritized, crops count only as provisional views",
+    "scope": "private prototype only; no publication or paid gating",
+    "current": {
+      "species": 14,
+      "wholeViews": 14,
+      "nativeCropViews": 42,
+      "dedicatedOriginalCandidates": 10,
+      "parts": 58,
+      "missions": 28,
+      "quiz": 42,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "publication": "pending"
+    }
+  },
+  "dedicatedAssetRequirements": {
+    "nativeLongEdge": 1536,
+    "minimumPlacementPpi": 300,
+    "independentCoordinates": true,
+    "distinguishFromNativeCrop": true,
+    "retainRawBytes": true,
+    "maximumPerSpecies": 5,
+    "provisionalCropViewsCanCoexist": true
+  },
+  "maximumCombinedViews": 11
+}

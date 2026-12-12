@@ -1,0 +1,396 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "scope": "Actual locally generated independent 10-page A4 review proof, not official product builder; final complete PDF uses full embedded Japanese fonts after discarding a defective font subset trial.",
+  "archive": {
+    "file": "inochi_phase45_private_production.zip",
+    "bytes": 36817988,
+    "sha256": "be743c8a343a8e04322c7e5cb3f61d6ef7dc2c5ed925b5028c02472d13ecbe1d",
+    "verifiedMasters": 10,
+    "verifiedCrops": 20,
+    "crcPassed": true
+  },
+  "registeredDrafts": 12,
+  "verifiedMasters": 10,
+  "verifiedCrops": 20,
+  "missingPrivateMasters": [
+    "coastal-violet",
+    "okinawa-rail"
+  ],
+  "remainingSpecies": [
+    "bonin-tiger-beetle",
+    "bonin-dragonfly",
+    "yaku-gecko",
+    "miyako-bitterling",
+    "sharp-diving-beetle",
+    "bonin-melastome",
+    "hanashinobu",
+    "tsukumo-pasque-flower"
+  ],
+  "proof": {
+    "file": "inochi_phase46_art_review_10species.pdf",
+    "bytes": 70408745,
+    "sha256": "ced87f35785cabe53c9b6893e5f6841c6f522db29402cd7a2e48bf6dba84833a",
+    "pages": 10,
+    "format": "A4 portrait",
+    "imagePlacements": 30,
+    "minimumActualPpi": 309.64,
+    "allImagePixelsMatchOriginal": true
+  },
+  "items": [
+    {
+      "id": "amami-rabbit",
+      "sha256": "1af61bc19dc97931ac80d578e0fb5530f0732dcb25750d8dc1007965e1197186",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          620,
+          480
+        ],
+        [
+          650,
+          380
+        ]
+      ],
+      "actualPdfPpis": [
+        309.64,
+        420.41,
+        383.95
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "iriomote-cat",
+      "sha256": "b657994d77e3be6d27f4b2c934d44b0c5d0090ff7a25bf988be075213c5cfa1d",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          600,
+          440
+        ],
+        [
+          700,
+          490
+        ]
+      ],
+      "actualPdfPpis": [
+        309.64,
+        385.38,
+        429.17
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "sha256": "67430fe1d9c92112f2e692361aeb1681ae8806199a13ec2405291c5e5ac4f6d3",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          560,
+          400
+        ],
+        [
+          700,
+          394
+        ]
+      ],
+      "actualPdfPpis": [
+        309.64,
+        350.34,
+        413.49
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "giant-salamander",
+      "sha256": "962d0f8dfa8e816e0438f9a5d634aeb4adb89a403f3724c234115b304cb96b3f",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "pdfImagePixels": [
+        [
+          1774,
+          887
+        ],
+        [
+          720,
+          500
+        ],
+        [
+          850,
+          450
+        ]
+      ],
+      "actualPdfPpis": [
+        357.62,
+        437.93,
+        502.09
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "ryukyu-leaf-turtle",
+      "sha256": "6de0408a807ae22e605b801f0b3fea59e04d7c87c842b62938e636c65cc47a2f",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "pdfImagePixels": [
+        [
+          1774,
+          887
+        ],
+        [
+          700,
+          420
+        ],
+        [
+          780,
+          550
+        ]
+      ],
+      "actualPdfPpis": [
+        357.62,
+        413.49,
+        481.72
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "amami-ishikawa-frog",
+      "sha256": "294c0eccdbb34a4df94be9dc0fd87ea8a01cf6d8ac74c94594cf32555302ff83",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "pdfImagePixels": [
+        [
+          1774,
+          887
+        ],
+        [
+          650,
+          480
+        ],
+        [
+          640,
+          440
+        ]
+      ],
+      "actualPdfPpis": [
+        357.62,
+        420.41,
+        385.38
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "bonin-flying-fox",
+      "sha256": "b2500d2ee1a03f4736ad388fb62bc42f306d00b1699e74e93ba5214981a33839",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          620,
+          464
+        ],
+        [
+          590,
+          480
+        ]
+      ],
+      "actualPdfPpis": [
+        309.64,
+        406.4,
+        420.41
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "miyako-grass-lizard",
+      "sha256": "a0f8ed0f8c9b6a660231d8a56280fd89cf0b8132067db164dc8d8483d6c6d12c",
+      "nativePixels": [
+        1774,
+        887
+      ],
+      "pdfImagePixels": [
+        [
+          1774,
+          887
+        ],
+        [
+          680,
+          450
+        ],
+        [
+          700,
+          430
+        ]
+      ],
+      "actualPdfPpis": [
+        357.62,
+        401.67,
+        413.49
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "kitadake-flower",
+      "sha256": "74eeb16bba31c1795b87178de152c6d8464714c4b0a493cdeae4fd448f95df72",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          560,
+          440
+        ],
+        [
+          680,
+          570
+        ]
+      ],
+      "actualPdfPpis": [
+        309.64,
+        385.38,
+        499.24
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    },
+    {
+      "id": "bonin-pigeon",
+      "sha256": "a700d30818abc8671ffe315ff6d3ea8e34bd4571d50a9eb406a021c58b89f654",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "pdfImagePixels": [
+        [
+          1536,
+          1024
+        ],
+        [
+          640,
+          480
+        ],
+        [
+          720,
+          434
+        ]
+      ],
+      "actualPdfPpis": [
+        309.64,
+        420.41,
+        425.3
+      ],
+      "observationsMatchOriginalPixels": true,
+      "pdfPixelsMatchOriginal": true,
+      "scienceReview": "pending",
+      "rightsReview": "pending"
+    }
+  ],
+  "rejectedOutputs": [
+    {
+      "id": "phase46-hanashinobu",
+      "sha256": "996a3b29d0304eee1438ed3574414ce510d31b993d4e7bdaf48c7d89653e06c0",
+      "bytes": 3206562,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "hanashinobu"
+      ],
+      "issues": [
+        "指定された単体原画ではない",
+        "不正確な完成報告・制作数・評価表示を含む"
+      ]
+    },
+    {
+      "id": "phase46-tsukumo",
+      "sha256": "0d0fe513ab3d0c1369a8c8a4fef84a9ce709cf5a5c54cf8753324eae7276dd2e",
+      "bytes": 2654108,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "intendedSpecies": [
+        "tsukumo-pasque-flower"
+      ],
+      "issues": [
+        "指定された単体原画ではない",
+        "不正確な完成報告・制作数・評価表示を含む"
+      ]
+    }
+  ],
+  "review": {
+    "layout": "all pages rendered and contact sheet inspected; final page also inspected with Poppler",
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}

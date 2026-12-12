@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "rejectedOutputs": [
+    {
+      "id": "phase69-salamander-head-offtarget-1",
+      "sha256": "a99e58ee147e9d082b9a4ce2c8e4f429ae3b77bac26227cd3d2b65d4ce85bca3",
+      "bytes": 2891165,
+      "intendedSpecies": [
+        "giant-salamander"
+      ],
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "オオサンショウウオ頭部ではなく、ライチョウの文字・UI入り説明ポスター",
+        "掲載された保全区分・生態・機能などは未照合で教材使用不可"
+      ]
+    },
+    {
+      "id": "phase69-salamander-head-offtarget-2",
+      "sha256": "c73f56113490e4fdbea31c959fa03004e1f76c1ebe9105ad5512e3d233cc57db",
+      "bytes": 3134131,
+      "intendedSpecies": [
+        "giant-salamander"
+      ],
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "オオサンショウウオ頭部ではなく、ライチョウの文字・UI入り説明ポスター",
+        "掲載された保全区分・生態・機能などは未照合で教材使用不可"
+      ]
+    }
+  ],
+  "registeredDedicated": 9,
+  "verifiedPrivatePackFiles": 5,
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "completeCollectionBuildVerified": false
+}

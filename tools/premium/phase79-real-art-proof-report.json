@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "implementation": "local proof renderer using registered Phase 78 data; not an invocation of the repository builder",
+  "sourceZipSHA256": "412e69d747f0fd2e9a94003ae3e4e0ebe73293f5c59b25b90cd50d28497ca44a",
+  "verifiedNativeOriginals": 6,
+  "registeredDedicated": 10,
+  "missingDedicated": [
+    "elytra-original.png",
+    "head-original.png",
+    "rabbit-head-original.png",
+    "swim-original.png"
+  ],
+  "missingPairs": [
+    "eyes-and-head"
+  ],
+  "pages": 15,
+  "groups": [
+    {
+      "file": "observation.pdf",
+      "pages": 6,
+      "minEffectivePpi": 309.13,
+      "sha256": "13ea949386f1183d8e1f45b6979d435ecd6d429d445a02f7127f3263eebedb0c"
+    },
+    {
+      "file": "comparison.pdf",
+      "pages": 3,
+      "minEffectivePpi": 463.7,
+      "sha256": "aba3b08f876a49668329eda5981c37c211b9e2e01e51682f0b22a0aed666b719"
+    },
+    {
+      "file": "teacher.pdf",
+      "pages": 3,
+      "minEffectivePpi": 463.7,
+      "sha256": "ed5d0c7b7d78b44e9b30e66fc84b16e1c6a9ba1d1dfbd5dc016e15d35f174aa3"
+    },
+    {
+      "file": "poster.pdf",
+      "pages": 3,
+      "minEffectivePpi": 309.78,
+      "sha256": "763deda525353fa03f25c8290f29590073c5b220232b52f5bee1a4d45bd887bd"
+    }
+  ],
+  "combined": {
+    "file": "inochi_phase79_visual_proof_15pages.pdf",
+    "bytes": 20544216,
+    "sha256": "f7bc1c5503a8456a5ee943ee1be97c3303013986d1cd129aaafc705b6b1230cc"
+  },
+  "checks": {
+    "pdfDimensions": "15/15 pass",
+    "pageIds": "15/15 pass",
+    "layoutGeometry": "15/15 pass",
+    "imageDimensions": "1536x1024",
+    "imagePlacement": "pass",
+    "colorAndGrayRendered": 15,
+    "visual": "contact sheet layout reviewed; detailed scientific review pending",
+    "httpRequests": 0,
+    "physicalPrint": "pending"
+  },
+  "revision": "A3 poster: larger prompts, three-step learning scaffold; local proof revised and rerendered; corresponding repository change awaiting CI",
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "morphologyFlags": [
+    "ライチョウの足が哺乳類の足のように見える。趾・爪の数、露出、形を専門資料と照合。",
+    "ライチョウのくちばしの先端と頭部の比率を専門資料と照合。",
+    "教師用番号は候補座標であり、独立確認前。"
+  ],
+  "wholeAtlasIncluded": false
+}

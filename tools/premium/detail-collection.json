@@ -1,0 +1,366 @@
+{
+  "schema": 1,
+  "releaseAllowed": false,
+  "configs": [
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "amami-rabbit",
+      "name": "アマミノクロウサギ",
+      "scientific": "Pentalagus furnessi",
+      "masterSHA256": "1af61bc19dc97931ac80d578e0fb5530f0732dcb25750d8dc1007965e1197186",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1536,
+            1024
+          ]
+        },
+        {
+          "id": "head",
+          "title": "耳・目",
+          "box": [
+            100,
+            20,
+            620,
+            480
+          ]
+        },
+        {
+          "id": "feet",
+          "title": "前脚・爪",
+          "box": [
+            180,
+            630,
+            650,
+            380
+          ]
+        },
+        {
+          "id": "coat",
+          "title": "体毛",
+          "box": [
+            660,
+            30,
+            740,
+            600
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "ear",
+          "label": "耳（みみ）",
+          "point": [
+            490,
+            120
+          ],
+          "view": "head",
+          "where": "頭の上",
+          "simple": "音を聞くところ。耳が短いことにも注目しよう。",
+          "detail": "本種の耳は他のウサギと比べて短い。耳は音を受け取る器官だが、短いことの進化的な理由はここでは断定しない。",
+          "meaning": "音を聞く",
+          "observe": "耳の大きさと頭の大きさを比べる。",
+          "source": "awcc"
+        },
+        {
+          "id": "eye",
+          "label": "目（め）",
+          "point": [
+            382,
+            305
+          ],
+          "view": "head",
+          "where": "頭の側面",
+          "simple": "周りのようすを見るよ。",
+          "detail": "本種は眼が小さく、主に夜に活動する。眼の形だけから夜の視力は判断できない。",
+          "meaning": "周囲を見る",
+          "observe": "目の位置を確かめる。",
+          "source": "forest"
+        },
+        {
+          "id": "claw",
+          "label": "爪（つめ）",
+          "point": [
+            525,
+            935
+          ],
+          "view": "feet",
+          "where": "脚の先",
+          "simple": "土を掘るのに役立つ丈夫な爪。",
+          "detail": "発達した爪で休息や繁殖のための巣穴を掘る。",
+          "meaning": "土を掘る",
+          "observe": "短い脚と爪の形を観察する。",
+          "source": "awcc"
+        },
+        {
+          "id": "fur",
+          "label": "体毛（たいもう）",
+          "point": [
+            1065,
+            310
+          ],
+          "view": "coat",
+          "where": "全身を覆う毛",
+          "simple": "体を覆う黒褐色の毛だよ。",
+          "detail": "本種の黒褐色の体毛を観察する。哺乳類の体毛は一般に体表を覆う。色や毛の構造の適応的な意味はこの図から断定しない。",
+          "meaning": "体表を覆う",
+          "observe": "毛の向きや色の違いを見つける。",
+          "source": "forest"
+        }
+      ],
+      "missions": [
+        "短い耳と脚を見つけよう。",
+        "爪と巣穴をつくる暮らしの関係を説明しよう。"
+      ],
+      "quiz": [
+        {
+          "question": "巣穴を掘るのに役立つのは？",
+          "choices": [
+            "丈夫な爪",
+            "耳",
+            "目"
+          ],
+          "correct": 0,
+          "explanation": "発達した爪で穴を掘る。"
+        },
+        {
+          "question": "耳が短いことの進化的な理由は、この絵だけで分かる？",
+          "choices": [
+            "必ず分かる",
+            "追加資料が必要",
+            "耳がない"
+          ],
+          "correct": 1,
+          "explanation": "形の観察と、進化的な理由の証明は別。"
+        },
+        {
+          "question": "本種が主に活動する時間帯は？",
+          "choices": [
+            "昼だけ",
+            "決まっていないと資料にある",
+            "夜"
+          ],
+          "correct": 2,
+          "explanation": "環境省の資料では夜行性と説明される。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "awcc",
+          "label": "奄美野生生物保護センター（環境省）",
+          "url": "https://kyushu.env.go.jp/okinawa/awcc/animal.html"
+        },
+        {
+          "id": "forest",
+          "label": "九州森林管理局・アマミノクロウサギ",
+          "url": "https://www.rinya.maff.go.jp/kyusyu/keikaku/hogorin/kisyousyu/amaminokurousagi.html"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。耳・目・爪・体毛の描写を独立審査する。原画は種の同定や採取に使用しない。"
+    },
+    {
+      "schema": 1,
+      "releaseAllowed": false,
+      "speciesId": "bonin-melastome",
+      "name": "ムニンノボタン",
+      "scientific": "Melastoma tetramerum",
+      "masterSHA256": "f4d3a427bf0bbf9ee8cfba4c5103a74f3fa795f2554399286eeb05740a41183d",
+      "nativePixels": [
+        1091,
+        1442
+      ],
+      "views": [
+        {
+          "id": "whole",
+          "title": "全体図",
+          "box": [
+            0,
+            0,
+            1091,
+            1442
+          ]
+        },
+        {
+          "id": "flower",
+          "title": "花のつくり",
+          "box": [
+            365,
+            20,
+            610,
+            545
+          ]
+        },
+        {
+          "id": "leaf",
+          "title": "葉脈",
+          "box": [
+            490,
+            510,
+            580,
+            400
+          ]
+        },
+        {
+          "id": "node",
+          "title": "葉の付き方",
+          "box": [
+            180,
+            690,
+            680,
+            660
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "id": "petal",
+          "label": "花弁（かべん）",
+          "point": [
+            820,
+            150
+          ],
+          "view": "flower",
+          "where": "花の外側の白い部分",
+          "simple": "花びらのこと。多くの花では花粉を運ぶ生き物を引きつける。",
+          "detail": "環境省によれば本種は通常4弁で、一部5弁もある。花弁は一般に花粉媒介者への目印になることがある。",
+          "meaning": "花の形や目印",
+          "observe": "花びらを数えてみよう。",
+          "source": "env"
+        },
+        {
+          "id": "stamen",
+          "label": "雄しべ（おしべ）",
+          "point": [
+            720,
+            320
+          ],
+          "view": "flower",
+          "where": "花の中心近くの黄色い葯をもつ部分",
+          "simple": "花粉をつくるところ。",
+          "detail": "雄しべの先の葯で花粉がつくられる。原画の葯の色や形、本数は専門審査が必要。",
+          "meaning": "花粉をつくる",
+          "observe": "黄色い葯と細い柄を見つけよう。",
+          "source": "flower"
+        },
+        {
+          "id": "vein",
+          "label": "葉脈（ようみゃく）",
+          "point": [
+            810,
+            715
+          ],
+          "view": "leaf",
+          "where": "葉の中に見える筋",
+          "simple": "水や養分を運ぶ通り道。",
+          "detail": "葉脈には水や養分を運ぶ管がある。葉脈の分かれ方は植物の形態を比べる手がかりにもなる。",
+          "meaning": "水や養分を運ぶ",
+          "observe": "太い筋と細い筋を探す。",
+          "source": "vein"
+        },
+        {
+          "id": "node",
+          "label": "茎と葉の付き方",
+          "point": [
+            390,
+            938
+          ],
+          "view": "node",
+          "where": "葉と枝がつながる部分",
+          "simple": "葉を支える枝と、葉が付く場所だよ。",
+          "detail": "葉は茎や枝の節に付く。原画の対生の描写と葉柄・節の形は独立審査する。",
+          "meaning": "葉を支え、位置を保つ",
+          "observe": "葉がどの位置で枝から伸びているか比べよう。",
+          "source": "env"
+        }
+      ],
+      "missions": [
+        "白い花弁と雄しべを見分けよう。",
+        "葉の太い筋と、枝への付き方を比べよう。"
+      ],
+      "quiz": [
+        {
+          "question": "花粉がつくられるのは？",
+          "choices": [
+            "葉脈",
+            "雄しべの葯",
+            "枝"
+          ],
+          "correct": 1,
+          "explanation": "雄しべの葯で花粉がつくられる。"
+        },
+        {
+          "question": "葉脈の働きは？",
+          "choices": [
+            "水や養分を運ぶ",
+            "音を聞く",
+            "水をかいて泳ぐ"
+          ],
+          "correct": 0,
+          "explanation": "葉には水や養分を運ぶ管がある。"
+        },
+        {
+          "question": "ムニンノボタンの花弁はいつも4枚？",
+          "choices": [
+            "絶対に4枚",
+            "絶対に5枚",
+            "通常4枚だが5弁もある"
+          ],
+          "correct": 2,
+          "explanation": "環境省の種別解説では一部5弁もあると記載。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "env",
+          "label": "環境省・ムニンノボタン",
+          "url": "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html"
+        },
+        {
+          "id": "flower",
+          "label": "花のつくりと実のでき方（Yahoo!きっず）",
+          "url": "https://kids.yahoo.co.jp/study/science/sci022.html"
+        },
+        {
+          "id": "vein",
+          "label": "国立科学博物館・葉脈標本データベース",
+          "url": "https://www.kahaku.go.jp/research/db/geology-paleontology/cleared_leaf/introduction/"
+        }
+      ],
+      "warning": "GPT Images生成原画候補。花冠・葯・対生・葉脈の形態は独立審査前。花の一般的な働きと種固有の記載を区別する。野生株を採取しない。"
+    }
+  ],
+  "dedicated": [
+    {
+      "speciesId": "sharp-diving-beetle",
+      "id": "swim-original",
+      "title": "遊泳毛・専用原画",
+      "file": "swim-original.png",
+      "sha256": "71764ff3a2b271b2b70435469633589ed82ad2791c7102db3f50b8d04bdefea3",
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "origin": "gpt-images",
+      "upscaled": false,
+      "scienceReview": "pending",
+      "rightsReview": "pending",
+      "points": {
+        "hindleg": [
+          1030,
+          650
+        ]
+      },
+      "source": "swimming",
+      "note": "独立生成した後脚の拡大原画候補。元原画の切り出しではない。関節・跗節・遊泳毛の位置や数などは専門照合前。実物の顕微鏡写真ではない。"
+    }
+  ]
+}

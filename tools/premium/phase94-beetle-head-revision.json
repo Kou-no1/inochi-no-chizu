@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "phase": 94,
+  "id": "sharp-diving-beetle-head-phase94",
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "original": {
+    "file": "beetle-head-phase94-original.png",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "bytes": 2510945,
+    "sha256": "15712a40784fa15c4ef7d8e0242f0ef4135f177edc6ad1aee3647773bdcc04eb"
+  },
+  "comparisonOriginal": {
+    "file": "beetle-head-phase93-original.png",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "bytes": 2802554,
+    "sha256": "7bcdcc28613795b16d17a92a1042d96b2d2f125fcdd9a7d8359ce7b0b4f2ff02"
+  },
+  "previousMissingOriginal": {
+    "file": "head-original.png",
+    "sha256": "3f9970390d6f546087577e5e704396b19a8e3e246db0d2d7ef5fbcde70dc168f",
+    "status": "still-missing"
+  },
+  "replacesExistingHash": false,
+  "archive": {
+    "file": "inochi_phase94_revision_materials.zip",
+    "bytes": 15059148,
+    "sha256": "71c4d9982ed86122ccf4ed26a78a5b6fac50c6e55f8ce661ef25a1eab4259b09"
+  },
+  "embeddedReportSha256": "48731ad05dfd37835e636652c139ae8833bc547d6cd6cdd9b6df59b881c3f833",
+  "proof": {
+    "file": "inochi_phase94_beetle_head_revision_review.pdf",
+    "bytes": 9812973,
+    "sha256": "6032ad122824b1b8eae3dc4ba69d01d8728b0a69fc72f0adb8d2291414ae7a46",
+    "pages": 2,
+    "imagePlacements": 8,
+    "minEffectivePpi": 309.64
+  },
+  "checks": {
+    "nativePngs": 2,
+    "nativeCrops": 5,
+    "cropPixelEquality": "5/5 pass",
+    "colorAndGrayRendered": 4,
+    "physicalPrint": "pending"
+  },
+  "source": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0013.html",
+  "visualReview": {
+    "status": "revision-candidate-independent-review-pending",
+    "changed": "前胸背板の後縁の黄色線を暗色境界に変更、左右の側縁の黄色を維持。再生成による形状・比率の変化は独立審査待ち。",
+    "pending": [
+      "触角節数",
+      "口器",
+      "複眼の相対寸法",
+      "頭部三角紋",
+      "側縁の幅と形",
+      "亜種差"
+    ]
+  },
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending"
+}

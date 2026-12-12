@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "source": "Phase70 actual private pack",
+  "pack": {
+    "file": "inochi_phase70_private_detail_candidates.zip",
+    "bytes": 17595128,
+    "sha256": "7022f954130892d0eb7d060db4b5d5c358f96f6e62610ab73883c8098b25bda4"
+  },
+  "preview": {
+    "file": "inochi_phase70_original_review.html",
+    "bytes": 24240996,
+    "sha256": "cf0677d6f6527c679c9194e312b4ab80d34b9653d69ea3234d75861784178ae5",
+    "implementation": "separately generated local review preview from verified Phase70 rows; not a direct invocation of repository renderer"
+  },
+  "verifiedOriginals": 6,
+  "registeredDedicated": 10,
+  "missingDedicated": [
+    "elytra-original.png",
+    "head-original.png",
+    "rabbit-head-original.png",
+    "swim-original.png"
+  ],
+  "checks": {
+    "embeddedBytes": "6/6 identical to pack",
+    "imageDecode": "6/6 loaded at native 1536x1024",
+    "keyboardMarkers": "6/6 toggled on and off",
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1280,
+      1440
+    ],
+    "horizontalOverflow": false,
+    "httpRequests": 0,
+    "jsErrors": 0,
+    "browserMethod": "system Chromium offline set_content; file URL blocked by local policy, not validated"
+  },
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "wholeOriginalsChecked": false,
+  "completeCollectionBuildVerified": false
+}

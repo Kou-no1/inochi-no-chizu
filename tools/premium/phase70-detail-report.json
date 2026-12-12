@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "species": 14,
+  "wholeViews": 14,
+  "nativeCropViews": 42,
+  "dedicatedViews": 10,
+  "parts": 58,
+  "missions": 28,
+  "quiz": 42,
+  "comparisonPairs": 8,
+  "habitatInquiries": 8,
+  "dedicatedNew": {
+    "speciesId": "giant-salamander",
+    "id": "salamander-head-original",
+    "title": "頭部・口と目・専用原画",
+    "file": "salamander-head-original.png",
+    "sha256": "39f737f80e1ab2f4a56a254fd301bbae65329d4646d1e7f89d81d55e1edb6e5f",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "origin": "gpt-images",
+    "upscaled": false,
+    "scienceReview": "pending",
+    "rightsReview": "pending",
+    "points": {
+      "mouth": [
+        455,
+        731
+      ],
+      "eye": [
+        748,
+        512
+      ]
+    },
+    "source": "morph",
+    "note": "頭部の扁平さ、眼の相対寸法、口の輪郭、皮膚の隆起・斑紋、前肢の描写を専門資料と照合する。生成原画による種・交雑個体の同定や実寸測定は行わない。",
+    "bytes": 3035711,
+    "placementPpi": 309
+  },
+  "artifact": {
+    "file": "inochi_phase70_private_detail_candidates.zip",
+    "bytes": 17595128,
+    "sha256": "7022f954130892d0eb7d060db4b5d5c358f96f6e62610ab73883c8098b25bda4",
+    "members": 8
+  },
+  "verifiedPrivatePackFiles": 6,
+  "missingDedicatedFiles": [
+    "elytra-original.png",
+    "head-original.png",
+    "rabbit-head-original.png",
+    "swim-original.png"
+  ],
+  "validation": {
+    "actualFiles": "All six PNGs decoded, native dimensions and SHA-256 verified against the manifest. Previous five PNG byte streams preserved. New archive CRC and all original member byte equality verified locally.",
+    "collection": "Older four dedicated originals and whole-original ZIP unavailable; full collection not rebuilt.",
+    "browser": "fixture regression configured; actual-art browser checks pending",
+    "review": "head proportions, eye size, mouth outline, skin and forelimb morphology require independent review; draft only"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "bonin-tiger-beetle",
+      "origin": "gpt-images",
+      "nativeOriginal": false,
+      "visualCheck": {
+        "singleSpecimen": false,
+        "noTextOrPanels": false,
+        "note": ""
+      },
+      "observations": [
+        {
+          "title": "",
+          "note": "",
+          "box": []
+        },
+        {
+          "title": "",
+          "note": "",
+          "box": []
+        }
+      ]
+    },
+    {
+      "id": "bonin-dragonfly",
+      "origin": "gpt-images",
+      "nativeOriginal": false,
+      "visualCheck": {
+        "singleSpecimen": false,
+        "noTextOrPanels": false,
+        "note": ""
+      },
+      "observations": [
+        {
+          "title": "",
+          "note": "",
+          "box": []
+        },
+        {
+          "title": "",
+          "note": "",
+          "box": []
+        }
+      ]
+    },
+    {
+      "id": "yaku-gecko",
+      "origin": "gpt-images",
+      "nativeOriginal": false,
+      "visualCheck": {
+        "singleSpecimen": false,
+        "noTextOrPanels": false,
+        "note": ""
+      },
+      "observations": [
+        {
+          "title": "",
+          "note": "",
+          "box": []
+        },
+        {
+          "title": "",
+          "note": "",
+          "box": []
+        }
+      ]
+    },
+    {
+      "id": "miyako-bitterling",
+      "origin": "gpt-images",
+      "nativeOriginal": false,
+      "visualCheck": {
+        "singleSpecimen": false,
+        "noTextOrPanels": false,
+        "note": ""
+      },
+      "observations": [
+        {
+          "title": "",
+          "note": "",
+          "box": []
+        },
+        {
+          "title": "",
+          "note": "",
+          "box": []
+        }
+      ]
+    }
+  ]
+}

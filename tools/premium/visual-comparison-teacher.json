@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "releaseAllowed": false,
+  "entries": [
+    {
+      "id": "body-cover",
+      "common": "どちらも体の表面を覆うつくりがある。",
+      "difference": "毛と羽は異なるつくり。ライチョウの冬羽の色と尾の色の違いにも注目する。",
+      "reason": "資料を確認して、冬羽が周囲にまぎれる働きと、毛が体表を覆うことを区別して説明する。",
+      "prompt": "見た目が違うことと、働きが違うことは同じ？ どの資料を見れば確かめられる？",
+      "extension": "季節による羽の変化について、資料の写真や説明を調べる。",
+      "items": [
+        {
+          "artId": "rabbit-fur-original",
+          "partId": "fur"
+        },
+        {
+          "artId": "ptarmigan-plumage-original",
+          "partId": "feather"
+        }
+      ]
+    },
+    {
+      "id": "feet-and-claws",
+      "common": "どちらも足の先のつくりを観察できる。",
+      "difference": "ウサギでは爪、ライチョウでは足や指を覆う羽毛に着目する。",
+      "reason": "資料に基づき、土を掘る爪と寒さへの適応に関わる羽毛を説明する。",
+      "prompt": "どの形に注目した？ その形とくらしを結びつける根拠はどこにある？",
+      "extension": "身近な動物の足の写真を資料で観察し、形と働きの関係を考える。",
+      "items": [
+        {
+          "artId": "rabbit-paw-original",
+          "partId": "claw"
+        },
+        {
+          "artId": "ptarmigan-feet-original",
+          "partId": "foot"
+        }
+      ]
+    },
+    {
+      "id": "eyes-and-head",
+      "common": "どちらも周囲の情報を得るための目をもつ。",
+      "difference": "昆虫の複眼とオオサンショウウオの目について、頭との位置関係や輪郭の違いを観察する。",
+      "reason": "資料を参照し、見た目の異なる目が周囲を知る働きに関わることを説明する。",
+      "prompt": "目が頭のどこにある？ 位置から分かることと、まだ分からないことは？",
+      "extension": "別の動物の頭部写真を見て、目の位置をスケッチする。",
+      "items": [
+        {
+          "artId": "head-original",
+          "partId": "eye"
+        },
+        {
+          "artId": "salamander-head-original",
+          "partId": "eye"
+        }
+      ]
+    },
+    {
+      "id": "mouth-and-beak",
+      "common": "どちらにも食べ物を取り込む働きに関わる部分がある。",
+      "difference": "口の横幅とくちばしの輪郭を比べ、形を言葉で表現する。",
+      "reason": "資料で採食の説明を確認し、口やくちばしが食物を取り込む働きに関わることを説明する。",
+      "prompt": "絵で確認できる形はどこ？ 実際の食べ方を知るにはどの資料が必要？",
+      "extension": "資料の採食写真や映像を観察して、予想を見直す。",
+      "items": [
+        {
+          "artId": "salamander-head-original",
+          "partId": "mouth"
+        },
+        {
+          "artId": "ptarmigan-head-original",
+          "partId": "beak"
+        }
+      ]
+    }
+  ]
+}

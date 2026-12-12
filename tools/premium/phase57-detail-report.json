@@ -1,0 +1,97 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "sourceArchiveSHA256": "3ea08d31a81ccd3f01b9ecb113cdc47d9a609b6cb4eefde391d282043a1a3fa1",
+  "priorArchiveSHA256": "4007cb0a3f91a38cce33c5bf66cf8bfdf168fda3f3e3d1421351cd524c78615a",
+  "artifact": {
+    "file": "inochi_phase57_detail_collection.zip",
+    "bytes": 42520309,
+    "sha256": "45b88e1dcff708540aeb0642ce00e9fea705e53b4838ecb15bdfa893c922ed4a"
+  },
+  "species": 8,
+  "wholeViews": 8,
+  "nativeCropViews": 24,
+  "dedicatedViews": 2,
+  "parts": 34,
+  "missions": 16,
+  "quiz": 24,
+  "added": [
+    {
+      "id": "ryukyu-leaf-turtle",
+      "nativePpis": [
+        357,
+        413,
+        481,
+        413
+      ]
+    },
+    {
+      "id": "amami-ishikawa-frog",
+      "nativePpis": [
+        357,
+        420,
+        437,
+        385
+      ]
+    },
+    {
+      "id": "miyako-grass-lizard",
+      "nativePpis": [
+        357,
+        401,
+        413,
+        549
+      ]
+    }
+  ],
+  "rejectedOutputs": [
+    {
+      "id": "phase57-elytra-layout",
+      "intendedSpecies": [
+        "sharp-diving-beetle"
+      ],
+      "sha256": "6c41deff467d6ad0c75f0b97d45adb651837b148745aaf06115077955b52bd84",
+      "bytes": 3045963,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "独立した上翅拡大原画ではなく文字・UI入り誌面",
+        "倍率・スケール・解剖・評価等は未検証"
+      ]
+    },
+    {
+      "id": "phase57-frog-foot-layout",
+      "intendedSpecies": [
+        "amami-ishikawa-frog"
+      ],
+      "sha256": "2a6f334760731dc8215a61f4a722f8b2b47be5d2bcf85d4b5ed7f9463d5bd4cb",
+      "bytes": 3257386,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "指定したカエルの後肢とは異なる甲虫の文字入り誌面",
+        "解剖・倍率・スケール等は未検証"
+      ]
+    }
+  ],
+  "validation": {
+    "actualFiles": "All 34 images (32 whole/native crop pixel equality, 2 dedicated byte equality), ZIP CRC/member hashes; prior 5 species HTML byte equality",
+    "browser": "Offline set_content for index and 3 new pages, 12 new views, 12 part hotspots, simple/detail modes, 9 quizzes, 6 missions, 5 widths per page, no JS errors or HTTP(S) requests; existing 5 pages unchanged",
+    "visual": "frog desktop and lizard mobile inspected",
+    "navigation": "direct file navigation and physical devices not tested in this environment",
+    "resolution": "PPI is placement calculation, not measured print resolution"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}

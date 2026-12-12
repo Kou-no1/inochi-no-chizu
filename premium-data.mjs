@@ -97,7 +97,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/akagashirakarasubato.html",
       "rank": "CR",
       "year": 2026,
-      "status": "revision-required"
+      "status": "draft-created"
     },
     {
       "id": "bonin-tiger-beetle",
@@ -127,7 +127,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakokanahebi.html",
       "rank": "EN",
       "year": 2026,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "yaku-gecko",
@@ -147,7 +147,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/miyakotanago.html",
       "rank": "CR",
       "year": 2020,
-      "status": "planned"
+      "status": "revision-required"
     },
     {
       "id": "sharp-diving-beetle",
@@ -157,7 +157,7 @@ export const premiumVolume = {
       "source": "https://www.pref.kyoto.jp/kankyo/rdb/bio/db/ins0013.html",
       "rank": "CR",
       "year": 2020,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "coastal-violet",
@@ -177,7 +177,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/kitadakeso.html",
       "rank": "VU",
       "year": 2025,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "bonin-melastome",
@@ -187,7 +187,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/muninnobotan.html",
       "rank": "CR",
       "year": 2025,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "hanashinobu",
@@ -197,7 +197,7 @@ export const premiumVolume = {
       "source": "https://www.env.go.jp/nature/kisho/hogozoushoku/hanashinobu.html",
       "rank": "CR",
       "year": 2025,
-      "status": "planned"
+      "status": "draft-created"
     },
     {
       "id": "tsukumo-pasque-flower",
@@ -207,7 +207,7 @@ export const premiumVolume = {
       "source": "https://ikilog.biodic.go.jp/rl_rdb/c/821.html",
       "rank": "EN",
       "year": 2025,
-      "status": "planned"
+      "status": "draft-created"
     }
   ]
 };

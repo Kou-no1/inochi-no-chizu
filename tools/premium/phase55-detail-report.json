@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "sourceArchiveSHA256": "3ea08d31a81ccd3f01b9ecb113cdc47d9a609b6cb4eefde391d282043a1a3fa1",
+  "artifact": {
+    "file": "inochi_phase55_detail_collection.zip",
+    "bytes": 16929392,
+    "sha256": "644ea00b05b5cccb3691c9db2c6d955dc57bbeffd802687c313e2d4d79a0cead"
+  },
+  "species": 3,
+  "wholeViews": 3,
+  "nativeCropViews": 9,
+  "dedicatedViews": 1,
+  "parts": 14,
+  "missions": 6,
+  "quiz": 9,
+  "views": [
+    {
+      "id": "sharp-diving-beetle",
+      "nativePpis": [
+        309,
+        472,
+        401,
+        507
+      ],
+      "dedicatedPpis": [
+        309
+      ]
+    },
+    {
+      "id": "amami-rabbit",
+      "nativePpis": [
+        309,
+        420,
+        383,
+        525
+      ]
+    },
+    {
+      "id": "bonin-melastome",
+      "nativePpis": [
+        436,
+        477,
+        350,
+        578
+      ]
+    }
+  ],
+  "validation": {
+    "actualFiles": "ZIP CRC, file hashes, 12 native images pixel equality, dedicated PNG byte equality",
+    "browser": "offline set_content per page, all 13 view switches, 14 labels, 9 quizzes, missions, 5 widths per species; no page errors or HTTP(S) requests",
+    "navigation": "index and links inspected; direct file navigation not tested in this environment",
+    "visual": "dedicated desktop and plant mobile inspected"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}

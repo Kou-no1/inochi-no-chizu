@@ -5,11 +5,19 @@ on:
     paths:
       - 'tools/premium/**'
       - 'data.mjs'
+      - 'worksheet-links.mjs'
+      - 'educator-data.mjs'
+      - 'local-media.mjs'
+      - 'assets/photos/**'
       - '.github/workflows/validate-premium.yml'
   pull_request:
     paths:
       - 'tools/premium/**'
       - 'data.mjs'
+      - 'worksheet-links.mjs'
+      - 'educator-data.mjs'
+      - 'local-media.mjs'
+      - 'assets/photos/**'
       - '.github/workflows/validate-premium.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +32,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r tools/premium/requirements.txt
+      - name: Refresh Ubuntu package indexes
+        run: sudo apt-get update -o Acquire::Retries=3
       - run: python -m playwright install --with-deps chromium
-      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - run: sudo apt-get install -y fonts-noto-cjk ffmpeg
       - run: python -m unittest discover -s tools/premium -p 'test_*.py'

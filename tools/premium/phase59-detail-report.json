@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "sourceArchiveSHA256": "3ea08d31a81ccd3f01b9ecb113cdc47d9a609b6cb4eefde391d282043a1a3fa1",
+  "priorArchiveSHA256": "d8cbe482a7aa29508dfb5a12e2ba8eb07b76701f6433b61fd99cc6e77c9c02f2",
+  "artifact": {
+    "file": "inochi_phase59_detail_collection.zip",
+    "bytes": 75948940,
+    "sha256": "15db7d2a0da4838db222afd9d131d514315e0488760c5c2900ec6698f4b9c238",
+    "members": 17
+  },
+  "species": 14,
+  "wholeViews": 14,
+  "nativeCropViews": 42,
+  "dedicatedViews": 4,
+  "parts": 58,
+  "missions": 28,
+  "quiz": 42,
+  "dedicatedNew": {
+    "speciesId": "amami-rabbit",
+    "id": "rabbit-head-original",
+    "title": "頭部・専用原画",
+    "file": "rabbit-head-original.png",
+    "sha256": "1458e6c6525fd349de93797770499263f549ddd19c77202d553130039af1a7ae",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "origin": "gpt-images",
+    "upscaled": false,
+    "scienceReview": "pending",
+    "rightsReview": "pending",
+    "points": {
+      "ear": [
+        1110,
+        190
+      ],
+      "eye": [
+        640,
+        480
+      ],
+      "fur": [
+        1190,
+        620
+      ]
+    },
+    "source": "awcc",
+    "note": "独立生成したアマミノクロウサギの頭部候補。耳・目・体毛を観察する。耳介と眼の相対的な大きさ、鼻面、毛色と毛の質は独立審査前。実物の拡大写真ではない。",
+    "bytes": 3167116,
+    "placementPpi": 309
+  },
+  "rejectedOutputs": [
+    {
+      "id": "phase59-rabbit-paw-layout",
+      "intendedSpecies": [
+        "amami-rabbit"
+      ],
+      "sha256": "5e2750713956d92b4a508653deebac5c8948172eff57d3c686f090aa6220a216",
+      "bytes": 2878273,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "アマミノクロウサギの前脚ではなく、甲虫の文字入り誌面",
+        "部位・倍率・評価等は未確認"
+      ]
+    },
+    {
+      "id": "phase59-melastome-leaf-layout",
+      "intendedSpecies": [
+        "bonin-melastome"
+      ],
+      "sha256": "58d0edc13450fa94724d9041a5010747f20579c1c4df87260f6dec88c3de3537",
+      "bytes": 2823399,
+      "nativePixels": [
+        1536,
+        1024
+      ],
+      "status": "revision-required",
+      "issues": [
+        "ムニンノボタンの葉ではなく、甲虫の文字入り誌面",
+        "部位・倍率・評価等は未確認"
+      ]
+    }
+  ],
+  "validation": {
+    "actualFiles": "Source ZIP hashes matched; all 59 existing embedded image byte strings unchanged, all 56 native views exact RGB crop equality, all four dedicated digests verified, new independent PNG exact byte equality, all 17 ZIP members CRC and SHA-256 checked",
+    "browser": "Offline Chromium set_content on all 14 species; thumbnail kinds and a crop switch, five viewport widths per species. Full 12-view, ten-part, four-mission, six-quiz interaction checks on beetle and rabbit, including linked dedicated image transitions preserving selected part and hotspot selection. Both browser runs completed; zero JS page errors and zero HTTP(S) requests.",
+    "visual": "Rabbit desktop and mobile screenshots inspected",
+    "navigation": "Direct file-to-file navigation and physical devices not tested.",
+    "resolution": "PPI placement calculation, not measured print resolution"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}

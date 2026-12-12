@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "species": 14,
+  "wholeViews": 14,
+  "nativeCropViews": 42,
+  "dedicatedViews": 9,
+  "parts": 58,
+  "missions": 28,
+  "quiz": 42,
+  "comparisonPairs": 8,
+  "habitatInquiries": 8,
+  "dedicatedNew": {
+    "speciesId": "japanese-ptarmigan",
+    "id": "ptarmigan-plumage-original",
+    "title": "冬羽と尾・専用原画",
+    "file": "ptarmigan-plumage-original.png",
+    "sha256": "9ee95811e8a6d417fa1359aa563c9394a491d056fb700db4ff05546b4cddd71e",
+    "nativePixels": [
+      1536,
+      1024
+    ],
+    "origin": "gpt-images",
+    "upscaled": false,
+    "scienceReview": "pending",
+    "rightsReview": "pending",
+    "points": {
+      "feather": [
+        1060,
+        630
+      ]
+    },
+    "source": "rdb",
+    "note": "白い羽と黒い尾羽を観察する独立生成候補。尾羽の本数・配列・露出、白い羽の重なり、種固有の冬羽の形態は独立審査前。実物写真、種同定、実寸測定に使用しない。",
+    "bytes": 2710488,
+    "placementPpi": 309
+  },
+  "artifact": {
+    "file": "inochi_phase68_private_detail_candidates.zip",
+    "bytes": 14641841,
+    "sha256": "2ec411c1b07a056c25c599d4944b1fc42b9a505fe7116a8f8974e037692b32d0",
+    "members": 7
+  },
+  "verifiedPrivatePackFiles": 5,
+  "missingDedicatedFiles": [
+    "elytra-original.png",
+    "head-original.png",
+    "rabbit-head-original.png",
+    "swim-original.png"
+  ],
+  "validation": {
+    "actualFiles": "All five PNGs decoded, native dimensions and SHA-256 verified; previous four original byte streams preserved; new archive CRC and all original member byte equality checked locally.",
+    "collection": "Older four dedicated originals and whole-original ZIP unavailable; full collection not rebuilt.",
+    "browser": "fixture regression configured; actual-art browser checks pending",
+    "review": "tail feather arrangement and winter plumage require independent review; draft only"
+  },
+  "review": {
+    "science": "pending",
+    "rights": "pending",
+    "physicalPrint": "pending",
+    "publication": "pending"
+  }
+}

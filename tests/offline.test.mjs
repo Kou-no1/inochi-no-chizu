@@ -22,3 +22,31 @@ test("service worker precaches only card images; zoom fetches, explicit save, in
  r=await message("PHOTO_CLEAR");assert.equal(r[0].zooms.length,0);assert.equal(r[0].cards.length,paths.length/2);
  assert.equal(await get("https://evil.example/img.webp"),null);
 });
+
+test("v19/v20 to v21 shell upgrade preserves the matching saved zoom cache and isolates runtime files",async()=>{
+ const scope="https://example.test/atlas/",abs=p=>new URL(typeof p==="string"?p:p.url,scope).href;
+ const current=source.match(/const CACHE="([^"]+)";/)[1];
+ assert.match(current,/^inochi-no-chizu-shell-v21-[a-f0-9]{12}$/);
+ const revision=current.split("-").at(-1),legacy="inochi-no-chizu-shell-v19-"+revision,legacyZoom=legacy+"-zoom",obsoleteZoom="inochi-no-chizu-shell-v19-000000000000-zoom";
+ const zoom=paths.find(p=>p.endsWith("-zoom.webp")),card=paths.find(p=>p.endsWith("-card.webp"));
+ const response=tag=>({tag,ok:true,type:"basic",headers:{get:()=>"image/webp"},clone:()=>response(tag)});
+ const stores=new Map([[legacy,new Map([[abs("./app.mjs"),response("old-shell")]])],["inochi-no-chizu-shell-v20-"+revision,new Map()],[legacyZoom,new Map([[abs(zoom),response("saved-zoom")]])],[obsoleteZoom,new Map([[abs(zoom),response("stale-photo")]])],["unrelated-cache",new Map()]]);
+ const handlers={};let fetches=0,claimed=false;
+ const caches={async open(n){if(!stores.has(n))stores.set(n,new Map());const m=stores.get(n);return {async addAll(ps){for(const p of ps)m.set(abs(p),response("new-shell"));},async match(p){return m.get(abs(p));},async put(p,r){m.set(abs(p),r);}};},async keys(){return [...stores.keys()];},async delete(n){return stores.delete(n);}};
+ const self={registration:{scope},addEventListener(k,f){handlers[k]=f;},skipWaiting:async()=>{},clients:{claim:async()=>{claimed=true;}}};
+ vm.runInNewContext(source,{self,caches,URL,Response:{error:()=>({ok:false})},fetch:async()=>{fetches++;return response("network");}});
+ const lifecycle=async k=>{let task;handlers[k]({waitUntil(p){task=p;}});await task;};
+ await lifecycle("install");assert.equal(stores.get(legacy).get(abs("./app.mjs")).tag,"old-shell");
+ await lifecycle("activate");assert.ok(claimed);assert.equal(stores.has(legacy),false);assert.equal(stores.has("inochi-no-chizu-shell-v20-"+revision),false);assert.equal(stores.has(obsoleteZoom),false);assert.ok(stores.has(legacyZoom));assert.ok(stores.has("unrelated-cache"));
+ const get=async(p,mode="cors")=>{let task;handlers.fetch({request:{url:abs(p),method:"GET",mode},respondWith(p){task=p;}});return task?await task:null;};
+ assert.equal((await get("./app.mjs")).tag,"new-shell");
+ assert.equal((await get("./navigation.mjs")).tag,"new-shell");
+ assert.equal((await get(card)).tag,"new-shell");
+ assert.equal((await get(zoom)).tag,"saved-zoom");
+ assert.equal((await get("./?launch=1","navigate")).tag,"new-shell");
+ assert.equal(await get("./docs/phase-79.md"),null);
+ assert.equal(await get("./tools/premium/phase79-real-art-proof-report.json","navigate"),null);
+ assert.equal(fetches,0);
+ let task,result;handlers.message({data:{type:"PHOTO_CLEAR"},ports:[{postMessage:m=>result=m}],waitUntil(p){task=p;}});await task;
+ assert.equal(result.zooms.length,0);assert.equal(result.cards.length,paths.length/2);
+});

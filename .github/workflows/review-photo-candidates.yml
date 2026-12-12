@@ -1,0 +1,28 @@
+name: Review reference photo candidates
+on:
+  pull_request:
+    paths:
+      - 'tools/photo-candidates-phase87.json'
+      - 'tools/review-photo-candidates.py'
+      - 'tools/test_photo_candidates.py'
+      - '.github/workflows/review-photo-candidates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow
+      - run: python -m unittest discover -s tools -p test_photo_candidates.py
+      - run: python tools/review-photo-candidates.py --out "$RUNNER_TEMP/inochi-photo-review"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase87-reference-photo-review
+          path: ${{ runner.temp }}/inochi-photo-review/
+          retention-days: 7
