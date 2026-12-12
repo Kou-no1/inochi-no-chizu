@@ -101,6 +101,41 @@ try{
  assert.match(await page.locator(".size-mission .feedback").innerText(),/合っています/);
  await page.locator("[data-size-extinct]").click();assert.match(await page.locator("#content article h2").innerText(),/マンモス/);
  console.log("PASS: four numeric comparisons, units and evidence types, keyboard, retry, four widths, gallery handoff.");
+
+ await page.locator('[data-mode="anatomy"]').click();
+ assert.equal(await page.locator("[data-anatomy-lesson]").count(),4);assert.equal(await page.locator(".anatomy-part").count(),3);
+ assert.match(await page.locator(".anatomy-progress").innerText(),/0 \/ 3/);
+ await page.locator('[data-anatomy-part="tusks"]').click();
+ assert.match(await page.locator(".anatomy-progress").innerText(),/1 \/ 3/);
+ assert.equal(await page.locator('[data-anatomy-part="tusks"]').getAttribute("aria-pressed"),"true");
+ await page.locator('[data-anatomy-answer="0"]').click();assert.match(await page.locator(".anatomy-mission .feedback").innerText(),/もう一度/);
+ await page.locator('[data-anatomy-answer="1"]').click();assert.match(await page.locator(".anatomy-mission .feedback").innerText(),/合っています/);
+ await page.locator('[data-anatomy-lesson="saber-cat"]').click();
+ assert.match(await page.locator(".anatomy-progress").innerText(),/0 \/ 3/);
+ assert.match(await page.locator(".anatomy-part").last().innerText(),/毛色や模様/);
+ await page.locator("[data-anatomy-size]").click();
+ assert.match(await page.locator(".size-chart h2").innerText(),/スミロドンとトラ/);
+ await page.locator('[data-mode="anatomy"]').click();
+ await page.locator('[data-anatomy-lesson="marsupial"]').click();
+ assert.match(await page.locator(".anatomy-part").nth(1).innerText(),/研究結果の違い/);
+ assert.equal(await page.locator(".anatomy-part").nth(1).locator(".sources a").count(),2);
+ assert.equal(await page.locator("[data-anatomy-size]").count(),0);
+ await page.locator('[data-anatomy-lesson="dodo"]').click();
+ assert.match(await page.locator(".anatomy-part").nth(1).innerText(),/ミノバト/);
+ assert.match(await page.locator(".anatomy-part").first().innerText(),/採用していない/);
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"anatomy overflow "+width);
+  for(const button of await page.locator("[data-anatomy-lesson],[data-anatomy-part]").all()){const box=await button.boundingBox();assert.ok(box.width>=48&&box.height>=48);}
+  if(width===390||width===1440)await page.screenshot({path:"phase106-preview-screenshots/anatomy-"+width+".png",fullPage:true});
+ }
+ await page.locator('[data-anatomy-lesson="elephant"]').focus();await page.keyboard.press("Enter");
+ assert.equal(await page.locator('[data-anatomy-lesson="elephant"]').evaluate(el=>el===document.activeElement),true);
+ assert.match(await page.locator(".anatomy-progress").innerText(),/1 \/ 3/);
+ assert.match(await page.locator(".anatomy-mission .feedback").innerText(),/合っています/);
+ await page.locator('[data-anatomy-part="tusks"]').click();assert.match(await page.locator(".anatomy-progress").innerText(),/0 \/ 3/);
+ await page.locator("[data-anatomy-extinct]").click();assert.match(await page.locator("#content article h2").innerText(),/マンモス/);
+ console.log("PASS: four anatomy comparisons, twelve evidence cards, different research results, reversible reading checks, quiz retry, size/gallery handoff and four widths.");
  assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)])),before);
  assert.deepEqual(errors,[]);console.log("PASS: eight taxa, separated historical/palaeontological timeline, media gates, evidence quiz, four widths, no atlas writes.");
 }finally{await browser.close();}

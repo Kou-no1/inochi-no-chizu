@@ -63,3 +63,23 @@
 .legend-point{display:inline-block;width:12px;height:12px;border-radius:50%;background:#dcebd8;border:1px solid #102233;outline:1px solid #dcebd8}
 .legend-point.mean{transform:rotate(45deg)}
 @media(max-width:480px){.size-lessons{grid-template-columns:1fr}.size-row{padding:10px 12px}.size-axis{margin:0 12px;font-size:.75rem}.size-number strong{font-size:1.3rem}}
+
+/* Phase108b: readable source comparisons with no fabricated anatomical art. */
+.anatomy-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.anatomy-lessons button{min-height:72px;display:grid;gap:4px;align-content:center;min-width:0;overflow-wrap:anywhere}
+.anatomy-lessons small{font-size:.88rem;font-weight:500;line-height:1.4}
+.anatomy-study{min-width:0;gap:12px}
+.anatomy-progress{color:#f0cd8b;font-weight:750}
+.anatomy-parts{display:grid;gap:12px;min-width:0}
+.anatomy-part{padding:14px;border:1px solid #8293a1;border-radius:10px;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.anatomy-heading{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.anatomy-heading h3{font-size:1.2rem}
+.anatomy-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.anatomy-pair>div{background:#102233;border:1px solid #647485;border-radius:8px;padding:12px;display:grid;gap:6px;min-width:0}
+.anatomy-pair strong{font-size:1.08rem}
+.anatomy-pair p,.anatomy-evidence p{line-height:1.65}
+.anatomy-evidence{display:grid;gap:6px;border-top:1px solid #647485;padding-top:10px}
+.anatomy-evidence h4{font-size:1rem;margin:4px 0 0}
+.anatomy-evidence .sources,.anatomy-mission .sources{font-size:.9rem;margin:4px 0;overflow-wrap:anywhere}
+.anatomy-part>button{min-height:48px;justify-self:start}
+@media(max-width:560px){.anatomy-pair,.anatomy-lessons{grid-template-columns:1fr}.anatomy-part{padding:10px}.anatomy-pair>div{padding:10px}.anatomy-part>button{width:100%}}
