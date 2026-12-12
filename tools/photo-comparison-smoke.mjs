@@ -70,6 +70,37 @@ export async function verifyPhotoComparison(page,context,root){
   }
   if(width===390||width===1440){await page.locator("#photo-comparison").scrollIntoViewIfNeeded();await page.screenshot({path:width===390?"photo-comparison-mobile.png":"photo-comparison-desktop.png",animations:"disabled"});}
  }
+
+ // Phase103a: use the actual comparison saved by the browser, not a mock storage.
+ const allBefore=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
+ await page.goto(root+"#backup",{waitUntil:"domcontentloaded"});
+ await page.locator("[data-backup-full-download]").waitFor();
+ const [fullDownload]=await Promise.all([page.waitForEvent("download"),page.locator("[data-backup-full-download]").click()]);
+ const fullRaw=await readFile(await fullDownload.path(),"utf8"),full=JSON.parse(fullRaw);
+ assert.equal(full.schemaVersion,2);assert.equal(full.records.length,8);
+ assert.equal(full.records.find(r=>r.key===key).raw,allBefore[key]);
+ await page.locator("#backup-file").setInputFiles({name:"full.json",mimeType:"application/json",buffer:Buffer.from(fullRaw)});
+ await page.locator(".backup-preview details summary").click();
+ assert.match(await page.locator(".backup-preview details").innerText(),/端末に残す新しいメモ/);
+ const old=structuredClone(doc),p=old.pairs[0],ref=p.photos[0],hash=ref.zoom.sha256==="f".repeat(64)?"0".repeat(64):"f".repeat(64);
+ ref.zoom.sha256=hash;old.dataset.find(x=>x.id===ref.id).sha256=hash;p.key=JSON.stringify(p.photos.map(x=>[x.id,x.zoom.sha256]));
+ const oldRaw="  "+JSON.stringify(old)+"  ",archive=structuredClone(full);archive.records.find(r=>r.key===key).raw=oldRaw;
+ await page.locator("#backup-file").setInputFiles({name:"old.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(archive))});
+ await page.waitForFunction(()=>document.querySelector(".backup-preview")?.textContent.includes("旧写真・資料の記録"));
+ await page.locator(".backup-preview details summary").click();
+ assert.ok((await page.locator(".backup-preview .journal-record").innerText()).includes(memo));
+ assert.equal(await page.locator(".backup-preview script").count(),0);
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"backup preview overflow "+width);
+  if(width===390)await page.screenshot({path:"comparison-backup-mobile.png",animations:"disabled"});
+ }
+ const [recovered]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"元の比較メモJSONを取り出す"}).click()]);
+ assert.equal(await readFile(await recovered.path(),"utf8"),oldRaw);
+ assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),allBefore);
+ await page.goto(root+"#compare/observe",{waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready();
+ assert.equal(await page.locator("#photo-compare-memo").inputValue(),current);
+ console.log("PASS: full eight-key backup, old image-hash preview, exact JSON recovery, no storage writes, four viewport widths.");
  await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready();
  assert.equal(await page.locator("#photo-compare-memo").inputValue(),current);
  assert.deepEqual(await page.evaluate(k=>Object.fromEntries(Object.keys(localStorage).filter(x=>x!==k).sort().map(x=>[x,localStorage.getItem(x)])),key),existing,"other learning records unchanged");

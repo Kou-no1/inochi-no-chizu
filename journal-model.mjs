@@ -1,3 +1,4 @@
+import {PHOTO_COMPARISON_KEY,PHOTO_COMPARISON_FORMAT,PHOTO_COMPARISON_MAX_BYTES,PHOTO_COMPARISON_MAX_MEMO,PHOTO_COMPARISON_MAX_PAIRS,parsePhotoComparison} from "./photo-comparison-model.mjs";
 import {species} from "./data.mjs";
 export const JOURNAL_KEY="inochi-inquiry-journal-v1";
 export const MAX_RECORDS=200;
@@ -83,4 +84,88 @@ export function inspectBackup(text){
   rows.push({key:r.key,label:backupKeys.find(([k])=>k===r.key)[1],state,bytes:r.raw===null?0:new TextEncoder().encode(r.raw).length});
  }
  return {createdAt:b.createdAt,rows,stored:rows.filter(r=>r.state!=="未保存").length,warnings:rows.filter(r=>["形式要確認","版の確認が必要"].includes(r.state)).length};
+}
+
+/** Phase103a: read-only archive; an old photograph is never silently rebound to a new one. */
+export const extendedBackupKeys=Object.freeze([...backupKeys,Object.freeze([PHOTO_COMPARISON_KEY,"写真比較研究室のメモ"])]);
+const ownKeys=(value,keys)=>value!==null&&typeof value==="object"&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
+const archiveHash=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
+const archiveId=x=>typeof x==="string"&&idPattern.test(x);
+const nonempty=(x,n=2000)=>str(x,n)&&x.trim().length>0;
+const utf8Length=x=>new TextEncoder().encode(x).length;
+const requireArchive=(condition)=>{if(!condition)throw Error("invalid comparison archive");};
+function archivedVariant(v,id,kind){
+ return ownKeys(v,["path","sha256","width","height","bytes"])&&v.path==="./assets/photos/"+id+"-"+kind+".webp"&&archiveHash(v.sha256)&&[v.width,v.height,v.bytes].every(n=>Number.isSafeInteger(n)&&n>0);
+}
+function archivedReference(p,dataset){
+ return ownKeys(p,["id","name","subject","kind","author","license","licenseUrl","source","changes","card","zoom"])&&archiveId(p.id)&&[p.name,p.subject,p.kind,p.author,p.license,p.changes].every(x=>nonempty(x))&&httpsText(p.source)&&httpsText(p.licenseUrl)&&archivedVariant(p.card,p.id,"card")&&archivedVariant(p.zoom,p.id,"zoom")&&dataset.get(p.id)===p.zoom.sha256;
+}
+// This validates the internal structure only. Imported names, metadata and notes
+// are untrusted historical claims, never verified current catalog information.
+function historicalComparison(raw){
+ requireArchive(typeof raw==="string"&&utf8Length(raw)<=PHOTO_COMPARISON_MAX_BYTES);
+ const v=JSON.parse(raw);
+ requireArchive(ownKeys(v,["format","schemaVersion","dataset","selection","pairs"])&&v.format===PHOTO_COMPARISON_FORMAT&&v.schemaVersion===1&&Array.isArray(v.dataset)&&v.dataset.length>0&&v.dataset.length<=10000);
+ const dataset=new Map();let previous="";
+ for(const e of v.dataset){
+  requireArchive(ownKeys(e,["id","sha256"])&&archiveId(e.id)&&e.id>previous&&archiveHash(e.sha256));
+  previous=e.id;dataset.set(e.id,e.sha256);
+ }
+ const s=v.selection;
+ requireArchive(ownKeys(s,["leftId","rightId","leftZoom","rightZoom","linked"])&&dataset.has(s.leftId)&&dataset.has(s.rightId)&&s.leftId!==s.rightId&&[1,2,4].includes(s.leftZoom)&&[1,2,4].includes(s.rightZoom)&&typeof s.linked==="boolean"&&(!s.linked||s.leftZoom===s.rightZoom));
+ requireArchive(Array.isArray(v.pairs)&&v.pairs.length<=PHOTO_COMPARISON_MAX_PAIRS);
+ const seen=new Set();
+ for(const p of v.pairs){
+  requireArchive(ownKeys(p,["key","photos","memo"])&&Array.isArray(p.photos)&&p.photos.length===2&&p.photos.every(ref=>archivedReference(ref,dataset))&&p.photos[0].id<p.photos[1].id);
+  const key=JSON.stringify(p.photos.map(ref=>[ref.id,ref.zoom.sha256]));
+  requireArchive(p.key===key&&!seen.has(key)&&typeof p.memo==="string"&&p.memo.length>0&&p.memo.length<=PHOTO_COMPARISON_MAX_MEMO);
+  seen.add(key);
+ }
+ return v;
+}
+const previewNotes=pairs=>pairs.map(p=>({names:p.photos.map(ref=>ref.name),memo:p.memo}));
+export function inspectComparisonArchive(raw){
+ if(raw===null)return {status:"empty",notes:[]};
+ try{
+  const v=parsePhotoComparison(raw);
+  return {status:"current",notes:previewNotes(v.pairs)};
+ }catch{
+  try{return {status:"historical",notes:previewNotes(historicalComparison(raw).pairs)};}
+  catch{return {status:"unreadable",notes:[]};}
+ }
+}
+function extendedEnvelope(text){
+ if(typeof text!=="string"||utf8Length(text)>BACKUP_LIMIT)throw Error("backup too large");
+ const b=JSON.parse(text);
+ if(!ownKeys(b,["format","schemaVersion","createdAt","records"])||b.format!=="inochi-learning-backup"||b.schemaVersion!==2||!dateOK(b.createdAt)||!Array.isArray(b.records)||b.records.length!==extendedBackupKeys.length)throw Error("unsupported extended backup format");
+ const known=new Set(extendedBackupKeys.map(([key])=>key)),seen=new Set();
+ for(const r of b.records){
+  if(!ownKeys(r,["key","raw"])||!known.has(r.key)||seen.has(r.key)||(r.raw!==null&&typeof r.raw!=="string"))throw Error("invalid extended backup record");
+  seen.add(r.key);
+ }
+ return b;
+}
+export function snapshotBackupWithComparison(storage,createdAt){
+ const b=JSON.parse(snapshotBackup(storage,createdAt));
+ const raw=storage.getItem(PHOTO_COMPARISON_KEY);
+ if(raw!==null&&raw!==undefined&&typeof raw!=="string")throw Error("invalid storage value");
+ b.schemaVersion=2;b.records.push({key:PHOTO_COMPARISON_KEY,raw:raw??null});
+ const result=JSON.stringify(b,null,2);
+ if(utf8Length(result)>BACKUP_LIMIT)throw Error("backup exceeds limit");
+ return result;
+}
+export function inspectExtendedBackup(text){
+ if(typeof text!=="string"||utf8Length(text)>BACKUP_LIMIT)throw Error("backup too large");
+ const header=JSON.parse(text);
+ if(header?.schemaVersion===1)return {...inspectBackup(text),schemaVersion:1,comparison:{status:"not-included",notes:[]}};
+ const b=extendedEnvelope(text),record=b.records.find(r=>r.key===PHOTO_COMPARISON_KEY);
+ const legacy=inspectBackup(JSON.stringify({...b,schemaVersion:1,records:b.records.filter(r=>r.key!==PHOTO_COMPARISON_KEY)}));
+ const comparison=inspectComparisonArchive(record.raw);
+ const states={empty:"未保存",current:"現行写真と照合済み",historical:"旧写真・資料の記録（照合未完了）",unreadable:"形式要確認"};
+ return {schemaVersion:2,createdAt:legacy.createdAt,rows:[...legacy.rows,{key:PHOTO_COMPARISON_KEY,label:"写真比較研究室のメモ",state:states[comparison.status],bytes:record.raw===null?0:utf8Length(record.raw)}],stored:legacy.stored+(record.raw===null?0:1),warnings:legacy.warnings+(["historical","unreadable"].includes(comparison.status)?1:0),comparison};
+}
+// Exact raw extraction only. Never calls a storage setter or repairs input.
+export function extractComparisonBackup(text){
+ const b=extendedEnvelope(text);
+ return b.records.find(r=>r.key===PHOTO_COMPARISON_KEY).raw;
 }
