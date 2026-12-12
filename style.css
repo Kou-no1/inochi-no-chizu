@@ -482,3 +482,25 @@ body #nav button:focus-visible{outline:3px solid #946920;outline-offset:1px}
  .comparison-sheet-credit{font-size:6.8pt;line-height:1.22;gap:.5mm;display:grid!important}
  .photo-observation-checks{display:none!important}
 }
+
+/* Phase105 print QA: avoid global footer spacing and grid fragmentation in print. */
+@media print{
+ body:has(#main>.comparison-sheet) #main{height:auto!important;overflow:visible!important}
+ .comparison-sheet{display:block!important;line-height:1.28;width:190mm;min-height:0;overflow:visible;break-inside:auto}
+ .comparison-sheet>*{margin:0 0 2mm}
+ .comparison-sheet>footer.comparison-sheet-credit{display:block!important;margin:0;padding:1.5mm 0 0;text-align:left;color:#171717;background:#fff;line-height:1.18;border-top:1px solid #555;break-inside:avoid}
+ .comparison-sheet>footer.comparison-sheet-credit p{margin:0 0 .6mm}
+ .comparison-sheet-photos{break-inside:avoid}
+ .comparison-sheet-photos figure{margin:0;padding:1mm;break-inside:avoid}
+ .comparison-sheet-photos h3{line-height:1.15}
+ .comparison-sheet-header{padding-bottom:1mm}
+ .comparison-sheet-header h2{line-height:1.2;margin:1mm 0}
+ .comparison-sheet-check{break-inside:avoid}
+ .comparison-sheet-check h3,.comparison-sheet-stages h3{line-height:1.2;margin:0 0 .5mm}
+ .comparison-sheet-check th,.comparison-sheet-check td{line-height:1.22;padding:.7mm 1mm}
+ .comparison-sheet-stages{display:block}
+ .comparison-sheet-stages section{margin-bottom:1.2mm;padding:1mm;break-inside:avoid}
+ .comparison-sheet-stages section:last-child{margin-bottom:0}
+ .comparison-sheet-stages p{line-height:1.25}
+ .sheet-writing{min-height:12mm}
+}
