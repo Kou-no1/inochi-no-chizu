@@ -16,3 +16,22 @@
 .world-conservation{border-top:1px solid #647485;margin-top:5px;padding-top:14px;display:grid;gap:8px}
 .world-conservation .button{justify-self:start}
 @media(max-width:480px){.world-regions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.world-regions button{padding:9px;min-height:92px}.world-regions button strong{font-size:.95rem}.world-era button{flex-basis:125px}}
+
+/* Phase107b: present-day reference map; region entry controls are not pins. */
+.world-map{margin:0;display:grid;gap:8px;min-width:0}
+.world-map figcaption{display:grid;gap:4px}
+.world-map-scroll{width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #8293a1;border-radius:12px;background:#101d2b;scrollbar-color:#c6ab78 #17283b}
+.world-map-scroll:focus-visible{outline:3px solid #ffdf98;outline-offset:3px}
+.world-map-stage{position:relative;min-width:720px;width:100%;aspect-ratio:2/1;isolation:isolate;background:linear-gradient(180deg,#142e48,#1c3a52)}
+.world-map-land{display:block;width:100%;height:100%}
+.world-map-graticule{fill:none;stroke:#b2cedc;stroke-width:.55;opacity:.22}
+.world-map-outlines{fill:#788c83;stroke:#c1d0c3;stroke-width:.35;stroke-linejoin:round}
+.world-map-marker{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;min-height:48px;padding:2px;display:grid;place-content:center;justify-items:center;gap:0;background:#172b3b;color:#fff;border:2px solid #e9d8aa;border-radius:50%;line-height:1.1;box-shadow:0 2px 5px #0008;z-index:1;text-align:center;touch-action:manipulation}
+.world-map-marker .map-index{font-size:1.05rem;font-weight:900}
+.world-map-marker small{font-size:.75rem;font-weight:700}
+.world-map-marker[data-count="0"]{border-style:dashed;background:#293a47;color:#dbe4e8}
+.world-map-marker[aria-pressed=true]{border:3px solid #fff;background:#efca82;color:#101d2b;z-index:2;box-shadow:0 0 0 3px #101d2b}
+.world-map-marker:focus-visible{outline:3px solid #ffdf98;outline-offset:2px;z-index:3}
+.world-map-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:.88rem;color:#cdd9e2}
+.world-map-credit{font-size:.84rem;color:#c1d0d9;overflow-wrap:anywhere}
+@media(forced-colors:active){.world-map-marker{forced-color-adjust:auto}.world-map-marker[aria-pressed=true]{border:3px double Highlight}}
