@@ -149,18 +149,31 @@ async function upgrade(){
   },{zoomPath,missingPath});
   serving=candidate;
   await page.evaluate(async()=>{await (await navigator.serviceWorker.ready).update()});
-  await page.waitForFunction(async old=>{
-   const reg=await navigator.serviceWorker.getRegistration(),controller=navigator.serviceWorker.controller;
-   if(!window.phase101ControllerChanged||controller?.state!=="activated"||!reg||reg.installing||reg.waiting||reg.active!==controller)return false;
-   const status=await new Promise(resolve=>{
-    const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(null);},1000);
-    channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};
-    try{controller.postMessage({type:"SHELL_VERSION"},[channel.port2]);}catch{clearTimeout(timer);channel.port1.close();resolve(null);}
-   });
-   if(status?.type!=="shell-version"||!/^inochi-no-chizu-shell-v23-[a-f0-9]{12}$/.test(status.cache)||status.complete!==true)return false;
-   const names=await caches.keys();
-   return navigator.serviceWorker.controller===controller&&names.includes(status.cache)&&!names.includes(old.shell);
-  },old,{timeout:60000});
+  // Await the boolean in Node on each attempt. Do not use a truthy Promise
+  // or an unresolved JSHandle as proof of asynchronous lifecycle completion.
+  const deadline=Date.now()+90000;
+  let lastStatus=null,activated=false,attempts=0;
+  while(Date.now()<deadline){
+   lastStatus=await page.evaluate(async old=>{
+    const reg=await navigator.serviceWorker.getRegistration(),controller=navigator.serviceWorker.controller;
+    const base={changed:window.phase101ControllerChanged===true,controllerState:controller?.state??null,installing:reg?.installing?.state??null,waiting:reg?.waiting?.state??null,activeMatches:!!controller&&reg?.active===controller};
+    if(!base.changed||base.controllerState!=="activated"||!reg||reg.installing||reg.waiting||!base.activeMatches)return {...base,ready:false};
+    const status=await new Promise(resolve=>{
+     const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(null);},1500);
+     channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};
+     try{controller.postMessage({type:"SHELL_VERSION"},[channel.port2]);}catch{clearTimeout(timer);channel.port1.close();resolve(null);}
+    });
+    const names=await caches.keys(),sameController=navigator.serviceWorker.controller===controller;
+    const ready=Boolean(status?.type==="shell-version"&&/^inochi-no-chizu-shell-v23-[a-f0-9]{12}$/.test(status.cache)&&status.complete===true&&sameController&&names.includes(status.cache)&&!names.includes(old.shell));
+    return {...base,status,names,sameController,ready};
+   },old);
+   attempts++;
+   if(lastStatus?.ready===true){activated=true;break;}
+   await new Promise(r=>setTimeout(r,250));
+  }
+  console.log("UPDATE_HANDSHAKE",JSON.stringify({attempts,activated,lastStatus}));
+  assert.equal(activated,true,"worker never completed activation: "+JSON.stringify(lastStatus));
+  assert.equal(lastStatus.status.complete,true,"controller must confirm a complete canonical shell");
   const after=await page.evaluate(async({old,zoomPath})=>{
    const names=await caches.keys(),z=await caches.open(old.zoom),r=await z.match(new URL(zoomPath,location.href).href);
    return {names,bytes:r?(await r.arrayBuffer()).byteLength:0,samePage:window.phase101PageToken==="same-page"&&performance.timeOrigin===old.timeOrigin};
