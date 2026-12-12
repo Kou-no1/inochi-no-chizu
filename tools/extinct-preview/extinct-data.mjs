@@ -1,5 +1,5 @@
 // S56 / Phase106a. Review-only source-based exhibit; not the live atlas.
-export const exhibitVersion="106a-review";
+export const exhibitVersion="106bc-review";
 export const extinctEntries=Object.freeze([
  {id:"extinct-dodo",name:"ドードー",scientific:"Raphus cucullatus",rank:"species",period:"historical",status:"museum-described-extinct",assessment:null,review:"source-checked-draft",region:"モーリシャス島（過去の分布）",summary:"飛べない鳥。残された骨や皮膚、当時の絵・記録から姿や暮らしを研究する。",records:[
   {kind:"last-accepted-sighting",year:1662,label:"広く採用されている最後の目撃記録",source:"oxford"},
@@ -33,21 +33,54 @@ export const extinctEntries=Object.freeze([
   {id:"nma-classroom",institution:"National Museum of Australia",title:"Extinction of thylacine (Digital Classroom)",url:"https://digital-classroom.nma.gov.au/defining-moments/extinction-thylacine"},
   {id:"am",institution:"Australian Museum",title:"Thylacine",url:"https://australian.museum/learn/australia-over-time/extinct-animals/the-thylacine/"}
  ],question:{prompt:"1936年の死亡記録と1986年の公式扱いの記述はどう違う？",choices:["同じ出来事を違う数字で書いている","個体の記録と評価・公表の記録は別","1986年までその個体が生きていた"],correct:1,explanation:"生き物の最後の確認記録と、人が絶滅を評価した時期は別。評価原典の確認も必要。",source:"nma-classroom"}}
+ ,{id:"extinct-japanese-wolf",name:"ニホンオオカミ",scientific:"Canis lupus hodophilax",rank:"subspecies",period:"historical",status:"museum-described-extinct",assessment:null,review:"source-checked-draft",region:"本州・四国・九州の森林（過去の分布）",summary:"日本列島にいたオオカミの分類群。剥製や骨格標本から体の特徴を調べる。",records:[
+  {kind:"last-confirmed-capture",year:1905,label:"国立科学博物館の解説にある最後の確かな捕獲例",source:"kahaku-skeleton"}
+ ],evidence:[{kind:"specimen",text:"国立科学博物館に剥製標本と実物骨格標本がある。",source:"kahaku-skeleton"},{kind:"specimen",text:"剥製標本の展示記録には過去の分布が記されている。",source:"kahaku-skin"}],factors:[{text:"この展示資料だけで絶滅の原因や各要因の寄与は確定できない。追加資料を確認する。",certainty:"原因の独立調査待ち",source:"kahaku-skeleton"}],uncertainty:"国立科学博物館は亜種名を掲載しているが、独立種とする説も紹介している。タイリクオオカミ全体が絶滅したことを意味しない。捕獲記録の年と最後の個体の死亡年も別。",sources:[
+  {id:"kahaku-skeleton",institution:"国立科学博物館",title:"ニホンオオカミ（実物骨格標本）",url:"https://db.kahaku.go.jp/exh/col_z1_01/1759498"},
+  {id:"kahaku-skin",institution:"国立科学博物館",title:"ニホンオオカミ（剥製）",url:"https://db.kahaku.go.jp/exh/col_z1_01/1747004"}
+ ],question:{prompt:"ニホンオオカミの確かな記録が1905年を最後に途絶えたことから、何が言える？",choices:["世界中のオオカミが絶滅した","最後の確かな捕獲例を説明できる","1905年に全個体の死亡を確認した"],correct:1,explanation:"対象は日本の分類群。捕獲記録と絶滅の実際の時期も区別する。",source:"kahaku-skeleton"}},
+ {id:"extinct-steller-sea-cow",name:"ステラーカイギュウ",scientific:"Hydrodamalis gigas",rank:"species",period:"historical",status:"museum-described-extinct",assessment:null,review:"source-checked-draft",region:"北太平洋・ベーリング海周辺（過去の分布）",summary:"大型の草食性海生哺乳類。現生のジュゴンやマナティーと同じ海牛類の仲間。",records:[
+  {kind:"extinction-reported",year:1768,label:"博物館解説に記される絶滅の年",source:"si-rib"},
+  {kind:"specimen-collection",year:1882,label:"脊椎骨標本の収集記録（生存個体の記録ではない）",source:"si-bone"}
+ ],evidence:[{kind:"specimen",text:"スミソニアンの教育資料に肋骨の断片がある。",source:"si-rib"},{kind:"specimen",text:"脊椎骨の部分骨格が収蔵されている。",source:"si-bone"}],factors:[{text:"肉・脂肪・皮などを目的とする捕獲が絶滅につながったと博物館が説明する。",certainty:"博物館資料に基づく説明",source:"si-rib"}],uncertainty:"1882年は骨を収集した年で、生存していた証拠ではない。1768年も資料上の絶滅時期であり、最後の個体の死亡を直接確認した記録とは区別する。",sources:[
+  {id:"si-rib",institution:"Smithsonian National Museum of Natural History",title:"Sea Cow, EO50863",url:"https://www.si.edu/object/sea-cow%3Anmnheducation_10020407"},
+  {id:"si-bone",institution:"Smithsonian National Museum of Natural History",title:"Hydrodamalis gigas, partial skeleton",url:"https://www.si.edu/object/hydrodamalis-gigas%3Anmnhvz_7274640"}
+ ],question:{prompt:"1882年に骨が集められたことは何を示す？",choices:["1882年まで生きていた","骨が収集されたという記録","すべての骨の年代が1882年"],correct:1,explanation:"標本の収集時期とその生き物が生きていた時期は別。",source:"si-bone"}},
+ {id:"extinct-woolly-mammoth",name:"ケナガマンモス",scientific:"Mammuthus primigenius",rank:"species",period:"palaeontological",status:"museum-described-extinct",assessment:null,review:"source-checked-draft",region:"ユーラシア北部・北アメリカ北部など（過去の広域分布）",summary:"ゾウの仲間。骨、歯、牙、保存された組織などの資料を組み合わせて研究する。",records:[
+  {kind:"dated-tissue-reported",yearsAgo:52000,approximate:true,label:"凍結乾燥した皮膚試料の推定年代",source:"nhm-dna"},
+  {kind:"population-end-reported",yearsAgo:10500,approximate:true,label:"大陸の集団が姿を消した時期（概略）",source:"nhm-mammoth"},
+  {kind:"population-end-reported",yearsAgo:5600,approximate:true,label:"セントポール島の集団が姿を消した時期（概略）",source:"nhm-mammoth"},
+  {kind:"population-end-reported",yearsAgo:4000,approximate:true,label:"ウランゲリ島に最後の集団が残った時期（概略）",source:"nhm-mammoth"}
+ ],evidence:[{kind:"fossil",text:"自然史博物館の収蔵台帳に牙の断片が登録されている。",source:"nhm-tusk"},{kind:"preserved-tissue",text:"保存された皮膚から古いDNAを研究した事例がある。",source:"nhm-dna"}],factors:[{text:"気候・人間活動などが検討されるが、地域によって要因は異なる可能性があり、最後の集団の消滅理由も研究対象。",certainty:"複数仮説・地域差あり",source:"nhm-mammoth"}],uncertainty:"年代は資料にある概略の「年前」であり、正確な暦年へ換算しない。島ごとの記録を世界全体の同時絶滅と混同しない。",sources:[
+  {id:"nhm-mammoth",institution:"Natural History Museum, London",title:"Were all mammoths woolly?",url:"https://www.nhm.ac.uk/discover/were-all-mammoths-woolly.html"},
+  {id:"nhm-dna",institution:"Natural History Museum, London",title:"Woolly mammoth genome rebuilt in 3D from freeze-dried skin",url:"https://www.nhm.ac.uk/discover/news/2024/july/woolly-mammoth-genome-rebuilt-from-freeze-dried-skin.html"},
+  {id:"nhm-tusk",institution:"Natural History Museum, London",title:"Collection specimen PV M 10968 a",url:"https://data.nhm.ac.uk/dataset/collection-specimens/resource/05ff2255-c38a-40c9-b657-4ccb55ab2feb/record/2723422"}
+ ],question:{prompt:"大陸と島でマンモスの記録が途絶える時期が違うのは、どう考える？",choices:["全部同じ年に絶滅した","地域ごとの記録を区別して調べる","最も古い皮膚の年代が絶滅年"],correct:1,explanation:"大陸・島の集団は異なる時期まで残った。試料の年代と集団の消滅も別の証拠。",source:"nhm-mammoth"}},
+ {id:"extinct-smilodon-fatalis",name:"スミロドン（ファタリス）",scientific:"Smilodon fatalis",rank:"species",period:"palaeontological",status:"museum-described-extinct",assessment:null,review:"source-checked-draft",region:"アメリカ大陸（過去の広域分布）",summary:"長い上犬歯をもつ絶滅したネコ科の仲間。化石から骨格を調べ、外見や行動を推定する。",records:[
+  {kind:"local-faunal-disappearance-reported",yearsAgo:13000,approximate:true,label:"南カリフォルニアの大型哺乳類の消失に関する研究の概略時期",source:"tarpits-fire"},
+  {kind:"extinction-approx-reported",yearsAgo:11000,approximate:true,label:"博物館解説が示すこの種の絶滅の概略時期",source:"tarpits-smilodon"}
+ ],evidence:[{kind:"fossil",text:"ラ・ブレア・タールピットでは多数のスミロドンの化石が研究されている。",source:"tarpits-smilodon"},{kind:"reconstruction",text:"博物館の復元模型にも毛の模様など推定に基づく部分がある。",source:"nhm-model"}],factors:[{text:"南カリフォルニアの大型哺乳類について、人間活動・火災・気候に伴う生態系の変化を検討した研究がある。",certainty:"地域研究・世界全体への一般化不可",source:"tarpits-fire"}],uncertainty:"化石群の地域・年代と種全体の絶滅時期は異なる。毛色や模様など、化石から直接確かめられない外見は推定として示す。",sources:[
+  {id:"tarpits-smilodon",institution:"La Brea Tar Pits",title:"Suiting Up for Smilodon",url:"https://tarpits.org/stories/suiting-smilodon"},
+  {id:"tarpits-fire",institution:"La Brea Tar Pits",title:"Playing With Fire: Extinction and Survival at La Brea Tar Pits",url:"https://tarpits.org/stories/playing-fire-extinction-and-survival-la-brea-tar-pits"},
+  {id:"nhm-model",institution:"Natural History Museum of Los Angeles County",title:"Get a Grip on the Ice Age",url:"https://nhm.org/stories/get-grip-ice-age"}
+ ],question:{prompt:"スミロドンの復元画で毛の模様が描かれているとき、どう考える？",choices:["必ず実物の模様と同じ","化石で直接確認できない部分は推定と区別する","絵があれば化石は調べなくてよい"],correct:1,explanation:"骨格など化石で調べられる特徴と、毛の模様など推定による復元は分けて考える。",source:"nhm-model"}}
+
 ]);
 const text=x=>typeof x==="string"&&x.trim().length>0;
 const https=x=>{try{const u=new URL(x);return u.protocol==="https:"&&!u.username&&!u.password;}catch{return false;}};
-const recordKinds=new Set(["last-accepted-sighting","catalog-record","last-known-breeding-pair","reported-sighting","documented-wild-capture","last-known-captive-death","official-listing-reported"]);
-const evidenceKinds=new Set(["specimen","historical-art","historical-photo"]);
+const recordKinds=new Set(["last-accepted-sighting","catalog-record","last-known-breeding-pair","reported-sighting","documented-wild-capture","last-known-captive-death","official-listing-reported","last-confirmed-capture","extinction-reported","specimen-collection"]);
+const palaeoKinds=new Set(["dated-tissue-reported","population-end-reported","local-faunal-disappearance-reported","extinction-approx-reported"]);
+const evidenceKinds=new Set(["specimen","historical-art","historical-photo","fossil","preserved-tissue","reconstruction"]);
 export function validateExtinctDraft(entries=extinctEntries){
  if(!Array.isArray(entries))throw Error("invalid catalog");
  const ids=new Set();
  for(const e of entries){
-  if(!/^extinct-[a-z0-9-]+$/.test(e.id)||ids.has(e.id)||e.rank!=="species"||e.period!=="historical"||e.assessment!==null||e.review!=="source-checked-draft"||e.status!=="museum-described-extinct")throw Error("invalid draft identity");
+  if(!/^extinct-[a-z0-9-]+$/.test(e.id)||ids.has(e.id)||!["species","subspecies"].includes(e.rank)||!["historical","palaeontological"].includes(e.period)||(e.rank==="subspecies"&&e.period!=="historical")||e.assessment!==null||e.review!=="source-checked-draft"||e.status!=="museum-described-extinct")throw Error("invalid draft identity");
   ids.add(e.id);
   if(![e.name,e.scientific,e.region,e.summary,e.uncertainty].every(text))throw Error("missing draft text");
   if(!Array.isArray(e.sources)||e.sources.length<1||new Set(e.sources.map(s=>s.id)).size!==e.sources.length||!e.sources.every(s=>text(s.id)&&text(s.institution)&&text(s.title)&&https(s.url)))throw Error("invalid source registry");
   const refs=new Set(e.sources.map(s=>s.id)),validRef=x=>refs.has(x.source);
-  if(!e.records.length||!e.records.every(r=>recordKinds.has(r.kind)&&Number.isInteger(r.year)&&r.year>0&&r.year<=2026&&text(r.label)&&validRef(r)))throw Error("invalid record");
+  if(!Array.isArray(e.records)||!e.records.length||!e.records.every(r=>text(r.label)&&validRef(r)&&(e.period==="historical"?recordKinds.has(r.kind)&&Number.isInteger(r.year)&&r.year>0&&r.year<=2026&&!Object.hasOwn(r,"yearsAgo")&&!Object.hasOwn(r,"approximate"):palaeoKinds.has(r.kind)&&Number.isInteger(r.yearsAgo)&&r.yearsAgo>0&&r.approximate===true&&!Object.hasOwn(r,"year"))))throw Error("invalid record");
   if(!e.evidence.length||!e.evidence.every(x=>evidenceKinds.has(x.kind)&&text(x.text)&&validRef(x)))throw Error("invalid evidence");
   if(!e.factors.length||!e.factors.every(x=>text(x.text)&&text(x.certainty)&&validRef(x)))throw Error("invalid factor");
   const q=e.question;
@@ -58,7 +91,16 @@ export function validateExtinctDraft(entries=extinctEntries){
 validateExtinctDraft();
 export function recordTimeline(ids=extinctEntries.map(e=>e.id)){
  const selected=new Set(ids);
- return extinctEntries.filter(e=>selected.has(e.id)).flatMap(e=>e.records.map(r=>({...r,entryId:e.id,name:e.name}))).sort((a,b)=>a.year-b.year||a.entryId.localeCompare(b.entryId));
+ return extinctEntries.filter(e=>selected.has(e.id)&&e.period==="historical").flatMap(e=>e.records.map(r=>({...r,entryId:e.id,name:e.name}))).sort((a,b)=>a.year-b.year||a.entryId.localeCompare(b.entryId));
+}
+export function palaeoTimeline(ids=extinctEntries.map(e=>e.id)){
+ const selected=new Set(ids);
+ return extinctEntries.filter(e=>selected.has(e.id)&&e.period==="palaeontological").flatMap(e=>e.records.map(r=>({...r,entryId:e.id,name:e.name}))).sort((a,b)=>b.yearsAgo-a.yearsAgo||a.entryId.localeCompare(b.entryId));
+}
+export function recordDateLabel(record){
+ if(Number.isInteger(record.year)&&!Object.hasOwn(record,"yearsAgo"))return record.year+"年";
+ if(Number.isInteger(record.yearsAgo)&&record.approximate===true&&!Object.hasOwn(record,"year"))return "約"+record.yearsAgo.toLocaleString("ja-JP")+"年前";
+ throw Error("invalid date basis");
 }
 export function evidenceAnswer(id,choice){
  const entry=extinctEntries.find(e=>e.id===id);
