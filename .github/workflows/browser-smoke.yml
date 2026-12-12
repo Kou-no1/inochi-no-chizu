@@ -75,6 +75,7 @@ jobs:
       - name: Refresh Ubuntu package indexes
         run: sudo apt-get update -o Acquire::Retries=3
       - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get install -y fonts-noto-cjk poppler-utils
       - run: |
           node tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-rc"
           python3 -m http.server 8000 --directory "$RUNNER_TEMP/inochi-rc/site" > /tmp/atlas-server.log 2>&1 &
@@ -82,6 +83,12 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/ >/dev/null && break; sleep 1; done
           node tools/browser-smoke.mjs
+          for proof in phase105-print-preview/*.pdf; do
+            pdfinfo "$proof" > "${proof%.pdf}-info.txt"
+            grep -Eq '^Pages:[[:space:]]+1$' "${proof%.pdf}-info.txt"
+            pdftoppm -f 1 -l 1 -r 150 -png -singlefile "$proof" "${proof%.pdf}-color"
+            pdftoppm -f 1 -l 1 -r 150 -gray -png -singlefile "$proof" "${proof%.pdf}-gray"
+          done
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -106,6 +113,14 @@ jobs:
             photo-comparison-desktop.png
             photo-comparison-mobile.png
             photo-inquiry-mobile.png
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase105-private-print-proofs
+          path: phase105-print-preview/
+          retention-days: 7
           if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v4
