@@ -136,6 +136,37 @@ try{
  await page.locator('[data-anatomy-part="tusks"]').click();assert.match(await page.locator(".anatomy-progress").innerText(),/0 \/ 3/);
  await page.locator("[data-anatomy-extinct]").click();assert.match(await page.locator("#content article h2").innerText(),/マンモス/);
  console.log("PASS: four anatomy comparisons, twelve evidence cards, different research results, reversible reading checks, quiz retry, size/gallery handoff and four widths.");
+
+ await page.locator('[data-mode="specimen"]').click();
+ assert.equal(await page.locator(".specimen-card").count(),10);
+ assert.match(await page.locator(".specimen-progress").innerText(),/0 \/ 10/);
+ await page.locator('[data-specimen-kind="cast"]').click();assert.equal(await page.locator(".specimen-card").count(),2);
+ await page.locator('[data-specimen-taxon="extinct-smilodon-fatalis"]').click();assert.equal(await page.locator(".specimen-card").count(),1);
+ assert.match(await page.locator(".specimen-card").innerText(),/EO400603/);
+ assert.match(await page.locator(".specimen-card").innerText(),/再利用制限/);
+ await page.locator('[data-specimen-view="smilodon-cast"]').click();assert.match(await page.locator(".specimen-progress").innerText(),/1 \/ 10/);
+ await page.locator('[data-specimen-kind="fossil"]').click();assert.match(await page.locator(".specimen-card").innerText(),/V20750/);
+ assert.equal(await page.locator('[data-specimen-view="smilodon-fossil"]').getAttribute("aria-pressed"),"false");
+ await page.locator('[data-specimen-taxon="extinct-japanese-wolf"]').click();assert.equal(await page.locator(".specimen-card").count(),0);
+ assert.match(await page.locator(".specimen-results").innerText(),/資料が存在しないという意味ではありません/);
+ await page.locator('[data-specimen-mission="record-number"]').click();
+ await page.locator('[data-specimen-answer="2"]').click();assert.match(await page.locator(".specimen-mission .feedback").innerText(),/もう一度/);
+ await page.locator('[data-specimen-answer="0"]').click();assert.match(await page.locator(".specimen-mission .feedback").innerText(),/合っています/);
+ await page.locator("[data-specimen-investigate]").click();assert.match(await page.locator(".specimen-card").innerText(),/展示ページID（収蔵番号ではない）/);
+ assert.match(await page.locator(".specimen-card").innerText(),/1759498/);
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"specimen overflow "+width);
+  for(const button of await page.locator("[data-specimen-kind],[data-specimen-taxon],[data-specimen-view]").all()){const box=await button.boundingBox();assert.ok(box.width>=48&&box.height>=48);}
+  if(width===390||width===1440)await page.screenshot({path:"phase106-preview-screenshots/specimen-"+width+".png",fullPage:true});
+ }
+ await page.locator('[data-specimen-kind="cast"]').focus();await page.keyboard.press("Enter");
+ assert.equal(await page.locator('[data-specimen-kind="cast"]').evaluate(el=>el===document.activeElement),true);
+ await page.locator('[data-specimen-taxon="extinct-smilodon-fatalis"]').click();
+ assert.equal(await page.locator('[data-specimen-view="smilodon-cast"]').getAttribute("aria-pressed"),"true");
+ await page.locator('[data-specimen-view="smilodon-cast"]').click();assert.match(await page.locator(".specimen-progress").innerText(),/0 \/ 10/);
+ await page.locator("[data-specimen-extinct]").click();assert.match(await page.locator("#content article h2").innerText(),/スミロドン/);
+ console.log("PASS: ten collection records, category/taxon filters, catalogue identifiers, replica and rights labels, reversible study checks, mission handoff, four widths.");
  assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).map(k=>[k,localStorage.getItem(k)])),before);
  assert.deepEqual(errors,[]);console.log("PASS: eight taxa, separated historical/palaeontological timeline, media gates, evidence quiz, four widths, no atlas writes.");
 }finally{await browser.close();}
