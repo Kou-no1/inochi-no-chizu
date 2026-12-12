@@ -77,6 +77,6 @@ export async function mountScanViewport(host,bytes){
    if(action==="out")spherical.radius=Math.min(controls.maxDistance,spherical.radius*1.25);
    camera.position.setFromSpherical(spherical).add(controls.target);controls.update();render();
   }
-  return {move,dispose,view:()=>camera.position.toArray()};
+  return {move,dispose,view:()=>camera.position.toArray(),stats:()=>({triangles:renderer.info.render.triangles,calls:renderer.info.render.calls})};
  }catch(error){dispose();throw error;}
 }
