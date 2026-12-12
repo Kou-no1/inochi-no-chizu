@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "phase": 98,
+  "mode": "draft-not-for-sale",
+  "releaseAllowed": false,
+  "species": [
+    {
+      "id": "sharp-diving-beetle",
+      "rooms": 3,
+      "views": 15
+    },
+    {
+      "id": "amami-rabbit",
+      "rooms": 3,
+      "views": 6
+    },
+    {
+      "id": "japanese-ptarmigan",
+      "rooms": 3,
+      "views": 3
+    },
+    {
+      "id": "giant-salamander",
+      "rooms": 1,
+      "views": 1
+    }
+  ],
+  "rooms": 10,
+  "views": 25,
+  "originals": 11,
+  "nativeCrops": 14,
+  "inputs": {
+    "beetle": "3a2754d036eb2128120de77b14cbb56f6849fd876449dd94ba10e6e79540a0d8",
+    "rabbit": "8ef474f224d39449bf26df56f931d355b83ec348393e01354f1dc5839b430472",
+    "recovered": "412e69d747f0fd2e9a94003ae3e4e0ebe73293f5c59b25b90cd50d28497ca44a"
+  },
+  "file": "inochi_phase98_multi_species_review_room.html",
+  "bytes": 48825662,
+  "sha256": "7d2be9fd5e4c40f5663bc15927baaff6596a4e322378a7fb4f5ea6a6877fa7d4",
+  "checks": {
+    "mode": "offline Chromium page.set_content (file navigation unavailable)",
+    "viewsLoaded": 25,
+    "zoom": "pass",
+    "compare": "pass",
+    "keyboard": "pass",
+    "notesExport": "pass",
+    "scopedReset": "pass",
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "networkRequests": 0,
+    "pageErrors": 0
+  },
+  "scienceReview": "pending",
+  "rightsReview": "pending",
+  "publicationReview": "pending"
+}
