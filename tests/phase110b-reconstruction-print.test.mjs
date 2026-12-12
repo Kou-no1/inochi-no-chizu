@@ -16,7 +16,7 @@ test("import reconstructs canonical sources, checks and resolution instead of tr
  assert.equal(imported.publicationApproved,false);assert.deepEqual(imported.checklist,packet().checklist);
 });
 test("wrong identity, source, checklist or review status and oversize JSON are rejected",()=>{
- for(const mutate of [p=>p.entryId="extinct-dodo",p=>p.sourceRefs[0].url="https://example.invalid",p=>p.checklist.pop(),p=>p.scienceReview="approved",p=>p.saleApproved=true,p=>p.assetPath="fake.png",p=>p.file.sha256="fake"]){const p=packet();mutate(p);assert.throws(()=>parseReviewPacket(JSON.stringify(p)));}
+ for(const mutate of [p=>p.entryId="extinct-dodo",p=>p.sourceRefs[0].url="https://example.invalid",p=>p.checklist.pop(),p=>p.scienceReview="approved",p=>p.saleApproved=true,p=>p.assetPath="fake.png",p=>p.file.sha256="fake"]){const p=structuredClone(packet());mutate(p);assert.throws(()=>parseReviewPacket(JSON.stringify(p)));}
  assert.throws(()=>parseReviewPacket("x".repeat(MAX_PACKET_BYTES+1)));
 });
 test("verified image bytes, hash, dimensions and type must match the same review record",()=>{
