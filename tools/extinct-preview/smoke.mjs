@@ -34,6 +34,25 @@ try{
  await page.screenshot({path:"phase106-preview-screenshots/evidence-quiz.png",fullPage:true});
 
  await page.locator('[data-mode="world"]').click();assert.equal(await page.locator("[data-world-region]").count(),9);assert.equal(await page.locator(".world-evidence").count(),10);
+
+ assert.equal(await page.locator("[data-world-map]").count(),8);assert.equal(await page.locator(".world-map-outlines path").count(),127);
+ assert.match(await page.locator(".world-map-credit").innerText(),/Natural Earth/);
+ await page.setViewportSize({width:320,height:900});
+ const mapOverflow=await page.locator(".world-map-scroll").evaluate(el=>el.scrollWidth>el.clientWidth);
+ assert.equal(mapOverflow,true);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+ await page.locator('[data-world-map="japan"]').click();
+ assert.equal(await page.locator('[data-world-region="japan"]').getAttribute("aria-pressed"),"true");
+ assert.equal(await page.locator('[data-world-map="japan"]').getAttribute("aria-pressed"),"true");
+ assert.match(await page.locator(".world-evidence h3").innerText(),/ニホンオオカミ/);
+ assert.ok(await page.locator(".world-map-scroll").evaluate(el=>el.scrollLeft)>0);
+ await page.locator('[data-world-era="palaeontological"]').click();
+ assert.equal(await page.locator('[data-world-map="japan"]').getAttribute("data-count"),"0");
+ assert.equal(await page.locator(".world-evidence").count(),0);
+ await page.locator('[data-world-era="all"]').click();
+ await page.locator('[data-world-map="north-america"]').focus();await page.keyboard.press("Enter");
+ assert.equal(await page.locator('[data-world-region="north-america"]').getAttribute("aria-pressed"),"true");
+ assert.equal(await page.locator(".world-evidence").count(),3);
+ assert.equal(await page.locator('[data-world-map="north-america"]').evaluate(el=>el===document.activeElement),true);
  await page.locator('[data-world-region="north-america"]').click();assert.equal(await page.locator(".world-evidence").count(),3);
  await page.locator('[data-world-era="historical"]').click();assert.equal(await page.locator(".world-evidence").count(),1);
  assert.match(await page.locator(".world-evidence h3").innerText(),/リョコウバト/);
@@ -50,6 +69,11 @@ try{
   await page.setViewportSize({width,height:900});
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"world overflow "+width);
   for(const button of await page.locator("[data-world-region]").all()){const box=await button.boundingBox();assert.ok(box.width>=48&&box.height>=48);}
+  const boxes=await page.locator("[data-world-map]").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height};}));
+  for(const [i,r] of boxes.entries()){assert.ok(r.width>=48&&r.height>=48);for(const q of boxes.slice(i+1))assert.ok(r.x+r.width<=q.x||q.x+q.width<=r.x||r.y+r.height<=q.y||q.y+q.height<=r.y,"overlapping map buttons");}
+  assert.equal(await page.locator('[data-world-map="north-pacific"]').getAttribute("aria-pressed"),"true");
+  if(width===390||width===1440)await page.locator(".world-map").screenshot({path:"phase106-preview-screenshots/world-map-"+width+".png",animations:"disabled"});
+
   if(width===390||width===1440)await page.screenshot({path:"phase106-preview-screenshots/world-"+width+".png",fullPage:true});
  }
  await page.locator(".world-evidence [data-record-entry]").click();assert.match(await page.locator("#content article h2").innerText(),/ステラーカイギュウ/);
