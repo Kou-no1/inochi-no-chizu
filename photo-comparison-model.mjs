@@ -195,3 +195,51 @@ export function appendInquiryHeading(memo,stageId){
  require(next.length<=PHOTO_COMPARISON_MAX_MEMO,"メモが上限に近いため見出しを追加できません。元のメモは変更していません。");
  return {memo:next,caret:next.length,added:true};
 }
+
+/** Phase104b/c: stable paper codes and observation targets; not an anatomy identification test. */
+export const comparisonSheetCodes=Object.freeze(photoComparisonThemes.map(t=>inquiryContent[t.id].code));
+export function comparisonPlanForCode(code){
+ const theme=photoComparisonThemes.find(t=>inquiryContent[t.id].code===code);
+ return theme?comparisonInquiryPlan(theme.leftId,theme.rightId):null;
+}
+const observationTargetLabels=Object.freeze({
+ "fur-feather":["毛・羽の向き","色・模様","重なり方"],
+ "eyes-face":["眼が見える場所","顔の輪郭","眼のまわり"],
+ "water-body":["体の輪郭","表面の模様","見える突起・ひれ・脚など"],
+ "leg-shape":["脚が見える場所","脚の向き・曲がり方","脚の先"],
+ free:["体の輪郭","色・模様","気になる部分"]
+});
+export function observationTargets(plan){
+ const labels=observationTargetLabels[plan?.id];
+ require(labels&&Array.isArray(plan.photos)&&plan.photos.length===2,"観察対象を確認してください。");
+ return labels.map((label,i)=>({id:"target-"+(i+1),label}));
+}
+export const observationChoices=Object.freeze([{id:"visible",label:"見えた"},{id:"unclear",label:"写真では分からない"}].map(Object.freeze));
+export function observationSummary(plan,checks){
+ const targets=observationTargets(plan),lines=[];
+ for(const p of [...plan.photos].sort((a,b)=>a.id.localeCompare(b.id))){
+  const findings=targets.flatMap(t=>{
+   const status=checks?.[p.id]?.[t.id],choice=observationChoices.find(c=>c.id===status);
+   return choice?[t.label+"："+choice.label]:[];
+  });
+  if(findings.length)lines.push(p.name+" / "+findings.join("、"));
+ }
+ return lines.length?"【写真での観察チェック】\n"+lines.join("\n"):"";
+}
+export function appendObservationSummary(memo,summary){
+ require(typeof memo==="string"&&memo.length<=PHOTO_COMPARISON_MAX_MEMO&&typeof summary==="string","メモの形式が不正です。");
+ if(!summary||memo.split("\n\n").includes(summary))return {memo,added:false};
+ const next=memo+(memo?"\n\n":"")+summary;
+ require(next.length<=PHOTO_COMPARISON_MAX_MEMO,"メモが上限に近いため追加できません。元のメモは変更していません。");
+ return {memo:next,added:true};
+}
+export const COMPARISON_SHEET_FRAME_MM=Object.freeze({width:78,height:44});
+export function comparisonSheetForCode(code){
+ const plan=comparisonPlanForCode(code);if(!plan)return null;
+ const frame=COMPARISON_SHEET_FRAME_MM;
+ const photos=plan.photos.map(p=>{
+  const conservativePpi=Math.floor(Math.min(p.zoom.width/frame.width,p.zoom.height/frame.height)*25.4);
+  return {...p,conservativePpi};
+ });
+ return {...plan,photos,targets:observationTargets(plan),frame,printEligible:photos.every(p=>p.conservativePpi>=300),printReview:"candidate-only"};
+}
