@@ -1,0 +1,39 @@
+name: Phase 101 device and PWA stability
+on:
+  pull_request:
+    paths:
+      - 'tools/phase101-stability.mjs'
+      - '.github/workflows/phase101-stability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  device-emulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 4d2151471235fb92c3e997751b41c627ae42abc0
+          path: baseline-v20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: sudo apt-get update -o Acquire::Retries=3
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: |
+          node baseline-v20/tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-v20"
+          node tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-v21"
+          node tools/phase101-stability.mjs "${{ matrix.engine }}" "$RUNNER_TEMP/inochi-v20" "$RUNNER_TEMP/inochi-v21" "$RUNNER_TEMP/inochi-stability"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase101-stability-${{ matrix.engine }}
+          path: ${{ runner.temp }}/inochi-stability/
+          retention-days: 7
