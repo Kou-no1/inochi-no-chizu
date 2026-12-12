@@ -14,6 +14,14 @@ let saving=false;
 // A new shell is fetched from version-qualified URLs, not from the old
 // worker's canonical cache keys or a browser HTTP cache entry.
 // Canonical cache keys remain unchanged for offline routing.
+async function verifyShell(cache){
+ for(let i=0;i<SHELL.length;i+=8){
+  const batch=SHELL.slice(i,i+8);
+  const results=await Promise.all(batch.map(path=>cache.match(absolute(path))));
+  if(results.some(r=>!r?.ok))return false;
+ }
+ return true;
+}
 async function installShell(){
  const cache=await caches.open(CACHE);
  // Fetch in bounded batches; install does not activate until all responses
@@ -27,6 +35,7 @@ async function installShell(){
    await cache.put(canonical,response);
   }));
  }
+ if(!await verifyShell(cache))throw Error("canonical shell incomplete");
  await self.skipWaiting();
 }
 self.addEventListener("install",e=>e.waitUntil(installShell()));
@@ -47,7 +56,16 @@ async function photoStatus(){
  return {cards,zooms,busy:saving};
 }
 self.addEventListener("message",e=>{
- const msg=e.data||{},port=e.ports?.[0];if(!port||!["PHOTO_STATUS","PHOTO_SAVE","PHOTO_CLEAR"].includes(msg.type))return;
+ const msg=e.data||{},port=e.ports?.[0];if(!port)return;
+ // Read-only lifecycle handshake: the controller itself identifies its shell.
+ if(msg.type==="SHELL_VERSION"){
+  e.waitUntil((async()=>{
+   const complete=await verifyShell(await caches.open(CACHE));
+   port.postMessage({type:"shell-version",cache:CACHE,complete});
+  })().catch(()=>port.postMessage({type:"shell-version",cache:CACHE,complete:false})));
+  return;
+ }
+ if(!["PHOTO_STATUS","PHOTO_SAVE","PHOTO_CLEAR"].includes(msg.type))return;
  e.waitUntil((async()=>{
   const send=x=>port.postMessage(x);
   if(msg.type==="PHOTO_STATUS"){send({type:"done",...await photoStatus()});return;}
