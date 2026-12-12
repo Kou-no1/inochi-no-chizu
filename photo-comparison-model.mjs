@@ -142,3 +142,56 @@ export async function writePhotoComparisonLocked(storage,snapshot,expectedRaw,lo
  try{return await locks.request(PHOTO_COMPARISON_KEY,()=>writePhotoComparison(storage,snapshot,expectedRaw));}
  catch{return {ok:false,reason:"locking-unavailable",error:"端末保存の順番を確保できませんでした。画面のメモはJSONで保存してください。"};}
 }
+
+/** Phase104: prompts for looking, reasoning and checking evidence. No new save schema. */
+const inquiryStages=Object.freeze([
+ Object.freeze({id:"observe",label:"見つける",memoLabel:"見つけたこと"}),
+ Object.freeze({id:"reason",label:"理由を考える",memoLabel:"考えたこと（予想）"}),
+ Object.freeze({id:"evidence",label:"資料で確かめる",memoLabel:"資料で確かめたこと・まだ分からないこと"})
+]);
+const inquiryContent=Object.freeze({
+ "fur-feather":{code:"IC02-P01",prompts:[
+ ["毛や羽が見えるところをさがそう。色、向き、重なり方に共通点や違いはあるかな？","見えないところは『写真では分からない』で大丈夫。ライチョウの写真は夏羽、ウサギは剥製標本です。"],
+ ["毛や羽の形には、どんな役割がありそう？","暖かさや体を守る働きなどは予想として書こう。写真だけでは働きは確かめられません。"],
+ ["図鑑で体の特徴、季節による変化、すみかを調べ、予想と資料を比べよう。","この写真の個体・季節の情報と、種全体の説明を区別しよう。"]
+ ]},
+ "eyes-face":{code:"IC02-P02",prompts:[
+ ["写真で眼や顔の輪郭が見える場所をさがし、位置や形を比べよう。","眼が見えにくいときは、見えないと書こう。撮影方向や倍率は異なります。"],
+ ["眼の位置や顔の形は暮らしと関係がありそう？","見た目だけで視力や夜行性を決めず、疑問や予想として考えよう。"],
+ ["図鑑で暮らしや活動時間の説明を読み、予想を確かめよう。","オオサンショウウオとして掲載された展示個体の交雑の有無は未確認。種の説明と写真個体の情報は分けよう。"]
+ ]},
+ "water-body":{code:"IC02-P03",prompts:[
+ ["体の輪郭や表面が見える場所を比べよう。どんな形や模様に気づいた？","写真の反射や見える向きも違います。硬さや触り心地は写真から判断できません。"],
+ ["水の中での暮らしに関係しそうな体の特徴はあるかな？","動きや泳ぎ方は静止写真から断定せず、予想として書こう。"],
+ ["図鑑のすみかや暮らしの説明から、予想を確かめる資料を探そう。","展示個体の写真は自然環境そのものを示しません。オオサンショウウオとして掲載された個体の交雑の有無も未確認です。"]
+ ]},
+ "leg-shape":{code:"IC02-P04",prompts:[
+ ["脚が写っている部分をさがそう。向きや形、見える範囲を比べよう。","隠れた脚・関節は数えなくてよいよ。分からないことも大切な観察です。"],
+ ["脚の形と移動のしかたには、どんな関係がありそう？","鳥と昆虫の脚は異なる構造。写真だけで泳ぎ方や速さを決めないようにしよう。"],
+ ["図鑑で暮らしや移動に関する説明を確かめ、予想と比べよう。","資料で説明できること、まだ別の資料が必要なことを分けよう。"]
+ ]}
+});
+const freeInquiry=[
+ ["形・色・模様など、写真で見える共通点や違いをさがそう。","見えない部分は分からないと記録しよう。写真は共通縮尺ではありません。"],
+ ["見つけた特徴は暮らしとどんな関係がありそう？","写真だけで機能、危険性、食用可否を決めず、予想として考えよう。"],
+ ["図鑑の説明と写真の出典を確認し、分かったことと疑問を分けよう。","写真の個体と種全体の情報を区別し、資料で確かめられないことは保留しよう。"]
+];
+export function comparisonInquiryPlan(leftId,rightId){
+ const pair=photoPairIdentity(leftId,rightId);
+ const theme=photoComparisonThemes.find(t=>photoPairIdentity(t.leftId,t.rightId).key===pair.key);
+ const lesson=theme?inquiryContent[theme.id]:null,content=lesson?.prompts||freeInquiry;
+ const photos=[leftId,rightId].map(id=>comparisonPhoto(id));
+ return {id:theme?.id||"free",code:lesson?.code||null,title:theme?.title||"自由に写真をくらべる",pairKey:pair.key,photos,stages:inquiryStages.map((s,i)=>({...s,prompt:content[i][0],hint:content[i][1]})),sources:photos.map(p=>{
+  const entry=entries.find(e=>e.id===p.id);
+  return {id:p.id,name:p.name,photoSource:p.source,catalogSource:https(entry?.source)?entry.source:null};
+ })};
+}
+export function appendInquiryHeading(memo,stageId){
+ require(typeof memo==="string"&&memo.length<=PHOTO_COMPARISON_MAX_MEMO,"メモの長さが不正です。");
+ const stage=inquiryStages.find(s=>s.id===stageId);require(stage,"発問を選んでください。");
+ const marker="【"+stage.memoLabel+"】",index=memo.indexOf(marker);
+ if(index>=0)return {memo,caret:index+marker.length,added:false};
+ const next=memo+(memo?"\n\n":"")+marker+"\n";
+ require(next.length<=PHOTO_COMPARISON_MAX_MEMO,"メモが上限に近いため見出しを追加できません。元のメモは変更していません。");
+ return {memo:next,caret:next.length,added:true};
+}

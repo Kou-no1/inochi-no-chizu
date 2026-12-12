@@ -105,6 +105,7 @@ jobs:
             navigation-mobile.png
             photo-comparison-desktop.png
             photo-comparison-mobile.png
+            photo-inquiry-mobile.png
           if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v4

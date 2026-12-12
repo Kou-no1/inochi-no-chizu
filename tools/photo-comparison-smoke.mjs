@@ -101,6 +101,48 @@ export async function verifyPhotoComparison(page,context,root){
  await page.goto(root+"#compare/observe",{waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready();
  assert.equal(await page.locator("#photo-compare-memo").inputValue(),current);
  console.log("PASS: full eight-key backup, old image-hash preview, exact JSON recovery, no storage writes, four viewport widths.");
+ // Phase104a: test actual guided interaction using the existing comparison note.
+ const guidedBefore=await page.evaluate(k=>localStorage.getItem(k),key);
+ for(const [theme,code] of [["fur-feather","IC02-P01"],["eyes-face","IC02-P02"],["water-body","IC02-P03"],["leg-shape","IC02-P04"]]){
+  await page.locator('[data-photo-theme="'+theme+'"]').click();await ready();
+  assert.ok((await page.locator("#photo-compare-inquiry-code").innerText()).includes(code));
+  assert.equal(await page.locator('[data-inquiry-step="observe"]').getAttribute("aria-pressed"),"true");
+  await page.locator("#photo-compare-inquiry-next").click();
+  assert.equal(await page.locator('[data-inquiry-step="reason"]').getAttribute("aria-pressed"),"true");
+  await page.locator("#photo-compare-swap").click();
+  assert.equal(await page.locator('[data-inquiry-step="reason"]').getAttribute("aria-pressed"),"true");
+  await page.locator("#photo-compare-inquiry-next").click();
+  assert.equal(await page.locator("#photo-compare-inquiry-sources a").count(),4);
+  assert.equal(await page.locator('[data-inquiry-step="evidence"]').getAttribute("aria-pressed"),"true");
+ }
+ await page.locator('[data-photo-theme="fur-feather"]').click();
+ assert.equal(await page.locator("#photo-compare-memo").inputValue(),current);
+ await page.locator('[data-inquiry-step="reason"]').click();
+ await page.locator("#photo-compare-inquiry-write").click();await saved();
+ const headed=await page.locator("#photo-compare-memo").inputValue();
+ assert.equal(headed,current+"\n\n【考えたこと（予想）】\n");
+ assert.equal(await page.locator("#photo-compare-memo").evaluate(e=>e===document.activeElement),true);
+ await page.locator("#photo-compare-inquiry-write").click();
+ assert.equal(await page.locator("#photo-compare-memo").inputValue(),headed);
+ await page.locator("#photo-compare-choose-left").click();
+ await page.locator("#photo-compare-search").fill("ヤンバルクイナ");
+ await page.locator('[data-photo-pick="okinawa-rail"]').click();
+ assert.equal(await page.locator("#photo-compare-inquiry-code").innerText(),"自由観察");
+ assert.equal(await page.locator('[data-inquiry-step="observe"]').getAttribute("aria-pressed"),"true");
+ assert.equal(await page.locator("#photo-compare-memo").inputValue(),"");
+ await page.locator('[data-photo-theme="fur-feather"]').click();
+ assert.equal(await page.locator("#photo-compare-memo").inputValue(),headed);
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:900});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"guided inquiry overflow "+width);
+  for(const b of await page.locator("[data-inquiry-step]").all()){const box=await b.boundingBox();assert.ok(box.width>=48&&box.height>=48);}
+  if(width===390){await page.locator(".photo-inquiry").scrollIntoViewIfNeeded();await page.screenshot({path:"photo-inquiry-mobile.png",animations:"disabled"});}
+ }
+ await page.locator("#photo-compare-memo").fill(current);await saved();
+ assert.equal(await page.locator("#photo-compare-memo").inputValue(),current);
+ assert.ok(guidedBefore);
+ console.log("PASS: guided four themes, three stages, swap and free pair, memo headings, four viewport widths.");
+
  await context.setOffline(true);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready();
  assert.equal(await page.locator("#photo-compare-memo").inputValue(),current);
  assert.deepEqual(await page.evaluate(k=>Object.fromEntries(Object.keys(localStorage).filter(x=>x!==k).sort().map(x=>[x,localStorage.getItem(x)])),key),existing,"other learning records unchanged");
