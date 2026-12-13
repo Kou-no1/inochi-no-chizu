@@ -64,6 +64,10 @@ try{
   for(const b of await page.locator(".scan-controls button").all()){const box=await b.boundingBox();assert.ok(box.width>=48&&box.height>=48);}
  }
  assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),before);
+ for(const [id,value] of [["observation",""],["inference","資料を確認した"],["question","実寸の根拠は何か"]]){
+  const field=page.locator("#scan-note-"+id);await field.fill(value);assert.equal(await field.inputValue(),value);assert.equal(await field.getAttribute("maxlength"),"300");
+ }
+ assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),before);
  assert.deepEqual(external,[],"no automatic third-party requests");assert.deepEqual(errors,[]);
  console.log("PASS: wrong file rejected, responsive review controls, no atlas writes or automatic external loading.");
 }finally{await browser.close();}
