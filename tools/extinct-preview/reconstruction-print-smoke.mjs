@@ -91,10 +91,17 @@ try{
  await page.locator('[data-print-layout="large"]').click();
  assert.equal(await page.locator(".compact-plate").count(),0);
  assert.match(await page.locator(".plate-art").filter({has:page.locator(".plate-frame img")}).innerText(),/237 PPI/);
- await writeFile(out+"/manifest.json",JSON.stringify({status:"technical-layout-proof-only",image:"synthetic color chart; no approved art",pages:[1,8,1,8,8,1,1],layouts:["large","compact","mixed-evidence"],publicationApproved:false,saleApproved:false},null,2));
+ await writeFile(out+"/manifest.json",JSON.stringify({status:"technical-layout-proof-only",image:"synthetic color chart; no approved art",pages:[1,8,1,8,8,1,1,8],layouts:["large","compact","mixed-evidence"],publicationApproved:false,saleApproved:false},null,2));
  await page.locator('[data-print-taxon="extinct-dodo"]').click();assert.equal(await page.locator(".plate-frame img").count(),0);
  await page.locator('[data-print-taxon="'+id+'"]').click();assert.equal(await page.locator(".plate-frame img").count(),1);
  await page.locator("#print-clear").click();assert.equal(await page.locator(".plate-placeholder").count(),1);
+ // With the sole synthetic image removed, exercise every evidence page,
+ // including the longest mammoth record history. No placeholder or artwork.
+ await page.locator('[data-missing-mode="evidence"]').click();
+ await proof("#print-all","all-eight-evidence-proof.pdf",8);
+ assert.equal(await page.locator(".evidence-only-plate").count(),8);
+ assert.equal(await page.locator(".evidence-only-plate img").count(),0);
+ assert.equal(await page.locator(".plate-note-lines i").count(),24);
  assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),before);
  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
  console.log("PASS: packet/image binding, wrong hash guard, eight layouts, real Chromium A4 PDFs (1/8 pages), responsive controls, no writes.");
