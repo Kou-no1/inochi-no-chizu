@@ -1,8 +1,8 @@
 // Phase110c: local review inventory and release-independent worksheet edition.
 import {reconstructionPlans,printResolution,MAX_ART_BYTES} from "./reconstruction-plans.mjs";
-import {parseReviewPacket,bindPrintCandidate,MAX_PACKET_BYTES} from "./reconstruction-print-model.mjs";
+import {parseReviewPacket,bindPrintCandidate,MAX_PACKET_BYTES,layoutResolution} from "./reconstruction-print-model.mjs";
 import {researchCases,researchCase} from "./research-missions.mjs";
-export const PACK_VERSION="110c-1";
+export const PACK_VERSION="116-1";
 export const MAX_BATCH_FILES=24;
 export const MAX_BATCH_BYTES=8*MAX_ART_BYTES+8*MAX_PACKET_BYTES;
 export const packReleaseGates=Object.freeze([
@@ -30,7 +30,7 @@ export function batchPreflight(rawPackets=[],verifiedImages=[],inputErrors=[]){
  const byId=group(packets,p=>p.entryId),byPacketHash=group(packets,p=>p.file.sha256),byImageHash=group(images,f=>f.sha256);
  const used=new Set();
  const rows=reconstructionPlans.map(plan=>{
-  const ps=byId.get(plan.id)||[],base={entryId:plan.id,name:plan.name,scientific:plan.scientific,packetCount:ps.length,matched:false,sha256:null,ppi:null,width:null,height:null,dimensionTarget:false,checked:0,checkTotal:plan.targets.length,historyComplete:false,productionReady:false,scienceReview:"pending-independent",rightsReview:"pending-file-specific",publicationApproved:false,saleApproved:false};
+  const ps=byId.get(plan.id)||[],base={entryId:plan.id,name:plan.name,scientific:plan.scientific,packetCount:ps.length,matched:false,sha256:null,ppi:null,width:null,height:null,dimensionTarget:false,compactPpi:null,compactPlacementTarget:false,checked:0,checkTotal:plan.targets.length,historyComplete:false,productionReady:false,scienceReview:"pending-independent",rightsReview:"pending-file-specific",publicationApproved:false,saleApproved:false};
   if(!ps.length)return {...base,issues:["校正JSON未登録"]};
   if(ps.length!==1)return {...base,issues:["同一分類群の校正JSONが重複"]};
   const p=ps[0],fs=byImageHash.get(p.file.sha256)||[],issues=[];
@@ -39,16 +39,17 @@ export function batchPreflight(rawPackets=[],verifiedImages=[],inputErrors=[]){
   if(issues.length)return {...base,sha256:p.file.sha256,issues};
   let c;try{c=bindPrintCandidate(plan.id,p,fs[0]);}catch(e){return {...base,sha256:p.file.sha256,issues:[e.message]};}
   used.add(c.file.sha256);
+  const compact=layoutResolution(c.file,"compact");
   const checked=p.checklist.filter(t=>t.status==="checked-in-draft").length,historyComplete=[p.generation,p.sourceSize,p.upscale].every(text);
   if(!c.printResolution.meetsTarget)issues.push("300PPIまたは横比率の目安未達");
   if(c.file.width<2400||c.file.height<1600)issues.push("納品目標2400×1600px未達");
   if(checked!==plan.targets.length)issues.push("形態仮校正が未完了");
   if(!historyComplete)issues.push("生成・元解像度・加工履歴が未記入");
-  return {...base,matched:true,sha256:c.file.sha256,ppi:c.printResolution.ppi,width:c.file.width,height:c.file.height,dimensionTarget:c.printResolution.meetsTarget&&c.file.width>=2400&&c.file.height>=1600,checked,historyComplete,productionReady:issues.length===0,issues};
+  return {...base,matched:true,sha256:c.file.sha256,ppi:c.printResolution.ppi,width:c.file.width,height:c.file.height,compactPpi:compact.ppi,compactPlacementTarget:compact.meetsTarget,dimensionTarget:c.printResolution.meetsTarget&&c.file.width>=2400&&c.file.height>=1600,checked,historyComplete,productionReady:issues.length===0,issues};
  });
  const unmatched=images.filter(f=>!used.has(f.sha256)).map(f=>({name:f.name,sha256:f.sha256}));
  const matched=rows.filter(r=>r.matched).length,productionReady=rows.filter(r=>r.productionReady).length;
- return {schema:1,packVersion:PACK_VERSION,rows,matched,productionReady,total:rows.length,errors,unmatched,technicalPreflightComplete:matched===rows.length&&productionReady===rows.length&&!errors.length&&!unmatched.length,publicationApproved:false,saleApproved:false,releaseGates:[...packReleaseGates]};
+ return {schema:1,packVersion:PACK_VERSION,rows,matched,productionReady,total:rows.length,compactPlacementCount:rows.filter(r=>r.compactPlacementTarget).length,errors,unmatched,technicalPreflightComplete:matched===rows.length&&productionReady===rows.length&&!errors.length&&!unmatched.length,publicationApproved:false,saleApproved:false,releaseGates:[...packReleaseGates]};
 }
 const lessons=Object.freeze([
  {id:"dodo-original-copy",goal:"原標本と複製で確かめられることを区別する。",misconception:"複製に原標本の組織が残ると考えること。",extension:"どんな情報なら複製を使って比較できるか、次に調べる資料を考える。",example:"形の比較には複製も役立つ。古いDNAを調べるには保存組織などの原資料が必要。"},
