@@ -14,6 +14,16 @@ try{
  const before=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)])));
  await page.goto(root+"scan-review.html",{waitUntil:"domcontentloaded"});
  assert.equal(await page.locator("#scan-status").innerText(),"ファイル未選択");
+ const questions=page.locator("section[aria-labelledby='scan-inquiry-title'] details");
+ assert.equal(await questions.count(),3);
+ for(const q of await questions.all()){
+  const summary=q.locator("summary");await summary.focus();await page.keyboard.press("Enter");
+  assert.equal(await q.evaluate(el=>el.open),true);
+  assert.equal(await q.locator("p").isVisible(),true);
+  await page.keyboard.press("Enter");assert.equal(await q.evaluate(el=>el.open),false);
+ }
+ assert.equal(await page.locator("#scan-stage canvas").count(),0);
+
  assert.equal(await page.locator("#scan-stage canvas").count(),0);
  await page.locator("#scan-input").setInputFiles({name:"fake.glb",mimeType:"model/gltf-binary",buffer:Buffer.from("not a model")});
  await page.locator("#scan-status").filter({hasText:"表示できません"}).waitFor({state:"visible"});
