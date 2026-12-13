@@ -5,6 +5,7 @@ export const artCandidateInventory=freeze([
  {entryId:"extinct-dodo",fileName:"dodo-original.png",width:1536,height:1024,bytes:2165550,sha256:"ccba7ca60515495c7dd2fbf877d9ed46c530141c096f43dbe141ee2d95e9e5f9",generation:"GPT Images / 2026-12-12",reviewNote:"体格・くちばし・翼・足指の追加照合が必要。"},
  {entryId:"extinct-great-auk",fileName:"great-auk-original.png",width:1536,height:1024,bytes:2188464,sha256:"de2efc8f8de1fedc11590b4bff045ac58d7465f8aab4a6ce9f6895844ce91add",generation:"GPT Images / 2026-12-12",reviewNote:"繁殖期羽衣の白斑、溝のあるくちばし、翼の比率、足・尾と姿勢の標本照合が必要。"},
  {entryId:"extinct-thylacine",fileName:"thylacine-original.png",width:1536,height:1024,bytes:2392924,sha256:"a9265f9b2fe63e70829197ed4f0938743000f1198f450ce9b60e81ca64a3cc65",generation:"GPT Images / 2026-12-13",reviewNote:"耳の丸み、頭部・胴・四肢の比率、尾の付け根と縞の分布を歴史写真・標本と追加照合する必要。"},
+ {entryId:"extinct-smilodon-fatalis",fileName:"smilodon-original.png",width:1536,height:1024,bytes:2782001,sha256:"821c56181e4f3a859354cec5d223098549515dab7d714ee7cff82385d91fec87",generation:"GPT Images / 2026-12-13",reviewNote:"上犬歯・頭骨・前肢の比率、足指・爪の露出、関節と接地を同定済み化石・骨格資料と追加照合する必要。毛色・模様は推定。"},
  {entryId:"extinct-woolly-mammoth",fileName:"mammoth-original.png",width:1536,height:1024,bytes:2683908,sha256:"ab26a806eb3c27243de29cdfd4e5f21c477bcdbc88b4bfea2610570f313be93f",generation:"GPT Images / 2026-12-12",reviewNote:"耳・尾・四肢の追加形態確認が必要。"}
 ]);
 // Fingerprints describe actual locally delivered candidate files; not adopted
@@ -38,5 +39,5 @@ export function artProductionJobs(rows=artCandidateInventory){
 }
 export function artHandoffManifest(rows=artCandidateInventory){
  const jobs=artProductionJobs(rows);
- return {schema:1,version:"113-1",candidateCount:jobs.filter(j=>j.candidate).length,missingCount:jobs.filter(j=>!j.candidate).length,dimensionTargetCount:jobs.filter(j=>j.candidate&&j.candidate.printResolution.meetsTarget&&j.candidate.width>=2400&&j.candidate.height>=1600).length,publicationApproved:false,saleApproved:false,jobs};
+ return {schema:1,version:"114-1",candidateCount:jobs.filter(j=>j.candidate).length,missingCount:jobs.filter(j=>!j.candidate).length,dimensionTargetCount:jobs.filter(j=>j.candidate&&j.candidate.printResolution.meetsTarget&&j.candidate.width>=2400&&j.candidate.height>=1600).length,publicationApproved:false,saleApproved:false,jobs};
 }
