@@ -6,8 +6,8 @@ import {join} from "node:path";
 import {execFileSync} from "node:child_process";
 import {artCandidateInventory,validateInventory,artProductionJobs,artHandoffManifest} from "../tools/extinct-preview/art-production-jobs.mjs";
 import {reconstructionPlans} from "../tools/extinct-preview/reconstruction-plans.mjs";
-test("four distinct local candidates and four missing jobs are never release approvals",()=>{
- const m=artHandoffManifest();assert.equal(m.candidateCount,4);assert.equal(m.missingCount,4);assert.equal(m.dimensionTargetCount,0);assert.equal(m.jobs.length,8);
+test("five distinct local candidates and three missing jobs are never release approvals",()=>{
+ const m=artHandoffManifest();assert.equal(m.candidateCount,5);assert.equal(m.missingCount,3);assert.equal(m.dimensionTargetCount,0);assert.equal(m.jobs.length,8);
  assert.equal(m.publicationApproved,false);assert.equal(m.saleApproved,false);
  assert.deepEqual(m.jobs.map(j=>j.entryId),reconstructionPlans.map(p=>p.id));
  for(const j of m.jobs){assert.equal(j.assetPath,null);assert.equal(j.publicationApproved,false);assert.equal(j.saleApproved,false);assert.equal(j.scienceReview,"pending-independent");assert.ok(j.sourceRefs.length);assert.equal(j.checklist.length,4);assert.ok(j.prompt.startsWith("NEW INDEPENDENT IMAGE JOB — "+j.name+" / "+j.scientific));assert.ok(j.prompt.includes(j.outputName));if(j.candidate){assert.equal(j.candidate.printResolution.ppi,237);assert.equal(j.stage,"revision-and-independent-review");}else assert.equal(j.stage,"new-original");}
