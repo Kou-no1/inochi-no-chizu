@@ -10,6 +10,7 @@ on:
       - 'tests/phase110e-art-production-jobs.test.mjs'
       - 'tests/phase114-review-originals.test.mjs'
       - 'tests/phase118-independent-review.test.mjs'
+      - 'tests/phase119-art-revision-intake.test.mjs'
       - '.github/workflows/phase106-extinct-preview.yml'
   workflow_dispatch:
 permissions:
@@ -27,6 +28,7 @@ jobs:
       - run: node --test tests/phase110e-art-production-jobs.test.mjs
       - run: node --test tests/phase114-review-originals.test.mjs
       - run: node --test tests/phase118-independent-review.test.mjs
+      - run: node --test tests/phase119-art-revision-intake.test.mjs
       - run: node tools/extinct-preview/export-art-jobs.mjs --out "$RUNNER_TEMP/phase110e-art-jobs"
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: sudo apt-get update -o Acquire::Retries=3 && sudo apt-get install -y fonts-noto-cjk poppler-utils
