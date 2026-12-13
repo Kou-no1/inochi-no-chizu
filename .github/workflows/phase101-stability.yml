@@ -11,23 +11,31 @@ permissions:
   contents: read
 jobs:
   device-emulation:
+    name: device-emulation (${{ matrix.proof }})
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        include:
+          - proof: chromium-v20
+            engine: chromium
+            baseline: 4d2151471235fb92c3e997751b41c627ae42abc0
+            mode: ""
+          - proof: webkit-v20
+            engine: webkit
+            baseline: 4d2151471235fb92c3e997751b41c627ae42abc0
+            mode: ""
+          - proof: chromium-v21
+            engine: chromium
+            baseline: 7e2847176adb118c29d33bf824e5bcb715b0aa35
+            mode: upgrade-only
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
         with:
-          ref: 4d2151471235fb92c3e997751b41c627ae42abc0
-          path: baseline-v20
-      - uses: actions/checkout@v4
-        if: matrix.engine == 'chromium'
-        with:
-          ref: 7e2847176adb118c29d33bf824e5bcb715b0aa35
-          path: baseline-v21
+          ref: ${{ matrix.baseline }}
+          path: baseline-source
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -35,17 +43,12 @@ jobs:
       - run: sudo apt-get update -o Acquire::Retries=3
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: |
-          node baseline-v20/tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-v20"
+          node baseline-source/tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-baseline"
           node tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-v23"
-          node tools/phase101-stability.mjs "${{ matrix.engine }}" "$RUNNER_TEMP/inochi-v20" "$RUNNER_TEMP/inochi-v23" "$RUNNER_TEMP/inochi-stability"
-      - name: Upgrade the current published v0.21 with an existing comparison memo
-        if: matrix.engine == 'chromium'
-        run: |
-          node baseline-v21/tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-v21"
-          node tools/phase101-stability.mjs chromium "$RUNNER_TEMP/inochi-v21" "$RUNNER_TEMP/inochi-v23" "$RUNNER_TEMP/inochi-stability/v21" upgrade-only
+          node tools/phase101-stability.mjs "${{ matrix.engine }}" "$RUNNER_TEMP/inochi-baseline" "$RUNNER_TEMP/inochi-v23" "$RUNNER_TEMP/inochi-stability" ${{ matrix.mode }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: phase101-stability-${{ matrix.engine }}
+          name: phase101-stability-${{ matrix.proof }}
           path: ${{ runner.temp }}/inochi-stability/
           retention-days: 7
