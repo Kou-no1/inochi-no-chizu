@@ -1,5 +1,6 @@
 // Phase110b: A4 proof layout, not a published illustrated catalogue.
 import {extinctEntries,recordDateLabel} from "./extinct-data.mjs";
+import {collectionFor} from "./specimen-collection.mjs";
 import {reconstructionPlans,reconstructionPlan,makeArtReviewPacket,ART_PRODUCTION_VERSION,ART_FRAME_MM,printResolution,TARGET_PPI} from "./reconstruction-plans.mjs";
 export const MAX_PACKET_BYTES=256*1024;
 export const PRINT_PROOF_VERSION="110b-1";
@@ -50,7 +51,8 @@ export function layoutResolution(file,layout="large"){
 export function evidenceStudyCard(id){
  const entry=extinctEntries.find(x=>x.id===id);if(!entry)return null;
  const resolve=source=>{const s=entry.sources.find(x=>x.id===source);require(s,"参照資料が見つかりません。");return {...s};};
- return {id,records:entry.records.map(r=>({date:recordDateLabel(r),label:r.label,source:resolve(r.source)})),evidence:entry.evidence.map(x=>({text:x.text,source:resolve(x.source)})),limit:entry.uncertainty,question:entry.question.prompt,sources:[...new Map([...entry.records.map(r=>resolve(r.source)),...entry.evidence.map(r=>resolve(r.source)),resolve(entry.question.source)].map(s=>[s.id,s])).values()],imageIncluded:false,publicationApproved:false,saleApproved:false};
+ const catalogue=collectionFor("all",id).map(r=>({title:r.title,identifier:r.identifier,identifierLabel:r.identifierLabel,relatedIdentifier:r.relatedIdentifier??null,limit:r.limit,source:{id:"catalogue:"+r.id,institution:r.institutionName,title:r.title,url:r.url}}));
+ return {id,catalogue,records:entry.records.map(r=>({date:recordDateLabel(r),label:r.label,source:resolve(r.source)})),evidence:entry.evidence.map(x=>({text:x.text,source:resolve(x.source)})),limit:entry.uncertainty,question:entry.question.prompt,sources:[...new Map([...entry.records.map(r=>resolve(r.source)),...entry.evidence.map(r=>resolve(r.source)),resolve(entry.question.source),...catalogue.map(r=>r.source)].map(s=>[s.id,s])).values()],imageIncluded:false,publicationApproved:false,saleApproved:false};
 }
 export function printPlate(id,candidate=null,layout="large",missingMode="placeholder"){
  const plan=reconstructionPlan(id),entry=extinctEntries.find(x=>x.id===id);if(!plan||!entry)return null;
