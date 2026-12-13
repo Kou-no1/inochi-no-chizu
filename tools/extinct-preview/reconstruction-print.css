@@ -9,3 +9,16 @@
  .compact-plate .plate-frame{width:120mm;height:80mm;min-height:80mm;max-height:80mm;aspect-ratio:auto;break-inside:avoid}
  .compact-plate .plate-notes{break-inside:avoid}
 }
+
+/* Phase120: evidence-only page, never a stand-in image or simulated specimen. */
+#print-missing-modes button{min-height:48px}
+.plate-evidence-card{display:block;border-top:1px solid #7f9387;padding-top:2mm;min-width:0;overflow-wrap:anywhere}
+.plate-evidence-card h3{font-size:12pt;margin:3mm 0 1.3mm}
+.plate-evidence-card p{font-size:11pt;line-height:1.55;margin:0 0 2mm}
+.plate-evidence-records{padding:3mm;border:1px solid #9aa8a0;background:#f2f5ee;margin:3mm 0}
+.plate-evidence-records p:last-child{margin-bottom:0}
+.evidence-ref{font-size:8pt;color:#425c51;font-weight:700}
+.plate-evidence-card ol{list-style:none;padding:0;margin:0 0 2mm}
+.plate-evidence-card li{font-size:8.5pt;line-height:1.4;margin:1mm 0}
+.evidence-only-plate .plate-note-lines i{height:10mm}
+@media print{.plate-evidence-card{break-inside:avoid}.plate-evidence-card h3{font-size:12pt}.plate-evidence-card p{font-size:10.5pt}.plate-evidence-card li{font-size:8.2pt}}
