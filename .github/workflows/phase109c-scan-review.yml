@@ -5,6 +5,7 @@ on:
       - 'tools/extinct-preview/scan-*.mjs'
       - 'tools/extinct-preview/scan-review.html'
       - 'tests/phase109c-scan-candidate.test.mjs'
+      - 'tests/phase124-scan-inquiry.test.mjs'
       - '.github/workflows/phase109c-scan-review.yml'
   workflow_dispatch:
 permissions:
@@ -22,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/phase109c-scan-candidate.test.mjs
+      - run: node --test tests/phase109c-scan-candidate.test.mjs tests/phase124-scan-inquiry.test.mjs
       - run: npm install --no-save --no-package-lock playwright@1.51.1 three@0.180.0
       - run: npx playwright install --with-deps chromium
       - name: Retrieve and verify exact museum candidate (review only)
