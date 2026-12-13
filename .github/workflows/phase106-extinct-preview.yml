@@ -37,6 +37,7 @@ jobs:
           node tools/extinct-preview/smoke.mjs
           node tools/extinct-preview/reconstruction-smoke.mjs
           node tools/extinct-preview/reconstruction-print-smoke.mjs
+          python3 tools/extinct-preview/check-compact-placement.py --images 1 phase110b-print-proofs/compact-synthetic-plate.pdf phase110b-print-proofs/compact-eight-plate-layout-proof.pdf
           node tools/extinct-preview/learning-pack-smoke.mjs
           pdfunite phase110c-learning-pack-proofs/case-{1,2,3,4,5}-student.pdf phase110c-learning-pack-proofs/student-five-sheets.pdf
           pdfunite phase110c-learning-pack-proofs/case-{1,2,3,4,5}-teacher.pdf phase110c-learning-pack-proofs/teacher-five-sheets.pdf
