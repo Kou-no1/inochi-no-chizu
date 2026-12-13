@@ -11,6 +11,7 @@ on:
       - 'tests/phase114-review-originals.test.mjs'
       - 'tests/phase118-independent-review.test.mjs'
       - 'tests/phase119-art-revision-intake.test.mjs'
+      - 'tests/phase122-print-batch-intake.test.mjs'
       - '.github/workflows/phase106-extinct-preview.yml'
   workflow_dispatch:
 permissions:
@@ -29,6 +30,7 @@ jobs:
       - run: node --test tests/phase114-review-originals.test.mjs
       - run: node --test tests/phase118-independent-review.test.mjs
       - run: node --test tests/phase119-art-revision-intake.test.mjs
+      - run: node --test tests/phase122-print-batch-intake.test.mjs
       - run: node tools/extinct-preview/export-art-jobs.mjs --out "$RUNNER_TEMP/phase110e-art-jobs"
       - run: npm install --no-save --no-package-lock playwright@1.51.1
       - run: sudo apt-get update -o Acquire::Retries=3 && sudo apt-get install -y fonts-noto-cjk poppler-utils
@@ -41,8 +43,9 @@ jobs:
           node tools/extinct-preview/smoke.mjs
           node tools/extinct-preview/reconstruction-smoke.mjs
           node tools/extinct-preview/reconstruction-print-smoke.mjs
-          python3 tools/extinct-preview/check-plate-pagination.py phase110b-print-proofs/mixed-eight-plate-proof.pdf phase110b-print-proofs/all-eight-evidence-proof.pdf
+          python3 tools/extinct-preview/check-plate-pagination.py phase110b-print-proofs/mixed-eight-plate-proof.pdf phase110b-print-proofs/all-eight-evidence-proof.pdf phase110b-print-proofs/batch-six-images-eight-plates.pdf
           python3 tools/extinct-preview/check-compact-placement.py --images 1 phase110b-print-proofs/compact-synthetic-plate.pdf phase110b-print-proofs/compact-eight-plate-layout-proof.pdf
+          python3 tools/extinct-preview/check-compact-placement.py --images 6 phase110b-print-proofs/batch-six-images-eight-plates.pdf
           node tools/extinct-preview/learning-pack-smoke.mjs
           pdfunite phase110c-learning-pack-proofs/case-{1,2,3,4,5}-student.pdf phase110c-learning-pack-proofs/student-five-sheets.pdf
           pdfunite phase110c-learning-pack-proofs/case-{1,2,3,4,5}-teacher.pdf phase110c-learning-pack-proofs/teacher-five-sheets.pdf
