@@ -91,7 +91,7 @@ try{
  await page.locator('[data-print-layout="large"]').click();
  assert.equal(await page.locator(".compact-plate").count(),0);
  assert.match(await page.locator(".plate-art").filter({has:page.locator(".plate-frame img")}).innerText(),/237 PPI/);
- await writeFile(out+"/manifest.json",JSON.stringify({status:"technical-layout-proof-only",image:"synthetic color chart; no approved art",pages:[1,8,1,8,8,1,1,8],layouts:["large","compact","mixed-evidence"],publicationApproved:false,saleApproved:false},null,2));
+ await writeFile(out+"/manifest.json",JSON.stringify({status:"technical-layout-proof-only",image:"synthetic color chart; no approved art",pages:[1,8,1,8,8,1,1,8,8],layouts:["large","compact","mixed-evidence","batch-six-technical-charts"],publicationApproved:false,saleApproved:false},null,2));
  await page.locator('[data-print-taxon="extinct-dodo"]').click();assert.equal(await page.locator(".plate-frame img").count(),0);
  await page.locator('[data-print-taxon="'+id+'"]').click();assert.equal(await page.locator(".plate-frame img").count(),1);
  await page.locator("#print-clear").click();assert.equal(await page.locator(".plate-placeholder").count(),1);
@@ -101,6 +101,40 @@ try{
  await proof("#print-all","all-eight-evidence-proof.pdf",8);
  assert.equal(await page.locator(".evidence-only-plate").count(),8);
  assert.equal(await page.locator(".evidence-only-plate img").count(),0);
+ assert.equal(await page.locator(".plate-note-lines i").count(),24);
+
+ // Batch import: six distinct synthetic technical charts and two evidence pages.
+ // These files are NOT reconstructed animals or an approved catalogue.
+ const batchIds=["extinct-dodo","extinct-great-auk","extinct-thylacine","extinct-steller-sea-cow","extinct-woolly-mammoth","extinct-smilodon-fatalis"];
+ const pairs=[];
+ for(const [i,taxon] of batchIds.entries()){
+  const data=await page.evaluate(i=>{const c=document.createElement("canvas");c.width=1536;c.height=1024;const ctx=c.getContext("2d");ctx.fillStyle="#eee6d6";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle=["#315c52","#84653d","#594c65","#48637c","#79634d","#6f3943"][i];ctx.fillRect(380,250,776,524);ctx.fillStyle="white";ctx.font="56px sans-serif";ctx.fillText("TECHNICAL FIXTURE "+(i+1),400,530);return c.toDataURL("image/png");},i);
+  const bytes=Buffer.from(data.split(",")[1],"base64");
+  const file={name:"fixture-"+i+".png",mime:"image/png",bytes:bytes.length,width:1536,height:1024,sha256:createHash("sha256").update(bytes).digest("hex")};
+  const packet=makeArtReviewPacket(taxon,{file,generation:"SYNTHETIC TECHNICAL FIXTURE",sourceSize:"1536x1024",upscale:"none"});
+  pairs.push({packet,image:{name:"renamed-"+i+".png",mimeType:"image/png",buffer:bytes},json:{name:"record-"+i+".json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(packet))}});
+ }
+ async function batch(files,expected){
+  await page.locator("#print-batch-files").setInputFiles(files);
+  await page.locator("#print-batch-bind").click();
+  await page.locator("#print-status").filter({hasText:expected}).waitFor();
+ }
+ await batch([pairs[0].image,pairs[0].json,pairs[1].image],"一括反映を中止しました");
+ assert.equal(await page.locator(".plate-frame img").count(),0);
+ await batch([...pairs.map(x=>x.json).reverse(),...pairs.map(x=>x.image)],"一括照合成功：新規 6件");
+ assert.equal(await page.locator(".plate-frame img").count(),6);
+ assert.equal(await page.locator(".evidence-only-plate").count(),2);
+ assert.equal(await page.locator(".plate-placeholder").count(),0);
+ const originalSrcs=await page.locator(".plate-frame img").evaluateAll(els=>els.map(x=>x.src));
+ const modified=structuredClone(pairs[0].packet);modified.notes="attempted silent replacement";
+ await batch([{name:"changed.json",mimeType:"application/json",buffer:Buffer.from(JSON.stringify(modified))},pairs[0].image],"一括反映を中止しました");
+ assert.deepEqual(await page.locator(".plate-frame img").evaluateAll(els=>els.map(x=>x.src)),originalSrcs);
+ await batch([pairs[0].image,pairs[0].json],"一括照合成功：新規 0件、同一記録 1件");
+ assert.deepEqual(await page.locator(".plate-frame img").evaluateAll(els=>els.map(x=>x.src)),originalSrcs);
+ await page.locator('[data-print-layout="compact"]').click();
+ await proof("#print-all","batch-six-images-eight-plates.pdf",8);
+ assert.equal(await page.locator(".compact-plate").count(),6);
+ assert.equal(await page.locator(".evidence-only-plate").count(),2);
  assert.equal(await page.locator(".plate-note-lines i").count(),24);
  assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),before);
  assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
