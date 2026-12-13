@@ -11,7 +11,7 @@ const make=(i,{width=2400,height=1600,hash=(i+1).toString(16).repeat(64)}={})=>{
 test("empty and partial batches enumerate eight canonical slots and never approve",()=>{
  const empty=batchPreflight();assert.equal(empty.rows.length,8);assert.equal(empty.matched,0);assert.ok(empty.rows.every(r=>r.issues.includes("校正JSON未登録")));
  const a=make(6,{width:1536,height:1024}),r=batchPreflight([a.raw],[a.file]);
- assert.equal(r.matched,1);assert.equal(r.productionReady,0);assert.equal(r.rows[6].ppi,237);assert.equal(r.rows[6].dimensionTarget,false);assert.equal(r.publicationApproved,false);assert.equal(r.saleApproved,false);
+ assert.equal(r.matched,1);assert.equal(r.productionReady,0);assert.equal(r.rows[6].ppi,237);assert.equal(r.rows[6].compactPpi,325);assert.equal(r.rows[6].compactPlacementTarget,true);assert.equal(r.compactPlacementCount,1);assert.equal(r.rows[6].dimensionTarget,false);assert.equal(r.publicationApproved,false);assert.equal(r.saleApproved,false);
 });
 test("eight unique matching files can meet technical targets but cannot authorize release",()=>{
  const a=reconstructionPlans.map((_,i)=>make(i)),r=batchPreflight(a.map(x=>x.raw),a.map(x=>({...x.file,name:"renamed-"+x.file.name})).reverse());
@@ -43,4 +43,10 @@ test("five paired printable cases preserve evidence letters, exact answers and s
 test("production room remains out of public runtime and has no persistent or remote writes",()=>{
  const ui=readFileSync(new URL("../tools/extinct-preview/learning-pack.mjs",import.meta.url),"utf8"),sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");
  assert.ok(!/localStorage|sessionStorage|indexedDB|fetch\(/.test(ui));assert.ok(!sw.includes("learning-pack"));assert.match(ui,/inspectArtFile/);assert.match(ui,/window.print/);
+});
+
+test("compact placement alone cannot pass production gates",()=>{
+ const a=reconstructionPlans.map((_,i)=>make(i,{width:1536,height:1024})),r=batchPreflight(a.map(x=>x.raw),a.map(x=>x.file));
+ assert.equal(r.matched,8);assert.equal(r.compactPlacementCount,8);assert.equal(r.productionReady,0);assert.equal(r.technicalPreflightComplete,false);assert.equal(r.publicationApproved,false);assert.equal(r.saleApproved,false);
+ const small=make(0,{width:1000,height:1000}),b=batchPreflight([small.raw],[small.file]);assert.equal(b.compactPlacementCount,0);assert.equal(b.rows[0].compactPlacementTarget,false);
 });
