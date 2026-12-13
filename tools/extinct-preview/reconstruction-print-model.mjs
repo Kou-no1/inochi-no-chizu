@@ -45,15 +45,23 @@ export function layoutResolution(file,layout="large"){
  const ppi=Math.floor(25.4/scale);
  return {layout,frame,ppi,meetsTarget:original.aspectFit&&ppi>=TARGET_PPI,printWidthMm:Math.round(file.width*scale*10)/10,printHeightMm:Math.round(file.height*scale*10)/10,largeFrameTarget:original.meetsTarget,deliveryTarget:file.width>=2400&&file.height>=1600,nativePixelsUnchanged:true};
 }
-export function printPlate(id,candidate=null,layout="large"){
+// Optional evidence-only replacement for unregistered artwork. The canonical
+// collection/record data stays independent of any generated image.
+export function evidenceStudyCard(id){
+ const entry=extinctEntries.find(x=>x.id===id);if(!entry)return null;
+ const resolve=source=>{const s=entry.sources.find(x=>x.id===source);require(s,"参照資料が見つかりません。");return {...s};};
+ return {id,records:entry.records.map(r=>({date:recordDateLabel(r),label:r.label,source:resolve(r.source)})),evidence:entry.evidence.map(x=>({text:x.text,source:resolve(x.source)})),limit:entry.uncertainty,question:entry.question.prompt,sources:[...new Map([...entry.records.map(r=>resolve(r.source)),...entry.evidence.map(r=>resolve(r.source)),resolve(entry.question.source)].map(s=>[s.id,s])).values()],imageIncluded:false,publicationApproved:false,saleApproved:false};
+}
+export function printPlate(id,candidate=null,layout="large",missingMode="placeholder"){
  const plan=reconstructionPlan(id),entry=extinctEntries.find(x=>x.id===id);if(!plan||!entry)return null;
  if(candidate)require(candidate.packet?.entryId===id&&candidate.publicationApproved===false&&candidate.saleApproved===false&&candidate.scienceReview==="pending-independent"&&candidate.rightsReview==="pending-file-specific","未承認の校正候補のみ扱います。");
  require(Object.hasOwn(PRINT_LAYOUTS,layout),"未対応の印刷レイアウト");
+ require(["placeholder","evidence"].includes(missingMode),"未対応の未制作枠表示");
  const l=PRINT_LAYOUTS[layout],resolution=candidate?layoutResolution(candidate.file,layout):null;
  const artStatus=candidate?(layout==="compact"?(resolution.meetsTarget?"小型図版の計算上の解像度・比率目安を満たす":"小型図版の寸法または比率目安未達")+"／"+(resolution.largeFrameTarget&&resolution.deliveryTarget?"大判・納品寸法目安を満たす":"大判または原画納品目標は未達")+"／独立審査前":(resolution.meetsTarget?"寸法・比率の目安を満たす／独立審査前":"寸法または比率目安未達／独立審査前")):"原画未制作・未登録";
- return {id,number:reconstructionPlans.findIndex(x=>x.id===id)+1,name:plan.name,scientific:plan.scientific,rank:entry.rank,region:entry.region,summary:entry.summary,records:entry.records.slice(0,2).map(r=>({label:r.label,date:recordDateLabel(r)})),uncertainty:plan.unknown,targets:plan.targets.map(t=>t.label),question:printQuestions[id],sources:plan.sourceRefs,frame:l.frame,layout,resolution,artStatus,candidate,publicationApproved:false,saleApproved:false};
+ return {id,number:reconstructionPlans.findIndex(x=>x.id===id)+1,name:plan.name,scientific:plan.scientific,rank:entry.rank,region:entry.region,summary:entry.summary,records:entry.records.slice(0,2).map(r=>({label:r.label,date:recordDateLabel(r)})),uncertainty:plan.unknown,targets:plan.targets.map(t=>t.label),question:printQuestions[id],sources:plan.sourceRefs,frame:l.frame,layout,resolution,artStatus,candidate,evidenceCard:!candidate&&missingMode==="evidence"?evidenceStudyCard(id):null,publicationApproved:false,saleApproved:false};
 }
-export function printPlates(ids=reconstructionPlans.map(p=>p.id),candidates=new Map(),layout="large"){
+export function printPlates(ids=reconstructionPlans.map(p=>p.id),candidates=new Map(),layout="large",missingMode="placeholder"){
  require(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length&&ids.every(id=>reconstructionPlan(id)),"印刷対象を確認してください。");
- return reconstructionPlans.filter(p=>ids.includes(p.id)).map(p=>printPlate(p.id,candidates.get(p.id)||null,layout));
+ return reconstructionPlans.filter(p=>ids.includes(p.id)).map(p=>printPlate(p.id,candidates.get(p.id)||null,layout,missingMode));
 }
