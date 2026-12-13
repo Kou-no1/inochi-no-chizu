@@ -234,13 +234,31 @@ async function upgrade(){
   assert.equal(checked.length,expectedShell.length);
   console.log("CANONICAL_SHELL_PROOF",JSON.stringify({baseline:baselineVersion,verifiedFiles:checked.length,mismatches}));
 
-  await ctx.setOffline(true);
+  // Simulate a genuinely unreachable origin independently of Chromium's
+  // page-level offline emulation, which may not block worker-side requests.
+  const zoomProof=await page.evaluate(async({zoom,zoomPath,missingPath})=>{
+   const z=await caches.open(zoom),left=await z.match(new URL(zoomPath,location.href).href),right=await z.match(new URL(missingPath,location.href).href);
+   return {saved:!!left,missing:!right};
+  },{zoom:old.zoom,zoomPath,missingPath});
+  console.log("OFFLINE_PRECONDITION",JSON.stringify(zoomProof));
+  assert.deepEqual(zoomProof,{saved:true,missing:true},"zoom cache must contain the saved image but not the intentionally missing image");
+  originUnavailable=true;
+  const blockedBefore=blockedRequests;
+  assert.equal(await page.evaluate(async()=>{try{await fetch("./phase101-network-probe",{cache:"no-store"});return true;}catch{return false;}}),false,"origin probe must fail");
+  assert.ok(blockedRequests>blockedBefore,"probe must reach the unreachable origin");
+  const responseStart=requests.length;
   // A new document, same browser profile and origin, avoids retaining the old
   // document's v20 ES module graph when following a same-document hash route.
   await page.close();page=await ctx.newPage();page.on("pageerror",e=>errors.push(String(e)));
   await compare(page);await controlled(page);
-  assert.equal(await page.locator(image("left")).getAttribute("data-photo-variant"),"zoom");
-  assert.equal(await page.locator(image("right")).getAttribute("data-photo-variant"),"card");
+  const observed=await page.evaluate(()=>["left","right"].map(side=>{const img=document.getElementById("photo-compare-"+side+"-image");return {id:img?.dataset.photoId,variant:img?.dataset.photoVariant,src:img?.currentSrc,width:img?.naturalWidth};}));
+  console.log("OFFLINE_IMAGE_PROOF",JSON.stringify({observed,blockedRequests:blockedRequests-blockedBefore,successfulResponses:requests.length-responseStart}));
+  assert.equal(requests.length,responseStart,"no successful origin response during offline revisit");
+  assert.deepEqual(observed.map(x=>x.id),["amami-rabbit","japanese-ptarmigan"]);
+  assert.equal(observed[0].variant,"zoom");
+  assert.equal(observed[1].variant,"card");
+  assert.ok(observed[0].width>0&&observed[1].width>0);
+  assert.ok(observed[1].src.endsWith("/japanese-ptarmigan-card.webp"));
   assert.match(await page.locator("#photo-compare-right-resolution").innerText(),/一覧用画像/);
   assert.equal(await page.evaluate(k=>localStorage.getItem(k),PHOTO_COMPARISON_KEY),priorPhotoRaw,"existing photo comparison raw record changed on offline navigation");
   if(baselineVersion==="0.21.0")assert.equal(await memo(page).inputValue(),priorMemo,"published comparison memo must survive offline update");
@@ -248,14 +266,15 @@ async function upgrade(){
   await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
   assert.equal(await memo(page).inputValue(),"更新後もオフラインで残す記録");
   assert.deepEqual(await snapshot(page),before,"seven original records after offline comparison");
-  await ctx.setOffline(false);await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
+  assert.equal(requests.length,responseStart,"no successful origin response during offline reload");
+  originUnavailable=false;await page.reload({waitUntil:"domcontentloaded"});await page.locator("#photo-comparison").waitFor();await ready(page);
   assert.equal(await page.locator(image("right")).getAttribute("data-photo-variant"),"zoom");
   assert.equal(await memo(page).inputValue(),"更新後もオフラインで残す記録");
   assert.deepEqual(await snapshot(page),before);
   assert.equal(errors.length,0,errors.join("\n"));
   await page.screenshot({path:resolve(out,"upgrade-online.png"),animations:"disabled"});
-  return {name:upgradeName,status:"pass",originalKeysPreserved:7,previousPhotoComparisonPreserved:baselineVersion==="0.21.0",savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,activeModuleDigestVerified:true,canonicalCacheDigestVerified:true,canonicalShellFilesVerified:checked.length,offlineNavigation:"new-document-same-origin",missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
- }finally{await ctx.close();serving=candidate;}
+  return {name:upgradeName,status:"pass",originalKeysPreserved:7,previousPhotoComparisonPreserved:baselineVersion==="0.21.0",savedZoomPreserved:true,unrelatedCachePreserved:true,forcedReload:false,activeModuleDigestVerified:true,canonicalCacheDigestVerified:true,canonicalShellFilesVerified:checked.length,offlineNavigation:"new-document-same-origin-origin-unreachable",successfulOfflineOriginResponses:0,missingZoomFallback:true,reconnectedZoom:true,offlineMemoPreserved:true};
+ }finally{originUnavailable=false;await ctx.close();serving=candidate;}
 }
 const phone={name:"android-phone-emulated",options:{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}};
 const profiles=engine==="webkit"?[
