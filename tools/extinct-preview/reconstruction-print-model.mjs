@@ -1,6 +1,6 @@
 // Phase110b: A4 proof layout, not a published illustrated catalogue.
 import {extinctEntries,recordDateLabel} from "./extinct-data.mjs";
-import {reconstructionPlans,reconstructionPlan,makeArtReviewPacket,ART_PRODUCTION_VERSION,ART_FRAME_MM} from "./reconstruction-plans.mjs";
+import {reconstructionPlans,reconstructionPlan,makeArtReviewPacket,ART_PRODUCTION_VERSION,ART_FRAME_MM,printResolution,TARGET_PPI} from "./reconstruction-plans.mjs";
 export const MAX_PACKET_BYTES=256*1024;
 export const PRINT_PROOF_VERSION="110b-1";
 const require=(v,msg)=>{if(!v)throw Error(msg);};
@@ -33,13 +33,27 @@ export const printQuestions=Object.freeze({
  "extinct-woolly-mammoth":"牙・耳・体毛と寒冷な環境の関係を資料から考えよう。",
  "extinct-smilodon-fatalis":"犬歯の化石から調べられることと、毛の模様の推定を分けよう。"
 });
-export function printPlate(id,candidate=null){
+export const PRINT_LAYOUTS=Object.freeze({
+ large:Object.freeze({id:"large",label:"大判図版",frame:ART_FRAME_MM}),
+ compact:Object.freeze({id:"compact",label:"小型図版＋探究メモ",frame:Object.freeze({width:120,height:80})})
+});
+export function layoutResolution(file,layout="large"){
+ const l=PRINT_LAYOUTS[layout];
+ require(Object.hasOwn(PRINT_LAYOUTS,layout)&&l,"未対応の印刷レイアウト");
+ const original=printResolution(file.width,file.height),frame=l.frame;
+ const scale=Math.min(frame.width/file.width,frame.height/file.height);
+ const ppi=Math.floor(25.4/scale);
+ return {layout,frame,ppi,meetsTarget:original.aspectFit&&ppi>=TARGET_PPI,printWidthMm:Math.round(file.width*scale*10)/10,printHeightMm:Math.round(file.height*scale*10)/10,largeFrameTarget:original.meetsTarget,deliveryTarget:file.width>=2400&&file.height>=1600,nativePixelsUnchanged:true};
+}
+export function printPlate(id,candidate=null,layout="large"){
  const plan=reconstructionPlan(id),entry=extinctEntries.find(x=>x.id===id);if(!plan||!entry)return null;
  if(candidate)require(candidate.packet?.entryId===id&&candidate.publicationApproved===false&&candidate.saleApproved===false&&candidate.scienceReview==="pending-independent"&&candidate.rightsReview==="pending-file-specific","未承認の校正候補のみ扱います。");
- const artStatus=candidate?(candidate.printResolution.meetsTarget?"寸法・比率の目安を満たす／独立審査前":"寸法または比率目安未達／独立審査前"):"原画未制作・未登録";
- return {id,number:reconstructionPlans.findIndex(x=>x.id===id)+1,name:plan.name,scientific:plan.scientific,rank:entry.rank,region:entry.region,summary:entry.summary,records:entry.records.slice(0,2).map(r=>({label:r.label,date:recordDateLabel(r)})),uncertainty:plan.unknown,targets:plan.targets.map(t=>t.label),question:printQuestions[id],sources:plan.sourceRefs,frame:ART_FRAME_MM,artStatus,candidate,publicationApproved:false,saleApproved:false};
+ require(Object.hasOwn(PRINT_LAYOUTS,layout),"未対応の印刷レイアウト");
+ const l=PRINT_LAYOUTS[layout],resolution=candidate?layoutResolution(candidate.file,layout):null;
+ const artStatus=candidate?(layout==="compact"?(resolution.meetsTarget?"小型図版の計算上の解像度・比率目安を満たす":"小型図版の寸法または比率目安未達")+"／"+(resolution.largeFrameTarget&&resolution.deliveryTarget?"大判・納品寸法目安を満たす":"大判または原画納品目標は未達")+"／独立審査前":(resolution.meetsTarget?"寸法・比率の目安を満たす／独立審査前":"寸法または比率目安未達／独立審査前")):"原画未制作・未登録";
+ return {id,number:reconstructionPlans.findIndex(x=>x.id===id)+1,name:plan.name,scientific:plan.scientific,rank:entry.rank,region:entry.region,summary:entry.summary,records:entry.records.slice(0,2).map(r=>({label:r.label,date:recordDateLabel(r)})),uncertainty:plan.unknown,targets:plan.targets.map(t=>t.label),question:printQuestions[id],sources:plan.sourceRefs,frame:l.frame,layout,resolution,artStatus,candidate,publicationApproved:false,saleApproved:false};
 }
-export function printPlates(ids=reconstructionPlans.map(p=>p.id),candidates=new Map()){
+export function printPlates(ids=reconstructionPlans.map(p=>p.id),candidates=new Map(),layout="large"){
  require(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length&&ids.every(id=>reconstructionPlan(id)),"印刷対象を確認してください。");
- return reconstructionPlans.filter(p=>ids.includes(p.id)).map(p=>printPlate(p.id,candidates.get(p.id)||null));
+ return reconstructionPlans.filter(p=>ids.includes(p.id)).map(p=>printPlate(p.id,candidates.get(p.id)||null,layout));
 }
