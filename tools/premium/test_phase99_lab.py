@@ -321,7 +321,13 @@ class Phase99BrowserTest(unittest.TestCase):
         self.page.keyboard.press("Escape")
         expect(self.page.locator("#picker")).not_to_be_visible()
         expect(self.page.locator("#choose-right")).to_be_focused()
-        self.page.locator('#themes button[data-theme="mouth-beak"]').focus()
+        theme_button = self.page.locator('#themes button[data-theme="mouth-beak"]')
+        theme_button.focus()
+        expect(theme_button).to_be_focused()
+        # Deliver a delayed close notification after the next control receives
+        # focus. It must not redirect the keyboard action to the old opener.
+        self.page.locator("#picker").evaluate("(dialog) => dialog.dispatchEvent(new Event('close'))")
+        expect(theme_button).to_be_focused()
         self.page.keyboard.press("Enter")
         self.assert_image("left", "giant-salamander/head/original")
         self.assert_image("right", "japanese-ptarmigan/head/original")
