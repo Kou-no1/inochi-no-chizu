@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {reconstructionPlans,makeArtReviewPacket} from "../tools/extinct-preview/reconstruction-plans.mjs";
-import {parseReviewPacket,bindPrintCandidate,printPlate,printPlates,MAX_PACKET_BYTES} from "../tools/extinct-preview/reconstruction-print-model.mjs";
+import {parseReviewPacket,bindPrintCandidate,printPlate,printPlates,MAX_PACKET_BYTES,layoutResolution} from "../tools/extinct-preview/reconstruction-print-model.mjs";
 const id="extinct-woolly-mammoth",file={name:"candidate.png",mime:"image/png",width:1536,height:1024,bytes:2683908,sha256:"a".repeat(64)};
 const packet=()=>makeArtReviewPacket(id,{file,generation:"試作",sourceSize:"1536×1024",upscale:"なし"});
 test("all eight canonical pages retain explicit missing art, sources and uncertainty",()=>{
@@ -31,4 +31,17 @@ test("the proof assembly is not in the public runtime and never saves or uploads
  const ui=readFileSync(new URL("../tools/extinct-preview/reconstruction-print.mjs",import.meta.url),"utf8"),sw=readFileSync(new URL("../sw.js",import.meta.url),"utf8");
  assert.ok(!/localStorage|sessionStorage|indexedDB|fetch\(/.test(ui));assert.ok(!sw.includes("reconstruction-print"));
  assert.match(ui,/公開・販売不可/);assert.match(ui,/img.decode/);assert.match(ui,/window.print/);
+});
+
+test("compact layout increases effective PPI by physical placement, never approving delivery or review",()=>{
+ const c=bindPrintCandidate(id,packet(),file);
+ const large=layoutResolution(file,"large"),small=layoutResolution(file,"compact");
+ assert.equal(large.ppi,237);assert.equal(small.ppi,325);
+ assert.equal(small.printWidthMm,120);assert.equal(small.printHeightMm,80);
+ assert.equal(small.meetsTarget,true);assert.equal(small.largeFrameTarget,false);assert.equal(small.deliveryTarget,false);
+ assert.equal(c.packet.printResolution.ppi,237);
+ const p=printPlate(id,c,"compact");assert.equal(p.resolution.ppi,325);assert.match(p.artStatus,/大判または原画納品目標は未達/);assert.equal(p.publicationApproved,false);assert.equal(p.saleApproved,false);
+ assert.ok(printPlates(undefined,new Map([[id,c]]),"compact").every(x=>x.layout==="compact"&&x.frame.width===120));
+ assert.equal(layoutResolution({width:1000,height:1000},"compact").meetsTarget,false);
+ assert.throws(()=>layoutResolution(file,"unknown"));assert.throws(()=>printPlate(id,c,"unknown"));
 });
