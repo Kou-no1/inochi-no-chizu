@@ -41,15 +41,17 @@ export function prepareRevision(raw,proof,request,bytes,knownHashes=artCandidate
  const form=createReviewForm(packetRaw,{entryId:p.entryId,original:file.name,sha256:hash,review:reviewName,reviewSha256:sha(packetRaw),width:file.width,height:file.height});
  return {packet,packetRaw,form,revision:{schema:1,version:"119-1",mode:"proposed-revision-only",entryId:p.entryId,previousOriginalSha256:p.file.sha256,previousReviewSha256:proof.reviewSha256,candidateOriginalSha256:hash,candidateReviewSha256:sha(packetRaw),previousChecks:p.checklist,previousNotes:p.notes,revisionSummary:request.revisionSummary,requiresNewScienceReview:true,requiresNewRightsReview:true,decodedImageVerified:false,subjectIdentityVerified:false,publicationApproved:false,saleApproved:false}};
 }
-function newDirectoryOutsideRepo(out){
+function newDirectoryOutsideRepo(out,source){
  const path=resolve(out),parent=realpathSync(dirname(path)),repo=realpathSync(fileURLToPath(new URL("../../",import.meta.url))),target=join(parent,basename(path)),rel=relative(repo,target);
  require(rel&&(rel===".."||rel.startsWith("../")||rel.startsWith("..\\")||isAbsolute(rel)),"choose a new output folder outside the repository");
+ const sourceRelative=relative(realpathSync(source),target);
+ require(sourceRelative&&(sourceRelative===".."||sourceRelative.startsWith("../")||sourceRelative.startsWith("..\\")||isAbsolute(sourceRelative)),"choose output outside the original review pack");
  mkdirSync(target);return target;
 }
 export function exportRevisionRequests(input,out){
  const root=resolve(input),proof=verifyOriginalPairs(root);
  const templates=proof.rows.map(r=>revisionRequestTemplate(readRegular(join(root,r.review),MAX_PACKET_BYTES).toString("utf8"),r));
- const dir=newDirectoryOutsideRepo(out);
+ const dir=newDirectoryOutsideRepo(out,root);
  for(const t of templates)writeFileSync(join(dir,t.entryId+".json"),JSON.stringify(t,null,2)+"\n",{flag:"wx"});
  return {schema:1,mode:"blank-revision-requests",count:templates.length,publicationApproved:false,saleApproved:false};
 }
@@ -60,7 +62,7 @@ export function stageRevision(input,requestPath,candidatePath,out){
  const raw=readRegular(join(root,row.review),MAX_PACKET_BYTES).toString("utf8"),old=readRegular(join(root,row.original),MAX_ART_BYTES),bytes=readRegular(candidatePath,MAX_ART_BYTES);
  require(sha(old)===row.sha256,"previous original changed");
  const result=prepareRevision(raw,row,request,bytes,proof.rows.map(r=>r.sha256));
- const target=newDirectoryOutsideRepo(out),previous=join(target,"previous"),candidate=join(target,"candidate");
+ const target=newDirectoryOutsideRepo(out,root),previous=join(target,"previous"),candidate=join(target,"candidate");
  mkdirSync(previous);mkdirSync(candidate);
  writeFileSync(join(previous,row.original),old,{flag:"wx"});writeFileSync(join(previous,row.review),raw,{flag:"wx"});
  writeFileSync(join(candidate,row.original),bytes,{flag:"wx"});writeFileSync(join(candidate,row.review),result.packetRaw,{flag:"wx"});
