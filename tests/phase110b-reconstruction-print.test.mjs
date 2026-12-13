@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {reconstructionPlans,makeArtReviewPacket} from "../tools/extinct-preview/reconstruction-plans.mjs";
-import {parseReviewPacket,bindPrintCandidate,printPlate,printPlates,MAX_PACKET_BYTES,layoutResolution} from "../tools/extinct-preview/reconstruction-print-model.mjs";
+import {parseReviewPacket,bindPrintCandidate,printPlate,printPlates,MAX_PACKET_BYTES,layoutResolution,evidenceStudyCard} from "../tools/extinct-preview/reconstruction-print-model.mjs";
 const id="extinct-woolly-mammoth",file={name:"candidate.png",mime:"image/png",width:1536,height:1024,bytes:2683908,sha256:"a".repeat(64)};
 const packet=()=>makeArtReviewPacket(id,{file,generation:"試作",sourceSize:"1536×1024",upscale:"なし"});
 test("all eight canonical pages retain explicit missing art, sources and uncertainty",()=>{
@@ -44,4 +44,17 @@ test("compact layout increases effective PPI by physical placement, never approv
  assert.ok(printPlates(undefined,new Map([[id,c]]),"compact").every(x=>x.layout==="compact"&&x.frame.width===120));
  assert.equal(layoutResolution({width:1000,height:1000},"compact").meetsTarget,false);
  assert.throws(()=>layoutResolution(file,"unknown"));assert.throws(()=>printPlate(id,c,"unknown"));
+});
+
+test("missing originals can have evidence-only pages without fabricated illustrations or approvals",()=>{
+ const p=evidenceStudyCard("extinct-passenger-pigeon"),w=evidenceStudyCard("extinct-japanese-wolf");
+ assert.ok(p.evidence.some(r=>r.text.includes("マーサ")));assert.ok(p.records.some(r=>r.date==="1914年"));
+ assert.ok(w.records.some(r=>r.date==="1905年"));assert.match(w.limit,/タイリクオオカミ全体/);
+ for(const c of [p,w]){assert.equal(c.imageIncluded,false);assert.equal(c.publicationApproved,false);assert.equal(c.saleApproved,false);assert.ok(c.sources.length);for(const r of [...c.records,...c.evidence])assert.ok(c.sources.some(s=>s.id===r.source.id&&s.url===r.source.url));}
+ const candidate=bindPrintCandidate(id,packet(),file),rows=printPlates(undefined,new Map([[id,candidate]]),"compact","evidence");
+ assert.equal(rows.length,8);assert.equal(rows.filter(x=>x.evidenceCard).length,7);
+ assert.equal(rows.find(x=>x.id===id).evidenceCard,null);assert.equal(rows.find(x=>x.id===id).resolution.ppi,325);
+ assert.ok(rows.every(x=>!x.publicationApproved&&!x.saleApproved));
+ assert.equal(printPlate("extinct-passenger-pigeon").evidenceCard,null);
+ assert.throws(()=>printPlate(id,null,"large","unknown"));
 });
