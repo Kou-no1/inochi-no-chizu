@@ -34,6 +34,8 @@ on:
       - 'tools/browser-smoke.mjs'
       - 'tools/photo-comparison-smoke.mjs'
       - 'tools/build-public-candidate.mjs'
+      - 'tools/verify-public-candidate.mjs'
+      - 'tests/phase113-public-candidate-verifier.test.mjs'
       - '.github/workflows/browser-smoke.yml'
   pull_request:
     paths:
@@ -58,6 +60,8 @@ on:
       - 'tools/browser-smoke.mjs'
       - 'tools/photo-comparison-smoke.mjs'
       - 'tools/build-public-candidate.mjs'
+      - 'tools/verify-public-candidate.mjs'
+      - 'tests/phase113-public-candidate-verifier.test.mjs'
       - '.github/workflows/browser-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -78,6 +82,7 @@ jobs:
       - run: sudo apt-get install -y fonts-noto-cjk poppler-utils
       - run: |
           node tools/build-public-candidate.mjs --out "$RUNNER_TEMP/inochi-rc"
+          node tools/verify-public-candidate.mjs --from "$RUNNER_TEMP/inochi-rc" > "$RUNNER_TEMP/public-candidate-proof.json"
           python3 -m http.server 8000 --directory "$RUNNER_TEMP/inochi-rc/site" > /tmp/atlas-server.log 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
@@ -130,3 +135,10 @@ jobs:
           path: ${{ runner.temp }}/inochi-rc/
           retention-days: 7
           include-hidden-files: true
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: phase113-public-candidate-proof
+          path: ${{ runner.temp }}/public-candidate-proof.json
+          retention-days: 7
