@@ -23,8 +23,10 @@ try{
  assert.match(await page.locator(".pack-summary").innerText(),/照合 1 \/ 8/);assert.match(await page.locator(".pack-summary").innerText(),/技術目安を満たす 0 \/ 8/);
  assert.equal(await page.locator(".pack-row").count(),8);
  assert.match(await page.locator(".pack-row").filter({hasText:"ケナガマンモス"}).innerText(),/237 PPI/);
+ assert.match(await page.locator(".pack-row").filter({hasText:"ケナガマンモス"}).innerText(),/325 PPI/);
+ assert.match(await page.locator("#pack-result").innerText(),/小型図版の配置目安 1 \/ 8/);
  const [download]=await Promise.all([page.waitForEvent("download"),page.locator("#pack-export").click()]);
- const report=JSON.parse(await readFile(await download.path(),"utf8"));assert.equal(report.matched,1);assert.equal(report.technicalPreflightComplete,false);assert.equal(report.saleApproved,false);assert.equal(report.publicationApproved,false);
+ const report=JSON.parse(await readFile(await download.path(),"utf8"));assert.equal(report.matched,1);assert.equal(report.technicalPreflightComplete,false);assert.equal(report.compactPlacementCount,1);assert.equal(report.productionReady,0);assert.equal(report.saleApproved,false);assert.equal(report.publicationApproved,false);
  await page.locator("#pack-files").setInputFiles([pf,af,{...af,name:"duplicate.png"}]);await page.locator("#pack-scan").click();await page.locator("#pack-status").filter({hasText:"検査完了"}).waitFor();assert.match(await page.locator(".pack-summary").innerText(),/照合 0 \/ 8/);assert.match(await page.locator("#pack-result").innerText(),/重複/);
  await page.locator("#pack-reset").click();assert.equal(await page.locator("#pack-export").isDisabled(),true);assert.equal(await page.locator(".pack-row").count(),0);
  for(const width of [320,390,768,1440]){await page.setViewportSize({width,height:900});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"overflow at "+width);for(const b of await page.locator("[data-pack-lesson],[data-pack-mode]").all()){const box=await b.boundingBox();assert.ok(box.width>=48&&box.height>=48);}}
