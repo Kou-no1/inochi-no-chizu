@@ -22,3 +22,20 @@
 .plate-evidence-card li{font-size:8.5pt;line-height:1.4;margin:1mm 0}
 .evidence-only-plate .plate-note-lines i{height:10mm}
 @media print{.plate-evidence-card{break-inside:avoid}.plate-evidence-card h3{font-size:12pt}.plate-evidence-card p{font-size:10.5pt}.plate-evidence-card li{font-size:8.2pt}}
+
+/* Phase121: keep all evidence text, source links and three writing lines.
+   The actual mixed proof overflowed only the footers of plates 01 and 08.
+   Reserve print space by reducing vertical gaps, not the source content. */
+@media print{
+ .evidence-only-plate .plate-top{padding-bottom:1.5mm}
+ .evidence-only-plate .plate-stamp{margin-bottom:1.5mm}
+ .evidence-only-plate .plate-evidence-card{padding-top:1.5mm;break-inside:avoid;margin-bottom:1.2mm}
+ .evidence-only-plate .plate-evidence-card h3{font-size:11pt;line-height:1.3;margin:2mm 0 1mm}
+ .evidence-only-plate .plate-evidence-card p{font-size:10pt;line-height:1.4;margin:0 0 1.2mm}
+ .evidence-only-plate .plate-evidence-records{padding:2mm;margin:2mm 0}
+ .evidence-only-plate .plate-evidence-records p:last-child{margin-bottom:0}
+ .evidence-only-plate .plate-evidence-card ol{margin:0 0 1mm}
+ .evidence-only-plate .plate-evidence-card li{font-size:8pt;line-height:1.25;margin:.65mm 0}
+ .evidence-only-plate .plate-note-lines i{height:9mm}
+ .evidence-only-plate .plate-footer{break-inside:avoid;margin:0}
+}
