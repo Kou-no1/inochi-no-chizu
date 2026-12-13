@@ -28,7 +28,7 @@ export function scaleStep(state,event){
  const m=mission(state.id);if(!m)throw Error("Unknown mission");
  if(event.type==="select")return initialScaleState(event.id);
  if(event.type==="predict"&&state.prediction===null&&Number.isInteger(event.choice)&&event.choice>=0&&event.choice<4)return {...state,prediction:event.choice};
- if(event.type==="height"&&state.prediction!==null&&validHeight(event.cm))return {...state,heightCm:event.cm};
+ if(event.type==="height"&&state.prediction!==null&&!state.observed&&validHeight(event.cm))return {...state,heightCm:event.cm};
  if(event.type==="observe"&&state.prediction!==null&&state.heightCm===m.heightCm)return {...state,observed:true};
  if(event.type==="answer"&&state.observed&&Number.isInteger(event.choice)&&event.choice>=0&&event.choice<4)return {...state,answer:event.choice};
  if(event.type==="reflect"&&typeof event.value==="string"&&event.value.length<=300)return {...state,reflection:event.value};
