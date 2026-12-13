@@ -1,4 +1,5 @@
-import {reconstructionPlans} from "./reconstruction-plans.mjs";
+import {reconstructionPlans,MAX_ART_BYTES} from "./reconstruction-plans.mjs";
+import {planPrintBatch,assertUniquePrintCandidates,MAX_PRINT_BATCH_FILES,MAX_BATCH_BYTES} from "./print-batch-intake.mjs";
 import {inspectArtFile} from "./reconstruction-raster.mjs";
 import {MAX_PACKET_BYTES,parseReviewPacket,bindPrintCandidate,printPlates,PRINT_LAYOUTS} from "./reconstruction-print-model.mjs";
 const editor=document.getElementById("print-editor"),pages=document.getElementById("print-pages"),status=document.getElementById("print-status");
@@ -36,10 +37,41 @@ editor.addEventListener("click",async ev=>{
   if(packet.entryId!==id)throw Error("分類群が異なる校正記録です。");
   image=await inspectArtFile(af);const candidate=bindPrintCandidate(id,packet,image.file);
   if(token!==serial||selected!==id)return;
+  const proposed=new Map(candidates);proposed.set(id,candidate);assertUniquePrintCandidates(proposed);
   const url=URL.createObjectURL(new Blob([af],{type:image.file.mime}));
   release(id);candidates.set(id,candidate);previews.set(id,url);resetInputs();renderEditor();renderPages();status.textContent="2ファイルの照合に成功しました。独立審査前の印刷見本です。";
  }catch(err){if(token===serial&&selected===id)status.textContent="反映できませんでした。"+err.message+(candidates.has(id)?" 前の候補は保持しています。":"");}
  finally{image?.bitmap.close();}
+});
+const batchInput=document.getElementById("print-batch-files"),batchButton=document.getElementById("print-batch-bind");
+batchInput.addEventListener("change",()=>{serial++;status.textContent=batchInput.files.length+"ファイルを選択しました。一括照合ボタンを押してください。";});
+batchButton.addEventListener("click",async()=>{
+ const token=++serial,files=[...batchInput.files],rawPackets=[],images=[],byHash=new Map(),pendingUrls=new Map();
+ status.textContent="一括照合を開始します。";
+ try{
+  if(!files.length||files.length>MAX_PRINT_BATCH_FILES||files.reduce((n,f)=>n+f.size,0)>MAX_BATCH_BYTES)throw Error("最大8組・容量上限内の原画と校正JSONを選んでください。");
+  for(const [i,file] of files.entries()){
+   if(token!==serial)return;
+   status.textContent="端末内で照合中 "+(i+1)+" / "+files.length;
+   if(/\.json$/i.test(file.name)||file.type==="application/json"){
+    if(file.size>MAX_PACKET_BYTES)throw Error("校正JSONの容量が大きすぎます。");
+    rawPackets.push(await file.text());
+   }else{
+    if(file.size>MAX_ART_BYTES)throw Error("原画は20 MiB以内にしてください。");
+    let image;try{image=await inspectArtFile(file);images.push(image.file);byHash.set(image.file.sha256,file);}finally{image?.bitmap.close();}
+   }
+  }
+  if(token!==serial)return;
+  const plan=planPrintBatch(rawPackets,images,candidates);
+  for(const {id,candidate} of plan.additions)pendingUrls.set(id,URL.createObjectURL(new Blob([byHash.get(candidate.file.sha256)],{type:candidate.file.mime})));
+  if(token!==serial)return;
+  // Commit only after every candidate and object URL has been prepared.
+  for(const {id,candidate} of plan.additions){candidates.set(id,candidate);previews.set(id,pendingUrls.get(id));}
+  pendingUrls.clear();batchInput.value="";resetInputs();allMode=true;
+  renderEditor();renderPages();
+  status.textContent="一括照合成功：新規 "+plan.additions.length+"件、同一記録 "+plan.unchanged+"件。現在 "+plan.totalAfter+" / 8件。独立審査前です。";
+ }catch(err){if(token===serial)status.textContent="一括反映を中止しました。"+err.message+" 前の候補は保持しています。";}
+ finally{for(const url of pendingUrls.values())URL.revokeObjectURL(url);}
 });
 const layoutGroup=document.getElementById("print-layouts");
 layoutGroup.addEventListener("click",ev=>{
