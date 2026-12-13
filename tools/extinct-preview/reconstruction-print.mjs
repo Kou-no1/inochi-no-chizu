@@ -4,15 +4,22 @@ import {MAX_PACKET_BYTES,parseReviewPacket,bindPrintCandidate,printPlates,PRINT_
 const editor=document.getElementById("print-editor"),pages=document.getElementById("print-pages"),status=document.getElementById("print-status");
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const e=esc,candidates=new Map(),previews=new Map();
-let selected=reconstructionPlans[0].id,serial=0,packetFile=null,artFile=null,allMode=false,layout="large";
+let selected=reconstructionPlans[0].id,serial=0,packetFile=null,artFile=null,allMode=false,layout="large",missingMode="placeholder";
 function renderEditor(){
  editor.innerHTML='<div class="print-taxa" role="group" aria-label="図鑑の分類群">'+reconstructionPlans.map((p,i)=>'<button type="button" data-print-taxon="'+e(p.id)+'" aria-pressed="'+(p.id===selected)+'"><strong>'+String(i+1).padStart(2,"0")+' '+e(p.name)+'</strong><small>'+(candidates.has(p.id)?"原画と記録を照合済み":"原画未登録")+'</small></button>').join("")+'</div><label for="proof-packet">校正JSON</label><input type="file" id="proof-packet" accept=".json,application/json"><label for="proof-art">同じ候補の原画</label><input type="file" id="proof-art" accept="image/png,image/jpeg,image/webp"><button type="button" id="proof-bind">2ファイルを照合・見本に反映</button>';
 }
+function evidenceHtml(p){
+ const card=p.evidenceCard;
+ const number=s=>card.sources.findIndex(x=>x.id===s.id)+1;
+ const lines='<div class="plate-note-lines" aria-hidden="true"><i></i><i></i><i></i></div>';
+ return '<section class="plate-evidence-card"><h3>資料から探究する（原画未制作）</h3><p>このページには復元画・標本画像を掲載していません。資料の記述をもとに考えます。</p><div class="plate-evidence-records">'+card.evidence.map(r=>'<p>'+e(r.text)+' <span class="evidence-ref">[資料'+number(r.source)+']</span></p>').join("")+'</div><h3>記録の種類を区別しよう</h3>'+card.records.map(r=>'<p><b>'+e(r.date)+'</b>　'+e(r.label)+' <span class="evidence-ref">[資料'+number(r.source)+']</span></p>').join("")+'<h3>自分の言葉で説明する</h3><p>'+e(card.question)+'</p>'+lines+'<h3>資料だけでは決められないこと</h3><p>'+e(card.limit)+'</p><h3>参照資料</h3><ol>'+card.sources.map((s,i)=>'<li><b>'+ (i+1)+'. '+e(s.institution)+'</b> '+e(s.title)+'<br><span class="plate-url">'+e(s.url)+'</span></li>').join("")+'</ol></section>';
+}
 function plateHtml(p){
+ if(p.evidenceCard)return '<article class="print-plate evidence-only-plate" data-plate="'+e(p.id)+'"><div class="plate-top"><div><span class="plate-overline">まなびたね　/　失われたいのちの博物館</span><h2>'+e(p.name)+'</h2><p class="plate-latin">'+e(p.scientific)+(p.rank==="subspecies"?" ／ 亜種名で掲載・分類説あり":"")+'</p></div><span class="plate-number">PLATE '+String(p.number).padStart(2,"0")+'</span></div><div class="plate-stamp">資料読解版・制作校正見本　｜　公開・販売不可</div>'+evidenceHtml(p)+'<div class="plate-footer"><span>科学・権利：独立審査前　／　原画未制作</span><span>'+String(p.number).padStart(2,"0")+' / 08</span></div></article>';
  const c=p.candidate,r=p.resolution,preview=previews.get(p.id),sources=p.sources.map((s,i)=>'<li><b>'+ (i+1)+'. '+e(s.institution)+'</b> '+e(s.title)+'<br><span class="plate-url">'+e(s.url)+'</span></li>').join("");
  return '<article class="print-plate '+(p.layout==="compact"?"compact-plate":"large-plate")+'" data-plate="'+e(p.id)+'"><div class="plate-top"><div><span class="plate-overline">まなびたね　/　失われたいのちの博物館</span><h2>'+e(p.name)+'</h2><p class="plate-latin">'+e(p.scientific)+(p.rank==="subspecies"?" ／ 亜種名で掲載・分類説あり":"")+'</p></div><span class="plate-number">PLATE '+String(p.number).padStart(2,"0")+'</span></div><div class="plate-stamp">制作・印刷校正見本　｜　公開・販売不可</div><div class="plate-art"><div class="plate-frame">'+(c&&preview?'<img src="'+e(preview)+'" alt="未承認の生成復元画候補">':'<div class="plate-placeholder"><strong>原画未制作・未登録</strong><span>制作後に原画と校正記録を照合します。</span></div>')+'</div><p class="plate-caption">'+(c?"生成復元画候補（実物写真ではありません）・ "+c.file.width+" × "+c.file.height+" px ／ 計算上 "+r.ppi+" PPI（"+r.printWidthMm+" × "+r.printHeightMm+" mmに配置）":"原画枠 "+p.frame.width+" × "+p.frame.height+" mm（実寸ではない）")+'</p><p class="plate-art-status">'+e(p.artStatus)+'</p></div><div class="plate-info"><section><h3>資料で分かること</h3><p>'+e(p.summary)+'</p><p><b>過去の広域分布：</b>'+e(p.region)+'</p></section><section><h3>記録を読み解く</h3>'+p.records.map(r=>'<p><b>'+e(r.date)+'</b>　'+e(r.label)+'</p>').join("")+'</section></div><section class="plate-uncertainty"><h3>復元上の不確実性</h3><p>'+e(p.uncertainty)+'</p></section><section class="plate-question"><h3>探究の問い</h3><p>'+e(p.question)+'</p><p class="plate-targets">資料の確認ポイント：'+e(p.targets.join("・"))+'</p></section>'+(p.layout==="compact"?'<section class="plate-notes"><h3>探究メモ</h3><p>図版から気づいたこと（推定を含む）と、原資料で次に確かめたいことを書こう。</p><div class="plate-note-lines" aria-hidden="true"><i></i><i></i><i></i></div></section>':'')+'<section class="plate-sources"><h3>参照資料（原画の転載元ではありません）</h3><ol>'+sources+'</ol></section><div class="plate-footer"><span>科学・権利：独立審査前　／　正式な評価原典は要確認</span><span>'+String(p.number).padStart(2,"0")+' / 08</span></div></article>';
 }
-function renderPages(){pages.innerHTML=printPlates(allMode?undefined:[selected],candidates,layout).map(plateHtml).join("");}
+function renderPages(){pages.innerHTML=printPlates(allMode?undefined:[selected],candidates,layout,missingMode).map(plateHtml).join("");}
 function resetInputs(){packetFile=null;artFile=null;}
 function release(id){if(previews.has(id))URL.revokeObjectURL(previews.get(id));previews.delete(id);candidates.delete(id);}
 function select(id){serial++;selected=id;allMode=false;resetInputs();renderEditor();renderPages();status.textContent=candidates.has(id)?"照合済み候補を表示中。独立審査前です。":"校正記録と原画を選択してください。";}
@@ -40,6 +47,14 @@ layoutGroup.addEventListener("click",ev=>{
  if(!id||!Object.hasOwn(PRINT_LAYOUTS,id)||id===layout)return;
  layout=id;
  for(const button of layoutGroup.querySelectorAll("button"))button.setAttribute("aria-pressed",String(button.dataset.printLayout===layout));
+ renderPages();
+});
+const missingGroup=document.getElementById("print-missing-modes");
+missingGroup.addEventListener("click",ev=>{
+ const b=ev.target.closest("[data-missing-mode]"),id=b?.dataset.missingMode;
+ if(!["placeholder","evidence"].includes(id)||id===missingMode)return;
+ missingMode=id;
+ for(const button of missingGroup.querySelectorAll("button"))button.setAttribute("aria-pressed",String(button.dataset.missingMode===missingMode));
  renderPages();
 });
 document.getElementById("print-clear").addEventListener("click",()=>{release(selected);select(selected);status.textContent="候補を解除しました。元ファイルは変更しません。";});
