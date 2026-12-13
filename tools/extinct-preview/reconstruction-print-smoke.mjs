@@ -45,9 +45,19 @@ try{
   await page.evaluate(()=>delete document.documentElement.dataset.proofPrint);
   await page.locator(button).click();await page.locator('html[data-proof-print="ready"]').waitFor();
   assert.equal(await page.locator(".print-plate").count(),count);
-  const pdf=await page.pdf({path:out+"/"+name,preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+  // Explicit screen emulation otherwise overrides page.pdf's default print media.
+  // Verify the print-only DOM state before creating the actual PDF.
+  let pdf;
+  await page.emulateMedia({media:"print"});
+  try{
+   assert.equal(await page.locator(".print-controls").isVisible(),false,"editor must be excluded from print");
+   assert.equal(await page.locator("body > header").isVisible(),false,"site header must be excluded from print");
+   assert.equal(await page.locator("body > footer").isVisible(),false,"site footer must be excluded from print");
+   assert.equal(await page.locator(".print-plate").first().isVisible(),true);
+   pdf=await page.pdf({path:out+"/"+name,preferCSSPageSize:true,printBackground:true,displayHeaderFooter:false});
+  }finally{await page.emulateMedia({media:null});}
   const n=(pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length;
-  assert.equal(n,count,"actual PDF pages");
+  assert.equal(n,count,name+" actual PDF pages");
  }
  await proof("#print-current","synthetic-plate.pdf",1);
  await proof("#print-all","eight-plate-layout-proof.pdf",8);
@@ -60,7 +70,7 @@ try{
  await page.emulateMedia({media:"print"});
  const frame=await page.locator(".compact-plate .plate-frame").first().boundingBox();
  assert.ok(Math.abs(frame.width-120*96/25.4)<1&&Math.abs(frame.height-80*96/25.4)<1,"compact physical frame");
- await page.emulateMedia({media:"screen"});
+ await page.emulateMedia({media:null});
  await proof("#print-current","compact-synthetic-plate.pdf",1);
  await proof("#print-all","compact-eight-plate-layout-proof.pdf",8);
  await page.locator('[data-print-layout="large"]').click();
