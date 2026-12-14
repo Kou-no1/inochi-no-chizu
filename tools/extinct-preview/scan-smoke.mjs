@@ -68,6 +68,14 @@ try{
   const field=page.locator("#scan-note-"+id);await field.fill(value);assert.equal(await field.inputValue(),value);assert.equal(await field.getAttribute("maxlength"),"300");
  }
  assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))),before);
+ await page.getByRole("link",{name:"紙の観察ワークを開く"}).click();
+ await page.locator("h1").filter({hasText:"標本観察ワーク"}).waitFor();
+ assert.equal(await page.locator(".lines").count(),3);
+ await page.evaluate(()=>{window.print=()=>{document.body.dataset.printReady="yes";};});
+ await page.locator("#print").click();assert.equal(await page.locator("body").getAttribute("data-print-ready"),"yes");
+ await page.emulateMedia({media:"print"});assert.equal(await page.locator("nav").isVisible(),false);
+ const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});
+ assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1);
  assert.deepEqual(external,[],"no automatic third-party requests");assert.deepEqual(errors,[]);
  console.log("PASS: wrong file rejected, responsive review controls, no atlas writes or automatic external loading.");
 }finally{await browser.close();}
