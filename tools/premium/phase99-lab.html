@@ -80,7 +80,12 @@ $('pair-memo').addEventListener('input',()=>{const list=sortedAssets(),key=keyFo
 $('swap').onclick=()=>{const old=model.left;model.left=model.right;model.right=old;render();setStatus('AとBを入れ替えました。組み合わせのメモは保持しています。');};
 $('link-zoom').onclick=()=>{model.linked=!model.linked;$('link-zoom').setAttribute('aria-pressed',String(model.linked));if(model.linked){model.right.factor=model.left.factor;renderZoom('right');fit('right');}setStatus(model.linked?'表示倍率を連動しました。実物の大きさ・共通縮尺をそろえる機能ではありません。':'表示倍率を個別に操作できます。');};
 for(const side of ['left','right'])$('choose-'+side).onclick=()=>openPicker(side);
-$('picker-close').onclick=()=>$('picker').close();$('picker').addEventListener('close',()=>pickerReturn?.focus());$('picker').addEventListener('click',e=>{if(e.target===$('picker')){const r=$('picker').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('picker').close();}});
+$('picker-close').onclick=()=>$('picker').close();$('picker').addEventListener('close',()=>{
+ const dialog=$('picker'),active=document.activeElement;
+ // Native dialog closure normally restores the opening control immediately.
+ // The queued close event must not steal focus from a subsequent keyboard action.
+ if(!dialog.open&&pickerReturn?.isConnected&&(!active||active===document.body||active===dialog||dialog.contains(active)||active===pickerReturn))pickerReturn.focus({preventScroll:true});
+});$('picker').addEventListener('click',e=>{if(e.target===$('picker')){const r=$('picker').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('picker').close();}});
 $('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(exportNotes(),null,2)],{type:'application/json'})),a=node('a');a.href=url;a.download='inochi-phase99-comparison-notes.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(notes.size+'件のメモを保存する処理を開始しました。');};
 $('import').onclick=()=>$('import-file').click();$('import-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>4*1024*1024)throw new Error('4MB以下のメモJSONを選んでください。');const incoming=validatedImport(JSON.parse(await file.text()));let added=0,conflicts=0;for(const [key,n] of incoming){if(!n.memo)continue;if(notes.has(key)){if(notes.get(key).memo!==n.memo)conflicts++;}else{notes.set(key,n);added++;}}syncMemo();setStatus(added+'件のメモを読み込みました。'+(conflicts?'内容が異なる'+conflicts+'件は、既存メモを保持しました。':''));}catch(error){setStatus('読み込めませんでした。既存メモは変更していません。'+(error instanceof SyntaxError?'JSONの形式を確認してください。':error.message));}finally{e.target.value='';}});
 window.addEventListener('resize',()=>{fit('left');fit('right');});

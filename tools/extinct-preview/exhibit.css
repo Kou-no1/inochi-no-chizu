@@ -1,0 +1,144 @@
+:root{font-family:"BIZ UDPGothic","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:#f3f1e7;background:#101d2b;line-height:1.65;color-scheme:dark}*{box-sizing:border-box}body{margin:0}header,footer{padding:16px max(16px,calc((100% - 1100px)/2));display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#17283b;color:#e8dcc4}a{color:#f0cd8b;overflow-wrap:anywhere}button,a{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #ffdf98;outline-offset:3px}main{width:min(1100px,100%);margin:auto;padding:20px;display:grid;gap:20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,5vw,4.3rem);line-height:1.22;letter-spacing:.03em}h2{font-size:1.45rem}h3{font-size:1.08rem}.brand,.eyebrow{letter-spacing:.12em;font-size:.8rem;color:#e7c887;font-weight:700}.hero{padding:clamp(18px,5vw,45px);border:1px solid #647485;border-radius:18px;background:linear-gradient(145deg,#263d4e,#162336);display:grid;gap:14px}.notice{background:#fff0cc;color:#33250c;border-radius:8px;padding:10px;font-size:.9rem}nav{display:flex;flex-wrap:wrap;gap:8px}button,.button{font:inherit;min-height:48px;padding:10px 14px;border:1px solid #8e9aa4;border-radius:8px;background:#263a4e;color:#fff;text-align:left;font-weight:700;cursor:pointer}.button{display:inline-flex;align-items:center;text-decoration:none}nav button{flex:1 1 150px}button[aria-pressed=true]{background:#efca82;color:#101d2b;border:2px solid #fff}#content{display:grid;gap:14px;min-width:0}.panel{background:#1a2c3d;border:1px solid #647485;border-radius:12px;padding:clamp(12px,3vw,24px);display:grid;gap:10px;min-width:0}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.cards button{display:grid;gap:6px;min-height:100px;min-width:0}.cards strong{font-size:1.2rem}.cards small{font-size:.88rem}.scientific{font-style:italic;color:#d5dfe7;font-size:.95rem}.muted{color:#c1d0d9;font-size:.92rem}.record{border-left:3px solid #e7c887;padding:6px 10px;display:grid;gap:3px;min-width:0}.year{font-size:1.25rem;font-weight:800;color:#f0cd8b}.evidence{display:grid;gap:10px}.sources{padding-left:1.3em;display:grid;gap:8px}.question{display:grid;gap:10px}.choices{display:grid;gap:8px}.feedback{padding:12px;border:1px solid #b1bec8;border-radius:8px;min-height:48px}.timeline-filter{display:flex;flex-wrap:wrap;gap:8px}.timeline-filter button{flex:1 1 120px}.timeline{display:grid;gap:10px}.timeline .record{background:#1a2c3d;border-radius:6px}.timeline .record button{width:fit-content}.evidence-tag{display:inline-block;border:1px solid #acbac3;border-radius:5px;padding:2px 7px;font-size:.86rem}footer{font-size:.82rem}@media(max-width:480px){main{padding:12px;gap:12px}header{padding:12px}.cards button{min-height:80px}.hero{padding:17px}.panel{padding:12px}}
+/* Phase107a: accessible world evidence index, not a geographic map. */
+.world-era{display:flex;flex-wrap:wrap;gap:8px}.world-era button{flex:1 1 150px;display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+.world-regions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.world-regions button{min-height:78px;min-width:0;display:grid;align-content:center;gap:4px;overflow-wrap:anywhere}
+.world-regions button small,.world-era button small{font-size:.87rem;font-weight:500;line-height:1.4}
+.world-results{display:grid;gap:10px;min-width:0}
+.world-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;align-items:start;min-width:0}
+.world-evidence{min-width:0;overflow-wrap:anywhere;align-content:start}
+.world-evidence .evidence-tag{justify-self:start}
+.world-evidence details{border-top:1px solid #647485;padding-top:8px}
+.world-evidence summary{cursor:pointer;font-weight:700;min-height:48px;padding:8px 0}
+.world-evidence details .record{margin-top:8px}
+.world-source{font-size:.9rem}
+.world-count{font-weight:700;color:#e7c887}
+.world-conservation{border-top:1px solid #647485;margin-top:5px;padding-top:14px;display:grid;gap:8px}
+.world-conservation .button{justify-self:start}
+@media(max-width:480px){.world-regions{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.world-regions button{padding:9px;min-height:92px}.world-regions button strong{font-size:.95rem}.world-era button{flex-basis:125px}}
+
+/* Phase107b: present-day reference map; region entry controls are not pins. */
+.world-map{margin:0;display:grid;gap:8px;min-width:0}
+.world-map figcaption{display:grid;gap:4px}
+.world-map-scroll{width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #8293a1;border-radius:12px;background:#101d2b;scrollbar-color:#c6ab78 #17283b}
+.world-map-scroll:focus-visible{outline:3px solid #ffdf98;outline-offset:3px}
+.world-map-stage{position:relative;min-width:720px;width:100%;aspect-ratio:2/1;isolation:isolate;background:linear-gradient(180deg,#142e48,#1c3a52)}
+.world-map-land{display:block;width:100%;height:100%}
+.world-map-graticule{fill:none;stroke:#b2cedc;stroke-width:.55;opacity:.22}
+.world-map-outlines{fill:#788c83;stroke:#c1d0c3;stroke-width:.35;stroke-linejoin:round}
+.world-map-marker{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;min-height:48px;padding:2px;display:grid;place-content:center;justify-items:center;gap:0;background:#172b3b;color:#fff;border:2px solid #e9d8aa;border-radius:50%;line-height:1.1;box-shadow:0 2px 5px #0008;z-index:1;text-align:center;touch-action:manipulation}
+.world-map-marker .map-index{font-size:1.05rem;font-weight:900}
+.world-map-marker small{font-size:.75rem;font-weight:700}
+.world-map-marker[data-count="0"]{border-style:dashed;background:#293a47;color:#dbe4e8}
+.world-map-marker[aria-pressed=true]{border:3px solid #fff;background:#efca82;color:#101d2b;z-index:2;box-shadow:0 0 0 3px #101d2b}
+.world-map-marker:focus-visible{outline:3px solid #ffdf98;outline-offset:2px;z-index:3}
+.world-map-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:.88rem;color:#cdd9e2}
+.world-map-credit{font-size:.84rem;color:#c1d0d9;overflow-wrap:anywhere}
+@media(forced-colors:active){.world-map-marker{forced-color-adjust:auto}.world-map-marker[aria-pressed=true]{border:3px double Highlight}}
+
+/* Phase108a — numeric plots, never unreviewed animal silhouettes. */
+.size-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.size-lessons button{min-height:64px;overflow-wrap:anywhere}
+.size-chart{gap:12px}.size-unit{font-weight:700;color:#e7c887}
+.size-axis{position:relative;height:26px;margin:0 16px;color:#d6e2e9;font-size:.85rem;font-variant-numeric:tabular-nums}
+.size-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.size-axis span:first-child{transform:none}.size-axis span:last-child{transform:translateX(-100%)}
+.size-rows{display:grid;gap:12px;min-width:0}
+.size-row{border:1px solid #8293a1;border-radius:10px;padding:12px 16px;display:grid;gap:6px;min-width:0;overflow-wrap:anywhere}
+.size-label{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:start;gap:6px}
+.size-label>div{min-width:0}.size-label strong{font-size:1.12rem}
+.size-number{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.size-number strong{font-size:1.45rem;color:#f0cd8b;font-variant-numeric:tabular-nums}
+.size-number span{font-size:.9rem;color:#d6e2e9}
+.size-track{position:relative;height:38px;border-top:1px solid #8798a4;border-bottom:1px solid #8798a4;background:#102233;margin:2px 0}
+.size-grid{position:absolute;inset:0;pointer-events:none}.size-grid i{position:absolute;top:0;bottom:0;border-left:1px solid #6b8091}
+.size-range{position:absolute;top:7px;bottom:7px;min-width:2px;border:2px solid #dcebd8;background:#739b8c}
+.size-range.estimated-range,.legend-range.estimate{border:2px dashed #f7db9a;background:repeating-linear-gradient(135deg,#a47a42 0px,#a47a42 5px,#694f32 5px,#694f32 10px)}
+.size-point{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#dcebd8;border:2px solid #102233;outline:1px solid #dcebd8;transform:translate(-50%,-50%)}
+.size-point.estimated-mean,.legend-point.mean{border-radius:1px;background:#f7db9a;outline-color:#f7db9a;transform:translate(-50%,-50%) rotate(45deg)}
+.size-original,.size-source{font-size:.89rem}
+.size-legend{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:.88rem}
+.size-legend span{display:inline-flex;gap:6px;align-items:center}
+.legend-range{display:inline-block;width:28px;height:14px;border:2px solid #dcebd8;background:#739b8c}
+.legend-point{display:inline-block;width:12px;height:12px;border-radius:50%;background:#dcebd8;border:1px solid #102233;outline:1px solid #dcebd8}
+.legend-point.mean{transform:rotate(45deg)}
+@media(max-width:480px){.size-lessons{grid-template-columns:1fr}.size-row{padding:10px 12px}.size-axis{margin:0 12px;font-size:.75rem}.size-number strong{font-size:1.3rem}}
+
+/* Phase108b: readable source comparisons with no fabricated anatomical art. */
+.anatomy-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.anatomy-lessons button{min-height:72px;display:grid;gap:4px;align-content:center;min-width:0;overflow-wrap:anywhere}
+.anatomy-lessons small{font-size:.88rem;font-weight:500;line-height:1.4}
+.anatomy-study{min-width:0;gap:12px}
+.anatomy-progress{color:#f0cd8b;font-weight:750}
+.anatomy-parts{display:grid;gap:12px;min-width:0}
+.anatomy-part{padding:14px;border:1px solid #8293a1;border-radius:10px;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+.anatomy-heading{display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:7px}
+.anatomy-heading h3{font-size:1.2rem}
+.anatomy-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.anatomy-pair>div{background:#102233;border:1px solid #647485;border-radius:8px;padding:12px;display:grid;gap:6px;min-width:0}
+.anatomy-pair strong{font-size:1.08rem}
+.anatomy-pair p,.anatomy-evidence p{line-height:1.65}
+.anatomy-evidence{display:grid;gap:6px;border-top:1px solid #647485;padding-top:10px}
+.anatomy-evidence h4{font-size:1rem;margin:4px 0 0}
+.anatomy-evidence .sources,.anatomy-mission .sources{font-size:.9rem;margin:4px 0;overflow-wrap:anywhere}
+.anatomy-part>button{min-height:48px;justify-self:start}
+@media(max-width:560px){.anatomy-pair,.anatomy-lessons{grid-template-columns:1fr}.anatomy-part{padding:10px}.anatomy-pair>div{padding:10px}.anatomy-part>button{width:100%}}
+
+/* Phase109a: catalogue labels and source-based study, not simulated specimens. */
+.specimen-filters{display:flex;flex-wrap:wrap;gap:8px}
+.specimen-filters button{flex:1 1 140px;min-width:0;min-height:48px;overflow-wrap:anywhere}
+.specimen-progress,.specimen-count{font-weight:750;color:#f0cd8b}
+.specimen-results{display:grid;gap:10px;min-width:0}
+.specimen-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px;align-items:start}
+.specimen-card{min-width:0;overflow-wrap:anywhere;align-content:start}
+.specimen-card .evidence-tag{justify-self:start}
+.specimen-meta{display:grid;gap:6px;margin:0;border-top:1px solid #647485;padding-top:8px}
+.specimen-meta>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:6px;border-bottom:1px solid #647485;padding:6px 0}
+.specimen-meta dt{font-size:.88rem;color:#c1d0d9}.specimen-meta dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.specimen-limit{border-left:3px solid #e7c887;background:#102233;padding:10px;display:grid;gap:5px}
+.specimen-card button{min-height:48px}
+@media(max-width:480px){.specimen-filters button{flex-basis:116px;padding:9px}.specimen-meta>div{grid-template-columns:1fr;gap:3px}}
+
+/* Phase109b — staged catalogue research simulation, not excavation imagery. */
+.research-cases,.research-trays,.research-evidence-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.research-cases button{display:grid;gap:4px;min-height:92px;overflow-wrap:anywhere;text-align:left}
+.research-cases small{font-size:.88rem;line-height:1.5;font-weight:500}
+.research-progress{display:flex;flex-wrap:wrap;gap:8px;color:#f0cd8b;font-weight:750}
+.research-progress span{border:1px solid #647485;border-radius:8px;background:#102233;padding:8px 12px}
+.research-tray{display:grid;gap:8px;align-content:start;min-width:0;padding:14px;border:1px dashed #a6b3bf;border-radius:10px;background:#102233;overflow-wrap:anywhere}
+.research-tray.opened{border-style:solid;background:#162e40}
+.research-tray-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.research-tray h3{font-size:1.13rem}
+.research-tray button,.research-evidence-options button,.research-note button{min-height:48px}
+.research-tray button[aria-disabled=true]{opacity:.75;cursor:default}
+.research-questions{display:grid;gap:12px;min-width:0}
+.research-question{gap:10px;min-width:0}
+.research-question h4{margin:4px 0;font-size:1rem;color:#d8e3e9}
+.research-question .feedback{overflow-wrap:anywhere}
+.research-note{min-width:0}
+.research-note label{font-weight:700;line-height:1.5}
+.research-note textarea{width:100%;min-width:0;min-height:120px;resize:vertical;border:1px solid #8293a1;border-radius:8px;padding:12px;background:#102233;color:#fff;font:inherit;line-height:1.6}
+.research-report{border:1px solid #647485;border-radius:8px;padding:12px;background:#102233;min-width:0}
+.research-report summary{cursor:pointer;padding:8px 0;min-height:48px;font-weight:700}
+.research-report pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.9rem;line-height:1.6;margin:6px 0}
+@media(max-width:560px){.research-cases,.research-trays,.research-evidence-options{grid-template-columns:1fr}.research-tray{padding:12px}.research-progress span{padding:7px 9px;font-size:.9rem}}
+
+/* Phase109c: museum reference and local-only shape review. */
+.scan-reference{display:grid;gap:12px;min-width:0;border:1px solid #8293a1;border-radius:10px;padding:14px;background:#102233;overflow-wrap:anywhere}
+.scan-reference-id{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scan-reference-id strong{color:#f0cd8b;font-size:1.35rem}
+.scan-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.scan-links a{min-height:48px;display:inline-flex;align-items:center}
+.scan-review .panel{min-width:0;overflow-wrap:anywhere}
+.scan-review h1{font-size:clamp(1.65rem,4vw,2.5rem)}
+.scan-review label{font-weight:700}
+.scan-review input[type=file]{width:100%;max-width:100%;font:inherit;color:#fff;padding:10px;border:1px solid #8293a1;border-radius:8px}
+.scan-stage{position:relative;display:grid;place-items:center;width:100%;height:clamp(260px,55vw,480px);min-width:0;overflow:hidden;border:1px solid #8293a1;border-radius:10px;background:#102233}
+.scan-stage>p{padding:18px;text-align:center;color:#c1d0d9}
+.scan-stage-inner{width:100%;height:100%;min-width:0;min-height:0}
+.scan-stage-inner canvas{display:block;width:100%;height:100%;touch-action:none}
+.scan-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.scan-controls button{min-height:48px;overflow-wrap:anywhere}
+.scan-controls button:disabled{opacity:.5;cursor:not-allowed}
+.scan-proof{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:.84rem;line-height:1.5;margin:0;padding:10px;background:#102233;border-radius:8px}
+@media(max-width:560px){.scan-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.scan-reference{padding:12px}.scan-review input[type=file]{font-size:.9rem}}

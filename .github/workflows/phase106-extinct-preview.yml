@@ -1,0 +1,96 @@
+name: Phase106 extinct exhibit preview
+on:
+  pull_request:
+    paths:
+      - 'tools/extinct-preview/**'
+      - 'tests/phase106-extinct-preview.test.mjs'
+      - 'tests/phase110a-reconstruction-studio.test.mjs'
+      - 'tests/phase110b-reconstruction-print.test.mjs'
+      - 'tests/phase110c-learning-pack.test.mjs'
+      - 'tests/phase110e-art-production-jobs.test.mjs'
+      - 'tests/phase114-review-originals.test.mjs'
+      - 'tests/phase118-independent-review.test.mjs'
+      - 'tests/phase119-art-revision-intake.test.mjs'
+      - 'tests/phase122-print-batch-intake.test.mjs'
+      - '.github/workflows/phase106-extinct-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/phase106-extinct-preview.test.mjs
+      - run: node --test tests/phase110e-art-production-jobs.test.mjs
+      - run: node --test tests/phase114-review-originals.test.mjs
+      - run: node --test tests/phase118-independent-review.test.mjs
+      - run: node --test tests/phase119-art-revision-intake.test.mjs
+      - run: node --test tests/phase122-print-batch-intake.test.mjs
+      - run: node tools/extinct-preview/export-art-jobs.mjs --out "$RUNNER_TEMP/phase110e-art-jobs"
+      - run: npm install --no-save --no-package-lock playwright@1.51.1
+      - run: sudo apt-get update -o Acquire::Retries=3 && sudo apt-get install -y fonts-noto-cjk poppler-utils
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 > /tmp/extinct-preview-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/tools/extinct-preview/ >/dev/null && break; sleep 1; done
+          node tools/extinct-preview/smoke.mjs
+          node tools/extinct-preview/reconstruction-smoke.mjs
+          node tools/extinct-preview/reconstruction-print-smoke.mjs
+          python3 tools/extinct-preview/check-plate-pagination.py phase110b-print-proofs/mixed-eight-plate-proof.pdf phase110b-print-proofs/all-eight-evidence-proof.pdf phase110b-print-proofs/batch-six-images-eight-plates.pdf
+          python3 tools/extinct-preview/check-compact-placement.py --images 1 phase110b-print-proofs/compact-synthetic-plate.pdf phase110b-print-proofs/compact-eight-plate-layout-proof.pdf
+          python3 tools/extinct-preview/check-compact-placement.py --images 6 phase110b-print-proofs/batch-six-images-eight-plates.pdf
+          node tools/extinct-preview/learning-pack-smoke.mjs
+          pdfunite phase110c-learning-pack-proofs/case-{1,2,3,4,5}-student.pdf phase110c-learning-pack-proofs/student-five-sheets.pdf
+          pdfunite phase110c-learning-pack-proofs/case-{1,2,3,4,5}-teacher.pdf phase110c-learning-pack-proofs/teacher-five-sheets.pdf
+          python3 tools/extinct-preview/check-print-margins.py phase110c-learning-pack-proofs/*.pdf phase110b-print-proofs/*.pdf
+
+          for proof in phase110c-learning-pack-proofs/*.pdf; do
+            pdfinfo "$proof" > "${proof%.pdf}-info.txt"
+            pdftoppm -r 120 -png "$proof" "${proof%.pdf}-color"
+            pdftoppm -r 120 -gray -png "$proof" "${proof%.pdf}-gray"
+          done
+
+          for proof in phase110b-print-proofs/*.pdf; do
+            pdfinfo "$proof" > "${proof%.pdf}-info.txt"
+            pdftoppm -r 120 -png "$proof" "${proof%.pdf}-color"
+            pdftoppm -r 120 -gray -png "$proof" "${proof%.pdf}-gray"
+          done
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase106-preview-screenshots
+          path: phase106-preview-screenshots/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase110b-technical-print-proofs
+          path: phase110b-print-proofs/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase110c-learning-pack-proofs
+          path: phase110c-learning-pack-proofs/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase110e-art-jobs
+          path: ${{ runner.temp }}/phase110e-art-jobs/
+          retention-days: 7
+          if-no-files-found: ignore
