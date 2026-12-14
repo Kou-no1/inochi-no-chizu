@@ -64,5 +64,13 @@ try{
  await fallback.locator("#scale-status").filter({hasText:"3Dを利用できない"}).waitFor();
  assert.equal(await fallback.locator("#scale-fallback").isVisible(),true);
  await fallback.locator("#scale-height").fill("320");await fallback.locator("#scale-observe").click();await fallback.locator('[data-answer="2"]').click();assert.match(await fallback.locator("#scale-feedback").innerText(),/合っています/);
+ await page.getByRole("link",{name:"肩の高さ比較ワークを印刷"}).click();
+ await page.locator(".range-band").first().waitFor();
+ assert.equal(await page.locator(".range-band").count(),2);
+ assert.match(await page.locator("#sources").innerText(),/300〜350cm/);
+ await page.emulateMedia({media:"print"});
+ assert.equal(await page.locator("nav").isVisible(),false);
+ const pdf=await page.pdf({path:out+"/scale-worksheet.pdf",preferCSSPageSize:true,printBackground:true});
+ assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1);
  console.log("PASS: lazy 3D loading, real meter-calibrated scene geometry, camera, 3D/2D equivalence, context loss, missing dependencies, 4 widths and unchanged storage.");
 }finally{await browser.close();}
