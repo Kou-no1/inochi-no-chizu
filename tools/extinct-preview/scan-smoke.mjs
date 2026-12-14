@@ -76,6 +76,15 @@ try{
  await page.emulateMedia({media:"print"});assert.equal(await page.locator("nav").isVisible(),false);
  const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});
  assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1);
+ await page.emulateMedia({media:null});
+ await page.getByRole("link",{name:"教師用ガイド"}).click();
+ await page.locator("h1").filter({hasText:"標本観察・教師用ガイド"}).waitFor();
+ assert.match(await page.locator("main").innerText(),/45分の授業展開/);
+ assert.match(await page.locator("main").innerText(),/家庭学習15分/);
+ await page.emulateMedia({media:"print"});
+ assert.equal(await page.locator("nav").isVisible(),false);
+ const teacherPdf=await page.pdf({preferCSSPageSize:true,printBackground:true});
+ assert.equal((teacherPdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1);
  assert.deepEqual(external,[],"no automatic third-party requests");assert.deepEqual(errors,[]);
  console.log("PASS: wrong file rejected, responsive review controls, no atlas writes or automatic external loading.");
 }finally{await browser.close();}
