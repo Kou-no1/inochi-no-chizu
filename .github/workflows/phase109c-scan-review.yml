@@ -43,3 +43,10 @@ jobs:
       - name: Remove review asset
         if: always()
         run: rm -f "$RUNNER_TEMP/usnm-v8570.glb"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase131-scan-print-proofs-${{ matrix.proof }}
+          path: phase131-scan-print-proofs/
+          if-no-files-found: ignore
+          retention-days: 7
