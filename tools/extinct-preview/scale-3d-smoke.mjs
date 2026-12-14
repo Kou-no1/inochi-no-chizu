@@ -72,5 +72,13 @@ try{
  assert.equal(await page.locator("nav").isVisible(),false);
  const pdf=await page.pdf({path:out+"/scale-worksheet.pdf",preferCSSPageSize:true,printBackground:true});
  assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1);
+ await page.emulateMedia({media:null});
+ await page.getByRole("link",{name:"教師用解説"}).click();
+ await page.locator("#answers p").first().waitFor();
+ assert.equal(await page.locator("#answers p").count(),3);
+ assert.match(await page.locator("#answers").innerText(),/320cm：両方/);
+ await page.emulateMedia({media:"print"});
+ const teacher=await page.pdf({path:out+"/scale-teacher-guide.pdf",preferCSSPageSize:true,printBackground:true});
+ assert.equal((teacher.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1);
  console.log("PASS: lazy 3D loading, real meter-calibrated scene geometry, camera, 3D/2D equivalence, context loss, missing dependencies, 4 widths and unchanged storage.");
 }finally{await browser.close();}
