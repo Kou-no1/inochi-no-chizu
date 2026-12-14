@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {chromium} from "playwright";
+import {mkdir} from "node:fs/promises";
 const root=process.env.EXTINCT_PREVIEW_URL||"http://127.0.0.1:8000/tools/extinct-preview/";
 const browser=await chromium.launch({headless:true,args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]});
 try{
@@ -74,7 +75,8 @@ try{
  await page.evaluate(()=>{window.print=()=>{document.body.dataset.printReady="yes";};});
  await page.locator("#print").click();assert.equal(await page.locator("body").getAttribute("data-print-ready"),"yes");
  await page.emulateMedia({media:"print"});assert.equal(await page.locator("nav").isVisible(),false);
- const pdf=await page.pdf({preferCSSPageSize:true,printBackground:true});
+ await mkdir("phase131-scan-print-proofs",{recursive:true});
+ const pdf=await page.pdf({path:"phase131-scan-print-proofs/scan-worksheet.pdf",preferCSSPageSize:true,printBackground:true});
  assert.equal((pdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1);
  await page.emulateMedia({media:null});
  await page.getByRole("link",{name:"教師用ガイド"}).click();
@@ -83,7 +85,7 @@ try{
  assert.match(await page.locator("main").innerText(),/家庭学習15分/);
  await page.emulateMedia({media:"print"});
  assert.equal(await page.locator("nav").isVisible(),false);
- const teacherPdf=await page.pdf({preferCSSPageSize:true,printBackground:true});
+ const teacherPdf=await page.pdf({path:"phase131-scan-print-proofs/scan-teacher-guide.pdf",preferCSSPageSize:true,printBackground:true});
  assert.equal((teacherPdf.toString("latin1").match(/\/Type\s*\/Page\b/g)||[]).length,1);
  assert.deepEqual(external,[],"no automatic third-party requests");assert.deepEqual(errors,[]);
  console.log("PASS: wrong file rejected, responsive review controls, no atlas writes or automatic external loading.");
