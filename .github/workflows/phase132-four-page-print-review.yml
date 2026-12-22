@@ -1,0 +1,80 @@
+name: Phase132 four-page print review
+on:
+  pull_request:
+    paths:
+      - 'tools/extinct-preview/scan-worksheet.*'
+      - 'tools/extinct-preview/scan-teacher-guide.html'
+      - 'tools/extinct-preview/scale-worksheet.*'
+      - 'tools/extinct-preview/scale-teacher-guide.*'
+      - 'tools/extinct-preview/scan-smoke.mjs'
+      - 'tools/extinct-preview/scale-3d-smoke.mjs'
+      - 'tools/extinct-preview/check-print-margins.py'
+      - 'tests/phase132-print-pack.test.mjs'
+      - '.github/workflows/phase132-four-page-print-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  print-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check print contract
+        run: node --test tests/phase132-print-pack.test.mjs tests/phase123-scale-3d.test.mjs tests/phase124-scan-inquiry.test.mjs
+      - name: Install browser and PDF tools
+        run: |
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y poppler-utils
+          npm ci --prefix tools/extinct-preview/three-deps --ignore-scripts
+          npm install --no-save --no-package-lock playwright@1.51.1
+          npx playwright install --with-deps chromium
+      - name: Generate all four PDF pages in one run
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/phase132-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/tools/extinct-preview/scan-worksheet.html >/dev/null && break
+            sleep 1
+          done
+          node tools/extinct-preview/scan-smoke.mjs
+          node tools/extinct-preview/scale-3d-smoke.mjs
+      - name: Assemble and verify the four-page review PDF
+        run: |
+          out=phase132-four-page-print-review
+          mkdir -p "$out"
+          cp phase131-scan-print-proofs/scan-worksheet.pdf "$out/01-scan-worksheet.pdf"
+          cp phase131-scan-print-proofs/scan-teacher-guide.pdf "$out/02-scan-teacher-guide.pdf"
+          cp phase123-3d-proofs/scale-worksheet.pdf "$out/03-scale-worksheet.pdf"
+          cp phase123-3d-proofs/scale-teacher-guide.pdf "$out/04-scale-teacher-guide.pdf"
+          pdfunite             "$out/01-scan-worksheet.pdf"             "$out/02-scan-teacher-guide.pdf"             "$out/03-scale-worksheet.pdf"             "$out/04-scale-teacher-guide.pdf"             "$out/inochi-four-page-print-review.pdf"
+          for file in "$out"/0*.pdf; do
+            pdfinfo "$file" | grep -q '^Pages:[[:space:]]*1$'
+            pdfinfo "$file" | grep 'Page size:' | grep -q 'A4'
+          done
+          pdfinfo "$out/inochi-four-page-print-review.pdf" | tee "$out/pdfinfo.txt"
+          grep -q '^Pages:[[:space:]]*4$' "$out/pdfinfo.txt"
+          grep 'Page size:' "$out/pdfinfo.txt" | grep -q 'A4'
+          python3 tools/extinct-preview/check-print-margins.py             "$out/01-scan-worksheet.pdf"             "$out/02-scan-teacher-guide.pdf"             "$out/03-scale-worksheet.pdf"             "$out/04-scale-teacher-guide.pdf"             "$out/inochi-four-page-print-review.pdf" | tee "$out/margin-check.txt"
+          pdftotext "$out/inochi-four-page-print-review.pdf" "$out/extracted-text.txt"
+          grep -q '標本観察ワーク' "$out/extracted-text.txt"
+          grep -q '標本観察・教師用ガイド' "$out/extracted-text.txt"
+          grep -q '肩の高さ比較ワーク' "$out/extracted-text.txt"
+          grep -q '肩高比較・教師用解説' "$out/extracted-text.txt"
+          pdftoppm -png -r 144 "$out/inochi-four-page-print-review.pdf" "$out/color"
+          pdftoppm -gray -png -r 144 "$out/inochi-four-page-print-review.pdf" "$out/grayscale"
+          test "$(find "$out" -maxdepth 1 -name 'color-*.png' | wc -l)" -eq 4
+          test "$(find "$out" -maxdepth 1 -name 'grayscale-*.png' | wc -l)" -eq 4
+          sha256sum "$out"/*.pdf > "$out/SHA256SUMS.txt"
+          wc -c "$out"/*.pdf > "$out/file-sizes.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase132-four-page-print-review
+          path: phase132-four-page-print-review/
+          retention-days: 30
+          if-no-files-found: error
