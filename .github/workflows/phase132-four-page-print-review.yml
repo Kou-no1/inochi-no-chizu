@@ -69,8 +69,12 @@ jobs:
           pdftoppm -gray -png -r 144 "$out/inochi-four-page-print-review.pdf" "$out/grayscale"
           test "$(find "$out" -maxdepth 1 -name 'color-*.png' | wc -l)" -eq 4
           test "$(find "$out" -maxdepth 1 -name 'grayscale-*.png' | wc -l)" -eq 4
-          sha256sum "$out"/*.pdf > "$out/SHA256SUMS.txt"
-          wc -c "$out"/*.pdf > "$out/file-sizes.txt"
+          # Write a manifest that remains valid after the artifact is extracted.
+          (
+            cd "$out"
+            sha256sum -- *.pdf > SHA256SUMS.txt
+            wc -c -- *.pdf > file-sizes.txt
+          )
       - uses: actions/upload-artifact@v4
         if: always()
         with:
